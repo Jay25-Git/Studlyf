@@ -311,7 +311,10 @@ function Registrations({ id, roster, onChange }: { id: string; roster: any; onCh
     ...(roster?.roster?.teams || []).map((t: any) => ({ key: t.team_id, title: t.team_name, members: t.members || [] })),
     ...((roster?.roster?.solos || []).length ? [{ key: 'solos', title: 'Solo builders', members: roster.roster.solos }] : []),
   ];
-  const pending = groups.flatMap((g) => g.members).filter((m) => String(m.status).toUpperCase() === 'PENDING_APPROVAL');
+  const isPending = (m: any) => String(m.status).toUpperCase() === 'PENDING_APPROVAL';
+  // Groups that need a decision come first
+  groups.sort((a, b) => Number(b.members.some(isPending)) - Number(a.members.some(isPending)));
+  const pending = groups.flatMap((g) => g.members).filter(isPending);
   const setStatus = (regId: string, status: string) => api.patch(`/api/v1/registration/events/${id}/participants/${regId}/status`, { status_update: status });
   if (!groups.length) return <Note kind="d">No registrations yet. Share the builder link from Overview.</Note>;
   return (
@@ -328,22 +331,18 @@ function Registrations({ id, roster, onChange }: { id: string; roster: any; onCh
       {groups.map((g) => (
         <div key={g.key} className="card">
           <Label>{g.title}</Label>
-          <div className="scroll-x" style={{ marginTop: 8 }}>
-            <table className="tbl">
-              <tbody>
-                {g.members.map((m: any) => (
-                  <tr key={m._id}>
-                    <td><b>{m.name || m.profile_snapshot?.full_name}</b><div className="soft small">{m.email}</div></td>
-                    <td className="hide-sm">{m.profile_snapshot?.college || '—'}</td>
-                    <td>{regChip(m.status)}</td>
-                    <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                      {String(m.status).toUpperCase() !== 'APPROVED' && <button className="btn xs" disabled={busy} onClick={() => run(async () => { await setStatus(m._id, 'APPROVED'); onChange(); })}>Approve</button>}{' '}
-                      {String(m.status).toUpperCase() !== 'REJECTED' && <button className="btn xs red" disabled={busy} onClick={() => run(async () => { await setStatus(m._id, 'REJECTED'); onChange(); })}>Reject</button>}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="reglist" style={{ marginTop: 8 }}>
+            {g.members.map((m: any) => (
+              <div key={m._id} className="regrow">
+                <div><b>{m.name || m.profile_snapshot?.full_name}</b><div className="soft small" style={{ overflowWrap: 'anywhere' }}>{m.email}</div></div>
+                <div className="small">{m.profile_snapshot?.college || '—'}</div>
+                <div>{regChip(m.status)}</div>
+                <div className="hrow" style={{ justifyContent: 'flex-end', gap: 8 }}>
+                  {String(m.status).toUpperCase() !== 'APPROVED' && <button className="btn xs" disabled={busy} onClick={() => run(async () => { await setStatus(m._id, 'APPROVED'); onChange(); })}>Approve</button>}
+                  {String(m.status).toUpperCase() !== 'REJECTED' && <button className="btn xs red" disabled={busy} onClick={() => run(async () => { await setStatus(m._id, 'REJECTED'); onChange(); })}>Reject</button>}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       ))}
@@ -444,6 +443,8 @@ function Results({ id }: { id: string }) {
   }, [id]);
   useEffect(() => { load(); }, [load]);
   const rows: any[] = useMemo(() => data?.rankings || [], [data]);
+  const isScored = (r: any) => r.criteria_scores && Object.keys(r.criteria_scores).length > 0;
+  const unscored = rows.filter((r) => !isScored(r)).length;
   if (off) return <Note kind="r">Publishing results is turned off on the server. Set ORGANIZER_PUBLISH_RESULTS=on (see DEPLOY.md).</Note>;
   if (!data) return <Loading />;
   if (data.error) return <ErrorNote error={data.error} />;
@@ -453,12 +454,12 @@ function Results({ id }: { id: string }) {
       <div className="spread">
         <div className="stack">
           <h2 className="h2">{published ? 'Published.' : 'Review, then publish.'}</h2>
-          <p className="soft">{data.scored ?? 0} of {data.total ?? rows.length} entries scored. Publishing freezes the ranking and tells every participant.</p>
+          <p className="soft">{rows.length - unscored} of {rows.length} entries scored. Publishing freezes the ranking and tells every participant.</p>
         </div>
         {published ? <Link className="btn" to={`/h/results/${id}`}>Open public results</Link>
           : confirming ? (
             <div className="hrow">
-              <span className="small"><b>Publish now?</b> Everyone is notified and the ranking is frozen.</span>
+              <span className="small"><b>Publish now?</b> Everyone is notified and the ranking is frozen.{unscored > 0 && <> <span style={{ color: 'var(--red)' }}>{unscored} {unscored === 1 ? "entry hasn't" : "entries haven't"} been scored and will rank last.</span></>}</span>
               <button className="btn g" disabled={busy} onClick={() => run(async () => { await api.post(`/api/v1/organizer/events/${id}/results/publish`); setConfirming(false); load(); })}>
                 {busy ? 'Publishing…' : 'Yes, publish'}
               </button>
@@ -478,7 +479,7 @@ function Results({ id }: { id: string }) {
                 <td className="rank">{r.rank}</td>
                 <td><b>{r.name}</b><div className="soft small">{r.lead_name}{r.college ? ` · ${r.college}` : ''}</div></td>
                 <td className="hide-sm">{r.project_title || '—'}</td>
-                <td style={{ textAlign: 'right' }} className="num">{Number(r.total_score || 0).toFixed(1)}</td>
+                <td style={{ textAlign: 'right' }}>{isScored(r) ? <span className="num">{Number(r.total_score || 0).toFixed(1)}</span> : <Chip kind="d">Not scored</Chip>}</td>
               </tr>))}</tbody>
           </table>
         </div>

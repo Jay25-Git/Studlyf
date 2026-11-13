@@ -196,6 +196,11 @@
 .sl .tbl .rank { font: 400 1.6rem/1 var(--display); }
 .sl .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
+/* registration rows: four columns on desktop, stacked on phones */
+.sl .reglist { display: grid; }
+.sl .regrow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) auto minmax(150px, auto); gap: 12px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.sl .regrow:last-child { border-bottom: 0; }
+
 /* countdown */
 .sl .count-big { display: flex; gap: clamp(10px, 2.4vw, 22px); align-items: baseline; flex-wrap: wrap; }
 .sl .count-big div { display: grid; gap: 2px; }
@@ -227,6 +232,11 @@
   .sl .step { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .sl .top nav .hide-sm { display: none; }
   .sl .tbl .hide-sm { display: none; }
+  .sl .regrow { grid-template-columns: minmax(0, 1fr) auto; }
+  .sl .regrow > :nth-child(2) { grid-column: 1; grid-row: 2; color: var(--soft); }
+  .sl .regrow > :nth-child(4) { grid-column: 1 / -1; justify-content: flex-start !important; }
+  .sl .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .sl .tabs button { white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sl *, .sl *::before, .sl *::after { animation: none !important; transition: none !important; }

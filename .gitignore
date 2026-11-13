@@ -26,3 +26,6 @@ services/api/scripts/loadtest/*_stats*.csv
 services/api/scripts/loadtest/*_failures.csv
 services/api/scripts/loadtest/*_exceptions.csv
 services/api/artifacts/
+
+# Local demo credentials (scripts/seed_demo.py)
+*.local.md

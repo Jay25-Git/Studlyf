@@ -107,8 +107,10 @@ export default function BuilderHack() {
         </div>
         <aside className="card fade-up" aria-label="Key dates">
           <div className="stack">
-            <Label>Submissions close</Label>
-            {subEnd ? (subOpen ? <Countdown to={subEnd} label="until submissions close" /> : <span className="h3" style={{ color: 'var(--red)' }}>Closed</span>) : <span className="soft">No deadline set</span>}
+            <Label>{results ? 'Status' : 'Submissions close'}</Label>
+            {results ? <span className="h3" style={{ color: 'var(--green)' }}>Results are out</span>
+              : subEnd ? (subOpen ? <Countdown to={subEnd} label="until submissions close" /> : <span className="h3" style={{ color: 'var(--red)' }}>Closed</span>)
+              : <span className="soft">No deadline set</span>}
             <div className="rows">
               <Row k="Deadline" v={fmtStageDate(stageEnd(subStage))} tone={subOpen ? undefined : 'red'} />
               <Row k="Registration closes" v={fmtStageDate(stageEnd(regStage) || event.registrationDeadline)} tone={regOpen ? undefined : 'red'} />
@@ -139,7 +141,7 @@ export default function BuilderHack() {
         {event.participationType !== 'individual' && (
           <Step n={2} title="Team" done={!!team && (team.members?.length || 0) >= minTeam(event)} locked={!registered}>
             {!registered ? <p className="soft">Register first. You can create a team, join one with a code, or go solo.</p>
-              : team ? <TeamPanel id={id} team={team} user={user} event={event} canInvite={regOpen && !results} />
+              : team ? <TeamPanel id={id} team={team} user={user} event={event} canInvite={regOpen && !results} regOpen={regOpen} />
               : <JoinLater id={id} onDone={load} initialCode={inviteCode} />}
           </Step>
         )}
@@ -272,7 +274,7 @@ function JoinLater({ id, onDone, initialCode }: { id: string; onDone: () => void
   );
 }
 
-function TeamPanel({ id, team, user, event, canInvite }: { id: string; team: any; user: any; event: any; canInvite: boolean }) {
+function TeamPanel({ id, team, user, event, canInvite, regOpen }: { id: string; team: any; user: any; event: any; canInvite: boolean; regOpen: boolean }) {
   const code = team.invite_code || (team.invites || []).filter((i: any) => !i.revoked).slice(-1)[0]?.code || '';
   const link = appUrl(`/h/${id}?code=${code}`);
   const max = Number(team.size_max ?? event.maxTeamSize ?? 1);
@@ -283,7 +285,7 @@ function TeamPanel({ id, team, user, event, canInvite }: { id: string; team: any
   const [sent, setSent] = useState<string | null>(null);
   const { busy, error, run } = useAction();
   return (
-    <div className="grid2">
+    <div className="grid2" style={{ alignItems: 'start' }}>
       <div className="card">
         <div className="spread"><Label>{team.team_name}</Label><Chip kind={full ? 'g' : 'd'}>{members.length}/{max}</Chip></div>
         <div className="rows" style={{ marginTop: 10 }}>
@@ -293,7 +295,7 @@ function TeamPanel({ id, team, user, event, canInvite }: { id: string; team: any
         </div>
       </div>
       {!canInvite ? (
-        <p className="soft">Team is locked: registration has closed.</p>
+        <p className="soft">The team is locked now that {regOpen ? 'results are out' : 'registration has closed'}.</p>
       ) : !full ? (
         <div className="stack">
           <p><b>Invite teammates.</b> They register with this code (or open the link).</p>
