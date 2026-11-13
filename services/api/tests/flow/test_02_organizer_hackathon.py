@@ -31,6 +31,8 @@ def hackathon_form(institution_id: str, *, title: str, submission_ends: datetime
              {"id": "repo", "label": "Repository link", "type": "url", "required": True},
              {"id": "demo", "label": "Demo link", "type": "url", "required": True},
              {"id": "description", "label": "Project description", "type": "textarea", "required": True},
+             {"id": "deck", "label": "Pitch deck (PDF)", "type": "file", "required": False,
+              "acceptTypes": ["application/pdf", ".pdf"]},
          ]}},
     ]
     fields = {

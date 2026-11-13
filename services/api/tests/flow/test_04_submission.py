@@ -1,8 +1,12 @@
 """Step 4: a builder submits a project (repo, demo, description) before the deadline; late submissions are blocked."""
+import base64
+
 from conftest import auth, new_account
 from test_03_registration_teams import apply
 
 PROJECT = {"repo": "https://github.com/flow/alpha", "demo": "https://alpha.flow.dev", "description": "Alpha does a thing."}
+DECK = b"%PDF-1.4 Team Alpha pitch deck"
+DECK_DATA_URL = "data:application/pdf;base64," + base64.b64encode(DECK).decode()
 
 
 def submission_stage_id(api, event_id):
@@ -32,7 +36,7 @@ def test_required_fields_are_enforced(api, flow):
 
 
 def test_team_submits_project_before_deadline(api, flow):
-    r = submit(api, flow["leader"], flow["event_id"], PROJECT, flow["team_id"])
+    r = submit(api, flow["leader"], flow["event_id"], {**PROJECT, "deck": DECK_DATA_URL}, flow["team_id"])
     assert r.status_code == 200, r.text
     flow["team_submission"] = r.json()
 
@@ -43,7 +47,8 @@ def test_solo_builder_submits(api, flow):
 
 
 def test_resubmission_updates_instead_of_duplicating(api, db, flow):
-    r = submit(api, flow["leader"], flow["event_id"], {**PROJECT, "description": "Alpha v2"}, flow["team_id"])
+    r = submit(api, flow["leader"], flow["event_id"], {**PROJECT, "description": "Alpha v2", "deck": DECK_DATA_URL},
+               flow["team_id"])
     assert r.status_code == 200, r.text
     rows = list(db.submission_data.find({"event_id": flow["event_id"], "team_id": flow["team_id"],
                                          "stage_id": submission_stage_id(api, flow["event_id"])}))

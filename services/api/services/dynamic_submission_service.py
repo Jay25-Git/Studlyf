@@ -276,7 +276,7 @@ async def submit_stage_data(
                     form_data[fid] = old_data[fid]
 
         storage_key = f"{team_id or user_id}_{stage_id}"
-        form_data = persist_submission_file_fields(form_data, fields, str(event_id), storage_key)
+        form_data = await persist_submission_file_fields(form_data, fields, str(event_id), storage_key)
 
         validation = await validate_submission_data(event_id, stage_id, form_data, fields)
         if not validation["valid"]:

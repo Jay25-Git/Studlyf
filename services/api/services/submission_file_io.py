@@ -89,3 +89,16 @@ def load_submission_field_file(value: Any, field_id: str = "file") -> Tuple[Opti
                     raw = None
 
     return raw, mime, filename
+
+
+async def aload_submission_field_file(value: Any, field_id: str = "file") -> Tuple[Optional[bytes], str, str]:
+    """load_submission_field_file plus files kept in GridFS (gridfs_key)."""
+    if isinstance(value, dict) and value.get("_stored_file") and value.get("gridfs_key"):
+        from fastapi import HTTPException
+        from file_store import load_file
+        try:
+            raw, mime, filename, _meta = await load_file(str(value["gridfs_key"]))
+        except HTTPException:
+            return None, str(value.get("mime") or "application/octet-stream"), str(value.get("filename") or field_id)
+        return raw, str(value.get("mime") or mime), str(value.get("filename") or filename)
+    return load_submission_field_file(value, field_id)

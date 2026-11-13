@@ -428,12 +428,12 @@ async def download_evaluation_file(token_or_id: str, field_id: str):
     if not sub:
         raise HTTPException(status_code=404, detail="Invalid or expired evaluation link")
 
-    from services.submission_file_io import load_submission_field_file
+    from services.submission_file_io import aload_submission_field_file
 
     value = (sub.get("data") or {}).get(field_id)
     if isinstance(value, str) and value.startswith("http"):
         raise HTTPException(status_code=400, detail="External URL — open link in browser")
-    raw, mime, filename = load_submission_field_file(value, field_id)
+    raw, mime, filename = await aload_submission_field_file(value, field_id)
     if raw is None:
         raise HTTPException(status_code=404, detail="File not found")
 

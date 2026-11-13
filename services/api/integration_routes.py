@@ -3952,7 +3952,7 @@ async def judge_download_submission_file(
 ):
     """Judge download of an assigned submission file (PDF/PPT/etc.)."""
     from fastapi.responses import Response
-    from services.submission_file_io import load_submission_field_file
+    from services.submission_file_io import aload_submission_field_file
 
     email = (user.get("email") or "").strip().lower()
     if not email:
@@ -4012,7 +4012,7 @@ async def judge_download_submission_file(
     if isinstance(value, str) and value.startswith("http"):
         raise HTTPException(status_code=400, detail="External URL — open link in browser")
 
-    raw, mime, filename = load_submission_field_file(value, field_id)
+    raw, mime, filename = await aload_submission_field_file(value, field_id)
     if raw is None:
         raise HTTPException(status_code=404, detail="File not found")
 
@@ -5894,7 +5894,7 @@ async def download_stage_submission_file(
 ):
     """Admin download of an uploaded stage file (avoids multi-MB JSON payloads)."""
     from fastapi.responses import Response
-    from services.submission_file_io import load_submission_field_file
+    from services.submission_file_io import aload_submission_field_file
 
     await assert_institution_owns_event(event_id, user)
     sub = await submission_data_col.find_one({"_id": ObjectId(submission_id)})
@@ -5905,7 +5905,7 @@ async def download_stage_submission_file(
         raise HTTPException(status_code=404, detail="Submission not found for this event")
 
     value = (sub.get("data") or {}).get(field_id)
-    raw, mime, filename = load_submission_field_file(value, field_id)
+    raw, mime, filename = await aload_submission_field_file(value, field_id)
     if raw is None:
         raise HTTPException(status_code=404, detail="File not found for this field")
     return Response(

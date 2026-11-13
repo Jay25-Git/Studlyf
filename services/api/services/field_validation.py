@@ -168,13 +168,14 @@ def _guess_ext_from_bytes(raw: bytes, mime: str, accept_types: List[str]) -> str
     return "bin"
 
 
-def persist_submission_file_fields(
+async def persist_submission_file_fields(
     form_data: Dict[str, Any],
     fields: List[dict],
     event_id: str,
     storage_key: str,
 ) -> Dict[str, Any]:
-    """Write data-URL uploads to disk; store lightweight metadata in MongoDB."""
+    """Move data-URL uploads into GridFS; keep lightweight metadata in the submission document.
+    (They used to go to local disk, which is wiped on redeploy and not shared between servers.)"""
     if not isinstance(form_data, dict):
         return form_data
     out = dict(form_data)
@@ -212,16 +213,15 @@ def persist_submission_file_fields(
             ext = "pptx"
         elif "pdf" in label_lower and ext == "bin":
             ext = "pdf"
-        rel = f"submissions/{event_id}/{storage_key}/{fid}.{ext}"
-        dest = upload_root / rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(raw)
+        from file_store import save_file
         label = (fid or "upload").replace("_", " ").strip() or "upload"
+        key = await save_file(raw, f"{label}.{ext}", parsed["mime"], kind="submission",
+                              event_id=str(event_id), owner_key=str(storage_key), field_id=fid)
         out[fid] = {
             "_stored_file": True,
             "mime": parsed["mime"],
             "size": len(raw),
             "filename": f"{label}.{ext}",
-            "storage_key": rel,
+            "gridfs_key": key,
         }
     return out

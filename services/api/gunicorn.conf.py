@@ -14,7 +14,9 @@ bind = f"0.0.0.0:{os.getenv('PORT', '8000')}"
 backlog = 2048
 
 # Worker processes
-workers = int(os.getenv("GUNICORN_WORKERS", multiprocessing.cpu_count() * 2 + 1))
+# ~130 MB per worker. 2 is right for a 1 GB instance; raise with GUNICORN_WORKERS on bigger plans.
+# Background jobs run in one worker only (leader_lease.py), so more workers never duplicate reminders.
+workers = int(os.getenv("GUNICORN_WORKERS", "2"))
 worker_class = "uvicorn.workers.UvicornWorker"
 worker_connections = 1000
 max_requests = 10000
@@ -38,7 +40,7 @@ pidfile = None
 umask = 0o027
 user = None
 group = None
-tmp_upload_dir = "/tmp/gunicorn-uploads"
+tmp_upload_dir = None
 
 # SSL (optional - terminate at nginx/Cloudflare in production)
 keyfile = None

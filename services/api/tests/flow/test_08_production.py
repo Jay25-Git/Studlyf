@@ -2,6 +2,7 @@
 import time
 
 from conftest import auth
+from test_04_submission import DECK
 
 
 def test_teamless_submissions_in_one_stage_do_not_collide(db, flow):
@@ -42,3 +43,13 @@ def test_background_jobs_run_in_exactly_one_worker(db):
         time.sleep(2)
     assert lease and lease.get("owner"), "no worker took the background-jobs lease"
     assert db.leases.count_documents({}) == 1
+
+
+def test_project_files_are_stored_in_the_database(api, db, flow):
+    sid = flow["submissions"]["team"]
+    deck = db.submission_data.find_one({"_id": __import__("bson").ObjectId(sid)})["data"]["deck"]
+    assert deck.get("gridfs_key") and not deck.get("storage_key"), deck
+    url = f"/api/v1/institution/events/{flow['event_id']}/stage-submissions/{sid}/file/deck"
+    r = api.get(url, headers=auth(flow["organizer"]["token"]))
+    assert r.status_code == 200 and r.content == DECK, r.text[:200]
+    assert api.get(url, headers=auth(flow["rival"]["token"])).status_code == 403

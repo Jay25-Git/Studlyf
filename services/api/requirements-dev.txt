@@ -1,0 +1,4 @@
+# Test and load-test tools (not needed on the server)
+-r requirements.txt
+pytest==8.4.2
+locust==2.37.10

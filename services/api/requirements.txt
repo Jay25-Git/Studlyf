@@ -65,7 +65,10 @@ python-json-logger==4.2.0
 
 # Testing
 
-# Production Server
+# Production Server (Linux hosts; gunicorn and WeasyPrint don't run on Windows)
+gunicorn==23.0.0; sys_platform != "win32"
+# Certificate PDFs; needs Pango (see Dockerfile). Without it downloads fall back to HTML.
+weasyprint==65.1; sys_platform != "win32"
 
 # Code Quality (optional, for development)
 
