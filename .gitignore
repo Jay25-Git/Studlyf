@@ -14,3 +14,7 @@ services/api/certificates/*
 backend_logs.txt
 *.log
 .DS_Store
+
+# Local test/diagnostic output
+services/api/tests/flow/server.log
+services/db_diagnostics.txt
