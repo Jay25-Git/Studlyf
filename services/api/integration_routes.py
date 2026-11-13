@@ -342,10 +342,12 @@ async def _list_submissions_for_judge_user(
             from db import users_col
             try:
                 u_id_str = str(row["user_id"]).strip()
-                if u_id_str and ObjectId.is_valid(u_id_str):
+                # Accounts are keyed by user_id (a UUID) and store full_name
+                u_doc = await users_col.find_one({"user_id": u_id_str}, {"full_name": 1, "name": 1, "username": 1}) if u_id_str else None
+                if not u_doc and ObjectId.is_valid(u_id_str):
                     u_doc = await users_col.find_one({"_id": ObjectId(u_id_str)})
-                    if u_doc:
-                        t_name = u_doc.get("name") or u_doc.get("username")
+                if u_doc:
+                    t_name = u_doc.get("full_name") or u_doc.get("name") or u_doc.get("username")
             except Exception:
                 pass
 
@@ -794,7 +796,8 @@ async def get_events_summary(
         booth = participant_counts.get(eid, 0)
         linked_id = linked_opps.get(eid)
         portal = portal_counts.get(linked_id, 0) if linked_id else 0
-        events_list.append(_event_list_row(event, booth + portal))
+        # Submissions are mirrored into opportunity applications, so adding the two double-counts people
+        events_list.append(_event_list_row(event, max(booth, portal)))
 
     o_cursor = opportunities_col.find(
         {"$or": [{"institution_id": institution_id}, {"createdBy": institution_id}]},

@@ -7320,12 +7320,16 @@ async def get_me(user_payload: dict = Depends(get_current_user)):
     uid = user_payload.get("user_id", "")
     role = user_payload.get("role", "")
 
-    # If the token says judge, look them up in judges_col (no users_col account)
-    if role == "judge":
-        from bson import ObjectId
+    # Magic-link judges (invitation accepted without an account) carry their judges_col _id as user_id.
+    # Judges who signed up have a normal users_col account (UUID user_id) and use the regular lookup below;
+    # ObjectId(uuid) used to raise here, so a signed-up judge looked logged out after every reload.
+    from bson import ObjectId
+    judge = None
+    if role == "judge" and ObjectId.is_valid(str(uid)) and not await users_col.find_one({"user_id": uid}, {"_id": 1}):
         judge = await judges_col.find_one({"_id": ObjectId(uid)})
         if not judge:
             raise HTTPException(status_code=404, detail="Judge not found")
+    if judge:
         return {
             "email": judge.get("email", ""),
             "full_name": judge.get("name", judge.get("full_name", "")),

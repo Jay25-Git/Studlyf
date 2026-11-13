@@ -157,3 +157,10 @@ def test_standings_and_other_teams_work_stay_private_until_results(api, flow):
     assert api.get(f"/api/judging/scores/{eid}", headers=auth(flow["rival"]["token"])).status_code == 403
     assert api.get(f"/api/judging/scores/{eid}", headers=auth(flow["organizer"]["token"])).status_code == 200
     assert api.get(f"/api/judges/scores/{flow['submissions']['team']}", headers=auth(flow["leader"]["token"])).status_code == 403
+
+
+def test_signed_up_judge_session_survives_a_reload(api, judges):
+    """The app restores sessions with /api/auth/me; it returned 500 for judges with an account."""
+    r = api.get("/api/auth/me", headers=auth(judges[0]["token"]))
+    assert r.status_code == 200, r.text
+    assert r.json()["role"] == "judge" and r.json()["email"] == judges[0]["email"]
