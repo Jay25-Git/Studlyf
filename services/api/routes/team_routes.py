@@ -105,7 +105,10 @@ async def send_team_invite(
         min_s, max_s = limits
         
         # Create invite code
-        invite_code = secrets.token_urlsafe(8)
+        # Uppercase letters/digits like every other invite code: registration JOIN matches codes upper-cased,
+        # so mixed-case token_urlsafe codes from this email only worked for already-registered builders
+        import string as _string
+        invite_code = ''.join(secrets.choice(_string.ascii_uppercase + _string.digits) for _ in range(12))
         
         # Store invite
         await teams_col.update_one(
@@ -126,7 +129,7 @@ async def send_team_invite(
             team_name = team.get("team_name", "Our Team")
             org_name = event.get("organisation") or event.get("organization") or "Studlyf"
             frontend_url = os.getenv("FRONTEND_URL", "https://studlyf.in")
-            invite_link = f"{frontend_url}/#/events/join-team?code={invite_code}"
+            invite_link = f"{frontend_url}/#/h/{event_id}?code={invite_code}"
             await notify_team_invitation(
                 recipient_email=invite_email,
                 participant_name="there",

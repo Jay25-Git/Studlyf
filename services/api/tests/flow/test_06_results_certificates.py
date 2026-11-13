@@ -90,3 +90,10 @@ def test_standings_are_public_after_publishing(api, flow):
     assert r.status_code == 200 and r.json(), r.text[:200]
     assert (r.json()[0].get("team_name") or r.json()[0].get("name")) == "Team Alpha"
     assert "@" not in r.text, "public standings must not expose emails"
+
+
+def test_hackathon_page_stays_public_after_results(api, flow):
+    """Publishing sets the event to ENDED; builders still need its page for results and certificates."""
+    r = api.get(f"/api/v1/events/{flow['event_id']}", headers=auth(flow["leader"]["token"]))
+    assert r.status_code == 200, r.text
+    assert api.get(f"/api/v1/events/{flow['event_id']}").status_code == 200

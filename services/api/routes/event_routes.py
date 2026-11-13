@@ -201,9 +201,11 @@ async def view_event(event_id: str, user: Optional[dict] = Depends(get_auth_user
         if role not in ("admin", "super_admin"):
             raise HTTPException(status_code=404, detail="Event not found")
 
-    # For non-LIVE events, allow admins to view; institutions and students see only LIVE unless explicitly requested
-    if str(event.get("status") or "").upper() not in ("LIVE", "PUBLISHED", "ACTIVE", "UPCOMING"):
-        if role not in ("admin", "super_admin") and str((user or {}).get("institution_id") or "") != str(event.get("institution_id") or ""):
+    # Drafts are private to their organizer (and admins). Finished events stay public: publishing results
+    # sets ENDED, and builders still need the page for their results and certificates.
+    if str(event.get("status") or "").upper() not in ("LIVE", "PUBLISHED", "ACTIVE", "UPCOMING", "ENDED", "COMPLETED", "CLOSED", "FINALIZED"):
+        owner_inst = str(event.get("institution_id") or "")
+        if role not in ("admin", "super_admin") and (not owner_inst or str((user or {}).get("institution_id") or "") != owner_inst):
             raise HTTPException(status_code=404, detail="Event not found")
     return event
 

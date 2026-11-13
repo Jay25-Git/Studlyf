@@ -141,3 +141,18 @@ def test_organizer_approves_pending_registrations(api, db, flow):
         assert r.status_code == 200, r.text
     leader = db.participants.find_one({"event_id": flow["event_id"], "user_id": flow["leader"]["user"]["user_id"]})
     assert leader["status"] == "registered"
+
+
+def test_emailed_invite_code_works_for_a_new_registration(api, db, flow):
+    """Codes from 'Email invite' must work in the registration JOIN path too (it matches upper-cased)."""
+    leader = new_account(api, db, "student", full_name="Mail Leader")
+    r = apply(api, leader, flow["event_id"], team_action="CREATE", team_payload="Team Mail")
+    team_id = r.json()["team_id"]
+    r = api.post("/api/teams/send-invite", json={"team_id": team_id, "invite_email": "mate@flowtest.studlyf.dev",
+                                                  "event_id": flow["event_id"]}, headers=auth(leader["token"]))
+    assert r.status_code == 200, r.text
+    code = r.json()["invite_code"]
+    newcomer = new_account(api, db, "student")
+    r = apply(api, newcomer, flow["event_id"], team_action="JOIN", team_payload=code)
+    assert r.status_code == 200 and not r.json().get("team_error"), r.json()
+    assert r.json()["team_id"] == team_id
