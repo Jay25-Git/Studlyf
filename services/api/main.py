@@ -1028,7 +1028,7 @@ async def get_all_ads():
     ads = [_ad_fix(d) async for d in cursor]
     return ads
 
-@app.post("/api/ads")
+@app.post("/api/ads", dependencies=[Depends(require_role(["admin", "Admin", "super_admin"]))])
 async def create_ad(
     card_type:    str  = Form(...),
     eyebrow:      str  = Form(""),
@@ -1113,7 +1113,7 @@ async def create_ad(
     doc["_id"] = str(result.inserted_id)
     return doc
 
-@app.put("/api/ads/{ad_id}")
+@app.put("/api/ads/{ad_id}", dependencies=[Depends(require_role(["admin", "Admin", "super_admin"]))])
 async def update_ad(
     ad_id:        str,
     card_type:    str  = Form(...),
@@ -1197,14 +1197,14 @@ async def update_ad(
     update["_id"] = ad_id
     return update
 
-@app.delete("/api/ads/{ad_id}")
+@app.delete("/api/ads/{ad_id}", dependencies=[Depends(require_role(["admin", "Admin", "super_admin"]))])
 async def delete_ad(ad_id: str):
     result = await ads_col.delete_one({"_id": ObjectId(ad_id)})
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Ad not found")
     return {"deleted": ad_id}
 
-@app.patch("/api/ads/{ad_id}/toggle")
+@app.patch("/api/ads/{ad_id}/toggle", dependencies=[Depends(require_role(["admin", "Admin", "super_admin"]))])
 async def toggle_ad(ad_id: str):
     doc = await ads_col.find_one({"_id": ObjectId(ad_id)})
     if not doc:
@@ -3907,7 +3907,7 @@ async def get_admin_stats():
             if scores:
                 success_rate = sum(scores) / len(scores)
         else:
-            success_rate = 72 # Believable baseline for demo if empty
+            success_rate = None  # no completed interviews yet: report nothing rather than a made-up number
 
         # 10. Track Distribution (Real from Progress / Enrollments)
         track_dist = {}
@@ -3932,7 +3932,7 @@ async def get_admin_stats():
             "totalStudents": student_count,
             "activeCourses": course_count,
             "completedAssessments": assessment_count,
-            "interviewSuccess": f"{int(success_rate)}%",
+            "interviewSuccess": (f"{int(success_rate)}%" if success_rate is not None else "—"),
             "hiringConversions": hired,
             "courseCompletion": f"{completion_avg}%",
             "revenue": f"${revenue_val:,}",
@@ -6556,8 +6556,7 @@ def _caller_is_self_or_admin(request: Request, user_id: str) -> bool:
 async def _profile_write_guard(user_id: str, request: Request):
     """Profile writes: a supplied token must belong to this user (or an admin).
 
-    Requests without a token are still accepted unless REQUIRE_PROFILE_AUTH=on, so a frontend
-    deployed before this change keeps working; turn the flag on once the new frontend is live.
+    A token is required. Set REQUIRE_PROFILE_AUTH=off only for local debugging.
     """
     token = None
     auth_header = request.headers.get("authorization") or ""
@@ -6566,9 +6565,9 @@ async def _profile_write_guard(user_id: str, request: Request):
     if not token and request.cookies:
         token = request.cookies.get("access_token") or request.cookies.get("token") or request.cookies.get("auth_token")
     if not token:
-        if os.getenv("REQUIRE_PROFILE_AUTH", "").strip().lower() in ("1", "true", "on", "yes"):
-            raise HTTPException(status_code=401, detail="Missing or invalid token")
-        return
+        if os.getenv("REQUIRE_PROFILE_AUTH", "on").strip().lower() in ("0", "false", "off", "no"):
+            return
+        raise HTTPException(status_code=401, detail="Missing or invalid token")
     payload = decode_access_token(token) or {}
     if not payload.get("user_id"):
         raise HTTPException(status_code=401, detail="Invalid or expired token")
@@ -7375,7 +7374,7 @@ async def get_global_leaderboard():
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@app.patch("/api/users/{user_id}/role")
+@app.patch("/api/users/{user_id}/role", dependencies=[Depends(require_role(["admin", "Admin", "super_admin"]))])
 async def update_user_role(user_id: str, req: UserRoleUpdate):
     """
     DYNAMIC ROLE ASSIGNMENT: Role-based access control logic.

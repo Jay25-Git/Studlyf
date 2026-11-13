@@ -225,10 +225,7 @@ async def submit_assessment(data: dict = Body(...), user: dict = Depends(get_aut
 @router.post("/assessment/submit-v2")
 async def submit_assessment_v2(data: dict = Body(...), user: dict = Depends(get_auth_user_optional)):
     if user is None:
-        if os.getenv("ALLOW_LOCAL_AUTH_BYPASS", "false").lower() == "true":
-            user = {"user_id": "local-test-user"}
-        else:
-            raise HTTPException(status_code=401, detail="Not authenticated")
+        raise HTTPException(status_code=401, detail="Not authenticated")
         
     questions = data.get("questions", [])
     answers = data.get("answers", [])
