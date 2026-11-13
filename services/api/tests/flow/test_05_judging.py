@@ -133,3 +133,17 @@ def test_unassigned_judge_cannot_score(api, db, flow):
     stranger = new_account(api, db, "judge", full_name="Judge Stranger")
     r = score(api, stranger, flow["submissions"]["team"], flow["event_id"], {"Innovation": 40, "Execution": 40, "Presentation": 20})
     assert r.status_code == 403, r.text
+
+
+def test_standings_and_other_teams_work_stay_private_until_results(api, flow):
+    """Judging is done but results aren't published: only the organizer sees scores and submissions."""
+    eid = flow["event_id"]
+    for path in (f"/api/hackathons/events/{eid}/submissions", f"/api/hackathons/events/{eid}/leaderboard",
+                 f"/api/judging/leaderboard/{eid}", f"/api/v1/institution/leaderboard/{eid}"):
+        for who in (None, flow["leader"], flow["rival"]):
+            r = api.get(path, headers=auth(who["token"]) if who else {})
+            assert r.status_code == 200 and r.json() == [], (path, who and who["email"], r.text[:200])
+    assert api.get(f"/api/judging/scores/{eid}").status_code == 401
+    assert api.get(f"/api/judging/scores/{eid}", headers=auth(flow["rival"]["token"])).status_code == 403
+    assert api.get(f"/api/judging/scores/{eid}", headers=auth(flow["organizer"]["token"])).status_code == 200
+    assert api.get(f"/api/judges/scores/{flow['submissions']['team']}", headers=auth(flow["leader"]["token"])).status_code == 403

@@ -31,6 +31,7 @@ from pymongo import MongoClient
 
 API_DIR = Path(__file__).resolve().parents[2]
 PASSWORD = "Flow#Test2026"
+SUPER_ADMIN_EMAIL = "boss@flowtest.studlyf.dev"  # listed in SUPER_ADMIN_EMAILS for the spawned server
 
 
 def _free_port(preferred: int = 8765) -> int:
@@ -72,6 +73,7 @@ def server(settings):
         "REQUIRE_EMAIL_VERIFICATION": "on",
         "REQUIRE_ORGANIZER_APPROVAL": "off",
         "ORGANIZER_PUBLISH_RESULTS": "on",
+        "SUPER_ADMIN_EMAILS": SUPER_ADMIN_EMAIL,
         "FRONTEND_URL": "http://localhost:3000",
         "RENDER_EXTERNAL_URL": f"http://127.0.0.1:{port}",
         "PYTHONUNBUFFERED": "1",
@@ -88,6 +90,7 @@ def server(settings):
     while time.time() < deadline:
         if proc.poll() is not None:
             log.close()
+            MongoClient(settings["mongo_url"]).drop_database(db_name)
             pytest.exit(f"API server exited during startup; see {log_path}", returncode=2)
         try:
             if probe.get(f"{base_url}/health").status_code == 200:
@@ -98,6 +101,7 @@ def server(settings):
     else:
         proc.kill()
         probe.close()
+        MongoClient(settings["mongo_url"]).drop_database(db_name)
         pytest.exit(f"API server did not become healthy; see {log_path}", returncode=2)
 
     probe.close()

@@ -81,3 +81,12 @@ def test_revoked_certificate_no_longer_verifies(api, flow):
     assert r.status_code == 200, r.text
     v = api.get(f"/api/v1/institution/verify-certificate/{flow['certificate_id']}").json()
     assert v["valid"] is False and v["status"] == "REVOKED", v
+
+
+def test_standings_are_public_after_publishing(api, flow):
+    # pages/events/Leaderboard.tsx reads /api/judging/leaderboard (legacy pipeline, empty here) and
+    # falls back to the institution leaderboard, which publishing fills
+    r = api.get(f"/api/v1/institution/leaderboard/{flow['event_id']}")
+    assert r.status_code == 200 and r.json(), r.text[:200]
+    assert (r.json()[0].get("team_name") or r.json()[0].get("name")) == "Team Alpha"
+    assert "@" not in r.text, "public standings must not expose emails"
