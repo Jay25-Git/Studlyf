@@ -229,10 +229,10 @@ async def submit_stage_data(
         if ptype == "team" and not team_id:
             return {"error": "This event requires team participation. Please form or join a team before submitting.", "status": "restricted"}
         
-        # Find target stage
+        # Find target stage (events saved without stage ids are listed as stage_<index>)
         target_stage = None
-        for stage in event.get("stages", []):
-            if stage.get("id") == stage_id:
+        for idx, stage in enumerate(event.get("stages", []) or []):
+            if stage.get("id") == stage_id or (not stage.get("id") and stage_id == f"stage_{idx}"):
                 target_stage = stage
                 break
         

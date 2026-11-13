@@ -6890,6 +6890,11 @@ async def create_pro_event(request: Request, user: dict = Depends(get_auth_user)
     # If not provided, keep it empty (avoid auto/hardcoded stages).
     if "stages" not in event_data or event_data.get("stages") is None:
         event_data["stages"] = []
+    # Every stage needs a stable id: submissions, rubrics and deadlines look stages up by it
+    if isinstance(event_data.get("stages"), list):
+        for _stage in event_data["stages"]:
+            if isinstance(_stage, dict) and not _stage.get("id"):
+                _stage["id"] = str(uuid.uuid4())
 
     # Map generic submission_requirements into a SUBMISSION stage for participant UI
     submission_reqs = event_data.get("submission_requirements")

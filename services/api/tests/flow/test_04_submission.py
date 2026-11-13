@@ -68,3 +68,48 @@ def test_late_submission_is_blocked(api, db, flow):
     r = submit(api, late, flow["closed_event_id"], PROJECT)
     assert r.status_code == 403, r.text
     assert "ended" in r.json()["detail"].lower()
+
+
+def fresh_organizer(api, db):
+    """A separate organizer: the free Basic plan allows only 2 live listings per organizer."""
+    import uuid
+    return new_account(api, db, "institution", institution_name=f"Fresh Org {uuid.uuid4().hex[:6]}")
+
+
+def test_submitting_to_a_freshly_created_hackathon(api, db, flow):
+    """Stages created by the organizer form had no ids, so every submission failed with
+    'Stage not found' until something else happened to assign them."""
+    from datetime import datetime, timedelta, timezone
+    from test_02_organizer_hackathon import hackathon_form
+    r = api.post("/api/v1/institution/events/create-professional",
+                 files=hackathon_form((org := fresh_organizer(api, db))["user"]["institution_id"], title="Fresh Hack",
+                                      submission_ends=datetime.now(timezone.utc) + timedelta(days=1), auto_approve=True),
+                 headers=auth(org["token"]))
+    assert r.status_code == 200, r.text
+    body = r.json()
+    event_id = body.get("id") or body.get("event_id") or body.get("_id")
+    stored = db.events.find_one({"_id": __import__("bson").ObjectId(event_id)})
+    assert all(s.get("id") for s in stored["stages"]), stored["stages"]
+    builder = new_account(api, db, "student")
+    assert apply(api, builder, event_id, team_action="INDIVIDUAL", team_payload="solo").status_code == 200
+    r = submit(api, builder, event_id, PROJECT)
+    assert r.status_code == 200, r.text
+
+
+def test_events_saved_without_stage_ids_still_accept_submissions(api, db, flow):
+    """Older events in the database have id-less stages; the listed stage_<n> id must work."""
+    from datetime import datetime, timedelta, timezone
+    from test_02_organizer_hackathon import hackathon_form
+    r = api.post("/api/v1/institution/events/create-professional",
+                 files=hackathon_form((org := fresh_organizer(api, db))["user"]["institution_id"], title="Legacy Hack",
+                                      submission_ends=datetime.now(timezone.utc) + timedelta(days=1), auto_approve=True),
+                 headers=auth(org["token"]))
+    assert r.status_code == 200, r.text
+    body = r.json()
+    event_id = body.get("id") or body.get("event_id") or body.get("_id")
+    db.events.update_one({"_id": __import__("bson").ObjectId(event_id)}, {"$unset": {"stages.0.id": "", "stages.1.id": ""}})
+    builder = new_account(api, db, "student")
+    assert apply(api, builder, event_id, team_action="INDIVIDUAL", team_payload="solo").status_code == 200
+    assert submission_stage_id(api, event_id) == "stage_1"
+    r = submit(api, builder, event_id, PROJECT)
+    assert r.status_code == 200, r.text
