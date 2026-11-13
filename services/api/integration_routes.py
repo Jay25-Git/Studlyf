@@ -3236,8 +3236,11 @@ async def verify_certificate(certificate_id: str):
         cert = await event_certificates_col.find_one({"certificate_id": certificate_id})
     if not cert:
         raise HTTPException(status_code=404, detail="Certificate not found or invalid.")
-    
+    revoked = str(cert.get("status") or "").lower() == "revoked" or bool(cert.get("revoked_at"))
+
     return {
+        "valid": not revoked,
+        "revoked_at": str(cert.get("revoked_at") or "") if revoked else "",
         "recipient": cert.get("recipient_name") or cert.get("participant_name") or "",
         "recipient_name": cert.get("recipient_name") or cert.get("participant_name") or "",
         "event": cert.get("event_title") or cert.get("event_name") or "Studlyf Event",
@@ -3245,7 +3248,7 @@ async def verify_certificate(certificate_id: str):
         "rank": cert.get("rank") or cert.get("achievement_label") or "",
         "issued_date": str(cert.get("issued_at") or cert.get("issued_date") or ""),
         "date": str(cert.get("issued_at") or cert.get("issued_date") or ""),
-        "status": "VALIDATED",
+        "status": "REVOKED" if revoked else "VALIDATED",
         "institution": cert.get("organization_name") or cert.get("organization") or "Studlyf",
         "organization_name": cert.get("organization_name") or cert.get("organization") or "Studlyf",
     }
@@ -4085,22 +4088,13 @@ async def save_judge_score(score_data: dict, user: dict = Depends(get_auth_user)
     if not ue and not judge_user_id:
         raise HTTPException(status_code=400, detail="Account email or user ID required for scoring")
     criteria_scores = score_data.get("criteria_scores") or score_data.get("scores") or {}
-    if isinstance(criteria_scores, dict):
-        try:
-            criteria_scores = {k: float(v) for k, v in criteria_scores.items()}
-        except (TypeError, ValueError):
-            criteria_scores = {}
-            
-    if criteria_scores:
-        total_score = round(sum(criteria_scores.values()), 1)
-    else:
-        total_score = round(float(score_data.get("total_score", 0)), 1)
 
     submission_id = score_data.get("submission_id")
-    event_id = score_data.get("event_id")
     team_id = score_data.get("team_id")
-    if not submission_id or not event_id:
-        raise HTTPException(status_code=400, detail="submission_id and event_id are required")
+    if not submission_id:
+        raise HTTPException(status_code=400, detail="submission_id is required")
+    if not ObjectId.is_valid(str(submission_id)):
+        raise HTTPException(status_code=404, detail="Submission not found")
 
     sub = await submissions_col.find_one({"_id": ObjectId(str(submission_id))})
     source_col = submissions_col
@@ -4114,6 +4108,16 @@ async def save_judge_score(score_data: dict, user: dict = Depends(get_auth_user)
         raise HTTPException(status_code=404, detail="Submission not found")
     if not team_id and sub.get("team_id"):
         team_id = str(sub["team_id"])
+
+    # Score against the submission's own event and rubric; nothing about the event comes from the request
+    from services.rubric import rubric_for, validate_scores
+    event_id = str(sub.get("event_id") or score_data.get("event_id") or "")
+    scored_event = await events_col.find_one(_event_id_query(event_id)) if event_id else None
+    criteria_scores = validate_scores(criteria_scores, rubric_for(scored_event, sub.get("stage_id")))
+    if criteria_scores:
+        total_score = round(sum(criteria_scores.values()), 1)
+    else:
+        raise HTTPException(status_code=400, detail="Scores are required")
     assigned = sub.get("assigned_judge_emails") or []
     judge_match = False
     
@@ -4147,7 +4151,8 @@ async def save_judge_score(score_data: dict, user: dict = Depends(get_auth_user)
     if je and je != ue:
         raise HTTPException(status_code=403, detail="judge_email must match the authenticated account")
 
-    judge_id = score_data.get("judge_id") or judge_user_id or ""
+    # Never trust a judge_id from the request: it would let one judge overwrite another's score
+    judge_id = judge_user_id
     upsert_filter = {"submission_id": submission_id}
     if judge_id:
         upsert_filter["judge_id"] = judge_id
@@ -6363,7 +6368,7 @@ async def notify_shortlisted_participants(
                             </td>
                         </tr>
                     </table>
-                    <a href="{frontend_url}/events/{resolved_eid}" style="display: block; text-align: center; padding: 14px 28px; background-color: #6C3BFF; color: #ffffff; text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 14px;">Go to Event</a>
+                    <a href="{frontend_url}/#/events/{resolved_eid}" style="display: block; text-align: center; padding: 14px 28px; background-color: #6C3BFF; color: #ffffff; text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 14px;">Go to Event</a>
                 </div>
                 <div style="text-align: center; padding: 24px 0 0 0;">
                     <p style="font-size: 12px; color: #94a3b8; margin: 0;">Sent by <strong style="color: #64748b;">Studlyf</strong> on behalf of {org_name}</p>
@@ -6465,8 +6470,8 @@ async def extend_participant_deadline(
                 "organization_name": org_name,
                 "stage_name": stage_name,
                 "participant_name": p_name,
-                "event_link": f"{frontend_url}/events/{resolved_eid}",
-                "stage_link": f"{frontend_url}/events/{resolved_eid}",
+                "event_link": f"{frontend_url}/#/events/{resolved_eid}",
+                "stage_link": f"{frontend_url}/#/events/{resolved_eid}",
                 "stage_unlock_time": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
                 "stage_deadline": new_deadline.strftime("%Y-%m-%d %H:%M UTC"),
                 "extension_reason": reason,
@@ -6482,7 +6487,7 @@ async def extend_participant_deadline(
 <p>Hi {p_name},</p>
 <p>Your deadline for <strong>{stage_name}</strong> has been extended to <strong>{new_deadline.strftime('%Y-%m-%d %H:%M UTC')}</strong>.</p>
 <p>Reason: {reason}</p>
-<p>Access your event hub: <a href="{frontend_url}/events/{resolved_eid}">{frontend_url}/events/{resolved_eid}</a></p>
+<p>Access your event hub: <a href="{frontend_url}/#/events/{resolved_eid}">{frontend_url}/#/events/{resolved_eid}</a></p>
 <br><p style="color:#666;font-size:12px">Team Studlyf / On behalf of {org_name}</p></div>"""
             await enqueue_email(email, subj, html_body, metadata={
                 "event_id": resolved_eid, "type": "deadline_extension", "stage_index": stage_index,

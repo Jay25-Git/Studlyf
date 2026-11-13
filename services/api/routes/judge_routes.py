@@ -14,10 +14,63 @@ from services.score_service import submit_score, get_scores_for_submission
 router = APIRouter(prefix="/api/judges", tags=["Judges"])
 portal_router = APIRouter(prefix="/api/judge-portal", tags=["Judge Portal"])
 
+
+def _is_admin(user: dict) -> bool:
+    return str(user.get("role") or "").lower() in ("admin", "super_admin")
+
+
+def _require_organizer(user: dict) -> str:
+    """Judges are managed by organizers (institution role) or admins. Returns the caller's institution id."""
+    if _is_admin(user):
+        return str(user.get("institution_id") or "")
+    if str(user.get("role") or "").lower() != "institution" or not user.get("institution_id"):
+        raise HTTPException(status_code=403, detail="Only organizers can manage judges")
+    return str(user["institution_id"])
+
+
+async def _owned_judge(judge_id: str, user: dict) -> dict:
+    from db import judges_col
+    inst_id = _require_organizer(user)
+    try:
+        judge = await judges_col.find_one({"_id": ObjectId(str(judge_id))})
+    except Exception:
+        judge = None
+    if not judge:
+        raise HTTPException(status_code=404, detail="Judge not found")
+    if not _is_admin(user) and str(judge.get("institution_id") or "") != inst_id:
+        raise HTTPException(status_code=403, detail="This judge belongs to another organizer")
+    return judge
+
+
+async def _submission_event_id(sid: str) -> str:
+    """Event id of a submission id as the assign endpoints accept it (submission _id, team_id or user_id)."""
+    from db import submission_data_col, submissions_col, registrations_col
+    sid = str(sid)
+    alternatives = [{"team_id": sid}, {"user_id": sid}, {"submission_id": sid}]
+    if ObjectId.is_valid(sid):
+        alternatives.insert(0, {"_id": ObjectId(sid)})
+    for col in (submission_data_col, submissions_col, registrations_col):
+        doc = await col.find_one({"$or": alternatives}, {"event_id": 1})
+        if doc and doc.get("event_id"):
+            return str(doc["event_id"])
+    return ""
+
+
+async def _assert_owns_submissions(submission_ids: list, user: dict) -> None:
+    from auth_institution import assert_institution_owns_event
+    checked = set()
+    for sid in submission_ids or []:
+        event_id = await _submission_event_id(sid)
+        if not event_id:
+            raise HTTPException(status_code=404, detail=f"Submission {sid} not found")
+        if event_id not in checked:
+            await assert_institution_owns_event(event_id, user)
+            checked.add(event_id)
+
 @router.post("")
 @router.post("/")
 async def add_judge(data: dict = Body(...), user: dict = Depends(get_auth_user)):
-    inst_id = user.get("institution_id") or user.get("user_id")
+    inst_id = _require_organizer(user) or user.get("user_id")
     judge_data = {
         **data,
         "institution_id": inst_id,
@@ -41,12 +94,11 @@ async def add_judge(data: dict = Body(...), user: dict = Depends(get_auth_user))
 @router.get("")
 @router.get("/")
 async def list_judges(user: dict = Depends(get_auth_user)):
+    inst_id = _require_organizer(user)
     judges = await get_all_judges()
-    # Filter out test judges and scope to the authenticated user's institution
-    inst_id = user.get("institution_id")
     filtered = [
         j for j in judges
-        if not j.get("is_test", False) and (not inst_id or j.get("institution_id") == inst_id)
+        if not j.get("is_test", False) and (_is_admin(user) or j.get("institution_id") == inst_id)
     ]
     return filtered
 
@@ -55,16 +107,25 @@ async def assign_round_robin_route(
     submission_ids: list = Body(...),
     judge_ids: list = Body(...),
     max_per_judge: int = Body(0),
+    user: dict = Depends(get_auth_user),
 ):
     from services.judge_service import assign_round_robin
+
+    for jid in judge_ids or []:
+        await _owned_judge(jid, user)
+    await _assert_owns_submissions(submission_ids, user)
 
     cap = int(max_per_judge) if int(max_per_judge or 0) > 0 else 10_000
     return await assign_round_robin(submission_ids, judge_ids, max_per_judge=cap)
 
 
 @router.post("/assign")
-async def assign_judge(submission_id: str = Body(None), submission_ids: list = Body(None), judge_id: str = Body(...)):
+async def assign_judge(submission_id: str = Body(None), submission_ids: list = Body(None), judge_id: str = Body(...),
+                       user: dict = Depends(get_auth_user)):
     from services.judge_service import assign_judge_to_multiple_submissions
+
+    await _owned_judge(judge_id, user)
+    await _assert_owns_submissions(submission_ids or [submission_id], user)
     
     try:
         print(f"DEBUG: Judge assignment request - submission_id: {submission_id}, submission_ids: {submission_ids}, judge_id: {judge_id}")
@@ -92,13 +153,27 @@ async def score_submission(
     comments: str = Body(...),
     team_id: str = Body(default=""),
     event_id: str = Body(default=""),
+    user: dict = Depends(get_auth_user),
 ):
     import asyncio
     from db import submissions_col, submission_data_col
+    from auth_institution import assert_institution_owns_event
     from services.leaderboard_service import leaderboard_service
+    from services.rubric import rubric_for, validate_scores
     from stage_access_control import auto_advance_participant_on_score
 
-    # 1. Submit the score
+    # Organizers score from the event dashboard as themselves; judges use /api/v1/institution/judge/score
+    judge_id = str(user.get("user_id") or "")
+    sub_event_id = await _submission_event_id(submission_id)
+    if not sub_event_id:
+        raise HTTPException(status_code=404, detail="Submission not found")
+    event = await assert_institution_owns_event(sub_event_id, user)
+    event_id = sub_event_id
+    sub = None
+    if ObjectId.is_valid(submission_id):
+        sub = await submission_data_col.find_one({"_id": ObjectId(submission_id)}, {"stage_id": 1})
+    scores = validate_scores(scores, rubric_for(event, (sub or {}).get("stage_id")))
+
     result = await submit_score(submission_id, judge_id, scores, comments, team_id=team_id, event_id=event_id)
     rubric_sum = float(result.get("total_score") or 0)
 
@@ -122,12 +197,18 @@ async def score_submission(
     return result
 
 @router.get("/scores/{submission_id}")
-async def view_scores(submission_id: str):
+async def view_scores(submission_id: str, user: dict = Depends(get_auth_user)):
+    from auth_institution import assert_institution_owns_event
+    event_id = await _submission_event_id(submission_id)
+    if not event_id:
+        raise HTTPException(status_code=404, detail="Submission not found")
+    await assert_institution_owns_event(event_id, user)
     return await get_scores_for_submission(submission_id)
 
 @router.delete("/{judge_id}")
-async def delete_judge(judge_id: str):
+async def delete_judge(judge_id: str, user: dict = Depends(get_auth_user)):
     from db import judges_col
+    await _owned_judge(judge_id, user)
     result = await judges_col.delete_one({"_id": ObjectId(judge_id)})
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Judge not found")
