@@ -73,3 +73,13 @@ def test_unsigned_payment_webhooks_are_rejected(api):
     assert r.status_code in (400, 503), r.text
     r = api.post("/api/v1/institution/hackathon/stripe-webhook", content=payload, headers={"Content-Type": "application/json"})
     assert r.status_code in (400, 503), r.text
+
+
+def test_password_guessing_is_rate_limited_per_account(api, db):
+    from conftest import unique_email
+    target = new_account(api, db, "student", email=unique_email("target"))
+    codes = [api.post("/api/auth/login", json={"email": target["email"], "password": f"Wrong#{i}x"}).status_code
+             for i in range(22)]
+    assert 429 in codes, codes          # limited, and answered as 429 (not a 500)
+    assert 500 not in codes, codes
+    assert codes[0] == 401

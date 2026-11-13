@@ -39,19 +39,45 @@ if REDIS_AVAILABLE:
 else:
     limiter = Limiter(key_func=get_remote_address)
 
-# Rate limit configurations
+# Rate limit configurations (override any of them with env, e.g. RATE_LIMIT_API_GENERAL=900/minute).
+# Signed-in requests are counted per user; anonymous ones (login, signup) per client IP. Behind the
+# Vercel /api rewrite every request arrives from a few Vercel IPs, and a campus shares one NAT IP,
+# so per-IP limits on signed-in traffic would throttle everyone at once.
 RATE_LIMITS = {
     "auth": {
-        "login": "1000/minute",      # 1000 login attempts per minute
-        "register": "1000/minute",   # 1000 registration attempts per minute
-        "reset": "1000/hour",        # 1000 password reset attempts per hour
+        "login": os.getenv("RATE_LIMIT_AUTH_LOGIN", "300/minute"),        # per client IP
+        "login_email": os.getenv("RATE_LIMIT_AUTH_LOGIN_EMAIL", "20/minute"),  # per account email (guessing)
+        "register": os.getenv("RATE_LIMIT_AUTH_REGISTER", "300/minute"),  # per client IP
+        "reset": os.getenv("RATE_LIMIT_AUTH_RESET", "60/hour"),
     },
     "api": {
-        "general": "1000/minute", # 1000 requests per minute for general API
-        "upload": "1000/minute",    # 1000 file uploads per minute
-        "search": "1000/minute",   # 1000 search requests per minute
+        "general": os.getenv("RATE_LIMIT_API_GENERAL", "600/minute"),  # per user (per IP if anonymous)
+        "upload": os.getenv("RATE_LIMIT_API_UPLOAD", "120/minute"),
+        "search": os.getenv("RATE_LIMIT_API_SEARCH", "600/minute"),
     }
 }
+
+
+def client_identity(request: Request) -> str:
+    """user:<id> for a valid token (header or login cookie), else ip:<client ip>."""
+    try:
+        from auth_institution import extract_request_token
+        from auth_utils import decode_access_token
+        token = extract_request_token(request)
+        payload = decode_access_token(token) if token else None
+        if payload and payload.get("user_id"):
+            return f"user:{payload['user_id']}"
+    except Exception:
+        pass
+    return f"ip:{client_ip(request)}"
+
+
+def client_ip(request: Request) -> str:
+    """The browser's IP: first X-Forwarded-For hop (set by Vercel/Render proxies), else the socket."""
+    fwd = request.headers.get("x-forwarded-for") or request.headers.get("x-real-ip") or ""
+    first = fwd.split(",")[0].strip()
+    return first or get_remote_address(request)
+
 
 class MemoryRateLimiter:
     """In-memory rate limiter as fallback when Redis is not available."""
@@ -135,7 +161,8 @@ def get_rate_limit_string(limit_str: str) -> tuple[int, int]:
 def check_rate_limit(
     request: Request, 
     limit_type: str = "general",
-    category: str = "api"
+    category: str = "api",
+    identity: Optional[str] = None,
 ) -> None:
     """
     Check rate limit for a request.
@@ -151,13 +178,14 @@ def check_rate_limit(
     # Get rate limit configuration
     limit_config = RATE_LIMITS.get(category, {}).get(limit_type, "100/minute")
     limit, window = get_rate_limit_string(limit_config)
-    
-    # Get client IP
-    client_ip = get_remote_address(request)
+
+    # Each limit has its own bucket, keyed by user (signed in) or client IP (anonymous)
+    who = identity or (f"ip:{client_ip(request)}" if category == "auth" else client_identity(request))
+    bucket = f"{category}:{limit_type}:{who}"
     
     if USE_REDIS:
         # Use Redis-based rate limiting
-        key = f"rate_limit:{category}:{limit_type}:{client_ip}"
+        key = f"rate_limit:{bucket}"
         
         try:
             current_count = redis_client.get(key)
@@ -179,7 +207,7 @@ def check_rate_limit(
                 redis_client.expire(key, window)
         except redis.RedisError:
             # Fallback to memory limiter if Redis fails
-            allowed, info = _memory_limiter.is_allowed(client_ip, limit, window)
+            allowed, info = _memory_limiter.is_allowed(bucket, limit, window)
             if not allowed:
                 raise HTTPException(
                     status_code=429,
@@ -192,7 +220,7 @@ def check_rate_limit(
                 )
     else:
         # Use memory-based rate limiting
-        allowed, info = _memory_limiter.is_allowed(client_ip, limit, window)
+        allowed, info = _memory_limiter.is_allowed(bucket, limit, window)
         if not allowed:
             raise HTTPException(
                 status_code=429,

@@ -152,7 +152,12 @@ origins = [origin for origin in origins if origin]
 # Remove duplicates
 origins = list(set(origins))
 
-origin_regex = r"^https?://(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+):(3000|3001|3002|3003|5173|4173|8000)$|^https://[a-zA-Z0-9-]+\.vercel\.app$"
+# Extra origins by pattern, e.g. this project's Vercel previews: CORS_ORIGIN_REGEX=^https://studlyf-[a-z0-9-]+\.vercel\.app$
+# (any *.vercel.app used to be allowed with credentials, i.e. any site anyone deploys there)
+_regex_parts = [p for p in [os.getenv("CORS_ORIGIN_REGEX", "").strip()] if p]
+if os.getenv("ENVIRONMENT", "development").lower() == "development":
+    _regex_parts.append(r"^https?://(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+):(3000|3001|3002|3003|5173|4173|8000)$")
+origin_regex = "|".join(f"(?:{p})" for p in _regex_parts) or None
 
 app.add_middleware(
     CORSMiddleware,
@@ -208,18 +213,20 @@ async def rate_limit_middleware(request: Request, call_next):
         return await call_next(request)
     try:
         from rate_limiter import check_rate_limit
-        if request.url.path.startswith("/api/auth/login"):
-            check_rate_limit(request, "login", "auth")
-        elif request.url.path.startswith("/api/auth/"):
+        path = request.url.path
+        if path.startswith(("/api/auth/login", "/api/auth/signup")):
+            pass  # counted inside those handlers (per IP, and per email for login)
+        elif path.startswith("/api/auth/"):
             check_rate_limit(request, "register", "auth")
-        elif request.url.path.startswith("/api/upload"):
+        elif path.startswith("/api/upload") or path.endswith("/upload"):
             check_rate_limit(request, "upload")
-        elif request.url.path.startswith("/api/search"):
+        elif path.startswith("/api/search"):
             check_rate_limit(request, "search")
         else:
             check_rate_limit(request, "general")
-    except HTTPException:
-        raise
+    except HTTPException as exc:
+        # Raising inside middleware turns into a 500; answer the 429 directly
+        return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail}, headers=exc.headers or {})
     except Exception:
         pass  # Fail open if rate limiter errors
     return await call_next(request)
@@ -7140,6 +7147,7 @@ async def login(credentials: UserLogin, request: Request):
     raw_email = str(credentials.email or "")
     raw_password = str(credentials.password or "")
     email_clean = raw_email.strip().lower()
+    check_rate_limit(request, "login_email", "auth", identity=f"email:{email_clean}")
     password_clean = raw_password.strip()
     if not email_clean:
         raise HTTPException(status_code=400, detail="Email is required")
