@@ -26,18 +26,20 @@
     .sponsors { margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 20px;}
     .sponsors-logos { display: flex; justify-content: center; gap: 15px; margin-top: 10px; }
     .sponsors-logos img { height: 40px; }
+    /* The PDF (WeasyPrint renders print media) must not contain the page's own download button */
+    @media print { .download-bar { display: none !important; } }
 </style>
 </head>
 <body>
     <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
         <div class="cert">
             <div class="cert-header">
-                <img src="{{ institution_logo }}" alt="Institution Logo" class="cert-logo">
+                {% if institution_logo %}<img src="{{ institution_logo }}" alt="" class="cert-logo">{% else %}<span class="cert-logo"></span>{% endif %}
                 <div class="header">
                     <h1>Certificate of Participation</h1>
                     <div class="subtitle">Studlyf</div>
                 </div>
-                <img src="{{ event_logo }}" alt="Event Logo" class="cert-logo">
+                {% if event_logo %}<img src="{{ event_logo }}" alt="" class="cert-logo">{% else %}<span class="cert-logo"></span>{% endif %}
             </div>
             
             <div class="presented-to">This certificate is proudly presented to</div>
