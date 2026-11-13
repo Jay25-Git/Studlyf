@@ -178,14 +178,22 @@ class DatabaseManager:
             await self._index(self.db.teams, [("invite_code", 1)], sparse=True, unique=True)
             
             # ── Submissions (stage-level lookups) ──
-            await self._index(self.db.submission_data, 
-                [("event_id", 1), ("stage_id", 1), ("user_id", 1)],
-                unique=True, sparse=True
-            )
-            await self._index(self.db.submission_data, 
-                [("event_id", 1), ("stage_id", 1), ("team_id", 1)],
-                unique=True, sparse=True
-            )
+            # One submission per user / per team per stage. Partial (not sparse) so documents whose
+            # team_id or user_id is null don't collide: a sparse compound index still indexes nulls,
+            # which made every second team-less submission in a stage fail.
+            for _field in ("user_id", "team_id"):
+                _name = f"event_id_1_stage_id_1_{_field}_1"
+                try:
+                    _info = (await self.db.submission_data.index_information()).get(_name)
+                    if _info and "partialFilterExpression" not in _info:
+                        await self.db.submission_data.drop_index(_name)
+                except Exception as _e:
+                    logger.warning(f"Could not replace index {_name}: {_e}")
+                await self._index(self.db.submission_data,
+                    [("event_id", 1), ("stage_id", 1), (_field, 1)],
+                    unique=True, name=_name,
+                    partialFilterExpression={_field: {"$type": "string"}},
+                )
             await self._index(self.db.submission_data, [("event_id", 1), ("stage_id", 1)])
             
             # ── Submissions & Scores Indexes ──
@@ -197,6 +205,24 @@ class DatabaseManager:
             await self._index(self.db.scores, [("event_id", 1), ("team_id", 1)])
             await self._index(self.db.scores, [("event_id", 1), ("stage_id", 1)])
             
+            # ── Hot paths of the hackathon flow ──
+            await self._index(self.db.email_verifications, "token")
+            await self._index(self.db.email_verifications, "email")
+            await self._index(self.db.registrations, [("event_id", 1), ("registered_at", -1)])
+            await self._index(self.db.teams, "invites.code")
+            await self._index(self.db.teams, [("event_id", 1), ("members.user_id", 1)])
+            await self._index(self.db.submission_data, "assigned_judges.judge_id")
+            await self._index(self.db.submission_data, "assigned_judge_emails")
+            await self._index(self.db.scores, [("submission_id", 1), ("judge_id", 1)])
+            await self._index(self.db.judges, "email")
+            await self._index(self.db.judges, [("event_id", 1), ("email", 1)])
+            await self._index(self.db.judges, "invitation_token")
+            await self._index(self.db.event_certificates, "certificate_id")
+            await self._index(self.db.certificates, "certificate_id")
+            await self._index(self.db.results, "event_id")
+            await self._index(self.db.institution_media, [("institution_id", 1), ("asset", 1)], unique=True)
+            await self._index(self.db["stage_files.files"], "metadata.key")
+
             # ── Notifications ──
             await self._index(self.db.notifications, [("user_id", 1), ("is_read", 1)])
             await self._index(self.db.notifications, [("event_id", 1)])

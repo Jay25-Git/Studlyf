@@ -237,72 +237,82 @@ async def startup_event():
         logger.info("Application startup completed (serverless mode)")
         return
 
-    # Spawn background stage email queue worker
-    try:
-        from services.email_queue_service import start_email_queue_worker
-        asyncio.create_task(start_email_queue_worker())
-        logger.info("Background Stage Email Queue Worker spawned successfully")
-    except Exception as e:
-        logger.error(f"Failed to start background stage email queue worker: {e}")
+    async def _start_background_jobs():
+        """Email queue, reminder scheduler and certificate worker. Runs in one worker only (leader_lease)."""
+        # Spawn background stage email queue worker
+        try:
+            from services.email_queue_service import start_email_queue_worker
+            asyncio.create_task(start_email_queue_worker())
+            logger.info("Background Stage Email Queue Worker spawned successfully")
+        except Exception as e:
+            logger.error(f"Failed to start background stage email queue worker: {e}")
 
+
+        # Start background scheduler for reminders (non-fatal)
+        try:
+            from apscheduler.schedulers.asyncio import AsyncIOScheduler
+            from services.reminder_service import reminder_service
+
+            scheduler = AsyncIOScheduler()
+            scheduler.add_job(reminder_service.send_judge_reminders, 'interval', hours=12)
+            scheduler.add_job(reminder_service.send_participant_reminders, 'interval', hours=6)
+            scheduler.add_job(reminder_service.send_24h_participant_reminders, 'interval', hours=2)
+            scheduler.add_job(reminder_service.send_1h_participant_reminders, 'interval', minutes=30)
+            scheduler.start()
+            app.state.reminder_scheduler = scheduler  # keep a reference for the process lifetime
+            logger.info("Background reminder scheduler started")
+        except ImportError as e:
+            logger.warning(f"Scheduler not available - {e}")
+            logger.info("Application running without background reminders")
+
+        # Launch certificate background worker
+        try:
+            from services.institutional_certificate_service import process_certificate_jobs
+            asyncio.create_task(process_certificate_jobs())
+            logger.info("Certificate generation background worker started")
+        except Exception as e:
+            logger.warning(f"Could not start certificate worker: {e}")
+
+
+    from leader_lease import run_when_leader
+    asyncio.create_task(run_when_leader(_start_background_jobs))
     logger.info("Application startup completed successfully")
 
-    # DB diagnostics dump
-    try:
-        from db import events_col, opportunities_col
-        events_cursor = events_col.find({})
-        events = await events_cursor.to_list(length=100)
-        opps_cursor = opportunities_col.find({})
-        opps = await opps_cursor.to_list(length=100)
+    # Debug aid only: dumps every event/opportunity to a local file on each boot (DB_DIAGNOSTICS=on)
+    if os.getenv("DB_DIAGNOSTICS", "off").strip().lower() in ("1", "true", "on", "yes"):
+        # DB diagnostics dump
+        try:
+            from db import events_col, opportunities_col
+            events_cursor = events_col.find({})
+            events = await events_cursor.to_list(length=100)
+            opps_cursor = opportunities_col.find({})
+            opps = await opps_cursor.to_list(length=100)
         
-        diag_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "db_diagnostics.txt")
-        with open(diag_path, "w", encoding="utf-8") as f:
-            f.write(f"=== DB DIAGNOSTICS ===\n")
-            f.write(f"Timestamp: {datetime.now().isoformat()}\n\n")
-            f.write(f"--- EVENTS ({len(events)}) ---\n")
-            for e in events:
-                f.write(f"ID: {e.get('_id')}\n")
-                f.write(f"Title: {e.get('title')}\n")
-                f.write(f"Logo URL: {e.get('logo_url')}\n")
-                f.write(f"Banner URL: {e.get('banner_url')}\n")
-                f.write(f"Status: {e.get('status')}\n")
-                f.write("-" * 20 + "\n")
+            diag_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "db_diagnostics.txt")
+            with open(diag_path, "w", encoding="utf-8") as f:
+                f.write(f"=== DB DIAGNOSTICS ===\n")
+                f.write(f"Timestamp: {datetime.now().isoformat()}\n\n")
+                f.write(f"--- EVENTS ({len(events)}) ---\n")
+                for e in events:
+                    f.write(f"ID: {e.get('_id')}\n")
+                    f.write(f"Title: {e.get('title')}\n")
+                    f.write(f"Logo URL: {e.get('logo_url')}\n")
+                    f.write(f"Banner URL: {e.get('banner_url')}\n")
+                    f.write(f"Status: {e.get('status')}\n")
+                    f.write("-" * 20 + "\n")
                 
-            f.write(f"\n--- OPPORTUNITIES ({len(opps)}) ---\n")
-            for o in opps:
-                f.write(f"ID: {o.get('_id')}\n")
-                f.write(f"Title: {o.get('title')}\n")
-                f.write(f"Logo URL: {o.get('logo_url')}\n")
-                f.write(f"Banner URL: {o.get('banner_url')}\n")
-                f.write(f"Event Link ID: {o.get('event_link_id')}\n")
-                f.write("-" * 20 + "\n")
-        logger.info(f"DB diagnostics written to {diag_path}")
-    except Exception as e:
-        logger.error(f"Failed to write DB diagnostics: {e}")
+                f.write(f"\n--- OPPORTUNITIES ({len(opps)}) ---\n")
+                for o in opps:
+                    f.write(f"ID: {o.get('_id')}\n")
+                    f.write(f"Title: {o.get('title')}\n")
+                    f.write(f"Logo URL: {o.get('logo_url')}\n")
+                    f.write(f"Banner URL: {o.get('banner_url')}\n")
+                    f.write(f"Event Link ID: {o.get('event_link_id')}\n")
+                    f.write("-" * 20 + "\n")
+            logger.info(f"DB diagnostics written to {diag_path}")
+        except Exception as e:
+            logger.error(f"Failed to write DB diagnostics: {e}")
 
-    # Start background scheduler for reminders (non-fatal)
-    try:
-        from apscheduler.schedulers.asyncio import AsyncIOScheduler
-        from services.reminder_service import reminder_service
-
-        scheduler = AsyncIOScheduler()
-        scheduler.add_job(reminder_service.send_judge_reminders, 'interval', hours=12)
-        scheduler.add_job(reminder_service.send_participant_reminders, 'interval', hours=6)
-        scheduler.add_job(reminder_service.send_24h_participant_reminders, 'interval', hours=2)
-        scheduler.add_job(reminder_service.send_1h_participant_reminders, 'interval', minutes=30)
-        scheduler.start()
-        logger.info("Background reminder scheduler started")
-    except ImportError as e:
-        logger.warning(f"Scheduler not available - {e}")
-        logger.info("Application running without background reminders")
-
-    # Launch certificate background worker
-    try:
-        from services.institutional_certificate_service import process_certificate_jobs
-        asyncio.create_task(process_certificate_jobs())
-        logger.info("Certificate generation background worker started")
-    except Exception as e:
-        logger.warning(f"Could not start certificate worker: {e}")
 
     # Mount artifacts/certs as static for PDF downloads
     try:
@@ -6993,7 +7003,7 @@ async def signup(user_data: UserSignup, request: Request):
         raise HTTPException(status_code=400, detail="Password is too long (maximum 50 characters).")
     
     try:
-        hashed_password = get_password_hash(user_data.password)
+        hashed_password = await asyncio.to_thread(get_password_hash, user_data.password)
     except Exception as e:
         logger.error(f"Hashing failed: {e}")
         raise HTTPException(status_code=400, detail=f"Hashing error: {str(e)}")
@@ -7138,7 +7148,11 @@ async def login(credentials: UserLogin, request: Request):
     
     # Use an optimized, indexable case-insensitive search
     try:
-        matching_users = await users_col.find({"email": {"$regex": f"^{re.escape(email_clean)}$", "$options": "i"}}).to_list(length=10)
+        # Exact match uses the unique email index (signup stores lowercase); the case-insensitive
+        # regex scans every user, so it is only a fallback for legacy mixed-case records
+        matching_users = await users_col.find({"email": email_clean}).to_list(length=10)
+        if not matching_users:
+            matching_users = await users_col.find({"email": {"$regex": f"^{re.escape(email_clean)}$", "$options": "i"}}).to_list(length=10)
         user = None
         if matching_users:
             verified_users = [u for u in matching_users if bool(u.get("email_verified"))]
@@ -7159,7 +7173,8 @@ async def login(credentials: UserLogin, request: Request):
         raise HTTPException(status_code=401, detail="Invalid email or password")
     
     # Verify password
-    password_valid = verify_password(password_clean, user["password"])
+    # bcrypt is CPU-heavy (~0.25s); run it off the event loop so one login doesn't stall every request
+    password_valid = await asyncio.to_thread(verify_password, password_clean, user["password"])
     
     # Backward-compatible fallback for legacy plaintext records; auto-migrate on success.
     if not password_valid and str(user.get("password") or "") == password_clean:

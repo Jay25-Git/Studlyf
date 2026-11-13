@@ -653,6 +653,12 @@ async def get_institution_media(institution_id: str, asset: str):
                 with open(fpath, "rb") as fh:
                     return Response(content=fh.read(), media_type=mime)
 
+    from db import db as _db
+    stored = await _db["institution_media"].find_one({"institution_id": institution_id, "asset": base_asset})
+    if stored and stored.get("data"):
+        return Response(content=bytes(stored["data"]), media_type=stored.get("mime") or "image/png",
+                        headers={"Cache-Control": "public, max-age=3600"})
+
     profile = await institutions_col.find_one({"institution_id": institution_id})
     if profile:
         raw = profile.get(f"{base_asset}_url") or (profile.get("logo") if base_asset == "logo" else None)
@@ -5255,21 +5261,15 @@ async def upload_institution_media(
     elif ext == ".gif":
         mime = "image/gif"
     asset = "logo" if field == "logo_url" else "banner"
-    inst_dir = os.path.join(INSTITUTIONS_UPLOAD_DIR, inst_id)
-    os.makedirs(inst_dir, exist_ok=True)
-    for old in os.listdir(inst_dir):
-        if old.startswith(f"{asset}."):
-            try:
-                os.remove(os.path.join(inst_dir, old))
-            except Exception:
-                pass
-    dest_name = f"{asset}{ext}"
-    dest_path = os.path.join(inst_dir, dest_name)
-    with open(dest_path, "wb") as fh:
-        fh.write(content)
+    # Kept in MongoDB (its own collection, so profile reads stay small), not on local disk,
+    # which is wiped on redeploy and not shared between servers.
+    from db import db as _db, institutions_col
+    await _db["institution_media"].update_one(
+        {"institution_id": inst_id, "asset": asset},
+        {"$set": {"mime": mime, "data": content, "updated_at": datetime.utcnow()}},
+        upsert=True,
+    )
     public_url = f"/api/v1/institution/profile/{inst_id}/media/{asset}"
-
-    from db import institutions_col
     await institutions_col.update_one(
         {"institution_id": inst_id},
         {"$set": {field: public_url, asset: public_url}}

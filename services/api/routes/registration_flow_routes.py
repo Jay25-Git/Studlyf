@@ -554,22 +554,33 @@ async def upload_registration_file(file: UploadFile = File(...), user: dict = De
         if file_ext not in allowed_exts:
             raise HTTPException(status_code=400, detail=f"File extension {file_ext} not allowed.")
             
-        filename = f"{user['user_id']}_{uuid.uuid4()}{file_ext}"
-        filepath = os.path.join(REG_UPLOAD_DIR, filename)
-        
         file_content = await file.read()
         if len(file_content) > 15 * 1024 * 1024:  # 15MB limit
             raise HTTPException(status_code=413, detail="File too large. Maximum size is 15MB.")
-            
-        with open(filepath, "wb") as f:
-            f.write(file_content)
-            
-        url = f"{BASE_URL}/uploads/registrations/{filename}"
+
+        # Stored in MongoDB GridFS (local disk is wiped on redeploy and not shared between servers)
+        from file_store import save_file
+        content_type = file.content_type or "application/octet-stream"
+        key = await save_file(file_content, file.filename or f"upload{file_ext}", content_type,
+                              kind="registration_upload", user_id=str(user.get("user_id") or ""))
+        url = f"{BASE_URL}/api/v1/registration/files/{key}"
         return {"status": "success", "url": url, "filename": file.filename}
     except HTTPException:
         raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+@router.get("/files/{key}")
+async def get_registration_file(key: str):
+    """Serve a registration upload. The key is random and unguessable, like the old file names."""
+    from fastapi.responses import Response
+    from file_store import load_file
+    data, content_type, filename, _meta = await load_file(key)
+    safe_name = re.sub(r'[^A-Za-z0-9._-]', '_', filename)[:120] or "file"
+    return Response(content=data, media_type=content_type,
+                    headers={"Content-Disposition": f'inline; filename="{safe_name}"',
+                             "X-Content-Type-Options": "nosniff"})
+
 
 # ─────────────────────────────────────────────────────────────────────────────
 # APPLICATION / REGISTRATION FLOW ENDPOINTS
