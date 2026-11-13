@@ -1,3 +1,4 @@
+import re
 """
 Decoupled Onboarding & Registration Engine Router
 """
@@ -9,6 +10,7 @@ import json
 import csv
 import io
 import logging
+from auth_institution import assert_institution_owns_event
 from fastapi import APIRouter, HTTPException, Depends, Body, File, UploadFile, status, Query
 from fastapi.responses import StreamingResponse
 from auth_institution import get_auth_user
@@ -1140,6 +1142,7 @@ async def submit_event_registration(event_id: str, request: ApplyRegistrationReq
         team_invite_code = None
         final_team_id = None
         final_team_name = None
+        team_error = None
         
         if request.team_action and request.team_payload:
             from services.team_service import create_team, create_solo_team, generate_invite_code, join_team_with_code
@@ -1153,6 +1156,8 @@ async def submit_event_registration(event_id: str, request: ApplyRegistrationReq
                 if solo_resp.get("status") == "success":
                     final_team_id = solo_resp["team"]["_id"]
                     final_team_name = solo_resp["team"]["team_name"]
+                else:
+                    team_error = solo_resp.get("error")
             elif action == "CREATE":
                 team_resp = await create_team(
                     event_id=str(event_id),
@@ -1165,6 +1170,8 @@ async def submit_event_registration(event_id: str, request: ApplyRegistrationReq
                     final_team_name = team_resp["team"]["team_name"]
                     code_resp = await generate_invite_code(team_id)
                     team_invite_code = code_resp.get("invite_code")
+                else:
+                    team_error = team_resp.get("error")
             elif action == "JOIN":
                 join_resp = await join_team_with_code(
                     event_id=str(event_id),
@@ -1174,6 +1181,8 @@ async def submit_event_registration(event_id: str, request: ApplyRegistrationReq
                 if join_resp.get("status") == "success":
                     final_team_id = join_resp["team"]["_id"]
                     final_team_name = join_resp["team"]["team_name"]
+                else:
+                    team_error = join_resp.get("error")
                     
         if final_team_id and final_team_name:
             await registrations_col.update_one(
@@ -1185,7 +1194,10 @@ async def submit_event_registration(event_id: str, request: ApplyRegistrationReq
             "status": "success",
             "message": "Registration submitted successfully.",
             "reg_status": "REGISTERED",
-            "team_invite_code": team_invite_code
+            "team_invite_code": team_invite_code,
+            "team_id": str(final_team_id) if final_team_id else None,
+            # Registration stands even if the team step failed (e.g. team full); the UI should show this
+            "team_error": team_error,
         }
         
     except HTTPException:
@@ -1293,8 +1305,7 @@ async def update_registration_status_admin(
             raise HTTPException(status_code=404, detail="Event not found")
             
         # Verify host owns event
-        if str(event.get("institution_id")) != str(user.get("institution_id")):
-            raise HTTPException(status_code=403, detail="You do not have permission to modify registrations.")
+        await assert_institution_owns_event(str(event_id), user)
             
         new_status = status_update.upper()
         allowed_statuses = {"APPROVED", "REJECTED", "WAITLISTED", "PENDING_APPROVAL"}
@@ -1306,7 +1317,8 @@ async def update_registration_status_admin(
         except Exception:
             reg_obj_id = registration_id
             
-        reg = await registrations_col.find_one({"_id": reg_obj_id})
+        # The registration must belong to this event, or an organizer could edit other hackathons' applicants
+        reg = await registrations_col.find_one({"_id": reg_obj_id, "event_id": {"$in": [str(event_id), str(event.get("_id"))]}})
         if not reg:
             raise HTTPException(status_code=404, detail="Registration application not found.")
             
@@ -1360,15 +1372,14 @@ async def get_event_roster(
         if not event:
             raise HTTPException(status_code=404, detail="Event not found")
             
-        if str(event.get("institution_id")) != str(user.get("institution_id")):
-            raise HTTPException(status_code=403, detail="Permission denied")
+        await assert_institution_owns_event(str(event_id), user)
             
         query = {"event_id": str(event_id)}
         if status_filter:
             query["status"] = status_filter.upper()
             
         if search:
-            search_regex = {"$regex": search, "$options": "i"}
+            search_regex = {"$regex": re.escape(search), "$options": "i"}
             query["$or"] = [
                 {"profile_snapshot.full_name": search_regex},
                 {"profile_snapshot.email": search_regex},

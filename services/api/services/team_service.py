@@ -181,6 +181,34 @@ async def generate_invite_code(team_id: str, ttl_hours: int = 72) -> dict:
         print(f"[ERROR] generate_invite_code: {e}")
         return {"error": str(e)}
 
+async def claim_team_seat(team: dict, participant: dict, member_doc: dict, max_size: int) -> Optional[str]:
+    """Atomically add a member: returns None on success or an error message.
+
+    The participant is claimed first (only if not already in a team), then a seat is taken with a
+    conditional push that fails once the team holds max_size members. Concurrent joins therefore can
+    neither overfill a team nor put one builder in two teams.
+    """
+    now = datetime.now(timezone.utc)
+    claimed = await participants_col.update_one(
+        {"_id": participant["_id"], "$or": [{"team_id": None}, {"team_id": ""}, {"team_id": {"$exists": False}}]},
+        {"$set": {"team_id": str(team["_id"]), "updated_at": now}},
+    )
+    if claimed.modified_count != 1:
+        return "You are already in a team. Leave your current team first."
+    seat = await teams_col.update_one(
+        {"_id": team["_id"], f"members.{int(max_size) - 1}": {"$exists": False},
+         "members.user_id": {"$ne": str(member_doc["user_id"])}},
+        {"$push": {"members": member_doc}, "$set": {"updated_at": now}},
+    )
+    if seat.modified_count != 1:
+        await participants_col.update_one(
+            {"_id": participant["_id"], "team_id": str(team["_id"])},
+            {"$set": {"team_id": None, "updated_at": now}},
+        )
+        return "Team is full"
+    return None
+
+
 async def join_team_with_code(
     event_id: str,
     user_id: str,
@@ -238,9 +266,11 @@ async def join_team_with_code(
                     expires_at = inv.get("expires_at")
                     if expires_at:
                         try:
-                            exp_dt = expires_at if isinstance(expires_at, datetime) else datetime.fromisoformat(expires_at)
+                            exp_dt = expires_at if isinstance(expires_at, datetime) else datetime.fromisoformat(str(expires_at).replace("Z", "+00:00"))
                         except Exception:
                             exp_dt = None
+                        if exp_dt and exp_dt.tzinfo is None:
+                            exp_dt = exp_dt.replace(tzinfo=timezone.utc)  # Mongo returns naive UTC datetimes
                         if exp_dt and exp_dt < datetime.now(timezone.utc):
                             return {"error": "Invite has expired"}
                     valid_invite = True
@@ -278,9 +308,11 @@ async def join_team_with_code(
                     expires_at = inv.get("expires_at")
                     if expires_at:
                         try:
-                            exp_dt = expires_at if isinstance(expires_at, datetime) else datetime.fromisoformat(expires_at)
+                            exp_dt = expires_at if isinstance(expires_at, datetime) else datetime.fromisoformat(str(expires_at).replace("Z", "+00:00"))
                         except Exception:
                             exp_dt = None
+                        if exp_dt and exp_dt.tzinfo is None:
+                            exp_dt = exp_dt.replace(tzinfo=timezone.utc)  # Mongo returns naive UTC datetimes
                         if exp_dt and exp_dt < datetime.now(timezone.utc):
                             return {"error": "Invite has expired"}
                     uses = int(inv.get("uses", 0) or 0)
@@ -303,18 +335,9 @@ async def join_team_with_code(
             "joined_at": datetime.now(timezone.utc),
         }
         
-        await teams_col.update_one(
-            {"_id": team["_id"]},
-            {
-                "$push": {"members": new_member},
-                "$set": {"updated_at": datetime.now(timezone.utc)}
-            }
-        )
-        # Update participant with team_id
-        await participants_col.update_one(
-            {"_id": participant["_id"]},
-            {"$set": {"team_id": str(team["_id"]), "is_solo_participant": True, "updated_at": datetime.now(timezone.utc)}}
-        )
+        seat_error = await claim_team_seat(team, participant, new_member, max_size)
+        if seat_error:
+            return {"error": seat_error}
 
         # ADVANCE STAGE
         from services.stage_service import advance_participant_to_next_stage

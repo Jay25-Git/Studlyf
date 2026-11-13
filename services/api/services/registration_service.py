@@ -357,21 +357,22 @@ async def complete_registration(
         participant_doc = {
             "event_id": str(event_id),
             "user_id": str(user_id),
-            "institution_id": institution_id or event.get("createdBy") or event.get("institution_id"),
+            # The event decides its institution; a client-supplied institution_id is ignored
+            "institution_id": event.get("institution_id") or event.get("createdBy"),
             "name": name,
             "email": email,
-            "current_stage": first_stage_name,
             "registration_data": merged_data,
             "registration_fields_filled": registration_data,
             "prefilled_fields_used": merge_result["prefilled_count"],
-            "status": "registered",
-            "registered_at": datetime.now(timezone.utc),
             "updated_at": datetime.now(timezone.utc),
         }
-        
+
+        # Re-registering only refreshes answers; it must not reset status (e.g. un-reject) or stage
         result = await participants_col.update_one(
             {"event_id": str(event_id), "user_id": str(user_id)},
-            {"$set": participant_doc},
+            {"$set": participant_doc,
+             "$setOnInsert": {"status": "registered", "current_stage": first_stage_name,
+                              "registered_at": datetime.now(timezone.utc)}},
             upsert=True
         )
         

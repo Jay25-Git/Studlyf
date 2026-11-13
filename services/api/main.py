@@ -6982,7 +6982,11 @@ async def signup(user_data: UserSignup, request: Request):
             # Try to find existing institution by exact name (case-insensitive); escaped so ".*" etc. can't match another institution
             existing_profile = await institutions_col.find_one({"name": {"$regex": f"^{re.escape(user_data.institution_name)}$", "$options": "i"}})
             if existing_profile:
-                inst_id = existing_profile["institution_id"]
+                # Typing a name must never grant access to someone else's institution
+                raise HTTPException(
+                    status_code=400,
+                    detail="An organization with this name already exists on Studlyf. Ask its admin to add you, or use a different name.",
+                )
             else:
                 inst_id = str(uuid.uuid4())
                 profile_doc = {
@@ -7148,8 +7152,10 @@ async def login(credentials: UserLogin, request: Request):
         logger.warning(f"Invalid password attempt for user: {email_clean}")
         raise HTTPException(status_code=401, detail="Invalid email or password")
 
-    # if not bool(user.get("email_verified")):
-    #     raise HTTPException(status_code=403, detail="Please verify your email before signing in")
+    # REQUIRE_EMAIL_VERIFICATION=off is an emergency switch (e.g. SMTP outage on event day)
+    if (os.getenv("REQUIRE_EMAIL_VERIFICATION", "on").strip().lower() not in ("0", "false", "off", "no")
+            and not bool(user.get("email_verified"))):
+        raise HTTPException(status_code=403, detail="Please verify your email before signing in")
     
     # Record Login Timestamp (Required by Spec)
     login_time = datetime.now(timezone.utc).isoformat()
@@ -7162,10 +7168,8 @@ async def login(credentials: UserLogin, request: Request):
     if user.get("role") == "institution" and not resolved_institution_id:
         inst = None
         try:
-            if user.get("institution_name"):
-                inst = await institutions_col.find_one({"name": user.get("institution_name")})
-            if not inst:
-                inst = await institutions_col.find_one({"admin_email": email_clean})
+            # Link only to an institution registered with this same email, never by typed name
+            inst = await institutions_col.find_one({"$or": [{"email": email_clean}, {"admin_email": email_clean}]})
         except Exception:
             inst = None
         if inst:

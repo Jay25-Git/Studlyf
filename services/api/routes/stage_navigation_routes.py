@@ -287,6 +287,15 @@ async def generate_team_invite(
     user: dict = Depends(get_auth_user)
 ):
     """Generate invite code for team (leader only)."""
+    from db import teams_col
+    try:
+        team = await teams_col.find_one({"_id": ObjectId(team_id)})
+    except Exception:
+        team = None
+    if not team:
+        raise HTTPException(status_code=404, detail="Team not found")
+    if str(team.get("team_leader_id") or "") != str(user.get("user_id") or ""):
+        raise HTTPException(status_code=403, detail="Only the team leader can create invite codes")
     result = await generate_invite_code(
         team_id=team_id,
         ttl_hours=data.get("ttl_hours", 72)

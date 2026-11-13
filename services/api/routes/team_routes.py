@@ -87,7 +87,13 @@ async def send_team_invite(
         team = await teams_col.find_one({"_id": ObjectId(team_id)})
         if not team:
             raise HTTPException(status_code=404, detail="Team not found")
-        
+        uid = str(user.get("user_id") or "")
+        member_ids = {str(m.get("user_id")) for m in team.get("members") or []}
+        if uid not in member_ids and uid != str(team.get("team_leader_id") or ""):
+            raise HTTPException(status_code=403, detail="Only members of this team can send invites")
+        # The team decides which event the invite is for, not the request
+        event_id = str(team.get("event_id") or event_id)
+
         # Get event details
         event = await events_col.find_one({"_id": ObjectId(event_id)})
         if not event:
@@ -141,6 +147,8 @@ async def send_team_invite(
             "invite_code": invite_code
         }
         
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -680,17 +688,10 @@ async def join_by_invite(
         if updated:
             await teams_col.update_one({"_id": team["_id"]}, {"$set": {"invites": invites, "updated_at": datetime.utcnow()}})
 
-    await teams_col.update_one(
-        {"_id": team["_id"]},
-        {
-            "$push": {"members": {"user_id": uid, "role": "MEMBER"}},
-            "$set": {"updated_at": datetime.utcnow()},
-        },
-    )
-    await participants_col.update_one(
-        {"_id": p["_id"]},
-        {"$set": {"team_id": str(team["_id"]), "updated_at": datetime.utcnow()}},
-    )
+    from services.team_service import claim_team_seat
+    seat_error = await claim_team_seat(team, p, {"user_id": uid, "role": "MEMBER", "joined_at": datetime.utcnow()}, max_s)
+    if seat_error:
+        raise HTTPException(status_code=400, detail=seat_error)
     # Notify existing members
     try:
         new_member_name = user.get("full_name") or user.get("name") or "A student"

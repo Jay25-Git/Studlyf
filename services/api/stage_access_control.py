@@ -1006,8 +1006,9 @@ async def check_stage_deadline(event_id: str, stage_index: int = None, stage_nam
     
     # Check if current time is within stage window
     now = datetime.now(timezone.utc)
-    start_date = target_stage.get("start_date")
-    end_date = target_stage.get("end_date")
+    # The organizer UI saves startDate/endDate; older records use start_date/end_date or deadline
+    start_date = target_stage.get("start_date") or target_stage.get("startDate")
+    end_date = target_stage.get("end_date") or target_stage.get("endDate") or target_stage.get("deadline")
     
     # Convert to datetime if they're strings
     if isinstance(start_date, str):
@@ -1019,19 +1020,14 @@ async def check_stage_deadline(event_id: str, stage_index: int = None, stage_nam
     if isinstance(end_date, datetime) and end_date.tzinfo is None:
         end_date = end_date.replace(tzinfo=IST)
     
-    if not start_date or not end_date:
-        # If no dates set, allow it
-        return target_stage
-    
-    # Check if now is within [start_date, end_date]
-    print(f"DEBUG: now={now}, start_date={start_date}, end_date={end_date}")
-    if now < start_date:
+    # Each bound is enforced on its own; a stage with neither is always open
+    if isinstance(start_date, datetime) and now < start_date:
         raise HTTPException(
             status_code=403,
             detail=f"This stage has not started yet. It opens at {start_date.astimezone(IST).strftime('%Y-%m-%d %I:%M %p IST')}"
         )
     
-    if now > end_date:
+    if isinstance(end_date, datetime) and now > end_date:
         raise HTTPException(
             status_code=403,
             detail=f"This stage has ended. It closed at {end_date.astimezone(IST).strftime('%Y-%m-%d %I:%M %p IST')}"
