@@ -71,6 +71,7 @@ def server(settings):
         "ENVIRONMENT": "development",
         "REQUIRE_EMAIL_VERIFICATION": "on",
         "REQUIRE_ORGANIZER_APPROVAL": "off",
+        "ORGANIZER_PUBLISH_RESULTS": "on",
         "FRONTEND_URL": "http://localhost:3000",
         "RENDER_EXTERNAL_URL": f"http://127.0.0.1:{port}",
         "PYTHONUNBUFFERED": "1",
