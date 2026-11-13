@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+venv/
+services/api/uploads/*
+!services/api/uploads/.gitkeep
+services/api/certificates/*
+!services/api/certificates/.gitkeep
+backend_logs.txt
+*.log
+.DS_Store

@@ -1,0 +1,73 @@
+# FastAPI & Web Framework
+fastapi
+uvicorn[standard]
+starlette
+pydantic
+pydantic-core
+
+# Database & ORM
+motor
+pymongo
+python-dotenv
+
+# Security & Authentication
+PyJWT
+bcrypt
+passlib
+cryptography
+
+# Firebase
+
+# File Processing
+python-multipart
+pdfminer.six
+python-docx
+Pillow
+pdfplumber
+reportlab
+python-magic
+groq
+
+# Email
+
+# Data Processing
+beautifulsoup4
+cssselect2
+
+# Async & Concurrency
+anyio
+asyncio-contextmanager
+
+# HTTP & Networking
+httpx
+requests
+h2
+hpack
+hyperframe
+
+# Utilities
+click
+colorama
+limits
+APScheduler
+qrcode
+slowapi
+certifi
+Markdown
+markdown2
+mistune
+redis
+
+# Logging & Monitoring
+sentry-sdk
+python-json-logger
+
+# Testing
+httpx
+
+# Production Server
+
+# Code Quality (optional, for development)
+
+# Development
+jinja2

@@ -1,0 +1,2130 @@
+STUDLYF — Product Requirements Document (PRD)
+
+Builder Profile, Organizer Platform & HR Talent Pipeline
+
+Document type: Product Requirements Document
+Product: STUDLYF
+Version: 1.0 — MVP
+Primary focus: Builder Profile, Organizer Workflows, HR Talent Discovery
+and the connected talent pipeline
+Platform: Responsive web application
+Initial market: India, with Hyderabad as an initial operating market
+
+1. Product Overview
+
+1.1 Product Vision
+
+STUDLYF is a career and talent platform designed to connect builders,
+opportunity organizers, and hiring teams through verified work,
+practical experience, and structured evaluations.
+
+Traditional hiring relies heavily on resumes, degrees, and self-reported
+skills. However, these do not consistently demonstrate what a candidate
+can actually build.
+
+STUDLYF aims to create a system where a builder's professional profile
+grows through real activities and evidence:
+
+-   Projects built and submitted.
+
+-   Hackathons and challenges participated in.
+
+-   Work evaluated by organizers or juries.
+
+-   Skills demonstrated through practical execution.
+
+-   Achievements verified by participating organizations.
+
+-   Opportunities and hiring interactions completed through the
+    platform.
+
+Organizers benefit from structured participant and evaluation
+management. HR teams benefit from access to a searchable talent pool
+containing richer evidence than a conventional resume.
+
+1.2 Core Product Principle
+
+Every meaningful activity should strengthen the builder's professional
+profile, and every profile improvement should create more opportunities
+for discovery.
+
+The product must connect three systems:
+
+1.  Builder System: identity, projects, skills, participation,
+    evaluations and achievements.
+
+2.  Organizer System: opportunities, registrations, teams, submissions,
+    evaluations and results.
+
+3.  HR System: talent search, candidate profiles, shortlists,
+    invitations, interviews and hiring outcomes.
+
+These systems share data through a common platform, but each role has a
+distinct interface and permission model.
+
+1.3 Product Objectives
+
+1.  Enable builders to create credible, evidence-based professional
+    profiles.
+
+2.  Enable organizers to run opportunities from creation through
+    results.
+
+3.  Convert organizer participation and evaluations into structured
+    builder-profile evidence.
+
+4.  Enable authorized HR users to discover and assess relevant talent.
+
+5.  Establish a trackable pipeline from participation to evaluation to
+    hiring.
+
+6.  Create a reusable product foundation for future features such as
+    portfolios, resumes, career recommendations and founder discovery.
+
+1.4 MVP Success Criteria
+
+The MVP should demonstrate that:
+
+-   A builder can complete a profile and add projects.
+
+-   An organizer can publish an opportunity and manage registrations.
+
+-   A builder can apply individually or as part of a team, as permitted
+    by the opportunity.
+
+-   An organizer can receive submissions and record evaluations.
+
+-   Results and verified achievements can update the builder's profile.
+
+-   HR can search, filter, view authorized candidate evidence, shortlist
+    candidates and initiate contact.
+
+-   Builders can control the visibility of their information.
+
+-   Every important action has a clear status and a meaningful next
+    step.
+
+The MVP does not require real AI integrations, automated candidate
+scoring, payment processing or a production-scale backend.
+
+2. Users and Permissions
+
+2.1 Builder
+
+A student, early-career professional or independent builder who wants to
+demonstrate practical skills and discover opportunities.
+
+Primary needs
+
+-   Create a professional identity.
+
+-   Showcase projects and skills.
+
+-   Discover hackathons, competitions, challenges and other
+    opportunities.
+
+-   Apply, form teams and submit work.
+
+-   Track applications and participation.
+
+-   Receive evaluations and verified achievements.
+
+-   Become discoverable to relevant HR teams.
+
+2.2 Organizer
+
+An organization, institution, company, community or event team that
+creates opportunities and manages participants.
+
+Primary needs
+
+-   Create and publish opportunities.
+
+-   Define eligibility, deadlines and participation rules.
+
+-   Manage registrations and teams.
+
+-   Track submissions.
+
+-   Evaluate projects and participants.
+
+-   Publish results and issue achievements.
+
+-   Identify strong performers where the relevant permissions allow it.
+
+2.3 HR / Recruiter
+
+A verified hiring professional with authorized access to the STUDLYF
+talent discovery platform.
+
+Primary needs
+
+-   Discover relevant builders without requiring every candidate to
+    apply for a conventional job posting.
+
+-   Search by skills, role, projects, experience and demonstrated
+    performance.
+
+-   Review evidence supporting a candidate's capabilities.
+
+-   Save and shortlist candidates.
+
+-   Initiate contact and invitations.
+
+-   Track candidates through interviews and hiring stages.
+
+2.4 Platform Administrator
+
+A STUDLYF administrator responsible for approving organizations,
+managing access, resolving reports and overseeing platform integrity.
+
+Primary needs
+
+-   Verify organizers and HR organizations.
+
+-   Manage access permissions.
+
+-   Review reported profiles, opportunities and evaluations.
+
+-   Audit sensitive actions.
+
+-   Maintain platform quality.
+
+Role separation
+
+The three primary experiences must remain distinct.
+
+  -------------------------------------------------------------------------
+  Capability        Builder            Organizer         HR
+  ----------------- ------------------ ----------------- ------------------
+  Manage personal   Full control       Own user profile  Own user profile
+  profile                                                
+
+  Create            No, unless         Yes               No, unless
+  opportunities     separately                           separately
+                    authorized                           authorized
+
+  Manage            Own registrations  Own opportunities No
+  registrations                                          
+
+  Evaluate          No, unless         Authorized        No
+  submissions       assigned as        opportunities     
+                    evaluator                            
+
+  Search talent     No unrestricted    Participants in   Authorized access
+  database          access             own programs      
+
+  Shortlist         No                 Optional          Yes
+  candidates for                       participant       
+  hiring                               selection         
+
+  Manage hiring     No                 No                Yes
+  pipeline                                               
+
+  Control own       Yes                Own account       Own account
+  profile                              details           details
+  visibility                                             
+  -------------------------------------------------------------------------
+
+A user may hold more than one role, but role switching must be explicit.
+Permissions must never be inferred solely from a user's account type.
+
+3. Overall Product Architecture
+
+The product should follow a shared-data architecture with three
+role-specific workspaces.
+
+STUDLYF
+
+|
+
+Shared Identity & Data Layer
+
+|
+
++-----------------+-----------------+
+
+| | |
+
+BUILDER ORGANIZER HR
+
+WORKSPACE WORKSPACE WORKSPACE
+
+| | |
+
+Builder Profile Opportunities Talent Search
+
+Projects Registrations Candidate Profiles
+
+Applications Teams Shortlists
+
+Submissions Submissions Invitations
+
+Evaluations Evaluations Interviews
+
+Achievements Results Hiring Outcomes
+
+| | |
+
++-----------------+-----------------+
+
+|
+
+VERIFIED EVIDENCE
+
+|
+
+BUILDER TALENT PROFILE
+
+3.1 Shared Data Objects
+
+The initial system should include the following core objects:
+
+-   User
+
+-   Builder Profile
+
+-   Organization
+
+-   Opportunity
+
+-   Application / Registration
+
+-   Team
+
+-   Project
+
+-   Submission
+
+-   Evaluation
+
+-   Achievement
+
+-   HR Search / Shortlist
+
+-   Candidate Invitation
+
+-   Hiring Process
+
+-   Notification
+
+Each object should have a clear owner, status and visibility rule.
+
+3.2 Core Relationship
+
+The essential relationship is:
+
+Opportunity → Registration → Team / Project → Submission → Evaluation →
+Achievement → Builder Profile → HR Discovery → Hiring
+
+Not every opportunity will follow every step. For example, a workshop
+might not require a submission, and an internship might not require a
+team.
+
+The workflow must therefore support configurable opportunity types
+rather than forcing all opportunities through one rigid process.
+
+4. Module A — Builder Profile
+
+4.1 Purpose
+
+The Builder Profile is the central professional identity of every
+builder on STUDLYF.
+
+It should be more useful than a traditional resume and more credible
+than a collection of unverified claims.
+
+The profile should combine:
+
+1.  Information provided by the builder.
+
+2.  Projects and portfolio evidence.
+
+3.  Participation records generated by STUDLYF.
+
+4.  Evaluations and achievements issued by authorized organizers.
+
+5.  Skills supported by relevant evidence.
+
+6.  Career and opportunity preferences.
+
+The profile is not simply a form that users complete once. It is a
+persistent record that evolves as they build, participate and
+demonstrate skills.
+
+4.2 Builder Onboarding Flow
+
+Step 1: Account creation
+
+The builder creates an account using an available authentication method.
+
+Collect:
+
+-   Full name
+
+-   Email
+
+-   Password or authentication credential, where applicable
+
+-   Account type / intended use
+
+-   Consent to the platform's terms and privacy policy
+
+Email verification should be supported before enabling sensitive
+actions.
+
+System outcome: A user account is created with a draft builder profile.
+
+Step 2: Basic identity
+
+Collect:
+
+-   Profile photo or avatar
+
+-   Professional headline
+
+-   City and country
+
+-   Education level
+
+-   Institution
+
+-   Graduation year, where applicable
+
+-   Preferred roles
+
+-   Areas of interest
+
+Fields that are not essential should be optional.
+
+Step 3: Skills
+
+Allow users to add skills such as:
+
+-   Python
+
+-   React
+
+-   Machine Learning
+
+-   Product Management
+
+-   UI/UX Design
+
+-   Marketing
+
+-   Business Development
+
+-   Data Analytics
+
+For each skill, the builder may add supporting evidence, such as a
+project or relevant experience.
+
+The interface must distinguish between:
+
+-   Self-reported skill: added by the builder.
+
+-   Evidence-backed skill: supported by linked projects or work.
+
+-   Evaluated skill: assessed through an authorized evaluation.
+
+These are different levels of evidence. The platform must not
+automatically label a skill as verified merely because it appears in a
+project description.
+
+Step 4: Projects
+
+The builder can add existing projects or create a project entry.
+
+Fields:
+
+-   Project title
+
+-   Short description
+
+-   Problem being solved
+
+-   Solution
+
+-   Technologies / skills used
+
+-   Builder's role
+
+-   Team members, if applicable
+
+-   GitHub or source repository link
+
+-   Live demo link
+
+-   Images or supporting materials
+
+-   Project status
+
+-   Start date and completion date, if relevant
+
+The system should support projects created outside STUDLYF as well as
+projects originating from platform opportunities.
+
+Step 5: Experience and achievements
+
+Allow the builder to add:
+
+-   Internships
+
+-   Work experience
+
+-   Hackathon participation
+
+-   Competitions
+
+-   Certifications
+
+-   Leadership roles
+
+-   Awards
+
+-   Relevant community contributions
+
+Manually entered achievements should remain distinguishable from
+achievements verified by an organizer.
+
+Step 6: Professional links
+
+Support:
+
+-   LinkedIn
+
+-   GitHub
+
+-   Personal website
+
+-   Portfolio
+
+-   Resume
+
+-   Other relevant professional links
+
+Step 7: Opportunity preferences
+
+Collect preferences such as:
+
+-   Desired roles
+
+-   Preferred industries
+
+-   Location preferences
+
+-   Remote / hybrid / onsite preferences
+
+-   Internship or full-time interest
+
+-   Availability
+
+Only collect information needed for product functionality.
+
+Step 8: Profile preview and visibility
+
+Display a preview of the profile as another authorized user would see
+it.
+
+Allow the builder to configure:
+
+-   Public or private profile
+
+-   Visibility to authorized HR users
+
+-   Visibility of individual projects
+
+-   Visibility of selected contact details
+
+-   Whether the builder is open to opportunities
+
+The system should explain the effect of each setting.
+
+Completion outcome: The builder reaches their dashboard with a usable
+profile and clear recommendations for what to add next.
+
+4.3 Builder Profile Information Architecture
+
+The profile should use a clear hierarchy rather than presenting every
+field on a single long page.
+
+Profile header
+
+Display:
+
+-   Name
+
+-   Headline
+
+-   Location
+
+-   Education or professional background
+
+-   Primary skills
+
+-   Profile completeness
+
+-   Open-to-opportunities status, where enabled
+
+Profile sections
+
+1.  About
+
+2.  Skills
+
+3.  Projects
+
+4.  Experience
+
+5.  Hackathons and participation
+
+6.  Evaluations
+
+7.  Achievements and certifications
+
+8.  Education
+
+9.  Professional links
+
+10. Resume / portfolio
+
+The profile owner can edit their information. Other users see only
+information they are authorized to access.
+
+4.4 Project Detail Flow
+
+When a user opens a project:
+
+1.  Display project overview.
+
+2.  Show the problem and solution.
+
+3.  Identify the builder's contribution.
+
+4.  Display technologies and relevant skills.
+
+5.  Provide repository and demo links where available.
+
+6.  Display supporting media.
+
+7.  Show linked opportunity and team information, where applicable.
+
+8.  Show evaluation details only when they are authorized for
+    disclosure.
+
+A project evaluation should include the evaluation criteria, score,
+evaluator or issuing organization where appropriate, and evaluation
+date.
+
+Do not display private evaluator notes or internal organizer discussions
+on the public profile.
+
+4.5 Profile Updates from Platform Activity
+
+The platform should automatically create or update profile records when
+relevant events occur.
+
+Examples:
+
+  -----------------------------------------------------------------------
+  Platform event              Profile outcome
+  --------------------------- -------------------------------------------
+  Builder registers for a     Participation status is recorded
+  hackathon                   
+
+  Builder submits a project   Project is linked to the opportunity
+
+  Organizer completes an      Authorized evaluation record is created
+  evaluation                  
+
+  Organizer confirms a result Verified achievement is issued
+
+  Builder completes an        Experience may be added after appropriate
+  internship                  confirmation
+
+  Builder changes skills      Self-reported skill list is updated
+  -----------------------------------------------------------------------
+
+Participation must not automatically imply achievement. A registration
+is not a completed project, and a completed project is not automatically
+a winning project.
+
+4.6 Profile Completeness
+
+Use a progress indicator to encourage completion.
+
+Possible sections:
+
+-   Basic information
+
+-   Skills
+
+-   Projects
+
+-   Education / experience
+
+-   Professional links
+
+-   Career preferences
+
+The completeness score should reflect useful profile information, not
+simply the number of fields filled.
+
+Avoid awarding an arbitrary high score to an empty or low-quality
+profile just because optional fields have been completed.
+
+4.7 Builder Dashboard
+
+The dashboard should answer four questions:
+
+1.  What should I do next?
+
+2.  What opportunities are relevant to me?
+
+3.  What is happening with my current applications?
+
+4.  How is my professional profile developing?
+
+Recommended sections:
+
+-   Profile completion
+
+-   Recommended opportunities
+
+-   Active applications
+
+-   Upcoming deadlines
+
+-   Projects in progress
+
+-   Recent evaluations and achievements
+
+-   Profile views or discovery activity, if tracked
+
+-   Suggested next actions
+
+The dashboard should prioritize actionable information over decorative
+analytics.
+
+5. Module B — Organizer Platform
+
+5.1 Purpose
+
+The Organizer Platform enables organizations to create opportunities,
+manage participation, evaluate work and generate credible outcomes.
+
+The organizer is not simply publishing an event listing. The platform
+should support the operational workflow from opportunity creation
+through evaluation and results.
+
+5.2 Organizer Onboarding and Verification
+
+Step 1: Organization registration
+
+Collect:
+
+-   Organization name
+
+-   Organization type
+
+-   Website or official presence
+
+-   Organization email
+
+-   Country and operating location
+
+-   Primary contact
+
+-   Contact role
+
+Step 2: Verification
+
+The organizer submits the information required for verification.
+
+Possible statuses:
+
+-   Draft
+
+-   Submitted for verification
+
+-   Under review
+
+-   Approved
+
+-   Rejected
+
+-   Suspended
+
+Only approved organizations should be permitted to publish opportunities
+that carry an official STUDLYF organizer identity.
+
+During the MVP, verification can be performed manually by a STUDLYF
+administrator.
+
+Step 3: Create organizer workspace
+
+After approval, the organization can access its workspace.
+
+The workspace should support:
+
+-   Organization profile
+
+-   Team members and role assignments
+
+-   Opportunity management
+
+-   Participants
+
+-   Teams
+
+-   Submissions
+
+-   Evaluations
+
+-   Results
+
+-   Basic analytics
+
+5.3 Opportunity Creation Flow
+
+The organizer selects Create Opportunity.
+
+Step 1: Choose opportunity type
+
+Support the initial set of types:
+
+-   Hackathon
+
+-   Competition
+
+-   Challenge
+
+-   Workshop
+
+-   Internship
+
+-   Job
+
+-   Fellowship / program
+
+Each type can enable or disable relevant fields and workflow steps.
+
+Step 2: Basic details
+
+Collect:
+
+-   Opportunity title
+
+-   Description
+
+-   Organizer
+
+-   Category
+
+-   Format: online, onsite or hybrid
+
+-   Location, if relevant
+
+-   Start and end dates
+
+-   Registration deadline
+
+-   Contact information
+
+Step 3: Eligibility and participation rules
+
+Configure:
+
+-   Eligible participant types
+
+-   Education or experience requirements
+
+-   Age restrictions, if genuinely required
+
+-   Geographic restrictions
+
+-   Individual or team participation
+
+-   Minimum and maximum team size
+
+-   Required information at registration
+
+Do not force applicants to provide unnecessary information that is
+unrelated to the opportunity.
+
+Step 4: Application or registration configuration
+
+Choose:
+
+-   Direct registration or application review
+
+-   Required profile information
+
+-   Required project proposal
+
+-   Team details
+
+-   Supporting documents
+
+-   Additional questions
+
+-   Submission deadline
+
+Step 5: Submission configuration
+
+For opportunities involving project work, define:
+
+-   Required submission fields
+
+-   Repository link
+
+-   Demo link
+
+-   Project description
+
+-   Supporting files
+
+-   Submission deadline
+
+-   Resubmission rules
+
+For workshops or simple registrations, this section can be skipped.
+
+Step 6: Evaluation configuration
+
+Where evaluation is required, define:
+
+-   Evaluation criteria
+
+-   Weight of each criterion
+
+-   Scoring scale
+
+-   Number of evaluation stages
+
+-   Assigned evaluators
+
+-   Evaluation deadline
+
+-   Whether results are public, private or participant-specific
+
+Example hackathon criteria:
+
+  -----------------------------------------------------------------------
+  Criterion                              Example weight
+  -------------------------------------- --------------------------------
+  Problem relevance                      20%
+
+  Technical execution                    30%
+
+  Innovation                             20%
+
+  Usability                              15%
+
+  Presentation                           15%
+  -----------------------------------------------------------------------
+
+The weights must total 100%.
+
+Step 7: Preview and publish
+
+Before publishing, show the organizer a complete preview.
+
+Actions:
+
+-   Save draft
+
+-   Edit details
+
+-   Preview opportunity
+
+-   Publish
+
+After publishing, the opportunity becomes discoverable according to its
+visibility and eligibility rules.
+
+Changes to critical information after applications have begun should be
+clearly communicated to registered participants.
+
+5.4 Opportunity Lifecycle
+
+Recommended states:
+
+Draft → Published → Registration Open → Registration Closed → In
+Progress → Evaluation → Results Published → Completed
+
+Not every opportunity requires every state. The system should allow
+cancellation or pausing when authorized.
+
+The system must also handle:
+
+-   Registration deadlines
+
+-   Capacity limits
+
+-   Withdrawal
+
+-   Organizer cancellation
+
+-   Post-deadline submissions, if allowed
+
+-   Changes to dates
+
+-   Reopening registration, if allowed
+
+5.5 Registration and Participant Management
+
+The organizer dashboard displays:
+
+-   Total registrations
+
+-   Pending applications
+
+-   Approved participants
+
+-   Rejected applications, where applicable
+
+-   Withdrawn participants
+
+-   Team status
+
+-   Submission status
+
+The organizer can:
+
+-   Search participants
+
+-   Filter by status
+
+-   Open participant profiles within authorized permissions
+
+-   Approve or reject applications
+
+-   Export permitted participant data, if supported
+
+-   Send notifications
+
+-   View teams and submissions
+
+Registration status and submission status must be separate.
+
+For example, a participant can be approved but have no submission yet.
+
+Application statuses
+
+-   Draft
+
+-   Submitted
+
+-   Under review
+
+-   Accepted
+
+-   Rejected
+
+-   Withdrawn
+
+Participation / submission statuses
+
+-   Not started
+
+-   In progress
+
+-   Submitted
+
+-   Late, where applicable
+
+-   Under evaluation
+
+-   Evaluated
+
+5.6 Team Management
+
+For team-based opportunities, builders should be able to create or join
+teams according to the organizer's rules.
+
+Team fields:
+
+-   Team name
+
+-   Team leader
+
+-   Members
+
+-   Project
+
+-   Team status
+
+Possible team statuses:
+
+-   Forming
+
+-   Registered
+
+-   Confirmed
+
+-   Disbanded, where allowed
+
+The system should prevent duplicate registrations for the same
+participant and opportunity when prohibited.
+
+For the MVP, complex team matching is not required.
+
+5.7 Submission Management
+
+The organizer should see all submissions in one workspace.
+
+Each submission should display:
+
+-   Team or participant
+
+-   Opportunity
+
+-   Project title
+
+-   Submission time
+
+-   Repository link
+
+-   Demo link
+
+-   Required materials
+
+-   Submission status
+
+-   Evaluation status
+
+Organizers should be able to open a submission, review the work and
+assign it to an authorized evaluator.
+
+A submission must be linked to the correct participant or team and
+opportunity.
+
+5.8 Evaluation Workflow
+
+The evaluation workflow is a critical connection between organizers and
+builder profiles.
+
+Step 1: Assign evaluation
+
+The organizer assigns a submission to an evaluator.
+
+Step 2: Review submission
+
+The evaluator can access the permitted submission details, project links
+and evaluation criteria.
+
+Step 3: Score criteria
+
+For each criterion, the evaluator enters a score and optional feedback.
+
+The system calculates the weighted total when configured.
+
+Step 4: Save or submit evaluation
+
+Support draft and submitted states.
+
+Only submitted evaluations should be treated as finalized.
+
+Step 5: Quality checks
+
+The organizer reviews evaluations for completeness and consistency.
+
+Any changes after finalization should be logged.
+
+Step 6: Publish results
+
+The organizer selects which results and achievements to publish.
+
+The system should create the appropriate result records and notify
+participants.
+
+5.9 Profile Evidence Generation
+
+When an evaluation is finalized, STUDLYF should create a structured
+record associated with the project and its eligible participants.
+
+The record should contain:
+
+-   Opportunity
+
+-   Project / submission
+
+-   Participant or team
+
+-   Evaluation date
+
+-   Issuing organization
+
+-   Evaluation criteria and scores, subject to disclosure permissions
+
+-   Final status
+
+-   Result or achievement, if applicable
+
+The system must distinguish:
+
+1.  Participation confirmation.
+
+2.  Submission completion.
+
+3.  Evaluation completion.
+
+4.  Award or achievement.
+
+These must never be treated as interchangeable.
+
+For team projects, the system should link the submission to each
+participating builder but must not assume that every member made the
+same contribution. Where contribution information is available, record
+it separately.
+
+5.10 Organizer Dashboard
+
+Recommended sections:
+
+-   Active opportunities
+
+-   Registrations received
+
+-   Pending reviews
+
+-   Teams requiring attention
+
+-   Upcoming deadlines
+
+-   Submissions awaiting evaluation
+
+-   Evaluation completion
+
+-   Results publication
+
+-   Basic participation analytics
+
+The primary dashboard actions should be Create Opportunity, Manage
+Participants, Review Submissions and Publish Results.
+
+6. Module C — HR Talent Discovery Platform
+
+6.1 Purpose
+
+The HR Platform gives verified hiring teams controlled access to
+discover builders based on skills, experience and practical evidence.
+
+The central value proposition is that recruiters can explore what
+candidates have actually built, rather than relying exclusively on
+self-reported resumes.
+
+The first version should focus on discovery and relationship management.
+It should not attempt to replace a complete enterprise applicant
+tracking system.
+
+6.2 HR Onboarding and Access
+
+Step 1: Request access
+
+The HR representative submits:
+
+-   Name
+
+-   Work email
+
+-   Organization
+
+-   Job title
+
+-   Organization website
+
+-   Hiring needs
+
+Step 2: Verification
+
+STUDLYF reviews the organization and the user's authorization.
+
+Possible statuses:
+
+-   Access requested
+
+-   Under verification
+
+-   Approved
+
+-   Rejected
+
+-   Suspended
+
+Step 3: Workspace activation
+
+Approved users receive access to the HR workspace.
+
+The workspace may support multiple recruiters under one organization,
+with permissions for shared shortlists and hiring processes.
+
+For the MVP, administrative approval can be manual.
+
+6.3 HR Dashboard
+
+The dashboard should include:
+
+-   Talent search
+
+-   Recommended search filters
+
+-   Recent searches
+
+-   Saved candidates
+
+-   Shortlisted candidates
+
+-   Pending invitations
+
+-   Active hiring pipelines
+
+-   Recent candidate responses
+
+Do not display private builder data or unrestricted database statistics.
+
+6.4 Talent Search Flow
+
+Step 1: Define hiring requirements
+
+The recruiter starts with a search query or selects a role template.
+
+Example:
+
+Role: AI Engineer
+
+Skills: Python, Machine Learning, LLMs
+
+Location: Hyderabad
+
+Experience: Entry-level
+
+Evidence: At least one relevant project
+
+The role template should populate editable filters rather than locking
+the recruiter into a predefined search.
+
+Step 2: Apply filters
+
+The MVP should support:
+
+-   Skills
+
+-   Preferred role
+
+-   Location
+
+-   Education or graduation year, where relevant
+
+-   Experience
+
+-   Project categories
+
+-   Participation in selected opportunity types
+
+-   Evaluated projects
+
+-   Availability
+
+-   Open-to-opportunities status
+
+Additional fields such as GitHub activity should be introduced only when
+the platform has a reliable way to obtain and interpret them.
+
+A high number of commits is not, by itself, proof of competence.
+
+Step 3: Display results
+
+Each candidate card should display:
+
+-   Name and headline
+
+-   Primary skills
+
+-   Location, if visible
+
+-   Relevant projects
+
+-   Relevant experience
+
+-   Relevant evaluations or achievements
+
+-   Profile visibility / contact status, where appropriate
+
+-   Shortlist action
+
+Search results should explain why a candidate matched the query, for
+example:
+
+-   Matches Python and Machine Learning.
+
+-   Has two projects in the selected category.
+
+-   Has a published evaluation from a participating organizer.
+
+These explanations should be based on actual profile data, not
+fabricated AI-generated claims.
+
+Step 4: Open candidate profile
+
+The recruiter can review the candidate's authorized professional
+profile.
+
+The page should prioritize evidence relevant to the selected role.
+
+Sections:
+
+1.  Profile overview
+
+2.  Skills
+
+3.  Relevant projects
+
+4.  Project evidence
+
+5.  Evaluations and achievements
+
+6.  Experience
+
+7.  Education
+
+8.  Portfolio and professional links
+
+9.  Contact / invitation action, where permitted
+
+Step 5: Shortlist
+
+The recruiter can add the candidate to a shortlist.
+
+Support:
+
+-   Create shortlist
+
+-   Add candidate
+
+-   Remove candidate
+
+-   Add private recruiter notes
+
+-   View candidate's status
+
+-   Move candidate to a hiring pipeline
+
+Shortlists and internal notes must not be visible to the candidate or
+unrelated recruiters unless the organization explicitly shares them.
+
+6.5 Candidate Contact and Invitations
+
+A recruiter should be able to initiate contact only through permitted
+channels.
+
+The initial workflow:
+
+1.  Recruiter opens a candidate profile.
+
+2.  Recruiter selects Invite Candidate.
+
+3.  Recruiter specifies the role or opportunity.
+
+4.  Recruiter adds a short message.
+
+5.  The system sends or records the invitation.
+
+6.  The candidate sees the invitation in their dashboard.
+
+7.  The candidate accepts, declines or leaves it pending.
+
+8.  The recruiter sees the updated status.
+
+If email delivery is not implemented in the MVP, the system should
+simulate the invitation and display it in the relevant dashboards.
+
+Do not imply that an actual email was sent if the implementation only
+records an in-app event.
+
+6.6 Hiring Pipeline
+
+Once a candidate is shortlisted or accepts an invitation, HR can move
+them through the hiring workflow.
+
+Recommended stages:
+
+1.  Discovered
+
+2.  Shortlisted
+
+3.  Invited
+
+4.  Interested / accepted
+
+5.  Interview scheduled
+
+6.  Interview completed
+
+7.  Selected
+
+8.  Offer extended
+
+9.  Joined
+
+10. Rejected / withdrawn
+
+Not every candidate will pass through every stage. Rejected and
+withdrawn should be tracked as outcomes, not sequential stages.
+
+Candidate actions
+
+The recruiter should be able to:
+
+-   Move a candidate to a stage
+
+-   Add private notes
+
+-   Record interview details
+
+-   Record a decision
+
+-   Track offer status
+
+-   Mark the hiring process as complete
+
+For the MVP, calendar integrations, automated email sequences and
+offer-letter generation are not required.
+
+6.7 HR Privacy and Access Rules
+
+The HR platform must not become an unrestricted directory of all
+builders.
+
+Required rules:
+
+-   Only approved HR users can access talent discovery.
+
+-   Private profiles must not appear in ordinary HR search.
+
+-   Candidate contact information must follow explicit visibility and
+    contact permissions.
+
+-   HR users may access only the fields they are authorized to view.
+
+-   Recruiter notes remain private to the appropriate organization.
+
+-   Builders can change visibility and open-to-opportunities settings.
+
+-   Access to sensitive profile information should be logged where
+    appropriate.
+
+-   Personal data must not be exposed merely because a builder
+    registered for an event.
+
+A builder's participation in a public event does not automatically grant
+an organization unrestricted access to their complete profile.
+
+7. The Connected Talent Pipeline
+
+7.1 End-to-End User Journey
+
+The most important product flow connects all three modules.
+
+BUILDER
+
+|
+
+v
+
+Creates Profile
+
+|
+
+v
+
+Adds Skills and Projects
+
+|
+
+v
+
+Discovers Opportunity
+
+|
+
+v
+
+Registers / Applies
+
+|
+
+v
+
+Participates and Builds
+
+|
+
+v
+
+Submits Project
+
+|
+
+v
+
+ORGANIZER
+
+Reviews Submission
+
+|
+
+v
+
+Evaluates Work
+
+|
+
+v
+
+Publishes Result
+
+|
+
+v
+
+STUDLYF
+
+Creates Verified Evidence
+
+|
+
+v
+
+Updates Builder Profile
+
+|
+
+v
+
+Authorized HR Discovery
+
+|
+
+v
+
+HR Reviews Candidate
+
+|
+
+v
+
+Shortlists / Invites
+
+|
+
+v
+
+Interview and Hiring
+
+7.2 Data Flow Between Modules
+
+  -----------------------------------------------------------------------
+  Triggering event    System action         User-visible outcome
+  ------------------- --------------------- -----------------------------
+  Builder creates     Create builder record Profile becomes available
+  profile                                   according to visibility
+                                            settings
+
+  Builder registers   Create registration   Application appears in
+  for opportunity     record                builder and organizer
+                                            dashboards
+
+  Organizer approves  Update application    Builder receives status
+  registration        status                update
+
+  Builder submits     Create submission     Submission appears in
+  project             record                organizer workspace
+
+  Evaluator finalizes Create evaluation     Authorized evaluation appears
+  evaluation          record                on the project/profile
+
+  Organizer publishes Create achievement    Builder sees the confirmed
+  a result            record if applicable  outcome
+
+  Builder enables HR  Apply profile         Eligible profile may appear
+  discoverability     visibility rules      in HR searches
+
+  HR shortlists a     Create shortlist      Candidate appears in the
+  candidate           relationship          recruiter's shortlist
+
+  HR sends invitation Create invitation     Candidate sees the invitation
+                      record                
+
+  Candidate responds  Update invitation     Recruiter sees the response
+                      status                
+
+  HR records hiring   Update hiring process Recruiter can track
+  outcome                                   completion
+  -----------------------------------------------------------------------
+
+7.3 Important Data Ownership Rules
+
+The platform must define which system is authoritative for each type of
+information.
+
+-   Builders control their self-reported profile information.
+
+-   Organizers control opportunity details, participation records and
+    finalized evaluations for their programs.
+
+-   STUDLYF controls platform verification, access permissions and audit
+    records.
+
+-   HR organizations control their private shortlists, recruiter notes
+    and hiring-stage records.
+
+-   Published results and evaluations must have an identifiable issuing
+    organization and an auditable history.
+
+Where a builder disputes an evaluation, the platform should support a
+review or reporting process rather than silently allowing either party
+to overwrite the original record.
+
+7.4 Notifications
+
+The MVP should support in-app notifications for important events:
+
+Builder notifications
+
+-   Application submitted
+
+-   Application accepted or rejected
+
+-   Deadline approaching
+
+-   Submission received
+
+-   Evaluation completed
+
+-   Results published
+
+-   HR invitation received
+
+Organizer notifications
+
+-   New registration
+
+-   Submission received
+
+-   Evaluation pending
+
+-   Deadline approaching
+
+-   Result publication pending
+
+HR notifications
+
+-   Candidate invitation accepted or declined
+
+-   Candidate status changed
+
+-   Upcoming interview
+
+-   Hiring pipeline action required
+
+Notifications must be generated from actual status changes and must not
+create false confirmations.
+
+8. Detailed Status Models
+
+Clear status models are essential because the product connects several
+independent workflows.
+
+8.1 Builder Profile
+
+-   Draft
+
+-   Active
+
+-   Private
+
+-   Suspended
+
+Profile completeness and discoverability should be separate attributes.
+A complete profile can remain private.
+
+8.2 Organizer Organization
+
+-   Draft
+
+-   Verification pending
+
+-   Approved
+
+-   Rejected
+
+-   Suspended
+
+8.3 Opportunity
+
+-   Draft
+
+-   Published
+
+-   Registration open
+
+-   Registration closed
+
+-   In progress
+
+-   Under evaluation
+
+-   Results published
+
+-   Completed
+
+-   Cancelled
+
+8.4 Application
+
+-   Draft
+
+-   Submitted
+
+-   Under review
+
+-   Accepted
+
+-   Rejected
+
+-   Withdrawn
+
+8.5 Submission
+
+-   Not started
+
+-   In progress
+
+-   Submitted
+
+-   Late, if applicable
+
+-   Under evaluation
+
+-   Evaluated
+
+8.6 HR Invitation
+
+-   Draft
+
+-   Sent / recorded
+
+-   Accepted
+
+-   Declined
+
+-   Expired
+
+-   Withdrawn
+
+8.7 Hiring Process
+
+-   Discovered
+
+-   Shortlisted
+
+-   Invited
+
+-   Interested
+
+-   Interview scheduled
+
+-   Interview completed
+
+-   Selected
+
+-   Offer extended
+
+-   Joined
+
+-   Rejected
+
+-   Withdrawn
+
+The implementation must define valid transitions and prevent
+contradictory states. For example, an application cannot be both
+accepted and rejected at the same time.
+
+9. Key Screens Required for the MVP
+
+9.1 Shared Screens
+
+-   Public landing page
+
+-   Login / registration
+
+-   Role-aware navigation
+
+-   Organization verification status
+
+-   Notification center
+
+-   Basic settings and privacy controls
+
+9.2 Builder Screens
+
+1.  Builder onboarding
+
+2.  Builder dashboard
+
+3.  Profile overview
+
+4.  Edit profile
+
+5.  Skills management
+
+6.  Project list
+
+7.  Project creation / editing
+
+8.  Project detail
+
+9.  Opportunity discovery
+
+10. Opportunity detail
+
+11. Application / registration flow
+
+12. Application status
+
+13. Submission form
+
+14. Evaluation and achievement history
+
+15. Privacy settings
+
+16. Invitations and notifications
+
+9.3 Organizer Screens
+
+1.  Organization registration
+
+2.  Verification status
+
+3.  Organizer dashboard
+
+4.  Opportunity list
+
+5.  Opportunity creation wizard
+
+6.  Opportunity detail / management
+
+7.  Registration management
+
+8.  Participant profile view
+
+9.  Team management
+
+10. Submission management
+
+11. Evaluation interface
+
+12. Results and publication
+
+13. Basic analytics
+
+9.4 HR Screens
+
+1.  HR access request
+
+2.  Verification status
+
+3.  HR dashboard
+
+4.  Talent search
+
+5.  Search filters
+
+6.  Search results
+
+7.  Candidate profile
+
+8.  Shortlists
+
+9.  Candidate invitation
+
+10. Hiring pipeline
+
+11. Interview details
+
+12. Hiring outcome
+
+The initial implementation should prioritize the screens required to
+complete the end-to-end talent pipeline. Secondary screens can be
+introduced after the core workflow is functional.
+
+10. MVP Scope and Prioritization
+
+P0 — Essential for the first working prototype
+
+-   Builder profile creation and editing
+
+-   Skills and project management
+
+-   Builder visibility settings
+
+-   Organizer registration and basic verification
+
+-   Opportunity creation and publication
+
+-   Registration / application workflow
+
+-   Participant management
+
+-   Project submission
+
+-   Evaluation and result publication
+
+-   Profile evidence updates
+
+-   HR verification and talent search
+
+-   Candidate profile viewing
+
+-   Shortlists and invitations
+
+-   Basic hiring pipeline
+
+-   Role-based navigation and permissions
+
+-   Mock data persistence for demonstration
+
+-   Responsive UI
+
+P1 — After the core pipeline works
+
+-   Team formation and management improvements
+
+-   Advanced evaluation rubrics
+
+-   Organizer analytics
+
+-   Saved HR searches
+
+-   Candidate recommendations
+
+-   Interview scheduling improvements
+
+-   Resume generation from profile data
+
+-   Portfolio generation
+
+-   Better notification preferences
+
+-   Search relevance improvements
+
+Out of scope for the first MVP
+
+-   Production-scale authentication infrastructure
+
+-   Real payment processing
+
+-   Automated AI candidate ranking
+
+-   AI-generated evaluations treated as verified evidence
+
+-   Full enterprise ATS replacement
+
+-   Automated offer and joining letter generation
+
+-   Complex team matching
+
+-   External HR integrations
+
+-   Fully automated organization verification
+
+-   Large-scale analytics infrastructure
+
+11. Functional Requirements and Acceptance Criteria
+
+Builder Profile
+
+BR-01: A builder can create and edit their profile.
+
+Acceptance: Saved changes persist when the user navigates away and
+returns.
+
+BR-02: A builder can add projects with supporting links and skills.
+
+Acceptance: The project appears in the profile and can be opened in
+detail.
+
+BR-03: A builder can manage profile visibility.
+
+Acceptance: A private profile is excluded from ordinary HR discovery.
+
+BR-04: The profile distinguishes self-reported skills from evaluated
+evidence.
+
+Acceptance: The interface does not label a skill as verified without a
+qualifying evidence record.
+
+Organizer
+
+OR-01: An approved organizer can create and publish an opportunity.
+
+Acceptance: Published opportunities appear in the eligible builder
+discovery view.
+
+OR-02: An organizer can review registrations.
+
+Acceptance: Application status changes are reflected in the builder
+dashboard.
+
+OR-03: An organizer can receive and evaluate submissions.
+
+Acceptance: Evaluations are linked to the correct project, participant
+or team, and opportunity.
+
+OR-04: An organizer can publish results.
+
+Acceptance: Published results appear for the appropriate participants
+and generate achievement records only when applicable.
+
+HR
+
+HR-01: An authorized HR user can search eligible builder profiles.
+
+Acceptance: Search results respect visibility and permission rules.
+
+HR-02: An HR user can filter candidates by skills and relevant evidence.
+
+Acceptance: Filters update the displayed results correctly.
+
+HR-03: An HR user can shortlist a candidate and record private notes.
+
+Acceptance: Shortlist data and notes remain private to authorized
+members of the relevant organization.
+
+HR-04: An HR user can invite a candidate and track the response.
+
+Acceptance: Invitation status is consistent across both dashboards.
+
+HR-05: An HR user can manage a hiring pipeline.
+
+Acceptance: Candidates can move through valid hiring states, with
+changes persisted.
+
+Cross-platform
+
+INT-01: Organizer evaluations update the appropriate builder records.
+
+INT-02: A finalized result cannot silently overwrite or erase the
+historical evaluation.
+
+INT-03: A builder's profile is not automatically made public by event
+participation.
+
+INT-04: The same builder is represented by one canonical profile across
+opportunities and HR discovery.
+
+INT-05: All major flows provide loading, empty, error and success
+states.

@@ -1,0 +1,839 @@
+<title>STUDLYF Receipts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cabin+Sketch:wght@400;700&family=Kalam:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Concept: "Receipts, not resumes." Paper + ink page with Nokto grid; green = proof, red-orange = claims.
+   First-visit intro (opening, shredder, board) leads into a chalkboard hero + nav. Deliberately single light theme. */
+:root{
+  color-scheme:light;
+  --paper:#F4F1EA; --paper2:#ECE7DC; --white:#FFFDF8; --ink:#121212; --soft:#5E5B55; --line:rgba(18,18,18,.12);
+  --green:#1F8A4C; --green-soft:#DCEFE2; --red:#E2531F; --red-soft:#F9E1D6;
+  --chalk:#F1EEE6; --chalk-dim:rgba(241,238,230,.62);
+  --display:"Anton","Impact","Arial Narrow Bold",sans-serif;
+  --body:"Manrope","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --chalkd:"Cabin Sketch","Kalam","Comic Sans MS",cursive;
+  --chalkb:"Kalam","Comic Sans MS",cursive;
+  --grid:linear-gradient(rgba(18,18,18,.055) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(18,18,18,.055) 1px,transparent 1px) 0 0/34px 34px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:90;background:var(--paper)}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--green);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.label{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.label::before{content:"";width:22px;height:1.5px;background:currentColor}
+.h2{font-family:var(--display);font-size:clamp(2.6rem,6vw,5rem);line-height:.98;letter-spacing:.005em;text-transform:uppercase}
+.lede{font-size:1.12rem;color:var(--soft);max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px/1 var(--body);padding:14px 20px;border-radius:999px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.g{background:var(--green);border-color:var(--green);color:var(--white)}
+.btn.ink{background:var(--ink);color:var(--paper)}
+.btn.sm{padding:10px 16px;font-size:14px}
+
+/* skip + slim header */
+.skip{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);right:max(16px,env(safe-area-inset-right,0px));z-index:80;font:600 13px/1 var(--body);padding:10px 14px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);text-decoration:none;transition:opacity .3s,transform .3s}
+.skip.hide{opacity:0;transform:translateY(-8px);pointer-events:none}
+.slim{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:70;background:rgba(244,241,234,.94);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .35s ease;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.slim.show{transform:none}
+.slim .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.slim .logo{font:400 24px/1 var(--display);letter-spacing:.02em;text-decoration:none}
+.slim nav{display:flex;gap:22px;font-weight:600;font-size:14px}
+.slim nav a{text-decoration:none;color:var(--soft)}
+.slim nav a:hover{color:var(--ink)}
+.slim .act{display:flex;gap:8px}
+
+/* 1 opening */
+.open{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));background:var(--grid);padding-block:60px}
+.open .inner{display:grid;gap:22px;justify-items:center}
+.word{font-family:var(--display);font-size:clamp(4.4rem,17vw,13rem);line-height:.86;letter-spacing:.01em;display:flex}
+.word span{display:inline-block;animation:rise .8s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(.06s * var(--i))}
+@keyframes rise{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+.tag{font:700 clamp(1.25rem,2.6vw,2rem)/1.2 var(--body);letter-spacing:-.01em;animation:fade .7s .6s both}
+.tag .rec{color:var(--green)}
+.tag .res{position:relative;color:var(--soft)}
+.tag .res::after{content:"";position:absolute;left:-3%;right:-3%;top:55%;height:3px;background:var(--red);transform-origin:left;transform:scaleX(1);animation:strike .5s 1.2s both;border-radius:2px}
+@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.open .sub{max-width:30em;color:var(--soft);animation:fade .7s .9s both}
+.enterbtn{margin-top:10px;padding:16px 26px;font-size:16px;animation:fade .7s 1.2s both}
+.gate{min-height:100svh;display:grid;place-items:center;text-align:center;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));background:var(--grid);padding-block:60px}
+.gate .inner{display:grid;gap:26px;justify-items:center}
+.gate .gl{font:400 clamp(2.8rem,7vw,5.6rem)/.95 var(--display);text-transform:uppercase}
+.gate .gl span{color:var(--green)}
+.gbtn{padding:20px 34px;font-size:18px}
+.whathead{padding-block:calc(60px + clamp(60px,10vw,120px)) 0;display:grid;gap:18px;max-width:820px}
+.hint{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;color:var(--soft)}
+.hint i{width:1.5px;height:38px;background:linear-gradient(var(--ink),transparent);animation:drip 1.6s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* pinned stories (shared) */
+.story{position:relative}
+.story.s1{height:calc(4 * 85vh + 100svh)}
+.story.s2{height:calc(4 * 80vh + 100svh)}
+.pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center;padding-block:48px}
+.cap{display:grid;gap:16px;align-content:center;max-width:27em}
+.cap .count{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);display:flex;gap:14px;align-items:center}
+.cap .bar{flex:1;max-width:120px;height:2px;background:var(--line);position:relative;overflow:hidden}
+.cap .bar i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,0))}
+.cap h3{font:400 clamp(2.4rem,4.6vw,4rem)/.98 var(--display);text-transform:uppercase}
+.cap p{color:var(--soft);font-size:1.08rem}
+.cap .who{justify-self:start;font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px;border:1.5px solid var(--ink)}
+.who.claim{border-color:var(--red);color:var(--red)}
+.who.proof{border-color:var(--green);color:var(--green)}
+.cap .lock{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border-top:1px dashed var(--line);padding-top:12px}
+.swap{animation:fade .45s both}
+.stage{justify-self:center;width:min(100%,460px,calc((100svh - 120px) * .8));aspect-ratio:4/5;position:relative;container-type:inline-size}
+.story{overflow-x:clip}
+
+/* shredder */
+.st-res{position:absolute;left:12%;right:12%;top:0;height:46%;overflow:hidden}
+.resume{position:absolute;left:0;right:0;top:4%;background:var(--white);border:1.5px solid var(--ink);border-radius:2.4cqw;padding:6cqw 6cqw;will-change:transform}
+.resume b{display:block;font:400 6.4cqw/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.resume small{display:block;font-size:2.8cqw;color:var(--soft);margin:1.4cqw 0 3cqw;padding-bottom:3cqw;border-bottom:1px solid var(--line)}
+.resume .l{display:flex;justify-content:space-between;align-items:center;font-size:3.4cqw;padding:1.5cqw 0}
+.resume .q{width:4.6cqw;height:4.6cqw;border-radius:50%;background:var(--red);color:var(--white);display:grid;place-items:center;font:700 2.8cqw/1 var(--mono)}
+.mach{position:absolute;left:6%;right:6%;top:42%;height:13%;background:var(--ink);border-radius:3.4cqw;display:flex;align-items:center;justify-content:space-between;padding:0 6cqw;z-index:2}
+.mach::before{content:"";position:absolute;left:8%;right:8%;top:14%;height:6%;min-height:4px;background:#2c2c2c;border-radius:4px}
+.mach span{font:500 3cqw/1 var(--mono);letter-spacing:.14em;color:var(--paper);text-transform:uppercase;margin-top:3%}
+.mach i{width:3.2cqw;height:3.2cqw;border-radius:50%;background:#3a3a3a;margin-top:3%;transition:background .2s}
+.mach.run i{background:var(--red)}
+.mach.done i{background:var(--green)}
+.strips{position:absolute;left:14%;right:14%;top:55%;height:42%;display:flex;justify-content:space-between}
+.strip{width:11%;height:100%;transform-origin:top;border-radius:0 0 1.4cqw 1.4cqw;writing-mode:vertical-rl;font:600 2.3cqw/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;padding:2cqw 0;overflow:hidden;will-change:transform,opacity}
+.strip:nth-child(odd){background:var(--red);color:var(--white)}
+.strip:nth-child(even){background:var(--red-soft);color:var(--red);border:1.5px solid var(--red);border-top:0}
+.prof{position:absolute;inset:0;display:grid;align-content:center;gap:3.6cqw;opacity:0;transform:translateY(5%);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.25,1);pointer-events:none}
+.stage.built .prof{opacity:1;transform:none}
+.stage.built .st-res,.stage.built .mach,.stage.built .strips{opacity:0;transition:opacity .4s}
+.st-res,.mach,.strips{transition:opacity .4s}
+.pc{background:var(--white);border:1.5px solid var(--ink);border-radius:3cqw;padding:5cqw}
+.pc .top{display:flex;align-items:center;gap:3.6cqw;padding-bottom:4cqw;border-bottom:1px solid var(--line)}
+.av{width:12cqw;height:12cqw;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font:400 4.6cqw/1 var(--display);flex:none}
+.pc .nm{flex:1;min-width:0}
+.pc .nm b{display:block;font:400 6cqw/1 var(--display);text-transform:uppercase}
+.pc .nm span{font-size:3cqw;color:var(--soft)}
+.chip{display:inline-flex;align-items:center;gap:1.2cqw;font:600 2.5cqw/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:1.6cqw 2.2cqw;border-radius:999px;white-space:nowrap}
+.chip.g{background:var(--green);color:var(--white)}
+.chip.o{border:1.5px solid var(--ink)}
+.chip.d{border:1.5px dashed var(--soft);color:var(--soft)}
+.rows{display:grid;margin-top:2cqw}
+.rows div{display:flex;justify-content:space-between;align-items:center;gap:2cqw;padding:2.6cqw 0;border-bottom:1px solid var(--line);font-size:3.5cqw;font-weight:600}
+.rows div:last-child{border-bottom:0}
+.vstamp{position:absolute;right:8%;bottom:6%;font:400 7cqw/1 var(--display);letter-spacing:.06em;color:var(--green);border:2.5px solid var(--green);border-radius:2cqw;padding:2cqw 3.4cqw;background:var(--white);transform:rotate(-8deg) scale(1.6);opacity:0;transition:transform .45s cubic-bezier(.2,1.5,.4,1) .35s,opacity .2s .35s}
+.stage.built .vstamp{transform:rotate(-8deg);opacity:1}
+
+/* board */
+.board{position:relative;width:100%;aspect-ratio:5/4;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--white)}
+.board svg{position:absolute;inset:0;width:100%;height:100%}
+.btag{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg));font:600 clamp(9px,1vw,12px)/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-radius:999px;white-space:nowrap;z-index:2}
+.btag.g{background:var(--green);color:var(--white)}
+.btag.r{background:var(--red);color:var(--white)}
+.tok{position:absolute;width:11%;aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);transform:translate(-50%,-50%);z-index:3;transition:left .9s cubic-bezier(.4,0,.2,1),top .9s cubic-bezier(.4,0,.2,1);display:grid;place-items:center}
+.tok::before{content:"";width:44%;height:20%;background:radial-gradient(circle at 20% 50%,var(--ink) 0 26%,transparent 28%),radial-gradient(circle at 80% 50%,var(--ink) 0 26%,transparent 28%)}
+.tok.p{background:var(--green)}.tok.c{background:var(--red)}
+.tok b{position:absolute;top:108%;font:600 clamp(8px,.8vw,10px)/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:3px 5px;border-radius:4px;white-space:nowrap}
+.events{display:flex;gap:8px;flex-wrap:wrap}
+.ev{font:600 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:7px 11px;border-radius:999px;border:1.5px solid var(--ink)}
+.ev.g{background:var(--green);border-color:var(--green);color:var(--white)}
+.ev.r{background:var(--red);border-color:var(--red);color:var(--white)}
+.enter{justify-self:start;margin-top:4px}
+
+/* chalkboard hero */
+.chalkwrap{padding-block:clamp(16px,3vw,32px)}
+.cb{position:relative;min-height:calc(100svh - 64px);border-radius:22px;background:var(--ink);color:var(--chalk);overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(20px,3.5vw,40px)}
+.cb::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;background:
+  radial-gradient(ellipse 40% 26% at 22% 30%,rgba(255,255,255,.05),transparent 70%),
+  radial-gradient(ellipse 34% 22% at 78% 62%,rgba(255,255,255,.04),transparent 70%),
+  radial-gradient(ellipse 50% 18% at 50% 88%,rgba(255,255,255,.035),transparent 70%),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.cb > *{position:relative}
+.cbnav{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.cblogo{font:700 clamp(26px,3vw,34px)/1 var(--chalkd);letter-spacing:.02em;text-decoration:none;color:var(--chalk)}
+.cbnav nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);font:400 clamp(17px,1.6vw,20px)/1 var(--chalkb)}
+.cbnav nav a{text-decoration:none;color:var(--chalk-dim)}
+.cbnav nav a:hover{color:var(--chalk)}
+.cbnav .su{font:700 15px/1 var(--body);background:var(--green);color:var(--white);padding:11px 16px;border-radius:999px}
+.cbnav .su:hover{color:var(--white)}
+.cbmain{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(28px,5vw,56px)}
+.cbh{font:700 clamp(2.8rem,6.4vw,5.6rem)/1.02 var(--chalkd);letter-spacing:.01em}
+.cbh .pf{position:relative;color:#7FD3A0;white-space:nowrap}
+.cbh .pf svg{position:absolute;left:-8%;top:-14%;width:116%;height:132%;overflow:visible;pointer-events:none}
+.cbh .pf path{fill:none;stroke:#7FD3A0;stroke-width:3;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.4s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cbsub{margin-top:22px;font:400 clamp(18px,1.8vw,22px)/1.45 var(--chalkb);color:var(--chalk-dim);max-width:26em}
+.doors{display:grid;gap:6px}
+.door{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px 6px;text-decoration:none;color:var(--chalk);border-bottom:1.5px dashed rgba(241,238,230,.22);position:relative}
+.door .n{font:400 16px/1 var(--chalkb);color:var(--chalk-dim)}
+.door b{display:block;font:700 clamp(2rem,3.6vw,3rem)/1 var(--chalkd)}
+.door span{display:block;font:400 17px/1.35 var(--chalkb);color:var(--chalk-dim);margin-top:4px}
+.door .ar{font:700 28px/1 var(--chalkd);transition:transform .25s}
+.door:hover .ar{transform:translateX(6px)}
+.door svg{position:absolute;left:46px;bottom:6px;width:calc(100% - 90px);height:14px;overflow:visible}
+.door svg path{fill:none;stroke:var(--chalk);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset .6s ease}
+.door:hover svg path,.door:focus-visible svg path{stroke-dashoffset:0}
+.door.b:hover svg path{stroke:#7FD3A0}
+.ledge{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;font:400 16px/1.3 var(--chalkb);color:var(--chalk-dim)}
+.ledge .tools{display:flex;gap:14px;align-items:end}
+.ledge .stick{width:48px;height:10px;border-radius:3px;background:var(--chalk);transform:rotate(-8deg);opacity:.9}
+.ledge .duster{width:64px;height:22px;border-radius:5px;background:linear-gradient(var(--paper2) 0 45%,#6b5a46 45%)}
+
+/* sections */
+.sec{padding-block:clamp(90px,12vw,150px) 0}
+.sec-h{display:grid;gap:18px;max-width:820px}
+.sec,.final{scroll-margin-top:76px}
+
+/* events strip */
+.ev-strip{display:flex;gap:22px;overflow-x:auto;margin-top:44px;padding:4px 2px 20px;scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:thin;user-select:none}
+.ev-strip.drag{cursor:grabbing;scroll-snap-type:none}
+.ecard{flex:none;width:300px;scroll-snap-align:start;display:grid;gap:14px;text-decoration:none}
+.poster{aspect-ratio:4/5;border-radius:16px;border:1.5px solid var(--ink);padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.poster.dark{background:var(--ink);color:var(--paper)}
+.poster.lite{background:var(--white)}
+.poster.grn{background:var(--green);border-color:var(--green);color:var(--white)}
+.poster .t{font:400 2.7rem/.92 var(--display);text-transform:uppercase}
+.poster .ph{font:500 10.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.poster .mk{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;border:1.5px solid currentColor;opacity:.18}
+.ecard .meta{display:grid;gap:4px}
+.ecard .meta b{font-weight:700}
+.ecard .meta span{color:var(--soft);font-size:14.5px}
+.st{justify-self:start;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.st.up{background:var(--green);color:var(--white)}
+.st.dn{border:1.5px solid var(--ink)}
+.types{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.types span{font:500 13px/1 var(--body);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--white)}
+
+/* impact */
+.impact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:center;margin-top:48px}
+.stats{display:grid}
+.stat{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.stat:first-child{border-top:1px solid var(--line)}
+.stat b{font:400 clamp(2.6rem,5vw,4rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.stat span{color:var(--soft);text-align:right;font-weight:500}
+.stats small{margin-top:14px;color:var(--soft);font-size:13px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.photo{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:10px 10px 14px;transform:rotate(var(--r));display:grid;gap:10px}
+.photo .ph{aspect-ratio:4/3;border-radius:3px;background:repeating-linear-gradient(135deg,var(--paper2) 0 10px,var(--paper) 10px 20px);display:grid;place-items:center;text-align:center;font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding:10px}
+.photo p{font-weight:600;font-size:14px}
+.photo:nth-child(2){margin-top:36px}
+.photo:nth-child(4){margin-top:-36px}
+
+/* proof levels */
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:48px;align-items:end}
+.lv{border-radius:18px;padding:28px;display:grid;gap:14px;align-content:start;position:relative}
+.lv:nth-child(1){border:1.5px dashed var(--soft);min-height:230px}
+.lv:nth-child(2){border:1.5px solid var(--ink);background:var(--white);min-height:280px}
+.lv:nth-child(3){background:var(--green);color:var(--white);min-height:330px}
+.lv .k{font:500 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.lv h3{font:400 2.3rem/.95 var(--display);text-transform:uppercase}
+.lv p{font-size:15.5px;opacity:.85}
+.lv .stp{position:absolute;right:20px;bottom:22px;font:400 1.4rem/1 var(--display);letter-spacing:.06em;border:2px solid currentColor;border-radius:8px;padding:6px 10px;transform:rotate(-8deg)}
+.never{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-weight:600}
+.never .mono{color:var(--soft)}
+.never span b{color:var(--red);font-family:var(--mono);margin-inline:.35em}
+
+/* final + footer */
+.final{margin-top:clamp(90px,12vw,150px);text-align:center;display:grid;justify-items:center;gap:22px;padding-block:clamp(60px,9vw,110px);border-radius:24px;background:var(--grid),var(--white);border:1px solid var(--line)}
+.final .h2{max-width:12em}
+.final .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:36px 44px;color:var(--soft);font-size:14px}
+footer{border-top:1px solid var(--line)}
+.note{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+
+/* pages (role + join) */
+.page{padding-block:calc(60px + env(safe-area-inset-top,0px) + clamp(36px,6vw,80px)) 0}
+.back{font:600 14px/1 var(--body);color:var(--soft);text-decoration:none}
+.back:hover{color:var(--ink)}
+.rhero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,6vw,80px);align-items:center;margin-top:30px}
+.rhero .txt{display:grid;gap:20px}
+.rhero .h2{font-size:clamp(3rem,7vw,6rem)}
+.rhero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.mini{background:var(--white);border:1.5px solid var(--ink);border-radius:18px;padding:22px;display:grid;gap:14px}
+.mini .mt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tagm{display:inline-flex;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.tagm.g{background:var(--green);color:var(--white)}.tagm.o{border:1.5px solid var(--ink)}.tagm.d{border:1.5px dashed var(--soft);color:var(--soft)}
+.who2{display:flex;gap:12px;align-items:center}
+.avm{width:46px;height:46px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font:400 18px/1 var(--display);flex:none}
+.nm2{font:400 1.5rem/1 var(--display);text-transform:uppercase;display:block}
+.mini small{color:var(--soft);font-size:13.5px}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-weight:600;font-size:15px}
+.mrow .sc{font:400 1.4rem/1 var(--display);font-variant-numeric:tabular-nums}
+.msearch{border:1.5px solid var(--ink);border-radius:999px;padding:10px 16px;font:500 13px/1.3 var(--mono)}
+.why{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:14.5px;color:var(--soft)}
+.why li::before{content:"✓ ";color:var(--green);font-weight:700}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:40px}
+.feat{padding:22px 0;border-top:1px solid var(--line);display:grid;gap:6px;align-content:start}
+.feat b{font-weight:700;font-size:1.05rem}
+.feat p{color:var(--soft);font-size:15px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.step3{border:1.5px solid var(--ink);border-radius:18px;padding:24px;background:var(--white);display:grid;gap:10px;align-content:start}
+.step3 .n{font:400 2.6rem/1 var(--display);color:var(--green)}
+.step3 p{color:var(--soft);font-size:15px}
+.lockbar{margin-top:clamp(70px,9vw,110px);border-radius:22px;background:var(--ink);color:var(--paper);padding:clamp(26px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.lockbar h3{font:400 clamp(1.8rem,3.4vw,2.8rem)/1 var(--display);text-transform:uppercase}
+.lockbar p{color:rgba(244,241,234,.65);margin-top:8px}
+.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(28px,6vw,80px);margin-top:30px;align-items:start}
+.jtabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.jtabs button{font:600 14px/1 var(--body);padding:11px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;color:var(--ink)}
+.jtabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.jf{display:grid;gap:14px;margin-top:24px;max-width:460px}
+.jf label{display:grid;gap:6px;font:600 13px/1.2 var(--body)}
+.jf input,.vform input{min-width:0;width:100%;font:500 16px/1.2 var(--body);padding:14px 16px;border:1.5px solid var(--ink);border-radius:12px;background:var(--white);color:var(--ink)}
+.jf .btn{justify-self:start}
+.jnote{font:500 12.5px/1.5 var(--mono);color:var(--green);border:1.5px dashed var(--green);border-radius:12px;padding:12px 14px}
+.jnext{border:1.5px solid var(--ink);border-radius:18px;background:var(--white);padding:26px;display:grid;gap:14px}
+.jnext ol{margin:0;padding-left:20px;display:grid;gap:10px;color:var(--soft)}
+.jnext ol b{color:var(--ink)}
+
+/* home: on board, verify, privacy, quotes, faq, footer */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);margin-top:44px;align-items:start}
+.two.mid{align-items:center}
+.names{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.names span{font:600 14px/1 var(--body);padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--white)}
+.names span.tbc{border-style:dashed;color:var(--soft);background:transparent}
+.vform{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.vform input{flex:1 1 220px;font-family:var(--mono);font-size:15px}
+.vhint{margin-top:12px;font-size:14px;color:var(--soft)}
+.vhint button{font:600 13px var(--mono);background:none;border:0;border-bottom:1.5px solid var(--green);color:var(--green);cursor:pointer;padding:0}
+.sw{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.sw b{font-weight:700}
+.sw p{grid-column:1;color:var(--soft);font-size:14.5px}
+.sw button{grid-row:1/3;grid-column:2;width:50px;height:28px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;position:relative;cursor:pointer;transition:background .2s,border-color .2s}
+.sw button::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:var(--ink);transition:transform .2s,background .2s}
+.sw button[aria-checked="true"]{background:var(--green);border-color:var(--green)}
+.sw button[aria-checked="true"]::after{transform:translateX(22px);background:var(--white)}
+.pview{position:relative}
+.pview .body{transition:opacity .3s,filter .3s}
+.pview.off .body{opacity:.2;filter:blur(3px)}
+.pview .gone{position:absolute;inset:0;display:none;place-items:center;text-align:center;font:600 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.pview.off .gone{display:grid}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+.quote{border-top:1.5px solid var(--ink);padding-top:20px;display:grid;gap:14px;align-content:start;margin:0}
+.quote p{font-size:1.1rem;font-weight:500}
+.quote small{color:var(--soft);font-size:14px}
+.quote small b{color:var(--ink);display:block;font-size:15px}
+.faq{display:grid;margin-top:40px;max-width:860px;border-bottom:1px solid var(--line)}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:700;font-size:1.08rem;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px/1 var(--display);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq .a{padding:0 0 22px;color:var(--soft);max-width:44em}
+.foot{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px;padding-block:56px 28px;margin-top:clamp(70px,9vw,110px);border-top:1px solid var(--line)}
+.foot .fb{font:400 2rem/1 var(--display);letter-spacing:.02em}
+.foot p{color:var(--soft);font-size:14.5px;margin-top:10px;max-width:22em}
+.foot h4{margin:0 0 12px;font:500 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.foot a{display:block;text-decoration:none;font-weight:600;font-size:15px;padding:5px 0}
+.foot a:hover{color:var(--green)}
+
+/* responsive */
+@media (max-width:960px){
+  .slim nav{display:none}
+  .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:14px;align-items:start;padding-block:max(18px,env(safe-area-inset-top,0px)) 16px}
+  .cap{gap:10px;max-width:none;padding-top:46px}
+  .cap h3{font-size:2.1rem}
+  .cap p{font-size:.98rem;line-height:1.45}
+  .cap .lock{display:none}
+  .stage{width:min(100%,calc((100svh - 330px) * .8),420px);align-self:start}
+  .s2 .stage{width:min(100%,calc((100svh - 330px) * 1.25))}
+  .cbmain{grid-template-columns:minmax(0,1fr)}
+  .cbnav nav .hm{display:none}
+  .impact{grid-template-columns:minmax(0,1fr)}
+  .levels{grid-template-columns:minmax(0,1fr);align-items:stretch}
+  .lv:nth-child(n){min-height:0;padding-bottom:70px}
+  .rhero,.join,.two{grid-template-columns:minmax(0,1fr)}
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps3,.quotes{grid-template-columns:minmax(0,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .slim .act .btn:first-child{display:none}
+  .door{grid-template-columns:1fr auto}
+  .door .n{display:none}
+  .door svg{left:6px;width:calc(100% - 50px)}
+  .photo:nth-child(n){margin-top:0}
+  .cap .events{display:none}
+  .feats{grid-template-columns:minmax(0,1fr)}
+  .foot{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .cbh .pf path{stroke-dashoffset:0}
+}
+</style>
+
+<a class="skip" id="skip" href="#home">Skip intro →</a>
+<header class="slim" id="slim" aria-label="Site">
+  <div class="wrap">
+    <a class="logo" href="#home">STUDLYF</a>
+    <nav aria-label="Main"><a href="#top">What is STUDLYF</a><a href="#events">Events</a><a href="#p-build">Builders</a><a href="#p-host">Organizers</a><a href="#p-hire">Hiring teams</a></nav>
+    <div class="act"><a class="btn sm" href="#p-join" data-role="login">Log in</a><a class="btn g sm" href="#p-join" data-role="build">Sign up</a></div>
+  </div>
+</header>
+
+<main id="top">
+<!-- 1. OPENING -->
+<section class="open" data-v="intro" aria-labelledby="w">
+  <div class="inner">
+    <h1 class="word" id="w" aria-label="STUDLYF"><span style="--i:0">S</span><span style="--i:1">T</span><span style="--i:2">U</span><span style="--i:3">D</span><span style="--i:4">L</span><span style="--i:5">Y</span><span style="--i:6">F</span></h1>
+    <p class="tag"><span class="rec">Receipts,</span> not <span class="res">resumes.</span></p>
+    <p class="sub">Build real things. Get scored by real judges. Get hired for what you can prove.</p>
+  </div>
+  <div class="hint" aria-hidden="true"><span class="mono">Scroll</span><i></i></div>
+</section>
+
+<div class="wrap" data-v="intro">
+<!-- 2. SHREDDER -->
+<section class="story s1" id="shred" aria-label="What is STUDLYF: the claim shredder">
+  <div class="pin">
+    <div class="cap" id="cap1" aria-live="polite"></div>
+    <div class="stage" id="stage1" aria-hidden="true">
+      <div class="st-res"><div class="resume" id="resume">
+        <b>Rahul V.</b><small>B.Tech CSE · "Hardworking team player"</small>
+        <div class="l">Python (Expert)<span class="q">?</span></div>
+        <div class="l">Machine Learning<span class="q">?</span></div>
+        <div class="l">Led a team of 4<span class="q">?</span></div>
+        <div class="l">Hackathon finalist<span class="q">?</span></div>
+      </div></div>
+      <div class="mach" id="mach"><span>Claim shredder</span><i></i></div>
+      <div class="strips" id="strips"></div>
+      <div class="prof">
+        <div class="pc">
+          <div class="top"><div class="av">RV</div><div class="nm"><b>Rahul V.</b><span>B.Tech CSE · Hyderabad</span></div><span class="chip g">✓ 1 verified</span></div>
+          <div class="rows">
+            <div>CityPulse · AI Hackathon<span class="chip g">✓ 86/100</span></div>
+            <div>Python<span class="chip g">✓ Checked</span></div>
+            <div>React<span class="chip o">Showed it</span></div>
+            <div>Machine learning<span class="chip d">Said it</span></div>
+          </div>
+        </div>
+        <span class="vstamp">Verified</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. BOARD -->
+<section class="story s2" id="board-sec" aria-label="How STUDLYF works: proof climbs, claims slide">
+  <div class="pin">
+    <div class="cap" id="cap2" aria-live="polite"></div>
+    <div class="stage" style="aspect-ratio:5/4">
+      <div class="board" id="board" role="img" aria-label="A snakes and ladders board. A green proof token climbs a ladder of linked work and reaches Hired; an orange claims token slides down a snake labelled Python expert, trust me."></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- GATE -->
+<section class="gate" data-v="intro" aria-labelledby="gt">
+  <div class="inner">
+    <span class="label">That's STUDLYF</span>
+    <p class="gl" id="gt">Proof climbs.<br>Claims slide.<br><span>Your turn.</span></p>
+    <a class="btn g gbtn" href="#home" id="enter">Enter STUDLYF →</a>
+  </div>
+</section>
+
+<!-- 4. CHALKBOARD HERO + NAV -->
+<section class="chalkwrap" id="home" data-v="home" hidden aria-label="STUDLYF home">
+  <div class="cb wrap">
+    <div class="cbnav">
+      <a class="cblogo" href="#home">STUDLYF</a>
+      <nav aria-label="Primary">
+        <a class="hm" href="#top">What is STUDLYF</a>
+        <a class="hm" href="#events">Events</a>
+        <a class="hm" href="#p-host">Host</a>
+        <a href="#p-join" data-role="login">Log in</a>
+        <a class="su" href="#p-join" data-role="build">Sign up</a>
+      </nav>
+    </div>
+    <div class="cbmain">
+      <div>
+        <h2 class="cbh">Learn by doing.<br>Get hired by <span class="pf">proof.<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M30 12 C 95 -6, 190 6, 192 38 C 194 70, 90 82, 30 70 C -4 62, 4 26, 46 12"/></svg></span></h2>
+        <p class="cbsub">Your hackathons, projects and results, turned into a profile hiring teams can actually trust.</p>
+      </div>
+      <div class="doors" role="list">
+        <a class="door b" role="listitem" href="#p-build"><span class="n">01</span><div><b>I build</b><span>Students who join hackathons and want proof of their work</span></div><span class="ar" aria-hidden="true">→</span><svg aria-hidden="true" viewBox="0 0 400 14" preserveAspectRatio="none"><path d="M2 9 C 80 3, 160 12, 240 6 S 360 9, 398 5"/></svg></a>
+        <a class="door" role="listitem" href="#p-host"><span class="n">02</span><div><b>I host</b><span>Colleges, communities and companies that run hackathons</span></div><span class="ar" aria-hidden="true">→</span><svg aria-hidden="true" viewBox="0 0 400 14" preserveAspectRatio="none"><path d="M2 7 C 90 12, 170 3, 250 8 S 350 4, 398 8"/></svg></a>
+        <a class="door" role="listitem" href="#p-hire"><span class="n">03</span><div><b>I hire</b><span>Teams who want to hire from proof, not claims</span></div><span class="ar" aria-hidden="true">→</span><svg aria-hidden="true" viewBox="0 0 400 14" preserveAspectRatio="none"><path d="M2 6 C 70 10, 150 4, 230 9 S 340 5, 398 7"/></svg></a>
+      </div>
+    </div>
+    <div class="ledge"><span>Pick your side to see what you get. Everything unlocks after sign-in.</span><span class="tools" aria-hidden="true"><i class="stick"></i><i class="duster"></i></span></div>
+  </div>
+</section>
+
+<div class="wrap" data-v="home" hidden>
+<!-- 5. EVENTS -->
+<section class="sec" id="events" aria-labelledby="ev-h">
+  <div class="sec-h">
+    <span class="label">Live on STUDLYF</span>
+    <h2 class="h2" id="ev-h">Hackathons happening here.</h2>
+    <p class="lede">Register in a tap. Your submission, score and result land on your profile automatically.</p>
+    <div class="types"><span>Hackathons</span><span>Competitions</span><span>Challenges</span><span>Workshops</span><span>Internships</span><span>Jobs</span><span>Fellowships</span></div>
+  </div>
+  <div class="ev-strip" id="evstrip" aria-label="Events">
+    <a class="ecard" href="#p-join" data-role="build"><div class="poster dark"><i class="mk"></i><span class="st up">Registration opens soon</span><div><p class="t">Next big<br>hackathon</p><p class="ph" style="margin-top:12px">Poster placeholder</p></div></div><div class="meta"><b>STUDLYF Hackathon 2026</b><span>Hyderabad · Date to be announced</span></div></a>
+    <a class="ecard" href="#p-join" data-role="build"><div class="poster grn"><i class="mk"></i><span class="st dn" style="border-color:currentColor">Completed</span><div><p class="t">The AI<br>Hackathon</p><p class="ph" style="margin-top:12px">Poster placeholder</p></div></div><div class="meta"><b>Hyderabad's biggest AI Hackathon</b><span>with Bower · Results verified</span></div></a>
+    <a class="ecard" href="#p-join" data-role="build"><div class="poster lite"><i class="mk"></i><span class="st dn">Completed</span><div><p class="t">Summer<br>SaaS</p><p class="ph" style="margin-top:12px">Poster placeholder</p></div></div><div class="meta"><b>Summer SaaS Hackathon</b><span>Product ideas to working demos</span></div></a>
+    <a class="ecard" href="#p-join" data-role="build"><div class="poster lite"><i class="mk"></i><span class="st dn">Completed</span><div><p class="t">Sports-tech<br>hackathon</p><p class="ph" style="margin-top:12px">Poster placeholder</p></div></div><div class="meta"><b>In-stadium hackathon</b><span>2,000+ students on one floor</span></div></a>
+  </div>
+</section>
+
+<!-- ON BOARD -->
+<section class="sec" id="onboard" aria-labelledby="ob-h">
+  <div class="sec-h">
+    <span class="label">Who's on board</span>
+    <h2 class="h2" id="ob-h">Campuses and companies.</h2>
+    <p class="lede">Builders on STUDLYF come from colleges across India, and work with the teams that host and hire here.</p>
+  </div>
+  <div class="two">
+    <div>
+      <span class="mono" style="color:var(--soft)">Colleges and institutions</span>
+      <div class="names"><span>IIT Madras</span><span>IIT Hyderabad</span><span>IIT Bombay</span><span>BITS</span><span>SRM</span><span>Woxsen</span><span>CBIT</span><span>GRIET</span><span>Anurag University</span><span>Malla Reddy University</span><span>VJIM</span><span>Vishnu</span><span>CMR</span></div>
+    </div>
+    <div>
+      <span class="mono" style="color:var(--soft)">Companies we've worked with</span>
+      <div class="names"><span>Bower</span><span class="tbc">Partner logo</span><span class="tbc">Partner logo</span><span class="tbc">Partner logo</span><span class="tbc">+ 15 startup hiring partners</span></div>
+      <p class="note" style="margin-top:16px">Logos replace these names · partner list to be confirmed</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. IMPACT -->
+<section class="sec" id="impact" aria-labelledby="im-h">
+  <div class="sec-h">
+    <span class="label">Our impact</span>
+    <h2 class="h2" id="im-h">Built offline first.</h2>
+    <p class="lede">STUDLYF started as a student community running real events across campuses. The platform puts all of it on the record.</p>
+  </div>
+  <div class="impact">
+    <div class="stats">
+      <div class="stat"><b>5,000+</b><span>strong community</span></div>
+      <div class="stat"><b>15,000+</b><span>students reached</span></div>
+      <div class="stat"><b>25+</b><span>colleges partnered</span></div>
+      <div class="stat"><b>15+</b><span>startup hiring partners</span></div>
+      <small class="note">Figures from studlyf.in · to be confirmed</small>
+    </div>
+    <div class="photos">
+      <figure class="photo" style="--r:-2deg;margin:0"><div class="ph">Event photo · AI Hackathon</div><p>Hyderabad's biggest AI Hackathon</p></figure>
+      <figure class="photo" style="--r:1.5deg;margin:0"><div class="ph">Event photo · Team</div><p>Builders and mentors</p></figure>
+      <figure class="photo" style="--r:1deg;margin:0"><div class="ph">Event photo · Session</div><p>Learn. Leap. Lead.</p></figure>
+      <figure class="photo" style="--r:-1.5deg;margin:0"><div class="ph">Event photo · Panel</div><p>Founder panel discussion</p></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PROOF LEVELS -->
+<section class="sec" id="proof" aria-labelledby="pr-h">
+  <div class="sec-h">
+    <span class="label">Proof levels</span>
+    <h2 class="h2" id="pr-h">Not all skills are equal.</h2>
+    <p class="lede">Every skill on STUDLYF shows how much proof stands behind it. Recruiters can tell a claim from a result at a glance.</p>
+  </div>
+  <div class="levels">
+    <div class="lv"><span class="k">Self-reported</span><h3>You said it.</h3><p>You added it yourself. A fine starting point, clearly labelled as unchecked.</p></div>
+    <div class="lv"><span class="k">Evidence-backed</span><h3>You showed it.</h3><p>Linked to a real project, repo or demo that anyone with access can open.</p></div>
+    <div class="lv"><span class="k">Evaluated</span><h3>Someone checked it.</h3><p>Scored by judges from a verified organizer, with criteria, date and issuer on record.</p><span class="stp">✓ Verified</span></div>
+  </div>
+  <div class="never"><span class="mono">On STUDLYF</span><span>Registered<b>≠</b>completed</span><span>Completed<b>≠</b>winning</span><span>Mentioned<b>≠</b>verified</span></div>
+</section>
+
+<!-- VERIFY -->
+<section class="sec" id="verify" aria-labelledby="vf-h">
+  <div class="sec-h">
+    <span class="label">Verify a certificate</span>
+    <h2 class="h2" id="vf-h">Don't trust. Check.</h2>
+    <p class="lede">Every STUDLYF certificate has an ID. Anyone can check it here, without an account.</p>
+  </div>
+  <div class="two mid">
+    <div>
+      <form class="vform" id="vform"><input id="vid" type="text" placeholder="Certificate ID" aria-label="Certificate ID" autocomplete="off"><button class="btn ink" type="submit">Verify</button></form>
+      <p class="vhint">Try a sample: <button type="button" id="vsample">STD-AIH-0142</button></p>
+    </div>
+    <div class="mini" id="vres" hidden>
+      <div class="mt"><span class="tagm g">✓ Verified record</span><span class="tagm d">Sample result</span></div>
+      <div><span class="nm2">Finalist · The AI Hackathon</span><small>Issued to Rahul V. · Team CityPulse</small></div>
+      <div class="mrow"><span>Issued by</span><span>Organizer (verified)</span></div>
+      <div class="mrow"><span>Judges' score</span><span class="sc">86/100</span></div>
+      <div class="mrow"><span>Certificate ID</span><span class="mono" id="vout">STD-AIH-0142</span></div>
+    </div>
+    <div class="mini" id="vempty" style="border-style:dashed;background:transparent"><small>The verified record appears here: who it was issued to, by which organizer, and the score behind it.</small></div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="sec" id="privacy" aria-labelledby="pv-h">
+  <div class="sec-h">
+    <span class="label">Privacy</span>
+    <h2 class="h2" id="pv-h">Your profile. Your rules.</h2>
+    <p class="lede">Joining an event never makes your profile public. You decide what hiring teams can find. Try the switches.</p>
+  </div>
+  <div class="two mid">
+    <div>
+      <div class="sw"><b>Discoverable by hiring teams</b><p>Off means you never appear in talent search.</p><button type="button" id="sw-disc" role="switch" aria-checked="true" aria-label="Discoverable by hiring teams"></button></div>
+      <div class="sw"><b>Show my contact details</b><p>Hidden by default. Recruiters reach you through invitations.</p><button type="button" id="sw-contact" role="switch" aria-checked="false" aria-label="Show my contact details"></button></div>
+      <div class="sw" style="border-bottom:1px solid var(--line)"><b>Show my side project</b><p>Choose visibility project by project.</p><button type="button" id="sw-proj" role="switch" aria-checked="true" aria-label="Show my side project"></button></div>
+    </div>
+    <div class="mini pview" id="pview">
+      <div class="body" style="display:grid;gap:14px">
+        <div class="mt"><span class="mono" style="color:var(--soft)">What a hiring team sees</span><span class="tagm d">Sample</span></div>
+        <div class="who2"><div class="avm">RV</div><div><span class="nm2">Rahul V.</span><small>B.Tech CSE · Hyderabad</small></div></div>
+        <div><div class="mrow"><span>CityPulse · AI Hackathon</span><span class="tagm g">✓ 86/100</span></div>
+        <div class="mrow" id="proj-row"><span>Side project</span><span class="tagm d">Said it</span></div>
+        <div class="mrow"><span>Contact</span><span class="mono" id="contact-val">Hidden</span></div></div>
+      </div>
+      <div class="gone">Not shown in<br>talent search</div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICES -->
+<section class="sec" id="voices" aria-labelledby="vo-h">
+  <div class="sec-h">
+    <span class="label">From the community</span>
+    <h2 class="h2" id="vo-h">In their words.</h2>
+  </div>
+  <div class="quotes">
+    <figure class="quote"><p>"The platform and mentor support helped me stay consistent and finish projects with confidence."</p><small><b>Sajja Dhruwallika</b>Cloud Computing · CBIT</small></figure>
+    <figure class="quote"><p>"The training style was simple, effective, and very motivating. I could actually apply what I learned."</p><small><b>Modaboina Tejaswi</b>AI / ML · Vasavi College of Engineering</small></figure>
+    <figure class="quote"><p>"The sessions felt practical and easy to follow, and I could see my confidence grow with every project."</p><small><b>Pantham Bhavya</b>UI / UX Design · Sridevi Women's Engineering College</small></figure>
+  </div>
+  <p class="note" style="margin-top:22px">Quotes from studlyf.in · to be confirmed for reuse</p>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" aria-labelledby="fq-h">
+  <div class="sec-h"><span class="label">FAQ</span><h2 class="h2" id="fq-h">Questions, answered.</h2></div>
+  <div class="faq">
+    <details open><summary>What is STUDLYF?</summary><div class="a">A platform where students prove their skills through real work. Hackathons, challenges and projects on STUDLYF become verified results on your profile, which hiring teams can search.</div></details>
+    <details><summary>What can I do without signing in?</summary><div class="a">Read about the platform, browse events and verify a certificate. Profiles, registrations, judging and talent search open after sign-in.</div></details>
+    <details><summary>What makes something "verified"?</summary><div class="a">Only a result finalized by a verified organizer, with criteria, scores, date and issuer on record. Listing a skill or registering for an event never counts.</div></details>
+    <details><summary>Can recruiters contact me directly?</summary><div class="a">Only through invitations on STUDLYF, and only if you chose to be discoverable. Your contact details follow your own settings.</div></details>
+    <details><summary>Can I join as a team?</summary><div class="a">Yes, when the organizer allows it. Teammates can also confirm each other's roles on a project, which counts as evidence.</div></details>
+    <details><summary>How does my college or company host an event?</summary><div class="a">Register your organization. STUDLYF reviews and approves it, and then you can publish events, manage registrations, judge and release results.</div></details>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="start" aria-labelledby="jn-h">
+  <span class="label">Your turn</span>
+  <h2 class="h2" id="jn-h">Show your receipts.</h2>
+  <p class="lede" style="text-align:center">Pick your side and sign up. Organizers and hiring teams are verified before they get access.</p>
+  <div class="row"><a class="btn g" href="#p-join" data-role="build">Join as a builder</a><a class="btn" href="#p-join" data-role="host">Host an event</a><a class="btn" href="#p-join" data-role="hire">Request hiring access</a></div>
+</section>
+
+</div>
+
+<!-- ROLE PAGES (rendered from data) -->
+<section class="wrap page" id="p-build" data-v="build" hidden aria-label="For builders"></section>
+<section class="wrap page" id="p-host" data-v="host" hidden aria-label="For organizers"></section>
+<section class="wrap page" id="p-hire" data-v="hire" hidden aria-label="For hiring teams"></section>
+
+<!-- JOIN -->
+<section class="wrap page" id="p-join" data-v="join" hidden aria-labelledby="jh">
+  <a class="back" href="#home">← Back to home</a>
+  <div class="join">
+    <div>
+      <span class="label">Get in</span>
+      <h1 class="h2" id="jh" style="margin-top:16px">Pick your side.</h1>
+      <div class="jtabs" role="tablist" aria-label="Account type">
+        <button type="button" role="tab" data-tab="build" aria-selected="true">I build</button>
+        <button type="button" role="tab" data-tab="host" aria-selected="false">I host</button>
+        <button type="button" role="tab" data-tab="hire" aria-selected="false">I hire</button>
+        <button type="button" role="tab" data-tab="login" aria-selected="false">Log in</button>
+      </div>
+      <form class="jf" id="jform"></form>
+    </div>
+    <aside class="jnext" id="jnext"></aside>
+  </div>
+</section>
+
+<div class="wrap" id="sitefoot" hidden>
+<div class="foot">
+  <div><div class="fb">STUDLYF</div><p>Receipts, not resumes. Learn by doing, get hired by proof.</p></div>
+  <div><h4>Platform</h4><a href="#top">What is STUDLYF</a><a href="#events">Events</a><a href="#proof">Proof levels</a><a href="#verify">Verify a certificate</a></div>
+  <div><h4>For</h4><a href="#p-build">Builders</a><a href="#p-host">Organizers</a><a href="#p-hire">Hiring teams</a></div>
+  <div><h4>Account</h4><a href="#p-join" data-role="login">Log in</a><a href="#p-join" data-role="build">Sign up</a><a href="#faq">FAQ</a></div>
+</div>
+<footer><span>Hyderabad, India</span><span>Prototype · placeholders marked · by Nokto</span></footer>
+</div>
+</main>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var clamp=function(v){return Math.max(0,Math.min(1,v))};
+  function prog(el){var r=el.getBoundingClientRect(),t=el.offsetHeight-window.innerHeight;return clamp(-r.top/Math.max(1,t))}
+
+  /* ---------- shredder ---------- */
+  var WORDS=['Python expert','Team player','Hardworking','Leadership','Quick learner','Finalist?','Passionate'];
+  var stripsEl=$('#strips'), strips=[];
+  WORDS.forEach(function(w,i){var s=document.createElement('div');s.className='strip';s.textContent=w;s.dataset.r=(i%2?1:-1)*(1+i%3);stripsEl.appendChild(s);strips.push(s)});
+  var S1=[
+    {who:'claim',w:'The old way',t:'This is a resume.',d:'One page of claims. "Python expert." "Team player." "Hackathon finalist." Nobody checked any of it.'},
+    {who:'claim',w:'The old way',t:'Feed it in.',d:'STUDLYF doesn\'t care what a resume says. It cares what you built, entered and got scored on.'},
+    {who:'claim',w:'Shredded',t:'Claims don\'t survive.',d:'Anything without proof gets cut. What\'s left is a clean slate, ready for real work.'},
+    {who:'proof',w:'STUDLYF',t:'Proof gets rebuilt.',d:'Projects, hackathon scores and verified results, each skill labelled by how much proof stands behind it.',lock:'Your profile is built after sign-in'}
+  ];
+  var cap1=$('#cap1'), st1=$('#stage1'), resume=$('#resume'), mach=$('#mach'), sec1=$('#shred'), c1=-1;
+  function cap(el,arr,i,p){
+    var s=arr[i];
+    el.innerHTML='<div class="count">'+String(i+1).padStart(2,'0')+' / '+String(arr.length).padStart(2,'0')+'<span class="bar"><i style="--p:'+((i+1)/arr.length)+'"></i></span></div>'+
+      '<span class="who '+s.who+'">'+s.w+'</span><h3 class="swap">'+s.t+'</h3><p class="swap">'+s.d+'</p>'+
+      (s.ev?'<div class="events">'+s.ev.map(function(e){return '<span class="ev '+e[0]+'">'+e[1]+'</span>'}).join('')+'</div>':'')+
+      (s.cta?'<span class="lock" style="border:0;padding:0">↓ Keep scrolling</span>':'')+
+      (s.lock?'<div class="lock">🔒 '+s.lock+'</div>':'');
+  }
+  function upd1(){
+    if(view!=='intro')return;
+    var p=prog(sec1), i=Math.min(3,Math.floor(p*4*0.999+0.0001));
+    if(i!==c1){c1=i;cap(cap1,S1,i)}
+    var feed=clamp((p-0.2)/0.42);
+    resume.style.transform='translateY('+(feed*112)+'%)';
+    var fall=clamp((p-0.6)/0.12);
+    strips.forEach(function(s,k){var g=clamp(feed*1.15-k*0.02);s.style.transform='translateY('+(fall*30)+'%) scaleY('+g+') rotate('+(s.dataset.r*g)+'deg)';s.style.opacity=String(1-fall)});
+    mach.classList.toggle('run',feed>0.01&&feed<0.99&&i<3);
+    mach.classList.toggle('done',feed>=0.99);
+    st1.classList.toggle('built',i>=3);
+  }
+
+  /* ---------- board ---------- */
+  function pos(n){var r=Math.floor((n-1)/5),c=(n-1)%5;if(r%2)c=4-c;return{x:c*100+50,y:(3-r)*100+50,c:c,r:r}}
+  var board=$('#board'), svg='<svg viewBox="0 0 500 400" aria-hidden="true">';
+  for(var n=1;n<=20;n++){var q=pos(n),fin=n===20,alt=(q.c+q.r)%2;
+    svg+='<rect x="'+(q.c*100)+'" y="'+((3-q.r)*100)+'" width="100" height="100" fill="'+(fin?'#121212':(alt?'#F4F1EA':'#FFFDF8'))+'" stroke="rgba(18,18,18,.14)" stroke-width="1"/>';
+    svg+='<text x="'+(q.c*100+10)+'" y="'+((3-q.r)*100+22)+'" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="'+(fin?'#F4F1EA':'#5E5B55')+'">'+n+'</text>';
+  }
+  var LBL={1:'Start',4:'Add project',20:'Hired'};
+  Object.keys(LBL).forEach(function(k){var q=pos(+k);svg+='<text x="'+(q.c*100+90)+'" y="'+((3-q.r)*100+90)+'" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" letter-spacing=".5" fill="'+(+k===20?'#7FD3A0':'#121212')+'">'+LBL[k].toUpperCase()+'</text>'});
+  // ladder 4 -> 14 (vertical, x=350)
+  var a=pos(4),b=pos(14);
+  svg+='<line x1="'+(a.x-14)+'" y1="'+(a.y+18)+'" x2="'+(b.x-14)+'" y2="'+(b.y-18)+'" stroke="#1F8A4C" stroke-width="6" stroke-linecap="round"/><line x1="'+(a.x+14)+'" y1="'+(a.y+18)+'" x2="'+(b.x+14)+'" y2="'+(b.y-18)+'" stroke="#1F8A4C" stroke-width="6" stroke-linecap="round"/>';
+  for(var y=b.y-4;y<a.y+18;y+=26)svg+='<line x1="'+(a.x-14)+'" y1="'+y+'" x2="'+(a.x+14)+'" y2="'+y+'" stroke="#1F8A4C" stroke-width="5" stroke-linecap="round"/>';
+  // snake 11 -> 2
+  var s=pos(11),e=pos(2);
+  var d='M'+s.x+','+s.y+' C 150,190 -10,260 90,300 S '+(e.x-10)+',330 '+e.x+','+(e.y+10);
+  svg+='<path d="'+d+'" fill="none" stroke="#121212" stroke-width="20" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#E2531F" stroke-width="15" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#F9E1D6" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 14"/>';
+  svg+='<circle cx="'+s.x+'" cy="'+s.y+'" r="16" fill="#E2531F" stroke="#121212" stroke-width="3"/><circle cx="'+(s.x-5)+'" cy="'+(s.y-3)+'" r="3.4" fill="#121212"/><circle cx="'+(s.x+5)+'" cy="'+(s.y-3)+'" r="3.4" fill="#121212"/>';
+  svg+='</svg>';
+  board.innerHTML=svg+'<span class="btag g" style="left:'+((a.x+40)/5)+'%;top:'+(((a.y+b.y)/2)/4)+'%;--r:-4deg">↑ Repo + demo linked</span>'+
+    '<span class="btag r" style="left:'+(150/5)+'%;top:'+(230/4)+'%;--r:5deg">↓ "Python expert, trust me"</span>'+
+    '<div class="tok p" id="tp"><b>Proof</b></div><div class="tok c" id="tc"><b>Claims</b></div>';
+  var tp=$('#tp'), tc=$('#tc');
+  function place(el,n,dx){var q=pos(n);el.style.left=((q.x+dx)/5)+'%';el.style.top=((q.y-6)/4)+'%'}
+  var S2=[
+    {p:1,c:1,who:'',w:'How it works',t:'Same start.',d:'Two students. Green builds real proof on STUDLYF. Orange just keeps adding claims to a resume.',ev:[['','Both on square 1']]},
+    {p:14,c:6,who:'proof',w:'Builders',t:'Proof climbs.',d:'Add a project with a repo and live demo. That\'s evidence. Ladder from 4 straight to 14.',ev:[['g','Ladder 4 → 14'],['','Claims rolls to 6']]},
+    {p:18,c:2,who:'claim',w:'Organizers',t:'Claims slide.',d:'At the hackathon, judges score real work. "Python expert, trust me" has nothing to show and slides from 11 back to 2.',ev:[['g','Judged: 86/100'],['r','Snake 11 → 2']]},
+    {p:20,c:2,who:'proof',w:'Hiring teams',t:'Hired.',d:'Verified results make you findable. Hiring teams search by proof and invite you to interview.',ev:[['g','Proof reaches 20'],['r','Claims stuck on 2']],cta:true}
+  ];
+  var cap2=$('#cap2'), sec2=$('#board-sec'), c2=-1;
+  function upd2(){
+    if(view!=='intro')return;
+    var p=prog(sec2), i=Math.min(3,Math.floor(p*4*0.999+0.0001));
+    if(i===c2)return; c2=i;
+    var s=S2[i]; place(tp,s.p,-16); place(tc,s.c,16); cap(cap2,S2,i);
+    var w=cap2.querySelector('.who'); if(!s.who){w.style.borderColor='var(--ink)'}
+  }
+
+  /* ---------- role pages ---------- */
+  var ROLES={
+    build:{label:'For builders',h:'Your work, on the record.',lede:'One profile that grows every time you build, compete or ship. Free for students.',cta:'Sign up free',
+      mini:'<div class="mt"><span class="mono" style="color:var(--soft)">Builder profile</span><span class="tagm d">Sample</span></div><div class="who2"><div class="avm">AM</div><div><span class="nm2">Aarav Mehta</span><small>Backend lead · CampusRide</small></div></div><div><div class="mrow"><span>CampusRide</span><span class="tagm o">Confirmed by 2 teammates</span></div><div class="mrow"><span>Build Sprint · result</span><span class="tagm g">✓ 8.5 / 10</span></div><div class="mrow"><span>FastAPI</span><span class="tagm g">✓ Checked</span></div><div class="mrow"><span>React</span><span class="tagm d">Said it</span></div></div>',
+      feats:[['A profile that grows with you','Skills, projects, education and results in one place.'],['Projects with confirmed roles','Claim your part in a team project. Teammates confirm it.'],['Opportunities in one feed','Hackathons, challenges, workshops, internships and jobs.'],['Apply solo or as a team','Register, form or join a team, and track every status.'],['Results that count','Scores, wins and certificates attach to your profile automatically.'],['You decide who sees what','Stay private, or switch on discovery for hiring teams.']],
+      steps:[['Sign up free','Create your account with your email.'],['Build your profile','Add your college, skills and first project.'],['Join your first event','Register, submit and get your first verified result.']],lock:'Builder dashboard'},
+    host:{label:'For organizers',h:'Run it. Judge it. Publish it.',lede:'Colleges, communities and companies run hackathons and programs here, from registration to verified results.',cta:'Register your organization',
+      mini:'<div class="mt"><span class="mono" style="color:var(--soft)">Build Sprint · results</span><span class="tagm g">Published</span></div><div><div class="mrow"><span>1 · CampusRide</span><span class="sc">8.5</span></div><div class="mrow"><span>2 · StudyBuddy AI</span><span class="sc">7.0</span></div><div class="mrow"><span>3 · GreenPlate</span><span class="sc">5.5</span></div></div><small>Scored by 3 judges on weighted criteria · Sample</small>',
+      feats:[['Any kind of opportunity','Hackathons, competitions, challenges, workshops, internships and jobs.'],['Registrations and teams','Eligibility rules, approvals, waitlists and team sizes.'],['Stages and submissions','Multi-round events with quizzes and project submissions.'],['Judges and rubrics','Invite judges, set weighted criteria and track scoring.'],['Publish verified results','Results land on every participant\'s profile as proof.'],['Certificates that check out','Each certificate carries an ID anyone can verify.']],
+      steps:[['Register your organization','Tell us who you are and what you run.'],['Get approved','STUDLYF reviews every organizer before they can publish.'],['Publish your first event','Open registrations and invite your judges.']],lock:'Organizer workspace'},
+    hire:{label:'For hiring teams',h:'Hire on proof, not claims.',lede:'Search builders by what they have built and what judges scored, and invite the ones who fit.',cta:'Request hiring access',
+      mini:'<div class="msearch">react developer · hyderabad</div><div class="who2"><div class="avm">PR</div><div><span class="nm2">Priya Raman</span><small>React · 2 projects</small></div></div><ul class="why"><li>Matches React, checked by judges</li><li>One verified hackathon result</li><li>Open to opportunities</li></ul><div class="mt"><span class="tagm d">Sample</span><span class="btn g sm">Invite</span></div>',
+      feats:[['Search by proof','Filter by skills, role, location and evaluated work.'],['See why they matched','Every result explains itself from real profile data.'],['Verified projects and scores','Open the project, the rubric and the result.'],['Shortlists for your team','Save candidates and share notes privately.'],['Invite and message','Reach builders through invitations they can accept or decline.'],['Built on consent','Only builders who opted in appear. Contact details stay theirs.']],
+      steps:[['Request access','Use your work email and tell us what you hire for.'],['Get verified','STUDLYF confirms your company before you can search.'],['Search and invite','Find builders by proof and start the conversation.']],lock:'Talent search'}
+  };
+  Object.keys(ROLES).forEach(function(k){
+    var r=ROLES[k], el=$('#p-'+k);
+    el.innerHTML='<a class="back" href="#home">← Back to home</a>'+
+      '<div class="rhero"><div class="txt"><span class="label">'+r.label+'</span><h1 class="h2">'+r.h+'</h1><p class="lede">'+r.lede+'</p><div class="row"><a class="btn g" href="#p-join" data-role="'+k+'">'+r.cta+' →</a><a class="btn" href="#top">What is STUDLYF</a></div></div><div class="mini">'+r.mini+'</div></div>'+
+      '<div class="sec" style="padding-top:clamp(70px,9vw,110px)"><span class="label">What you get</span><div class="feats">'+r.feats.map(function(f){return '<div class="feat"><b>'+f[0]+'</b><p>'+f[1]+'</p></div>'}).join('')+'</div></div>'+
+      '<div class="sec" style="padding-top:clamp(70px,9vw,110px)"><span class="label">How you get in</span><div class="steps3">'+r.steps.map(function(t,i){return '<div class="step3"><span class="n">'+(i+1)+'</span><b>'+t[0]+'</b><p>'+t[1]+'</p></div>'}).join('')+'</div></div>'+
+      '<div class="lockbar"><div><h3>🔒 '+r.lock+'</h3><p>Unlocks after sign-in.</p></div><a class="btn g" href="#p-join" data-role="'+k+'">'+r.cta+' →</a></div>';
+  });
+
+  /* ---------- join ---------- */
+  var FORMS={
+    build:{t:'Join as a builder',f:[['Full name','text','name'],['Email','email','email'],['College','text','organization']],b:'Create my profile',n:['<b>Create your account</b> with your email.','<b>Build your profile:</b> college, skills, first project.','<b>Join an event</b> and earn your first verified result.']},
+    host:{t:'Register your organization',f:[['Organization name','text','organization'],['Work email','email','email'],['Type: college, community or company','text','off']],b:'Submit for review',n:['<b>Submit your organization</b> details.','<b>STUDLYF reviews it.</b> Every organizer is approved before publishing.','<b>Publish your first event</b> and invite judges.']},
+    hire:{t:'Request hiring access',f:[['Your name','text','name'],['Work email','email','email'],['Company','text','organization'],['Roles you hire for','text','off']],b:'Request access',n:['<b>Send your request</b> with a work email.','<b>STUDLYF verifies your company.</b>','<b>Search builders by proof</b> and send invitations.']},
+    login:{t:'Welcome back',f:[['Email','email','email'],['Password','password','current-password']],b:'Log in',n:['<b>Builders</b> land on their dashboard.','<b>Organizers</b> land in their workspace.','<b>Hiring teams</b> land in talent search.']}
+  };
+  var jform=$('#jform'), jnext=$('#jnext'), jtabs=[].slice.call(document.querySelectorAll('.jtabs button'));
+  function setRole(k){
+    if(!FORMS[k])k='build'; var F=FORMS[k];
+    jtabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===k)});
+    jform.innerHTML='<b style="font:400 1.8rem/1 var(--display);text-transform:uppercase">'+F.t+'</b>'+F.f.map(function(x,i){return '<label>'+x[0]+'<input id="jf-'+k+'-'+i+'" type="'+x[1]+'" autocomplete="'+x[2]+'"></label>'}).join('')+'<button class="btn g" type="submit">'+F.b+' →</button><p class="jnote" id="jnote" hidden>Prototype only: nothing was sent. On the live site this connects to STUDLYF sign-in.</p>';
+    jnext.innerHTML='<span class="mono" style="color:var(--soft)">What happens next</span><ol>'+F.n.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>';
+  }
+  setRole('build');
+  jtabs.forEach(function(b){b.addEventListener('click',function(){setRole(b.dataset.tab)})});
+  jform.addEventListener('submit',function(e){e.preventDefault();$('#jnote').hidden=false});
+
+  /* ---------- home widgets ---------- */
+  var vform=$('#vform'), vid=$('#vid');
+  function verify(){var id=(vid.value||'').trim();if(!id)return;$('#vout').textContent=id.toUpperCase().slice(0,24);$('#vres').hidden=false;$('#vempty').hidden=true}
+  vform.addEventListener('submit',function(e){e.preventDefault();verify()});
+  $('#vsample').addEventListener('click',function(){vid.value='STD-AIH-0142';verify()});
+  function sw(id,fn){var b=$(id);b.addEventListener('click',function(){var on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);fn(on)})}
+  sw('#sw-disc',function(on){$('#pview').classList.toggle('off',!on)});
+  sw('#sw-contact',function(on){$('#contact-val').textContent=on?'rahul.v@example.com':'Hidden'});
+  sw('#sw-proj',function(on){$('#proj-row').hidden=!on});
+
+  /* ---------- views: intro, home, build, host, hire, join ---------- */
+  var slim=$('#slim'), home=$('#home'), skip=$('#skip'), foot=$('#sitefoot'), view='intro';
+  function seen(v){try{if(v)localStorage.setItem('studlyf_seen','1');return localStorage.getItem('studlyf_seen')==='1'}catch(e){return false}}
+  function show(v,target){
+    view=v;
+    document.querySelectorAll('[data-v]').forEach(function(el){el.hidden=el.dataset.v!==v});
+    skip.hidden=v!=='intro'; foot.hidden=v==='intro'; c1=-1; c2=-1;
+    if(v!=='intro')seen(true);
+    window.scrollTo({top:0,behavior:'instant'});
+    if(target&&target.dataset.v!==v)target.scrollIntoView({behavior:'instant'});
+    all();
+  }
+  function chrome(){
+    if(view==='intro'){slim.classList.remove('show');return}
+    slim.classList.toggle('show',view!=='home'||home.getBoundingClientRect().bottom<80);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]'); if(!a)return;
+    var id=a.getAttribute('href').slice(1);
+    if(a.dataset.role)setRole(a.dataset.role);
+    if(id==='top'){e.preventDefault();show('intro');return}
+    var t=document.getElementById(id); if(!t)return;
+    var host=t.closest('[data-v]'); if(!host)return;
+    if(host.dataset.v!==view||t===host){e.preventDefault();show(host.dataset.v,t)}
+  });
+  var tick=false;
+  function all(){upd1();upd2();chrome();tick=false}
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(all)}},{passive:true});
+  window.addEventListener('resize',function(){c1=-1;c2=-1;all()});
+  if(seen(false)&&!location.hash){show('home')}else{all()}
+
+  /* ---------- drag events strip ---------- */
+  var ev=$('#evstrip'),dn=false,x0=0,l0=0,moved=false;
+  ev.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dn=true;moved=false;x0=e.clientX;l0=ev.scrollLeft;ev.classList.add('drag')});
+  window.addEventListener('pointermove',function(e){if(!dn)return;if(Math.abs(e.clientX-x0)>4)moved=true;ev.scrollLeft=l0-(e.clientX-x0)});
+  window.addEventListener('pointerup',function(){dn=false;ev.classList.remove('drag')});
+  ev.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+})();
+</script>
