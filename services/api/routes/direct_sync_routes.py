@@ -1,14 +1,16 @@
 """
 Direct Sync Routes - Simple, direct stage synchronization
 """
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from auth_institution import get_auth_user, assert_institution_owns_event
 from datetime import datetime
 from db import events_col, opportunities_col
 
 router = APIRouter(prefix="/api/direct-sync", tags=["Direct Sync"])
 
 @router.post("/force-update/{event_id}")
-async def force_update_all_opportunities(event_id: str):
+async def force_update_all_opportunities(event_id: str, user: dict = Depends(get_auth_user)):
+    await assert_institution_owns_event(event_id, user)
     """Force update all opportunities with event stages - optimized bulk approach"""
     from bson import ObjectId
     from pymongo import UpdateOne

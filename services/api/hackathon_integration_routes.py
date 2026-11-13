@@ -21,6 +21,7 @@ from db import (
 )
 from services.email_service import send_notification_email
 import hmac
+import time
 import hashlib
 import os
 
@@ -1016,10 +1017,14 @@ async def razorpay_webhook(request: Request):
     secret = os.getenv('RAZORPAY_SECRET')
     signature = request.headers.get('X-Razorpay-Signature') or request.headers.get('x-razorpay-signature')
     body_bytes = await request.body()
-    if secret and signature:
-        computed = hmac.new(secret.encode('utf-8'), body_bytes, hashlib.sha256).hexdigest()
-        if not hmac.compare_digest(computed, signature):
-            raise HTTPException(400, 'Invalid signature')
+    # Fail closed: an unsigned or unverifiable webhook must never activate a plan
+    if not secret:
+        raise HTTPException(503, 'Razorpay webhook is not configured (RAZORPAY_SECRET)')
+    if not signature:
+        raise HTTPException(400, 'Missing signature')
+    computed = hmac.new(secret.encode('utf-8'), body_bytes, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(computed, signature):
+        raise HTTPException(400, 'Invalid signature')
     try:
         payload = await request.json()
     except Exception:
@@ -1071,7 +1076,12 @@ async def stripe_webhook(request: Request):
     secret = os.getenv('STRIPE_WEBHOOK_SECRET')
     header = request.headers.get('Stripe-Signature') or request.headers.get('stripe-signature')
     body_bytes = await request.body()
-    if secret and header:
+    # Fail closed: an unsigned or unverifiable webhook must never activate a plan
+    if not secret:
+        raise HTTPException(503, 'Stripe webhook is not configured (STRIPE_WEBHOOK_SECRET)')
+    if not header:
+        raise HTTPException(400, 'Missing signature')
+    if True:
         # header format: t=timestamp,v1=signature[,v0=...]
         parts = {k: v for k, v in [p.split('=', 1) for p in header.split(',') if '=' in p]}
         t = parts.get('t')
@@ -1082,6 +1092,11 @@ async def stripe_webhook(request: Request):
         computed = hmac.new(secret.encode('utf-8'), signed_payload, hashlib.sha256).hexdigest()
         if not hmac.compare_digest(computed, v1):
             raise HTTPException(400, 'Invalid signature')
+        try:
+            if abs(time.time() - int(t)) > 300:  # replay window, as Stripe recommends
+                raise HTTPException(400, 'Signature timestamp too old')
+        except ValueError:
+            raise HTTPException(400, 'Invalid signature header')
 
     try:
         payload = await request.json()

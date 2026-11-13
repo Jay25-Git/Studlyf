@@ -1,7 +1,8 @@
 """
 Team Formation Routes - Handle team formation emails and notifications
 """
-from fastapi import APIRouter, HTTPException, Body
+from fastapi import APIRouter, HTTPException, Body, Depends
+from auth_institution import get_auth_user
 import logging
 from db import users_col
 from services.email_service import send_notification_email
@@ -11,7 +12,9 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/team-formation", tags=["Team Formation"])
 
 @router.post("/send-email")
-async def send_team_formation_email(data: dict = Body(...)):
+async def send_team_formation_email(data: dict = Body(...), user: dict = Depends(get_auth_user)):
+    if str(user.get("role") or "").lower() not in ("institution", "admin", "super_admin"):
+        raise HTTPException(status_code=403, detail="Organizers only")
     """Send team formation email to team leader"""
     try:
         team_name = data.get("teamName", "")

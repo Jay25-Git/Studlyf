@@ -1,7 +1,8 @@
 from __future__ import annotations
 import logging
 from datetime import datetime, timezone
-from fastapi import APIRouter, HTTPException, Query, Body
+from fastapi import APIRouter, HTTPException, Query, Body, Depends
+from auth_institution import get_auth_user
 from bson import ObjectId
 
 from db import participants_col, users_col, events_col, teams_col, institutions_col
@@ -100,7 +101,7 @@ async def get_participant_card(
 
 
 @router.patch("/participant-card")
-async def update_participant_card(body: dict = Body(...)):
+async def update_participant_card(body: dict = Body(...), user: dict = Depends(get_auth_user)):
     event_id = body.get("event_id")
     participant_id = body.get("participant_id")
     if not event_id or not participant_id:
@@ -116,6 +117,14 @@ async def update_participant_card(body: dict = Body(...)):
         query["_id"] = p_obj
     else:
         query["user_id"] = participant_id
+
+    # Only the participant themself or the event's organizer may edit the card
+    existing = await participants_col.find_one(query, {"user_id": 1})
+    if not existing:
+        raise HTTPException(404, "Participant not found")
+    if str(existing.get("user_id")) != str(user.get("user_id")):
+        from auth_institution import assert_institution_owns_event
+        await assert_institution_owns_event(str(event_id), user)
 
     updates = {}
     for key in ["reg_id", "bullet_points", "linkedin_post"]:

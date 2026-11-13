@@ -378,16 +378,40 @@ from routes.auth import get_current_user, require_role
 from auth_institution import get_auth_user
 
 # --- ADMIN SECURITY MIDDLEWARE ---
-async def admin_required(x_admin_email: str = Header(None)):
-    """Protect legacy admin routes via X-Admin-Email; list from env SUPER_ADMIN_EMAILS."""
+async def admin_required(request: Request, x_admin_email: str = Header(None)):
+    """Legacy admin routes: the caller must be logged in (Bearer token or the login cookie) as an
+    account whose own email is in SUPER_ADMIN_EMAILS. The X-Admin-Email header alone proves nothing:
+    anyone can send it."""
+    from auth_institution import extract_request_token
+    from auth_utils import decode_access_token
     allowed = _super_admin_email_set()
-    em = (x_admin_email or "").strip().lower()
+    token = extract_request_token(request)
+    payload = decode_access_token(token) if token else None
+    uid = (payload or {}).get("user_id")
+    account = await users_col.find_one({"user_id": uid}, {"email": 1}) if uid else None
+    em = str((account or {}).get("email") or "").strip().lower()
     if not em or em not in allowed:
         raise HTTPException(
             status_code=403,
-            detail="Forbidden: invalid super-admin header (configure SUPER_ADMIN_EMAILS).",
+            detail="Forbidden: sign in with a super-admin account (SUPER_ADMIN_EMAILS).",
         )
-    return x_admin_email
+    claimed = (x_admin_email or "").strip().lower()
+    if claimed and claimed != em:
+        raise HTTPException(status_code=403, detail="Forbidden: X-Admin-Email does not match the signed-in account.")
+    return em
+
+
+async def own_user_path_guard(user_id: str, request: Request):
+    """For /.../{user_id}/... routes: the caller must be that user (or an admin). Accepts the Bearer
+    token or the login cookie, like _profile_write_guard below."""
+    from auth_institution import extract_request_token
+    from auth_utils import decode_access_token
+    token = extract_request_token(request)
+    payload = decode_access_token(token) if token else None
+    if not payload or not payload.get("user_id"):
+        raise HTTPException(status_code=401, detail="Missing or invalid token")
+    if str(payload["user_id"]) != str(user_id) and str(payload.get("role") or "").lower() not in ("admin", "super_admin"):
+        raise HTTPException(status_code=403, detail="You can only act on your own account")
 from db import (
     db,
     courses_col,
@@ -2589,7 +2613,7 @@ async def get_user_cart(user_id: str):
     total_price = sum(item.get("course_price", 0) for item in items)
     return {"items": items, "total_price": total_price, "count": len(items)}
 
-@app.post("/api/cart/{user_id}/add")
+@app.post("/api/cart/{user_id}/add", dependencies=[Depends(own_user_path_guard)])
 async def add_to_cart(user_id: str, request: AddToCartRequest):
     """Add a course to cart (prevents duplicates)"""
     course_id = request.course_id
@@ -2623,7 +2647,7 @@ async def add_to_cart(user_id: str, request: AddToCartRequest):
     result = await cart_col.insert_one(cart_item)
     return {"status": "added", "cart_item_id": str(result.inserted_id)}
 
-@app.delete("/api/cart/{user_id}/remove/{course_id}")
+@app.delete("/api/cart/{user_id}/remove/{course_id}", dependencies=[Depends(own_user_path_guard)])
 async def remove_from_cart(user_id: str, course_id: str):
     """Remove a course from cart"""
     result = await cart_col.delete_one({"user_id": user_id, "course_id": course_id})
@@ -2631,13 +2655,13 @@ async def remove_from_cart(user_id: str, course_id: str):
         raise HTTPException(status_code=404, detail="Cart item not found")
     return {"status": "removed"}
 
-@app.delete("/api/cart/{user_id}/clear")
+@app.delete("/api/cart/{user_id}/clear", dependencies=[Depends(own_user_path_guard)])
 async def clear_cart(user_id: str):
     """Clear entire cart for user"""
     await cart_col.delete_many({"user_id": user_id})
     return {"status": "cart cleared"}
 
-@app.post("/api/checkout/{user_id}")
+@app.post("/api/checkout/{user_id}", dependencies=[Depends(own_user_path_guard)])
 async def checkout(user_id: str):
     """Checkout: move all cart items to enrollments"""
     # Get all cart items
@@ -2748,7 +2772,7 @@ async def checkout(user_id: str):
         "enrolled_at": datetime.now(timezone.utc).isoformat()
     }
 
-@app.post("/api/enrollment-flow/confirm/{user_id}")
+@app.post("/api/enrollment-flow/confirm/{user_id}", dependencies=[Depends(own_user_path_guard)])
 async def confirm_track_enrollment(user_id: str, data: dict = Body(...)):
     import random
     from datetime import datetime
@@ -2999,7 +3023,7 @@ async def confirm_track_enrollment(user_id: str, data: dict = Body(...)):
             
     return {"status": "success", "message": "Enrollment confirmed and email sent"}
 
-@app.delete("/api/enrollment/{user_id}/{course_id}")
+@app.delete("/api/enrollment/{user_id}/{course_id}", dependencies=[Depends(own_user_path_guard)])
 async def unenroll_from_course(user_id: str, course_id: str):
     """Unenroll user from a course and delete all progress records"""
     # Delete enrollment record
@@ -7541,7 +7565,7 @@ async def get_activity_heatmap(inst_id: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@app.post("/api/user/{user_id}/upload-resume")
+@app.post("/api/user/{user_id}/upload-resume", dependencies=[Depends(own_user_path_guard)])
 async def upload_user_resume(user_id: str, file: UploadFile = File(...)):
     """
     AI RESUME PARSER: Saves the resume locally, uses Groq to extract details,
@@ -7751,7 +7775,7 @@ async def check_submission_plagiarism(sub_id: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@app.post("/api/institution")
+@app.post("/api/institution", dependencies=[Depends(require_role(["admin", "Admin", "super_admin"]))])
 async def create_or_update_institution(inst: Institution):
     """
     INSTITUTION MANAGEMENT: Core system profile setup.
@@ -7776,7 +7800,7 @@ async def create_or_update_institution(inst: Institution):
         return {"status": "created", "id": str(result.inserted_id)}
 
 @app.post("/api/events/{event_id}/register")
-async def register_for_event(event_id: str, participant: Participant):
+async def register_for_event(event_id: str, participant: Participant, auth_user: dict = Depends(get_auth_user)):
     """
     EVENT REGISTRATION: Saves registration and triggers a confirmation email.
     """
@@ -7803,6 +7827,7 @@ async def register_for_event(event_id: str, participant: Participant):
                 raise HTTPException(status_code=400, detail="Registration deadline has passed.")
 
         # 4. Check if already registered (Better UX than just DB error)
+        participant.user_id = str(auth_user.get("user_id"))  # register yourself only, never someone else
         existing = await participants_col.find_one({"user_id": participant.user_id, "event_id": event_id})
         if existing:
             raise HTTPException(status_code=400, detail="You are already registered for this event.")

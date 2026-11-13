@@ -2345,18 +2345,23 @@ async def get_public_events():
     return events_list
 
 @router.post("/leaderboard/{event_id}/refresh")
-async def refresh_leaderboard(event_id: str):
+async def refresh_leaderboard(event_id: str, user: dict = Depends(get_auth_user)):
     """Triggers dynamic recalculation of rankings based on latest scores."""
+    await assert_institution_owns_event(event_id, user)
     return await leaderboard_service.calculate_event_leaderboard(event_id)
 
 @router.get("/leaderboard/{event_id}")
-async def fetch_leaderboard(event_id: str):
-    """Retrieves live event standings based on dynamic judge scoring."""
+async def fetch_leaderboard(event_id: str, viewer: Optional[dict] = Depends(get_auth_user_optional)):
+    """Retrieves live event standings based on dynamic judge scoring.
+    Organizer only until results are published."""
     if event_id == "active_event":
         # Resolve to latest event
         event = await events_col.find_one({"status": "Live"}, sort=[("created_at", -1)])
         if not event: event = await events_col.find_one({}, sort=[("created_at", -1)])
         if event: event_id = str(event["_id"])
+    from visibility import can_see_results
+    if not await can_see_results(event_id, viewer):
+        return []
 
     rankings = await leaderboard_col.find({"event_id": event_id}).sort("rank", 1).to_list(None)
     for r in rankings: r["_id"] = str(r["_id"])
@@ -2831,11 +2836,12 @@ async def fetch_event_results(event_id: str):
     }
 
 @router.get("/leaderboard/{event_id}/export-pdf")
-async def export_leaderboard_pdf(event_id: str, stage_id: str = None):
+async def export_leaderboard_pdf(event_id: str, stage_id: str = None, user: dict = Depends(get_auth_user)):
     """
     Generates a professional PDF report with ranked results 
     and detailed dimension-based breakdowns.
     """
+    await assert_institution_owns_event(event_id, user)
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4
     from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
@@ -2931,11 +2937,12 @@ async def export_leaderboard_pdf(event_id: str, stage_id: str = None):
     )
 
 @router.post("/finalize-event/{event_id}")
-async def finalize_event(event_id: str, template_id: str | None = None):
+async def finalize_event(event_id: str, template_id: str | None = None, user: dict = Depends(get_auth_user)):
     """
     Triggers final results processing and bulk leaderboard generation.
     Transitions event status from LIVE to ENDED.
     """
+    await assert_institution_owns_event(event_id, user)
     from db import scores_col, leaderboard_col, submissions_col
     event = await events_col.find_one({"_id": ObjectId(event_id)})
     if not event: raise HTTPException(status_code=404, detail="Event not found")
@@ -4807,9 +4814,16 @@ async def send_status_email(event_id: str, email_data: dict, user: dict = Depend
     return {"status": "success", "sent_count": sent_count, "total_emails": len(emails)}
 
 @router.patch("/participants/{participant_id}/verify")
-async def verify_internal_process(participant_id: str, verification_data: dict):
+async def verify_internal_process(participant_id: str, verification_data: dict, user: dict = Depends(get_auth_user)):
     """Handles internal verification: Payment (NIT) and Venue Assignment (SIRT)."""
     from db import participants_col
+    try:
+        _p = await participants_col.find_one({"_id": ObjectId(participant_id)}, {"event_id": 1})
+    except Exception:
+        _p = None
+    if not _p:
+        raise HTTPException(status_code=404, detail="Participant not found")
+    await assert_institution_owns_event(str(_p.get("event_id")), user)
     update_fields = {
         "payment_verified": verification_data.get("payment_verified", False),
         "venue_assignment": verification_data.get("venue_assignment", "N/A"),
@@ -7711,9 +7725,10 @@ async def assign_judge_to_submission(
     return {"success": True, "message": "Judge assigned successfully", "assigned_judge_emails": [email]}
 
 @router.post("/judge/evaluate")
-async def submit_evaluation(payload: dict):
+async def submit_evaluation(payload: dict, user: dict = Depends(get_auth_user)):
     """
-    Submits a judge evaluation for a submission.
+    Submits a judge evaluation for a submission. Organizer of the submission's event only
+    (judges score through /judge/score).
     Expects: {"submission_id": "...", "judge_id": "...", "scores": {...}, "feedback": "..."}
     """
     try:
@@ -7724,6 +7739,11 @@ async def submit_evaluation(payload: dict):
         
         if not sub_id or not judge_id:
             return {"error": "submission_id and judge_id are required"}, 400
+        _sub = await db.submissions.find_one({"_id": ObjectId(sub_id)}, {"event_id": 1})
+        if not _sub:
+            raise HTTPException(status_code=404, detail="Submission not found")
+        await assert_institution_owns_event(str(_sub.get("event_id")), user)
+        judge_id = str(user.get("user_id"))
             
         # 1. Calculate total score
         total_score = sum(scores.values())
@@ -7809,12 +7829,13 @@ async def get_leaderboard(event_id: Optional[str] = None):
         return {"error": str(e)}, 500
 
 @router.post("/institution/certificates/generate")
-async def generate_certificates(payload: dict):
+async def generate_certificates(payload: dict, user: dict = Depends(get_auth_user)):
     """
     Generates certificates for the top 3 teams in the active event.
     """
     try:
         institution_id = payload.get("institution_id")
+        assert_institution_scope(str(institution_id or ""), user)
         
         # 1. Get Top 3 from leaderboard
         cursor = db.teams.find({"total_score": {"$exists": True}}).sort("total_score", -1).limit(3)
@@ -7981,7 +8002,9 @@ async def delete_avatar(
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.post("/avatars/seed")
-async def seed_avatars():
+async def seed_avatars(user: dict = Depends(get_auth_user)):
+    if str(user.get("role") or "").lower() not in ("admin", "super_admin"):
+        raise HTTPException(status_code=403, detail="Admin only")
     """Seed default avatars (64 from catalog.png) into the database."""
     try:
         existing = await avatars_col.count_documents({})

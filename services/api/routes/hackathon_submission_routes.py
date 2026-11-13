@@ -5,6 +5,41 @@ from bson import ObjectId
 from db import hackathon_submissions_col, events_col, users_col, judges_col, participants_col, teams_col, parse_dt_ist
 from domain_models import HackathonSubmission
 from routes.auth import get_current_user
+from auth_institution import get_auth_user, get_auth_user_optional, assert_institution_owns_event, assert_institution_scope
+from visibility import can_see_results
+
+
+async def _hackathon_submission(submission_id: str) -> dict:
+    try:
+        sub = await hackathon_submissions_col.find_one({"_id": ObjectId(str(submission_id))})
+    except Exception:
+        sub = None
+    if not sub:
+        raise HTTPException(status_code=404, detail="Submission not found")
+    return sub
+
+
+async def _assert_owns_hackathon_submissions(submission_ids: list, user: dict) -> None:
+    checked = set()
+    for sid in submission_ids or []:
+        sub = await _hackathon_submission(sid)
+        event_id = str(sub.get("hackathonId") or sub.get("eventId") or "")
+        if event_id not in checked:
+            await assert_institution_owns_event(event_id, user)
+            checked.add(event_id)
+
+
+async def _assert_can_evaluate_hackathon_submission(submission_id: str, user: dict) -> None:
+    """The event's organizer, or the judge this submission is assigned to."""
+    sub = await _hackathon_submission(submission_id)
+    my_ids = {str(user.get("user_id") or "")}
+    email = str(user.get("email") or "").strip().lower()
+    if email:
+        async for j in judges_col.find({"email": email}, {"_id": 1}):
+            my_ids.add(str(j["_id"]))
+    if str(sub.get("assignedJudgeId") or "") in my_ids:
+        return
+    await assert_institution_owns_event(str(sub.get("hackathonId") or sub.get("eventId") or ""), user)
 from stage_access_control import check_stage_submission_access, check_stage_deadline
 
 router = APIRouter(prefix="/api/hackathons", tags=["Hackathon Submissions"])
@@ -171,9 +206,12 @@ async def get_event_submissions(
     status: Optional[str] = None, 
     judge_id: Optional[str] = None,
     search: Optional[str] = None,
-    sort: Optional[str] = "latest"
+    sort: Optional[str] = "latest",
+    viewer: Optional[dict] = Depends(get_auth_user_optional),
 ):
     """List all submissions for an event with filters."""
+    if not await can_see_results(event_id, viewer):
+        return []  # other teams' work stays private until results are published
     from bson import ObjectId
     from db import opportunities_col
     
@@ -227,8 +265,9 @@ async def get_event_submissions(
     return [fix_id(s) for s in submissions]
 
 @router.get("/institution/{institution_id}/submissions")
-async def get_institution_hackathon_submissions(institution_id: str):
+async def get_institution_hackathon_submissions(institution_id: str, user: dict = Depends(get_auth_user)):
     """List all hackathon submissions for an institution."""
+    assert_institution_scope(institution_id, user)
     from bson import ObjectId
     from db import events_col, opportunities_col
 
@@ -268,22 +307,24 @@ async def get_institution_hackathon_submissions(institution_id: str):
     return [fix_id(s) for s in submissions]
 
 @router.get("/submissions/{submission_id}")
-async def get_submission(submission_id: str):
-    """Get a specific submission by ID."""
+async def get_submission(submission_id: str, user: dict = Depends(get_auth_user)):
+    """Get a specific submission by ID (event organizer or the assigned judge)."""
+    await _assert_can_evaluate_hackathon_submission(submission_id, user)
     submission = await hackathon_submissions_col.find_one({"_id": ObjectId(submission_id)})
     if not submission:
         raise HTTPException(status_code=404, detail="Submission not found")
     return fix_id(submission)
 
 @router.patch("/submissions/assign-judge")
-async def assign_judge(data: dict = Body(...)):
+async def assign_judge(data: dict = Body(...), user: dict = Depends(get_auth_user)):
     """Assign a judge to multiple submissions."""
     submission_ids = data.get("submission_ids", [])
     judge_id = data.get("judge_id")
-    
+
     if not submission_ids or not judge_id:
         raise HTTPException(status_code=400, detail="Missing submission_ids or judge_id")
-    
+    await _assert_owns_hackathon_submissions(submission_ids, user)
+
     try:
         object_ids = [ObjectId(sid) for sid in submission_ids]
         await hackathon_submissions_col.update_many(
@@ -295,8 +336,9 @@ async def assign_judge(data: dict = Body(...)):
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.patch("/submissions/{submission_id}/evaluate")
-async def evaluate_submission(submission_id: str, data: dict = Body(...)):
-    """Evaluate a submission with rubric scores."""
+async def evaluate_submission(submission_id: str, data: dict = Body(...), user: dict = Depends(get_auth_user)):
+    """Evaluate a submission with rubric scores (event organizer or the assigned judge)."""
+    await _assert_can_evaluate_hackathon_submission(submission_id, user)
     from db import scores_col, submission_data_col, submissions_col
     from stage_access_control import auto_advance_participant_on_score
     import asyncio
@@ -397,12 +439,15 @@ async def evaluate_submission(submission_id: str, data: dict = Body(...)):
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.get("/events/{event_id}/leaderboard")
-async def get_hackathon_leaderboard(event_id: str, include_all: bool = Query(False)):
+async def get_hackathon_leaderboard(event_id: str, include_all: bool = Query(False),
+                                    viewer: Optional[dict] = Depends(get_auth_user_optional)):
     """Get the leaderboard for a hackathon (ranked by totalScore).
 
     - Supports event_id that may be either the event _id or a linked opportunity _id.
     - `include_all=true` will include non-evaluated submissions (score may be 0).
     """
+    if not await can_see_results(event_id, viewer):
+        return []  # standings stay private until results are published
     from bson import ObjectId
     from db import opportunities_col
 

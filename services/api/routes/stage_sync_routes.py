@@ -1,13 +1,15 @@
 """
 Stage Synchronization Routes - Sync stages between events and opportunities
 """
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
+from auth_institution import get_auth_user, assert_institution_owns_event
 from services.stage_sync_service import sync_stages_to_opportunities, sync_opportunity_to_event
 
 router = APIRouter(prefix="/api/stage-sync", tags=["Stage Sync"])
 
 @router.post("/event/{event_id}/sync-to-opportunities")
-async def sync_event_stages_to_opportunities(event_id: str):
+async def sync_event_stages_to_opportunities(event_id: str, user: dict = Depends(get_auth_user)):
+    await assert_institution_owns_event(event_id, user)
     """Sync stages from event to all related opportunities"""
     result = await sync_stages_to_opportunities(event_id)
     
@@ -17,7 +19,8 @@ async def sync_event_stages_to_opportunities(event_id: str):
     return result
 
 @router.post("/opportunity/{opportunity_id}/sync-to-event")
-async def sync_opportunity_stages_to_event(opportunity_id: str):
+async def sync_opportunity_stages_to_event(opportunity_id: str, user: dict = Depends(get_auth_user)):
+    await assert_institution_owns_event(opportunity_id, user)
     """Sync stages from opportunity back to event"""
     result = await sync_opportunity_to_event(opportunity_id)
     

@@ -16,7 +16,33 @@ from db import (
     certificates_col,
     judges_col
 )
-from auth_institution import get_auth_user
+from auth_institution import get_auth_user, get_auth_user_optional, assert_institution_owns_event
+from visibility import can_see_results
+
+
+async def _assert_can_judge(submission_id, user: dict) -> None:
+    """Organizer of the submission's event, or a judge assigned to it."""
+    from db import submission_data_col, submissions_col, judges_col
+    if not submission_id or not ObjectId.is_valid(str(submission_id)):
+        raise HTTPException(status_code=404, detail="Submission not found")
+    sub = None
+    for col in (submission_data_col, submissions_col):
+        sub = await col.find_one({"_id": ObjectId(str(submission_id))})
+        if sub:
+            break
+    if not sub:
+        raise HTTPException(status_code=404, detail="Submission not found")
+    my_ids = {str(user.get("user_id") or "")}
+    email = str(user.get("email") or "").strip().lower()
+    if email:
+        async for j in judges_col.find({"email": email}, {"_id": 1}):
+            my_ids.add(str(j["_id"]))
+    assigned = {str(a.get("judge_id")) for a in (sub.get("assigned_judges") or []) if isinstance(a, dict)}
+    assigned |= {str(sub.get("assigned_judge_id") or "")}
+    assigned_emails = {str(e).strip().lower() for e in (sub.get("assigned_judge_emails") or [])}
+    if my_ids & assigned or (email and email in assigned_emails):
+        return
+    await assert_institution_owns_event(str(sub.get("event_id") or ""), user)
 
 router = APIRouter(prefix="/api/judging", tags=["Hackathon Judging"])
 
@@ -205,8 +231,16 @@ async def list_submissions(opportunity_id: str, user: dict = Depends(get_auth_us
 # --- Judge Evaluation Panel ---
 
 @router.get("/judge/assigned/{judge_id}")
-async def get_assigned_submissions(judge_id: str):
-    """Fetch submissions assigned to a specific judge."""
+async def get_assigned_submissions(judge_id: str, user: dict = Depends(get_auth_user)):
+    """Fetch submissions assigned to a specific judge (that judge, or an admin)."""
+    from db import judges_col
+    mine = {str(user.get("user_id") or "")}
+    email = str(user.get("email") or "").strip().lower()
+    if email:
+        async for j in judges_col.find({"email": email}, {"_id": 1}):
+            mine.add(str(j["_id"]))
+    if str(judge_id) not in mine and str(user.get("role") or "").lower() not in ("admin", "super_admin"):
+        raise HTTPException(status_code=403, detail="You can only see your own assignments")
     cursor = submissions_col.find({"assigned_judge_id": judge_id})
     submissions = []
     async for doc in cursor:
@@ -216,11 +250,19 @@ async def get_assigned_submissions(judge_id: str):
     return submissions
 
 @router.post("/evaluate")
-async def evaluate_submission(data: dict = Body(...)):
-    """Submit evaluation scores (0-10 per rubric)."""
+async def evaluate_submission(data: dict = Body(...), user: dict = Depends(get_auth_user)):
+    """Submit evaluation scores (0-10 per rubric). Event organizer or an assigned judge only."""
     submission_id = data.get("submission_id")
     scores = data.get("scores") # List of {rubric_id, score}
-    judge_id = data.get("judge_id")
+    await _assert_can_judge(submission_id, user)
+    judge_id = str(user.get("user_id"))  # never trust a judge_id from the request
+    for s in scores or []:
+        try:
+            v = float(s.get("score", 0))
+        except (TypeError, ValueError):
+            raise HTTPException(status_code=400, detail="Scores must be numbers")
+        if v < 0 or v > 10:
+            raise HTTPException(status_code=400, detail="Each rubric score must be between 0 and 10")
     feedback = data.get("feedback")
     
     if not submission_id or not scores:
@@ -294,8 +336,10 @@ async def evaluate_submission(data: dict = Body(...)):
 # --- Leaderboard ---
 
 @router.get("/leaderboard/{opportunity_id}")
-async def get_leaderboard(opportunity_id: str):
-    """Rank students by total score. (Institution view only usually)"""
+async def get_leaderboard(opportunity_id: str, viewer: Optional[dict] = Depends(get_auth_user_optional)):
+    """Rank students by total score. Organizer only until results are published."""
+    if not await can_see_results(opportunity_id, viewer):
+        return []
     event_id = None
     try:
         opp = await opportunities_col.find_one({"_id": ObjectId(opportunity_id)})
@@ -345,8 +389,9 @@ async def get_leaderboard(opportunity_id: str):
     return leaderboard
 
 @router.get("/scores/{opportunity_id}")
-async def get_all_scores(opportunity_id: str):
-    """Fetch all scores for a given opportunity/event."""
+async def get_all_scores(opportunity_id: str, user: dict = Depends(get_auth_user)):
+    """Fetch all scores for a given opportunity/event (organizer only)."""
+    await assert_institution_owns_event(opportunity_id, user)
     # Find all submissions for this opportunity
     event_id = None
     try:
