@@ -118,6 +118,16 @@ def test_judges_score_submissions(api, db, flow, judges):
     assert db.scores.count_documents({"submission_id": team}) == 2
 
 
+def test_scored_submissions_stay_in_every_judges_portal(api, flow, judges):
+    """After one judge scores, the status changes; the other judges must still see it (and can revise)."""
+    for judge in judges:
+        r = api.get("/api/v1/institution/judge/my-assignments", headers=auth(judge["token"]))
+        assert r.status_code == 200, r.text
+        body = r.json()
+        rows = body if isinstance(body, list) else body.get("assignments") or body.get("submissions") or []
+        assert set(flow["submissions"].values()) <= {str(a.get("_id")) for a in rows}, (judge["email"], rows)
+
+
 def test_judge_cannot_overwrite_another_judges_score(api, db, flow, judges):
     team = flow["submissions"]["team"]
     victim_id = judges[1]["user"]["user_id"]

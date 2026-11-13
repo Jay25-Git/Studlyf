@@ -301,7 +301,13 @@ async def _list_submissions_for_judge_user(
         row["team_name"] = row.get("team_name") or row.get("title") or row.get("project_title") or "Team"
         out.append(row)
 
-    sd_q: dict = {"status": {"$in": review_statuses}}
+    # Select by assignment, not status: once the first judge scores, the status becomes
+    # Shortlisted/Waitlisted/Rejected and the other assigned judges lost the submission.
+    _assigned_or: list = [{"assigned_judge_id": {"$in": list(my_judge_ids)}},
+                          {"assigned_judges.judge_id": {"$in": list(my_judge_ids)}}]
+    if email:
+        _assigned_or += [{"assigned_judge_emails": email}, {"assigned_judges.email": email}]
+    sd_q: dict = {"$or": _assigned_or, "status": {"$nin": ["withdrawn", "Withdrawn", "deleted"]}}
     if event_id:
         sd_q["event_id"] = event_id
     async for doc in submission_data_col.find(sd_q):
