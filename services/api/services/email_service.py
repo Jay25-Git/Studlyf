@@ -302,7 +302,7 @@ def get_team_invite_template(
     organization_name: str = "Studlyf",
 ):
     frontend_url = os.getenv("FRONTEND_URL", "https://studlyf.in")
-    join_url = f"{frontend_url}/events/join-team?code={invite_code}"
+    join_url = f"{frontend_url}/#/events/join-team?code={invite_code}"
     return _email_shell(
         f"Team Invitation: {_safe_text(event_name)}",
         f"""

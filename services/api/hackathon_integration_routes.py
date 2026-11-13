@@ -108,7 +108,7 @@ async def _send_activation_email(institution_id: str, plan_id: str, provider: st
                 "start_date": datetime.now(timezone.utc).strftime("%B %d, %Y"),
                 "expiry_date": plan_expiry.strftime("%B %d, %Y") if plan_expiry else "Unlimited",
                 "billing_cycle": f"{provider} / {payment_status}",
-                "manage_subscription_url": f"{frontend_url}/institution/settings?tab=plan",
+                "manage_subscription_url": f"{frontend_url}/#/institution/settings?tab=plan",
                 "frontend_url": frontend_url,
             },
             subject_override=f"Your {plan_name} Subscription is Now Active",

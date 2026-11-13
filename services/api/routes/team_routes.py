@@ -126,7 +126,7 @@ async def send_team_invite(
             team_name = team.get("team_name", "Our Team")
             org_name = event.get("organisation") or event.get("organization") or "Studlyf"
             frontend_url = os.getenv("FRONTEND_URL", "https://studlyf.in")
-            invite_link = f"{frontend_url}/events/join-team?code={invite_code}"
+            invite_link = f"{frontend_url}/#/events/join-team?code={invite_code}"
             await notify_team_invitation(
                 recipient_email=invite_email,
                 participant_name="there",

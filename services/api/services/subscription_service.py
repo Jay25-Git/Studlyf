@@ -461,12 +461,12 @@ async def _send_expiry_notification(institution_id: str, end_date: datetime, lab
             "plan_name": "Current Plan",
             "expiry_date": end_date.strftime("%B %d, %Y"),
             "expiry_label": label,
-            "renew_url": f"{frontend_url}/institution/settings?tab=plan",
+            "renew_url": f"{frontend_url}/#/institution/settings?tab=plan",
             "message": message,
             "frontend_url": frontend_url,
             "renew_section": (
                 f'<div style="text-align:center;margin-bottom:18px">'
-                f'<a href="{frontend_url}/institution/settings?tab=plan" '
+                f'<a href="{frontend_url}/#/institution/settings?tab=plan" '
                 f'style="display:inline-block;padding:12px 24px;background:#6c3bff;color:#fff;'
                 f'border-radius:8px;text-decoration:none;font-weight:700;font-size:14px">'
                 f'{"Renew Now" if is_expired else "View Plans"}'

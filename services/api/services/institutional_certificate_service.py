@@ -536,7 +536,7 @@ class InstitutionalCertificateService:
                             organization_name=org_name,
                             rank=str(rank),
                             prize_details=f"Rank {rank} achiever in {event_title}",
-                            results_link=f"{frontend_url}/events/{event_id}",
+                            results_link=f"{frontend_url}/#/events/{event_id}",
                         )
                         await send_notification_email(recipient["email"], winner_subject, winner_body)
 
@@ -545,7 +545,7 @@ class InstitutionalCertificateService:
                         participant_name=recipient["name"],
                         event_title=event_title,
                         organization_name=org_name,
-                        feedback_link=f"{frontend_url}/events/{event_id}?tab=feedback",
+                        feedback_link=f"{frontend_url}/#/events/{event_id}?tab=feedback",
                     )
                     await send_notification_email(recipient["email"], feedback_subject, feedback_body)
                 except Exception as e:

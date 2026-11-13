@@ -1,7 +1,7 @@
 from __future__ import annotations
 from fastapi import APIRouter, HTTPException, Depends, Query, Body
 from db import db, certificates_col, events_col, participants_col, submissions_col, submission_data_col, scores_col, users_col, teams_col, cert_templates_col, event_certificates_col
-from auth_institution import get_auth_user
+from auth_institution import assert_institution_owns_event, get_auth_user
 from bson import ObjectId
 from typing import Optional, List
 from datetime import datetime, timezone
@@ -263,6 +263,7 @@ async def get_eligibility_preview(
     stage_id: str = None,
     user: dict = Depends(get_auth_user),
 ):
+    await assert_institution_owns_event(str(event_id), user)
     entries = await _get_leaderboard_for_event(event_id, stage_id)
     cats = await _get_category_definitions(event_id)
 
@@ -298,6 +299,7 @@ async def get_eligible_recipients(
     
     if not event_id:
         raise HTTPException(status_code=400, detail="event_id is required")
+    await assert_institution_owns_event(str(event_id), user)
         
     entries = await _get_leaderboard_for_event(event_id, stage_id)
     if min_score > 0:
@@ -355,6 +357,7 @@ async def issue_certificates(
     role = str(user.get("role") or "").lower()
     if role not in ("institution", "admin", "super_admin"):
         raise HTTPException(status_code=403, detail="Institution access required")
+    await assert_institution_owns_event(str(event_id), user)
 
     event = await events_col.find_one({"_id": ObjectId(event_id)})
     if not event:
@@ -602,6 +605,8 @@ async def revoke_certificate(
     event_id = payload.get("event_id")
     if not certificate_id or not event_id:
         raise HTTPException(status_code=400, detail="certificate_id and event_id required")
+    from auth_institution import assert_institution_owns_event
+    await assert_institution_owns_event(str(event_id), user)
 
     result = await event_certificates_col.update_one(
         {"certificate_id": certificate_id, "event_id": event_id},
@@ -692,6 +697,7 @@ async def clear_certificates_for_event(
     role = str(user.get("role") or "").lower()
     if role not in ("institution", "admin", "super_admin"):
         raise HTTPException(status_code=403, detail="Institution access required")
+    await assert_institution_owns_event(str(event_id), user)
 
     result = await event_certificates_col.delete_many({"event_id": event_id})
     return {
