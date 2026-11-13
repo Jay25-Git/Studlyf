@@ -85,6 +85,15 @@ const ResultsPage = lazy(() => import('./pages/opportunities/ResultsPage'));
 const MyApplications = lazy(() => import('./pages/opportunities/MyApplications'));
 const HrInvitations = lazy(() => import('./pages/HrInvitations'));
 const EventHub = lazy(() => import('./pages/events/EventHub'));
+// Hackathon area in the STUDLYF design (apps/web/hack, docs/design/THEME.md)
+const HackIndex = lazy(() => import('./hack/Public').then((m) => ({ default: m.HackIndex })));
+const HackResults = lazy(() => import('./hack/Public').then((m) => ({ default: m.PublicResults })));
+const HackVerify = lazy(() => import('./hack/Public').then((m) => ({ default: m.VerifyCertificate })));
+const HackBuilder = lazy(() => import('./hack/BuilderHack'));
+const HackHostHome = lazy(() => import('./hack/Host').then((m) => ({ default: m.HostHome })));
+const HackHostNew = lazy(() => import('./hack/Host').then((m) => ({ default: m.HostNew })));
+const HackHostManage = lazy(() => import('./hack/Host').then((m) => ({ default: m.HostManage })));
+const HackJudge = lazy(() => import('./hack/Judge'));
 const EventPackagePage = lazy(() => import('./pages/events/EventPackagePage'));
 const EventQuizPage = lazy(() => import('./pages/events/EventQuizPage'));
 const ParticipantCardPage = lazy(() => import('./pages/events/ParticipantCardPage'));
@@ -152,6 +161,8 @@ const App: React.FC = () => {
   const isPlayer = pathname.startsWith('/learn/course-player');
   const isCheckout = pathname === '/learn/checkout';
   const isHome = pathname === '/';
+  // The hackathon area (apps/web/hack) brings its own header and footer
+  const isHackArea = pathname === '/h' || pathname.startsWith('/h/') || pathname.startsWith('/verify');
   const isResume = pathname.startsWith('/job-prep/resume-builder') || pathname.startsWith('/resume-builder') || pathname.startsWith('/resume');
 
   const isVisualizer =
@@ -171,8 +182,8 @@ const App: React.FC = () => {
     if (loading) return;
     if (!pathname) return;
 
-    // Public evaluation + judge invitation (no role redirect)
-    if (pathname.startsWith('/evaluate/') || pathname.startsWith('/judge-invitation')) {
+    // Public evaluation + judge invitation + the hackathon area handle their own access (no role redirect)
+    if (pathname.startsWith('/evaluate/') || pathname.startsWith('/judge-invitation') || pathname === '/h' || pathname.startsWith('/h/') || pathname.startsWith('/verify')) {
       return;
     }
 
@@ -298,6 +309,8 @@ const App: React.FC = () => {
           !isCareerOnboarding &&
           !isOpportunityDetail &&
           !pathname.startsWith('/evaluate/') &&
+          !pathname.startsWith('/h/') && pathname !== '/h' &&
+          !pathname.startsWith('/verify') &&
           !pathname.startsWith('/institution-dashboard') &&
           !pathname.startsWith('/judge-portal');
 
@@ -475,7 +488,15 @@ const App: React.FC = () => {
             <Route path="/student-discounts" element={<StudentDiscounts />} />
             <Route path="/student-schemes" element={<StudentSchemes />} />
             <Route path="/scholarships" element={<Scholarships />} />
-            <Route path="/verify/:id" element={<CertificateVerification />} />
+            <Route path="/h" element={<HackIndex />} />
+            <Route path="/h/host" element={<HackHostHome />} />
+            <Route path="/h/host/new" element={<HackHostNew />} />
+            <Route path="/h/host/:id" element={<HackHostManage />} />
+            <Route path="/h/judge" element={<HackJudge />} />
+            <Route path="/h/results/:id" element={<HackResults />} />
+            <Route path="/h/:id" element={<HackBuilder />} />
+            <Route path="/verify" element={<HackVerify />} />
+            <Route path="/verify/:id" element={<HackVerify />} />
             <Route path="/resume/:shareId" element={<PublicResumeView />} />
             <Route path="/fix-role" element={<RoleFixer />} />
             <Route path="/forgot-password" element={<PublicRoute><ForgotPassword /></PublicRoute>} />
@@ -533,7 +554,7 @@ const App: React.FC = () => {
             <Route path="/learn/career-onboarding" element={<ProtectedRoute><CareerOnboarding /></ProtectedRoute>} />
 
             {/* Lazy */}
-            <Route path="/verify/:id" element={<CertificateVerification />} />
+            <Route path="/verify/:id" element={<HackVerify />} />
 
             {/* Admin */}
             <Route
@@ -586,7 +607,7 @@ const App: React.FC = () => {
         </Suspense>
       </main>
 
-      <RightHoverPanel />
+      {!isHackArea && <RightHoverPanel />}
 
       {(() => {
         const isOpportunityDetail =
@@ -601,7 +622,8 @@ const App: React.FC = () => {
           isAdmin ||
           pathname.startsWith('/evaluate/') ||
           pathname.startsWith('/institution-dashboard') ||
-          pathname.startsWith('/judge-portal');
+          pathname.startsWith('/judge-portal') ||
+          isHackArea;
 
         return !hideFooter && <Footer />;
       })()}
@@ -612,6 +634,9 @@ const App: React.FC = () => {
 const AppWrapper: React.FC = () => {
   const [showSplash, setShowSplash] = useState<boolean>(() => {
     try {
+      // The hackathon area (/h, /verify) opens straight away: people arrive from shared links
+      const hash = window.location.hash || '';
+      if (/^#\/(h(\/|$|\?)|verify)/.test(hash)) return false;
       return sessionStorage.getItem('studlyf_splash_shown') !== '1';
     } catch (e) {
       return true;

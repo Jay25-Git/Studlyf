@@ -1,0 +1,474 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link, useLocation, useParams } from 'react-router-dom';
+import { API_BASE_URL } from '../apiConfig';
+import { useAuth } from '../AuthContext';
+import { api, appUrl, readAsDataUrl, Stage, StageField, stageEnd, STAGE_TYPES } from './api';
+import {
+  Chip, CopyButton, Countdown, ErrorNote, Field, fmtDate, Label, Loading, Note, parseDate, Row, Shell, Stamp, useAction, useNow, parseStageDate, fmtStageDate } from './ui';
+
+type TeamMe = { participant?: any; team?: any } | null;
+type Sub = { status: string; data: Record<string, any> | null; submitted_at?: string; can_edit?: boolean } | null;
+
+const MAX_FILE_MB = 10;
+
+export default function BuilderHack() {
+  const { id = '' } = useParams();
+  const { search } = useLocation();
+  const inviteCode = new URLSearchParams(search).get('code') || '';
+  const { user, role } = useAuth() as any;
+  const now = useNow(30_000);
+
+  const [event, setEvent] = useState<any>(null);
+  const [stages, setStages] = useState<Stage[]>([]);
+  const [teamMe, setTeamMe] = useState<TeamMe>(null);
+  const [sub, setSub] = useState<Sub>(null);
+  const [results, setResults] = useState<any>(null);
+  const [cert, setCert] = useState<any>(null);
+  const [loadError, setLoadError] = useState<unknown>(null);
+  const [loading, setLoading] = useState(true);
+
+  const regStage = stages.find((s) => String(s.type).toUpperCase() === STAGE_TYPES.registration);
+  const subStage = stages.find((s) => String(s.type).toUpperCase() === STAGE_TYPES.submission);
+  const regEnd = parseStageDate(stageEnd(regStage) || event?.registrationDeadline);
+  const subEnd = parseStageDate(stageEnd(subStage));
+  const regOpen = !regEnd || regEnd.getTime() > now;
+  const subOpen = !subEnd || subEnd.getTime() > now;
+
+  const participant = teamMe?.participant || null;
+  const team = teamMe?.team || null;
+  const registered = !!participant;
+  const approval = String(participant?.status || '').toLowerCase(); // pending | registered | rejected
+  const approved = registered && !['pending', 'rejected', 'waitlisted'].includes(approval);
+  const submitted = sub?.status === 'found' || sub?.status === 'submitted';
+  const isOwner = role === 'institution' && event && String(user?.institution_id || '') === String(event.institution_id || '');
+
+  const load = useCallback(async () => {
+    setLoadError(null);
+    try {
+      const [ev, st] = await Promise.all([api.get(`/api/v1/events/${id}`), api.get(`/api/v1/stages/events/${id}/stages`)]);
+      const list: Stage[] = (st?.stages || st || []).map((s: any, i: number) => {
+        // Listed stages may omit config; take fields from the event document
+        const raw = (ev?.stages || [])[i] || {};
+        return { ...raw, ...s, config: s.config && Object.keys(s.config).length ? s.config : raw.config };
+      });
+      setEvent(ev);
+      setStages(list);
+      setResults(await api.maybe(`/api/results/${id}`));
+      if (user) {
+        const tm = await api.maybe(`/api/teams/me?event_id=${encodeURIComponent(id)}`);
+        setTeamMe(tm && (tm.participant || tm.team) ? tm : null);
+        const s = list.find((x) => String(x.type).toUpperCase() === STAGE_TYPES.submission);
+        if (tm?.participant && s) {
+          const q = tm?.team?._id ? `?team_id=${encodeURIComponent(tm.team._id)}` : '';
+          setSub(await api.maybe(`/api/v1/stages/events/${id}/stages/${s.id}/submission${q}`));
+        }
+        setCert(await api.maybe(`/api/v1/events/${id}/certificates/${encodeURIComponent(user.user_id)}`));
+      }
+    } catch (e) {
+      setLoadError(e);
+    } finally {
+      setLoading(false);
+    }
+  }, [id, user]);
+
+  useEffect(() => { load(); }, [load]);
+
+  if (loading) return <Shell><div className="sec"><Loading lines={5} /></div></Shell>;
+  if (loadError || !event) {
+    return (
+      <Shell wide={false}>
+        <div className="center-page"><div className="stack" style={{ textAlign: 'center' }}>
+          <h1 className="h2">Hackathon not found.</h1>
+          <p className="lede">The link may be wrong, or the organizer hasn't published it yet.</p>
+          <ErrorNote error={loadError} />
+        </div></div>
+      </Shell>
+    );
+  }
+
+  const status = !registered ? null
+    : approval === 'rejected' ? <Chip kind="r">Not accepted</Chip>
+    : !approved ? <Chip kind="d">Awaiting approval</Chip>
+    : submitted ? <Chip kind="g">Submitted</Chip>
+    : <Chip kind="gs">Registered</Chip>;
+
+  return (
+    <Shell>
+      <section className="hero">
+        <div className="stack lg fade-up">
+          <Label>Hackathon{event.organisation ? ` · ${event.organisation}` : ''}</Label>
+          <h1 className="h1">{event.title}</h1>
+          {event.description && <p className="lede" style={{ whiteSpace: 'pre-line' }}>{event.description}</p>}
+          <div className="hrow">
+            {status}
+            {results && <Chip kind="g">Results are out</Chip>}
+            {isOwner && <Link className="btn sm" to={`/h/host/${id}`}>Manage this hackathon</Link>}
+          </div>
+        </div>
+        <aside className="card fade-up" aria-label="Key dates">
+          <div className="stack">
+            <Label>Submissions close</Label>
+            {subEnd ? (subOpen ? <Countdown to={subEnd} label="until submissions close" /> : <span className="h3" style={{ color: 'var(--red)' }}>Closed</span>) : <span className="soft">No deadline set</span>}
+            <div className="rows">
+              <Row k="Deadline" v={fmtStageDate(stageEnd(subStage))} tone={subOpen ? undefined : 'red'} />
+              <Row k="Registration closes" v={fmtStageDate(stageEnd(regStage) || event.registrationDeadline)} tone={regOpen ? undefined : 'red'} />
+              <Row k="Team size" v={teamSizeText(event)} />
+              {event.judging_criteria?.length ? <Row k="Judged on" v={event.judging_criteria.map((c: any) => c.name).join(', ')} /> : null}
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      {results ? <ResultsBlock results={results} cert={cert} team={team} user={user} /> : null}
+
+      <section className="steps" aria-label="Your progress">
+        <Step n={1} title="Register" done={registered} >
+          {!user ? (
+            <SignInPrompt id={id} code={inviteCode} />
+          ) : registered ? (
+            <RegisteredNote approval={approval} approved={approved} event={event} />
+          ) : !subOpen ? (
+            <Note kind="r">This hackathon closed for submissions on {fmtStageDate(stageEnd(subStage))}. Registration is over.</Note>
+          ) : !regOpen ? (
+            <Note kind="r">Registration closed on {fmtStageDate(stageEnd(regStage) || event.registrationDeadline)}.</Note>
+          ) : (
+            <RegisterForm id={id} event={event} user={user} initialCode={inviteCode} onDone={load} />
+          )}
+        </Step>
+
+        {event.participationType !== 'individual' && (
+          <Step n={2} title="Team" done={!!team && (team.members?.length || 0) >= minTeam(event)} locked={!registered}>
+            {!registered ? <p className="soft">Register first. You can create a team, join one with a code, or go solo.</p>
+              : team ? <TeamPanel id={id} team={team} user={user} event={event} canInvite={regOpen && !results} />
+              : <JoinLater id={id} onDone={load} initialCode={inviteCode} />}
+          </Step>
+        )}
+
+        <Step n={event.participationType === 'individual' ? 2 : 3} title="Submit your project" done={submitted} locked={!approved}>
+          {!registered ? <p className="soft">Register first.</p>
+            : !approved ? <p className="soft">You can submit once the organizer approves your registration.</p>
+            : !subStage ? <Note kind="d">The organizer hasn't opened submissions yet.</Note>
+            : <SubmissionBlock id={id} stage={subStage} sub={sub} team={team} open={subOpen} deadline={stageEnd(subStage)} onDone={load} />}
+        </Step>
+
+        <Step n={event.participationType === 'individual' ? 3 : 4} title="Results" done={!!results} locked={!results}>
+          {results ? <p>Results are published above{cert ? ', and your certificate is ready.' : '.'}</p>
+            : <p className="soft">Judges score every project against the rubric. Results and certificates appear here once the organizer publishes them.</p>}
+        </Step>
+      </section>
+    </Shell>
+  );
+}
+
+function teamSizeText(ev: any) {
+  if (ev.participationType === 'individual') return 'Solo only';
+  const min = Number(ev.minTeamSize ?? ev.min_team_size ?? 1);
+  const max = Number(ev.maxTeamSize ?? ev.max_team_size ?? 1);
+  return min === max ? `${max}` : `${min}–${max} people`;
+}
+const minTeam = (ev: any) => Number(ev.minTeamSize ?? ev.min_team_size ?? 1);
+
+function Step({ n, title, done, locked, children }: { n: number; title: string; done?: boolean; locked?: boolean; children: React.ReactNode }) {
+  return (
+    <div className={`step ${done ? 'done' : ''} ${locked && !done ? 'lock' : ''}`}>
+      <div className="n" aria-hidden="true">{done ? '✓' : String(n).padStart(2, '0')}</div>
+      <div className="stack">
+        <h2 className="h3">{title}</h2>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function SignInPrompt({ id, code }: { id: string; code: string }) {
+  const next = encodeURIComponent(`/h/${id}${code ? `?code=${code}` : ''}`);
+  return (
+    <div className="stack">
+      <p>Create a STUDLYF account (or log in) to register. It takes a minute; you'll verify your email.</p>
+      <div className="hrow">
+        <Link className="btn g" to={`/signup?next=${next}`}>Sign up to register</Link>
+        <Link className="btn" to={`/login?next=${next}`}>I have an account</Link>
+      </div>
+    </div>
+  );
+}
+
+function RegisteredNote({ approval, approved, event }: { approval: string; approved: boolean; event: any }) {
+  if (approval === 'rejected') return <Note kind="r">The organizer didn't accept this registration. Contact {event.organisation || 'the organizer'} if you think that's a mistake.</Note>;
+  if (!approved) return <Note kind="d">You're registered. The organizer reviews every registration; you'll be able to submit once you're approved.</Note>;
+  return <Note kind="g">You're in. Registration confirmed.</Note>;
+}
+
+function RegisterForm({ id, event, user, initialCode, onDone }: { id: string; event: any; user: any; initialCode: string; onDone: () => void }) {
+  const soloOnly = event.participationType === 'individual';
+  const teamOnly = event.participationType === 'team';
+  const [mode, setMode] = useState<'solo' | 'create' | 'join'>(initialCode ? 'join' : soloOnly ? 'solo' : teamOnly ? 'create' : 'solo');
+  const [form, setForm] = useState({ full_name: user.full_name || '', phone: '', college: user.college_name || '', graduation_year: user.graduation_year || '' });
+  const [teamName, setTeamName] = useState('');
+  const [code, setCode] = useState(initialCode);
+  const [teamNote, setTeamNote] = useState<string | null>(null);
+  const { busy, error, setError, run } = useAction();
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [k]: e.target.value });
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.full_name.trim() || !form.phone.trim() || !form.college.trim()) { setError('Name, phone and college are required.'); return; }
+    if (mode === 'create' && !teamName.trim()) { setError('Give your team a name.'); return; }
+    if (mode === 'join' && !code.trim()) { setError('Enter the invite code your team leader shared.'); return; }
+    run(async () => {
+      const team = mode === 'solo' ? { team_action: 'INDIVIDUAL', team_payload: 'solo' }
+        : mode === 'create' ? { team_action: 'CREATE', team_payload: teamName.trim() }
+        : { team_action: 'JOIN', team_payload: code.trim() };
+      const res = await api.post(`/api/v1/registration/events/${id}/apply`, {
+        profile_data: { ...form, email: user.email }, custom_answers: {}, ...team,
+      });
+      if (res?.team_error) setTeamNote(`You're registered, but the team step didn't work: ${res.team_error}. You can try again below.`);
+      onDone();
+    });
+  };
+
+  const choices = [
+    !teamOnly && { k: 'solo' as const, t: 'Solo', d: 'Build on your own.' },
+    !soloOnly && { k: 'create' as const, t: 'Create team', d: "You lead; invite others with a code." },
+    !soloOnly && { k: 'join' as const, t: 'Join team', d: 'Use the code your leader shared.' },
+  ].filter(Boolean) as { k: 'solo' | 'create' | 'join'; t: string; d: string }[];
+
+  return (
+    <form className="stack lg" onSubmit={submit} noValidate>
+      <div className="grid2">
+        <Field label="Full name"><input type="text" value={form.full_name} onChange={set('full_name')} autoComplete="name" required /></Field>
+        <Field label="Phone"><input type="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" inputMode="tel" required /></Field>
+        <Field label="College or company"><input type="text" value={form.college} onChange={set('college')} autoComplete="organization" required /></Field>
+        <Field label="Graduation year" hint="Optional"><input type="number" value={form.graduation_year} onChange={set('graduation_year')} min={1980} max={2040} /></Field>
+      </div>
+      {choices.length > 1 && (
+        <div className="seg" role="group" aria-label="How are you participating?">
+          {choices.map((c) => (
+            <button key={c.k} type="button" aria-pressed={mode === c.k} aria-label={`${c.t}: ${c.d}`} onClick={() => setMode(c.k)}><b>{c.t}</b><span>{c.d}</span></button>
+          ))}
+        </div>
+      )}
+      {mode === 'create' && <Field label="Team name"><input type="text" value={teamName} onChange={(e) => setTeamName(e.target.value)} maxLength={60} /></Field>}
+      {mode === 'join' && <Field label="Invite code"><input type="text" className="code" value={code} onChange={(e) => setCode(e.target.value)} autoCapitalize="characters" /></Field>}
+      {teamNote && <Note kind="r">{teamNote}</Note>}
+      <ErrorNote error={error} />
+      <div><button className="btn g" disabled={busy}>{busy ? 'Registering…' : 'Register'}</button></div>
+    </form>
+  );
+}
+
+function JoinLater({ id, onDone, initialCode }: { id: string; onDone: () => void; initialCode: string }) {
+  const [code, setCode] = useState(initialCode);
+  const { busy, error, run } = useAction();
+  return (
+    <div className="stack">
+      <p className="soft">You're registered without a team. Join one with an invite code, or keep going solo.</p>
+      <form className="hrow" onSubmit={(e) => { e.preventDefault(); run(async () => { await api.post('/api/teams/join-by-invite', { code: code.trim() }); onDone(); }); }}>
+        <input type="text" className="code" placeholder="INVITE CODE" value={code} onChange={(e) => setCode(e.target.value)} style={{ maxWidth: 260 }} aria-label="Invite code" />
+        <button className="btn" disabled={busy || !code.trim()}>{busy ? 'Joining…' : 'Join team'}</button>
+      </form>
+      <ErrorNote error={error} />
+    </div>
+  );
+}
+
+function TeamPanel({ id, team, user, event, canInvite }: { id: string; team: any; user: any; event: any; canInvite: boolean }) {
+  const code = team.invite_code || (team.invites || []).filter((i: any) => !i.revoked).slice(-1)[0]?.code || '';
+  const link = appUrl(`/h/${id}?code=${code}`);
+  const max = Number(team.size_max ?? event.maxTeamSize ?? 1);
+  const members: any[] = team.members || [];
+  const full = members.length >= max;
+  const isLeader = String(team.team_leader_id || team.leader_id) === String(user.user_id);
+  const [email, setEmail] = useState('');
+  const [sent, setSent] = useState<string | null>(null);
+  const { busy, error, run } = useAction();
+  return (
+    <div className="grid2">
+      <div className="card">
+        <div className="spread"><Label>{team.team_name}</Label><Chip kind={full ? 'g' : 'd'}>{members.length}/{max}</Chip></div>
+        <div className="rows" style={{ marginTop: 10 }}>
+          {members.map((m) => (
+            <Row key={m.user_id} k={m.role === 'LEADER' || String(m.user_id) === String(team.team_leader_id) ? 'Leader' : 'Member'} v={m.name || m.email || 'Teammate'} />
+          ))}
+        </div>
+      </div>
+      {!canInvite ? (
+        <p className="soft">Team is locked: registration has closed.</p>
+      ) : !full ? (
+        <div className="stack">
+          <p><b>Invite teammates.</b> They register with this code (or open the link).</p>
+          <div className="hrow"><span className="mono" style={{ fontSize: 20, letterSpacing: '.18em' }}>{code}</span><CopyButton text={code} label="Copy code" /><CopyButton text={link} label="Copy link" /></div>
+          {isLeader && (
+            <form className="hrow" onSubmit={(e) => { e.preventDefault(); run(async () => { await api.post('/api/teams/send-invite', { team_id: team._id, invite_email: email.trim(), event_id: id }); setSent(email.trim()); setEmail(''); }); }}>
+              <input type="email" placeholder="teammate@email.com" value={email} onChange={(e) => setEmail(e.target.value)} style={{ maxWidth: 280 }} aria-label="Teammate email" />
+              <button className="btn sm" disabled={busy || !email.includes('@')}>{busy ? 'Sending…' : 'Email invite'}</button>
+            </form>
+          )}
+          {sent && <Note kind="g">Invite sent to {sent}.</Note>}
+          <ErrorNote error={error} />
+        </div>
+      ) : (
+        <Note kind="g">Your team is full. Time to build.</Note>
+      )}
+    </div>
+  );
+}
+
+function SubmissionBlock({ id, stage, sub, team, open, deadline, onDone }: { id: string; stage: Stage; sub: Sub; team: any; open: boolean; deadline: string; onDone: () => void }) {
+  const fields: StageField[] = useMemo(() => {
+    const f = stage.config?.fields || [];
+    return f.length ? f : [
+      { id: 'repo', label: 'Repository link', type: 'url', required: true },
+      { id: 'demo', label: 'Demo link', type: 'url', required: true },
+      { id: 'description', label: 'Project description', type: 'textarea', required: true },
+    ];
+  }, [stage]);
+  const existing = sub?.data || {};
+  const submitted = sub?.status === 'found' || sub?.status === 'submitted';
+  const [editing, setEditing] = useState(!submitted);
+  const [values, setValues] = useState<Record<string, any>>(() => Object.fromEntries(fields.map((f) => [fid(f), typeof existing[fid(f)] === 'string' ? existing[fid(f)] : ''])));
+  const [files, setFiles] = useState<Record<string, File | null>>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const { busy, error, run } = useAction();
+
+  const receiptRef = React.useRef<HTMLDivElement>(null);
+  const justSaved = React.useRef(false);
+  useEffect(() => { setEditing(!submitted); }, [submitted, sub?.submitted_at]);
+  useEffect(() => {
+    if (justSaved.current && !editing) {
+      justSaved.current = false;
+      receiptRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [editing, sub?.submitted_at]);
+
+  if (submitted && !editing) {
+    return (
+      <div className="card fade-up" aria-live="polite" ref={receiptRef}>
+        <div className="corner"><Stamp>Submitted</Stamp></div>
+        <Label>Receipt</Label>
+        <div className="rows" style={{ marginTop: 12, maxWidth: 560 }}>
+          <Row k="Submitted" v={fmtDate(sub?.submitted_at)} tone="green" />
+          {team && <Row k="Team" v={team.team_name} />}
+          {fields.map((f) => <Row key={fid(f)} k={f.label} v={display(existing[fid(f)])} />)}
+        </div>
+        <div className="hrow" style={{ marginTop: 16 }}>
+          {open ? <button className="btn sm" onClick={() => setEditing(true)}>Update submission</button>
+            : <span className="soft small">Submissions closed {fmtStageDate(deadline)}. This is what the judges see.</span>}
+        </div>
+      </div>
+    );
+  }
+  if (!open) {
+    return <Note kind="r"><b>Submissions closed</b> on {fmtStageDate(deadline)}. Late submissions aren't accepted.</Note>;
+  }
+
+  const save = (e: React.FormEvent) => {
+    e.preventDefault();
+    const errs: Record<string, string> = {};
+    for (const f of fields) {
+      const k = fid(f);
+      const v = f.type === 'file' ? files[k] || existing[k] : String(values[k] || '').trim();
+      if (f.required && !v) errs[k] = 'Required';
+      if (f.type === 'url' && v && !/^https?:\/\//i.test(String(v))) errs[k] = 'Start with https://';
+      const file = files[k];
+      if (file && file.size > MAX_FILE_MB * 1024 * 1024) errs[k] = `Max ${MAX_FILE_MB} MB`;
+    }
+    setErrors(errs);
+    if (Object.keys(errs).length) return;
+    run(async () => {
+      const data: Record<string, any> = {};
+      for (const f of fields) {
+        const k = fid(f);
+        if (f.type === 'file') {
+          if (files[k]) data[k] = await readAsDataUrl(files[k]!);
+          else if (existing[k]) data[k] = existing[k];
+        } else data[k] = String(values[k] || '').trim();
+      }
+      await api.post(`/api/v1/stages/events/${id}/stages/${stage.id}/submit`, { data, team_id: team?._id || undefined });
+      justSaved.current = true;
+      onDone();
+    });
+  };
+
+  return (
+    <form className="stack lg" onSubmit={save} noValidate>
+      {team && <p className="soft small">You're submitting for <b>{team.team_name}</b>. Anyone on the team can update it until the deadline.</p>}
+      {fields.map((f) => {
+        const k = fid(f);
+        const err = errors[k];
+        if (f.type === 'textarea') return <Field key={k} label={f.label} error={err}><textarea value={values[k]} onChange={(e) => setValues({ ...values, [k]: e.target.value })} maxLength={5000} /></Field>;
+        if (f.type === 'file') {
+          const cur = existing[k]?.filename;
+          return (
+            <Field key={k} label={`${f.label}${f.required ? '' : ' (optional)'}`} hint={cur ? `Current: ${cur}. Choose a file to replace it.` : `PDF, up to ${MAX_FILE_MB} MB`} error={err}>
+              <input type="file" accept={(f.acceptTypes || []).join(',') || undefined} onChange={(e) => setFiles({ ...files, [k]: e.target.files?.[0] || null })} />
+            </Field>
+          );
+        }
+        return <Field key={k} label={`${f.label}${f.required ? '' : ' (optional)'}`} error={err}><input type={f.type === 'url' ? 'url' : 'text'} inputMode={f.type === 'url' ? 'url' : undefined} placeholder={f.type === 'url' ? 'https://' : undefined} value={values[k]} onChange={(e) => setValues({ ...values, [k]: e.target.value })} /></Field>;
+      })}
+      <ErrorNote error={error} />
+      <div className="hrow">
+        <button className="btn g" disabled={busy}>{busy ? 'Submitting…' : submitted ? 'Save changes' : 'Submit project'}</button>
+        {submitted && <button type="button" className="btn" onClick={() => setEditing(false)}>Cancel</button>}
+        <span className="soft small">Closes {fmtStageDate(deadline)}</span>
+      </div>
+    </form>
+  );
+}
+
+const fid = (f: StageField) => f.id || f.field_id || f.label;
+
+function display(v: any) {
+  if (!v) return <span className="soft">—</span>;
+  if (typeof v === 'object') return v.filename || 'File attached';
+  if (/^https?:\/\//i.test(v)) return <a href={v} target="_blank" rel="noreferrer noopener">{v.replace(/^https?:\/\//, '')}</a>;
+  return v.length > 140 ? `${v.slice(0, 140)}…` : v;
+}
+
+function ResultsBlock({ results, cert, team, user }: { results: any; cert: any; team: any; user: any }) {
+  const rows: any[] = results.results || [];
+  const mine = (r: any) => (team && r.team_name === team.team_name) || (!team && r.team_name === user?.full_name);
+  const myRow = rows.find(mine);
+  return (
+    <section className="sec" aria-label="Results">
+      <div className="grid2" style={{ alignItems: 'start' }}>
+        <div className="stack">
+          <Label>Results · published {fmtDate(results.event?.published_at, false)}</Label>
+          <h2 className="h2">{myRow ? <>You placed <span style={{ color: 'var(--green)' }}>#{myRow.rank}</span></> : 'Final standings'}</h2>
+          <div className="scroll-x">
+            <table className="tbl">
+              <thead><tr><th>#</th><th>Team</th><th className="hide-sm">Project</th></tr></thead>
+              <tbody>
+                {rows.slice(0, 25).map((r) => (
+                  <tr key={r.team_id} className={mine(r) ? 'me' : ''}>
+                    <td className="rank">{r.rank}</td>
+                    <td><b>{r.team_name}</b>{r.organization && <div className="soft small">{r.organization}</div>}</td>
+                    <td className="hide-sm">{r.project_name || '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        {cert ? (
+          <div className="card green fade-up">
+            <div className="corner"><Stamp>Verified</Stamp></div>
+            <Label>Your certificate</Label>
+            <h3 className="h3" style={{ marginTop: 12 }}>{cert.achievement_type || 'Participation'}</h3>
+            <div className="rows" style={{ marginTop: 10 }}>
+              <Row k="Issued to" v={cert.participant_name} />
+              <Row k="Certificate" v={<span className="mono">{cert.certificate_id}</span>} />
+            </div>
+            <div className="hrow" style={{ marginTop: 16 }}>
+              <a className="btn ink sm" href={`${API_BASE_URL}/api/v1/institution/download-certificate/${cert.certificate_id}`} target="_blank" rel="noreferrer">Download PDF</a>
+              <Link className="btn sm" style={{ borderColor: 'var(--white)', color: 'var(--white)' }} to={`/verify/${cert.certificate_id}`}>Public verify link</Link>
+            </div>
+          </div>
+        ) : (
+          <div className="card dashed"><Label>Certificate</Label><p className="soft" style={{ marginTop: 10 }}>Certificates appear here once the organizer issues them.</p></div>
+        )}
+      </div>
+    </section>
+  );
+}

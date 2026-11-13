@@ -104,7 +104,29 @@ Studott `/videos` and `/blogs` write routes, for example, have no auth.
 - Not tested: real SMTP delivery, Atlas (only local MongoDB 7), the frontend screens end to end in a
   browser, paid-plan flows.
 
-## Frontend follow-ups found while testing
+## Frontend: the new hackathon area
+
+New screens in the STUDLYF design (`apps/web/hack/`, style guide `docs/design/THEME.md`), wired
+only to the tested endpoints. The old pages are untouched and still work as a fallback.
+
+| URL | Who | What |
+|---|---|---|
+| `/#/h` | everyone | live hackathons, "paste your link" |
+| `/#/h/<id>` | builders | register (solo / create team / join by code), team + invite code and email invite, submit (project, repo, demo, description, PDF deck) with a live deadline countdown and a receipt, results and certificate |
+| `/#/h/<id>?code=XXXX` | invited teammates | same page, "Join team" pre-filled |
+| `/#/h/host`, `/#/h/host/new`, `/#/h/host/<id>` | organizers | list, create (dates, team size, deadline, weighted rubric, approval mode), manage: share link, approve registrations, submissions + decks, invite/assign judges, review and publish results, issue certificates |
+| `/#/h/judge` | judges | accept invitations, queue, score sheet bounded by the rubric |
+| `/#/h/results/<id>` | everyone | published standings |
+| `/#/verify/<id>` | everyone | certificate check (valid / revoked / not found) |
+
+Share `/#/h/<id>` with builders. Logged-out visitors are sent to sign up or log in and come back
+to the same page (`PublicRoute` now honours `?next=`).
+
+Tested in the browser end to end (create → register → team join by link → approval → submit →
+judge invite/assign/score → publish → certificates → verify), on desktop and at phone width.
+Not done yet: the landing page (step 5) and moving the old pages to the new style.
+
+## Frontend follow-ups found while testing (old pages)
 
 - Registration: show `team_error` from `/api/v1/registration/events/{id}/apply` (e.g. "Team is
   full"); today the UI only looks at `team_invite_code`.
