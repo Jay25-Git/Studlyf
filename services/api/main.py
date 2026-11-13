@@ -15,7 +15,9 @@ if os.environ.get("VERCEL"):
 import subprocess
 import inspect
 from dotenv import load_dotenv
-load_dotenv(os.path.join(os.path.dirname(__file__), '..', '.env'), override=True)
+# Env file lives next to main.py (services/api/.env). Real environment variables on the host win.
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.env'))
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.env'))
 from fastapi import FastAPI, File, UploadFile, Form, HTTPException, Depends, Header, Request, status, Query, Body
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
@@ -857,8 +859,7 @@ from rate_limiter import rate_limit, check_rate_limit
 
 @app.on_event("startup")
 async def startup_db_client():
-    from db import db
-    await db.connect()
+    # db.connect() (and index setup) already runs in startup_event above
     # Ensure career assessment templates exist (seed defaults if empty)
     try:
         from db import career_assessment_templates_col

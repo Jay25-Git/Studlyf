@@ -9,8 +9,7 @@ from dotenv import load_dotenv
 from typing import Optional
 
 # Load env from root - Force override to ensure .env updates are picked up without restart
-root_env = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '.env'))
-load_dotenv(root_env, override=True)
+load_dotenv(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '.env')))
 
 import logging
 logging.basicConfig(level=logging.INFO)
@@ -47,9 +46,12 @@ async def send_notification_email(to_email: str, subject: str, body_html: str):
     if provider != "smtp":
         logger.warning(f"[EMAIL DEBUG] SMART_EMAIL_PROVIDER='{provider}' ignored; SMTP-only mode enforced")
     
-    # Reload env inside the function to ensure we always have the absolute latest values from the file
-    root_env = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '.env'))
-    load_dotenv(root_env, override=True)
+    # EMAIL_MODE=console: log the email instead of sending it (local testing only)
+    if os.getenv("EMAIL_MODE", "smtp").strip().lower() == "console":
+        import re as _re
+        links = _re.findall(r'href="([^"]+)"', body_html or "")
+        logger.warning(f"[EMAIL CONSOLE] to={to_email} subject={subject!r} links={links}")
+        return True
 
     smtp_server = os.getenv("SMTP_SERVER", "smtp.gmail.com")
     smtp_port = _smtp_port_from_env()

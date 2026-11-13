@@ -6,10 +6,10 @@ import jwt
 from dotenv import load_dotenv
 
 # Load env from root
-root_env = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '.env'))
-load_dotenv(root_env)
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.env'))
+load_dotenv(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '.env')))
 
-SECRET_KEY = os.getenv("JWT_SECRET")
+SECRET_KEY = os.getenv("JWT_SECRET") or os.getenv("JWT_SECRET_KEY")
 if not SECRET_KEY:
     raise ValueError("CRITICAL: JWT_SECRET environment variable is not set. Please generate a secure random key.")
 if len(SECRET_KEY) < 32:

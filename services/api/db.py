@@ -100,12 +100,20 @@ class DatabaseManager:
             self.client.close()
             logger.info("MongoDB connection closed.")
 
+    async def _index(self, collection, keys, **kwargs):
+        """Create one index; log and continue on failure (e.g. existing duplicates)."""
+        try:
+            await collection.create_index(keys, **kwargs)
+        except Exception as e:
+            logger.warning(f"Index {collection.name} {keys} not created: {e}")
+
     async def ensure_indexes(self):
         """Enforces performance and data integrity for production scale (1M+ records)."""
         if self.db is None:
             return
         try:
-            # Clean up duplicates in institutions collection to prevent E11000 duplicate key errors
+            # Report (never delete) duplicate institutions; the unique indexes below fail and are
+            # logged until someone resolves the duplicates by hand.
             for field in ["name", "institution_id", "email"]:
                 try:
                     pipeline = [
@@ -114,119 +122,116 @@ class DatabaseManager:
                         {"$match": {"count": {"$gt": 1}}}
                     ]
                     async for doc in self.db.institutions.aggregate(pipeline):
-                        # Keep the first document, delete the duplicates
-                        ids_to_delete = doc["ids"][1:]
-                        logger.info(f"Removing duplicate institutions for {field} '{doc['_id']}': {ids_to_delete}")
-                        await self.db.institutions.delete_many({"_id": {"$in": ids_to_delete}})
+                        logger.warning(f"Duplicate institutions for {field} '{doc['_id']}': {doc['ids']} (not deleted)")
                 except Exception as clean_err:
-                    logger.error(f"Cleanup of duplicate institution {field} failed: {clean_err}")
+                    logger.error(f"Duplicate institution check for {field} failed: {clean_err}")
 
             # ── Users ──
-            await self.db.users.create_index("user_id", unique=True)
-            await self.db.users.create_index("email", unique=True)
+            await self._index(self.db.users, "user_id", unique=True)
+            await self._index(self.db.users, "email", unique=True)
             
             # ── User Profiles ──
-            await self.db.user_profiles.create_index("user_id", unique=True)
+            await self._index(self.db.user_profiles, "user_id", unique=True)
             
             # ── Event Registrations ──
-            await self.db.registrations.create_index([("event_id", 1), ("user_id", 1)], unique=True)
-            await self.db.registrations.create_index([("event_id", 1), ("status", 1)])
+            await self._index(self.db.registrations, [("event_id", 1), ("user_id", 1)], unique=True)
+            await self._index(self.db.registrations, [("event_id", 1), ("status", 1)])
             
             # ── Institutions ──
-            await self.db.institutions.create_index("name", unique=True)
-            await self.db.institutions.create_index("institution_id", unique=True)
-            await self.db.institutions.create_index("email", unique=True, sparse=True)
+            await self._index(self.db.institutions, "name", unique=True)
+            await self._index(self.db.institutions, "institution_id", unique=True)
+            await self._index(self.db.institutions, "email", unique=True, sparse=True)
             
             # ── Events (supports institution dashboard queries) ──
             try:
                 await self.db.events.drop_index("event_id_1")
             except:
                 pass
-            await self.db.events.create_index("event_id", unique=True, sparse=True)
-            await self.db.events.create_index([("institution_id", 1), ("status", 1)])
-            await self.db.events.create_index([("institution_id", 1), ("created_at", -1)])
-            await self.db.events.create_index("status")
+            await self._index(self.db.events, "event_id", unique=True, sparse=True)
+            await self._index(self.db.events, [("institution_id", 1), ("status", 1)])
+            await self._index(self.db.events, [("institution_id", 1), ("created_at", -1)])
+            await self._index(self.db.events, "status")
             
             # ── Participants (critical for 1M+ scale: event+user lookup, stage filtering) ──
-            await self.db.participants.create_index(
+            await self._index(self.db.participants, 
                 [("event_id", 1), ("user_id", 1)], unique=True
             )
-            await self.db.participants.create_index("event_id")
-            await self.db.participants.create_index("team_id")
-            await self.db.participants.create_index(
+            await self._index(self.db.participants, "event_id")
+            await self._index(self.db.participants, "team_id")
+            await self._index(self.db.participants, 
                 [("institution_id", 1), ("event_id", 1)]
             )
-            await self.db.participants.create_index(
+            await self._index(self.db.participants, 
                 [("event_id", 1), ("current_stage", 1)])
-            await self.db.participants.create_index(
+            await self._index(self.db.participants, 
                 [("event_id", 1), ("status", 1)])
-            await self.db.participants.create_index(
+            await self._index(self.db.participants, 
                 [("user_id", 1), ("event_id", 1)])
             
             # ── Quizzes ──
-            await self.db.quizzes.create_index([("event_id", 1)])
+            await self._index(self.db.quizzes, [("event_id", 1)])
 
             # ── Teams ──
-            await self.db.teams.create_index([("event_id", 1), ("team_name", 1)], unique=True)
-            await self.db.teams.create_index([("event_id", 1)])
-            await self.db.teams.create_index("team_leader_id")
-            await self.db.teams.create_index([("invite_code", 1)], sparse=True, unique=True)
+            await self._index(self.db.teams, [("event_id", 1), ("team_name", 1)], unique=True)
+            await self._index(self.db.teams, [("event_id", 1)])
+            await self._index(self.db.teams, "team_leader_id")
+            await self._index(self.db.teams, [("invite_code", 1)], sparse=True, unique=True)
             
             # ── Submissions (stage-level lookups) ──
-            await self.db.submission_data.create_index(
+            await self._index(self.db.submission_data, 
                 [("event_id", 1), ("stage_id", 1), ("user_id", 1)],
                 unique=True, sparse=True
             )
-            await self.db.submission_data.create_index(
+            await self._index(self.db.submission_data, 
                 [("event_id", 1), ("stage_id", 1), ("team_id", 1)],
                 unique=True, sparse=True
             )
-            await self.db.submission_data.create_index([("event_id", 1), ("stage_id", 1)])
+            await self._index(self.db.submission_data, [("event_id", 1), ("stage_id", 1)])
             
             # ── Submissions & Scores Indexes ──
-            await self.db.submissions.create_index("event_id")
-            await self.db.submissions.create_index([("event_id", 1), ("status", 1)])
-            await self.db.scores.create_index("event_id")
-            await self.db.scores.create_index("submission_id")
-            await self.db.scores.create_index([("event_id", 1), ("submission_id", 1)])
-            await self.db.scores.create_index([("event_id", 1), ("team_id", 1)])
-            await self.db.scores.create_index([("event_id", 1), ("stage_id", 1)])
+            await self._index(self.db.submissions, "event_id")
+            await self._index(self.db.submissions, [("event_id", 1), ("status", 1)])
+            await self._index(self.db.scores, "event_id")
+            await self._index(self.db.scores, "submission_id")
+            await self._index(self.db.scores, [("event_id", 1), ("submission_id", 1)])
+            await self._index(self.db.scores, [("event_id", 1), ("team_id", 1)])
+            await self._index(self.db.scores, [("event_id", 1), ("stage_id", 1)])
             
             # ── Notifications ──
-            await self.db.notifications.create_index([("user_id", 1), ("is_read", 1)])
-            await self.db.notifications.create_index([("event_id", 1)])
+            await self._index(self.db.notifications, [("user_id", 1), ("is_read", 1)])
+            await self._index(self.db.notifications, [("event_id", 1)])
             
             # ── Email Templates ──
-            await self.db.email_templates.create_index([("event_id", 1), ("type", 1)])
-            await self.db.email_templates.create_index([("institution_id", 1), ("type", 1)])
+            await self._index(self.db.email_templates, [("event_id", 1), ("type", 1)])
+            await self._index(self.db.email_templates, [("institution_id", 1), ("type", 1)])
             
             # ── Leaderboard ──
-            await self.db.leaderboard.create_index([("event_id", 1), ("score", -1)])
+            await self._index(self.db.leaderboard, [("event_id", 1), ("score", -1)])
             # Compound index for sorted leaderboard queries (filter by event, sort by rank)
-            await self.db.leaderboard.create_index([("event_id", 1), ("rank", 1)])
+            await self._index(self.db.leaderboard, [("event_id", 1), ("rank", 1)])
             
             # ── Opportunities (student-facing dashboard) ──
-            await self.db.opportunities.create_index([("institution_id", 1), ("status", 1)])
-            await self.db.opportunities.create_index("status")
-            await self.db.opportunities.create_index("createdBy")
-            await self.db.opportunities.create_index("event_link_id")
-            await self.db.opportunities.create_index([("status", 1), ("createdAt", -1)])
+            await self._index(self.db.opportunities, [("institution_id", 1), ("status", 1)])
+            await self._index(self.db.opportunities, "status")
+            await self._index(self.db.opportunities, "createdBy")
+            await self._index(self.db.opportunities, "event_link_id")
+            await self._index(self.db.opportunities, [("status", 1), ("createdAt", -1)])
             
             # ── Opportunity Applications ──
-            await self.db.opportunity_applications.create_index("opportunity_id")
-            await self.db.opportunity_applications.create_index("user_id")
-            await self.db.opportunity_applications.create_index([("opportunity_id", 1), ("user_id", 1)])
+            await self._index(self.db.opportunity_applications, "opportunity_id")
+            await self._index(self.db.opportunity_applications, "user_id")
+            await self._index(self.db.opportunity_applications, [("opportunity_id", 1), ("user_id", 1)])
             
             # ── Saved Opportunities ──
-            await self.db.saved_opportunities.create_index([("user_id", 1), ("opportunity_id", 1)], unique=True)
+            await self._index(self.db.saved_opportunities, [("user_id", 1), ("opportunity_id", 1)], unique=True)
             
             # ── Messages ──
-            await self.db.messages.create_index([("user_id", 1), ("is_read", 1)])
-            await self.db.messages.create_index([("event_id", 1)])
+            await self._index(self.db.messages, [("user_id", 1), ("is_read", 1)])
+            await self._index(self.db.messages, [("event_id", 1)])
             
             # ── Reports ──
-            await self.db.reports.create_index([("event_id", 1), ("type", 1)])
-            await self.db.reports.create_index([("institution_id", 1), ("type", 1)])
+            await self._index(self.db.reports, [("event_id", 1), ("type", 1)])
+            await self._index(self.db.reports, [("institution_id", 1), ("type", 1)])
             
             # ── Event Certificates (duplicate prevention) ──
             try:
@@ -240,67 +245,65 @@ class DatabaseManager:
                     {"$match": {"count": {"$gt": 1}}}
                 ]
                 async for doc in self.db.event_certificates.aggregate(pipeline):
-                    ids_to_delete = doc["ids"][1:]
-                    logger.info(f"Removing {len(ids_to_delete)} duplicate event certificate(s) for {doc['_id']}")
-                    await self.db.event_certificates.delete_many({"_id": {"$in": ids_to_delete}})
+                    logger.warning(f"Duplicate event certificates for {doc['_id']}: {doc['ids']} (not deleted)")
             except Exception as clean_err:
                 logger.warning(f"Event certificate duplicate cleanup: {clean_err}")
             try:
                 await self.db.event_certificates.drop_index("event_id_1_user_id_1_achievement_key_1")
             except:
                 pass
-            await self.db.event_certificates.create_index(
+            await self._index(self.db.event_certificates, 
                 [("event_id", 1), ("user_id", 1), ("achievement_key", 1)],
                 unique=True,
                 background=True
             )
-            await self.db.event_certificates.create_index([("institution_id", 1)])
-            await self.db.event_certificates.create_index([("event_id", 1)])
+            await self._index(self.db.event_certificates, [("institution_id", 1)])
+            await self._index(self.db.event_certificates, [("event_id", 1)])
             
             # ── Achievements ──
-            await self.db.achievements.create_index([("user_id", 1), ("type", 1)])
-            await self.db.achievements.create_index([("event_id", 1), ("type", 1)])
+            await self._index(self.db.achievements, [("user_id", 1), ("type", 1)])
+            await self._index(self.db.achievements, [("event_id", 1), ("type", 1)])
             
             # ── Badges ──
-            await self.db.badges.create_index([("user_id", 1), ("type", 1)])
-            await self.db.badges.create_index([("event_id", 1), ("type", 1)])
+            await self._index(self.db.badges, [("user_id", 1), ("type", 1)])
+            await self._index(self.db.badges, [("event_id", 1), ("type", 1)])
             
             # ── Opportunity Emails Log ──
-            await self.db.opportunity_emails_log.create_index([("user_id", 1), ("event_id", 1)])
-            await self.db.opportunity_emails_log.create_index([("event_id", 1)])
+            await self._index(self.db.opportunity_emails_log, [("user_id", 1), ("event_id", 1)])
+            await self._index(self.db.opportunity_emails_log, [("event_id", 1)])
             
             # ── Gamification & Simulations ──
-            await self.db.job_simulations.create_index([("user_id", 1), ("event_id", 1)])
-            await self.db.badges.create_index([("user_id", 1), ("type", 1)])
+            await self._index(self.db.job_simulations, [("user_id", 1), ("event_id", 1)])
+            await self._index(self.db.badges, [("user_id", 1), ("type", 1)])
             
             # ── Email Queue & Delivery Logs ──
-            await self.db.email_queue.create_index([("status", 1), ("attempts", 1)])
-            await self.db.email_queue.create_index("idempotency_key", sparse=True)
-            await self.db.email_delivery_logs.create_index([("recipient", 1), ("status", 1)])
-            await self.db.email_delivery_logs.create_index("created_at", expireAfterSeconds=90*24*60*60)
+            await self._index(self.db.email_queue, [("status", 1), ("attempts", 1)])
+            await self._index(self.db.email_queue, "idempotency_key", sparse=True)
+            await self._index(self.db.email_delivery_logs, [("recipient", 1), ("status", 1)])
+            await self._index(self.db.email_delivery_logs, "created_at", expireAfterSeconds=90*24*60*60)
             # ── Learner Profiles (eligibility checks) ──
-            await self.db.learner_profiles.create_index("user_id", unique=True)
+            await self._index(self.db.learner_profiles, "user_id", unique=True)
 
             # ── Announcements & Audit ──
-            await self.db.announcements.create_index([("event_id", 1), ("created_at", -1)])
-            await self.db.announcement_audit.create_index([("announcement_id", 1), ("recipient", 1)])
+            await self._index(self.db.announcements, [("event_id", 1), ("created_at", -1)])
+            await self._index(self.db.announcement_audit, [("announcement_id", 1), ("recipient", 1)])
 
             # ── Opportunity Reviews (Performance) ──
-            await self.db.opportunity_reviews.create_index("opportunity_id")
-            await self.db.opportunity_reviews.create_index([("opportunity_id", 1), ("created_at", -1)])
+            await self._index(self.db.opportunity_reviews, "opportunity_id")
+            await self._index(self.db.opportunity_reviews, [("opportunity_id", 1), ("created_at", -1)])
 
             # ── Hackathon Management (Problem Statements & Team Selection) ──
-            await self.db.hackathon_problems.create_index([("institution_id", 1), ("status", 1)])
-            await self.db.hackathon_problems.create_index("problem_id", unique=True)
-            await self.db.hackathon_selections.create_index([("institution_id", 1)])
-            await self.db.hackathon_selections.create_index([("event_id", 1)])
-            await self.db.hackathon_submissions.create_index([("hackathonId", 1)])
-            await self.db.hackathon_submissions.create_index([("event_id", 1)])
-            await self.db.hackathon_submissions.create_index([("submittedBy", 1)])
-            await self.db.hackathon_submissions.create_index([("teamId", 1)])
+            await self._index(self.db.hackathon_problems, [("institution_id", 1), ("status", 1)])
+            await self._index(self.db.hackathon_problems, "problem_id", unique=True)
+            await self._index(self.db.hackathon_selections, [("institution_id", 1)])
+            await self._index(self.db.hackathon_selections, [("event_id", 1)])
+            await self._index(self.db.hackathon_submissions, [("hackathonId", 1)])
+            await self._index(self.db.hackathon_submissions, [("event_id", 1)])
+            await self._index(self.db.hackathon_submissions, [("submittedBy", 1)])
+            await self._index(self.db.hackathon_submissions, [("teamId", 1)])
             
             # ── Hackathon Event Config (Critical for Plan Rules N+1) ──
-            await self.db.hackathon_event_config.create_index([("institution_id", 1), ("key", 1)])
+            await self._index(self.db.hackathon_event_config, [("institution_id", 1), ("key", 1)])
             
             logger.info("All production indexes ensured successfully")
         except Exception as e:
