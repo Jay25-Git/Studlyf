@@ -6,43 +6,43 @@
   "rewrites": [
     {
       "source": "/backend-health",
-      "destination": "https://studlyf-demo-main-api.vercel.app/health"
+      "destination": "https://api.studlyf.in/health"
     },
     {
       "source": "/api/:path*",
-      "destination": "https://studlyf-demo-main-api.vercel.app/api/:path*"
+      "destination": "https://api.studlyf.in/api/:path*"
     },
     {
       "source": "/generate-portfolio",
-      "destination": "https://studlyf-demo-main-api.vercel.app/generate-portfolio"
+      "destination": "https://api.studlyf.in/generate-portfolio"
     },
     {
       "source": "/generate-resume",
-      "destination": "https://studlyf-demo-main-api.vercel.app/generate-resume"
+      "destination": "https://api.studlyf.in/generate-resume"
     },
     {
       "source": "/update-portfolio",
-      "destination": "https://studlyf-demo-main-api.vercel.app/update-portfolio"
+      "destination": "https://api.studlyf.in/update-portfolio"
     },
     {
       "source": "/generate-summary",
-      "destination": "https://studlyf-demo-main-api.vercel.app/generate-summary"
+      "destination": "https://api.studlyf.in/generate-summary"
     },
     {
       "source": "/generate-portfolio/:path*",
-      "destination": "https://studlyf-demo-main-api.vercel.app/generate-portfolio/:path*"
+      "destination": "https://api.studlyf.in/generate-portfolio/:path*"
     },
     {
       "source": "/generate-resume/:path*",
-      "destination": "https://studlyf-demo-main-api.vercel.app/generate-resume/:path*"
+      "destination": "https://api.studlyf.in/generate-resume/:path*"
     },
     {
       "source": "/update-portfolio/:path*",
-      "destination": "https://studlyf-demo-main-api.vercel.app/update-portfolio/:path*"
+      "destination": "https://api.studlyf.in/update-portfolio/:path*"
     },
     {
       "source": "/generate-summary/:path*",
-      "destination": "https://studlyf-demo-main-api.vercel.app/generate-summary/:path*"
+      "destination": "https://api.studlyf.in/generate-summary/:path*"
     },
     {
       "source": "/((?!assets/|api/).*)",
