@@ -223,7 +223,7 @@ const App: React.FC = () => {
       if (role === 'institution') {
         if (
           !pathname.startsWith('/institution-dashboard') &&
-          (pathname.startsWith('/dashboard') || pathname === '/')
+          pathname.startsWith('/dashboard')
         ) {
           navigate('/institution-dashboard', { replace: true });
         }
@@ -244,12 +244,6 @@ const App: React.FC = () => {
 
       // Student Redirects
       if (role === 'student') {
-        if (pathname === '/') {
-          navigate('/dashboard/learner', {
-            replace: true,
-          });
-          return;
-        }
 
         if (
           pathname.startsWith('/institution-dashboard') ||
@@ -327,8 +321,10 @@ const App: React.FC = () => {
         >
           <ErrorBoundary key={pathname}>
             <Routes>
+              {/* The home page is the new STUDLYF hackathon home; the previous landing page lives at /classic */}
+              <Route path="/" element={<Navigate to="/h" replace />} />
               <Route
-                path="/"
+                path="/classic"
                 element={
                   <PublicRoute>
                     <Home />
@@ -636,7 +632,7 @@ const AppWrapper: React.FC = () => {
     try {
       // The hackathon area (/h, /verify) opens straight away: people arrive from shared links
       const hash = window.location.hash || '';
-      if (/^#\/(h(\/|$|\?)|verify)/.test(hash)) return false;
+      if (!hash || hash === '#/' || /^#\/(h(\/|$|\?)|verify)/.test(hash)) return false;
       return sessionStorage.getItem('studlyf_splash_shown') !== '1';
     } catch (e) {
       return true;
