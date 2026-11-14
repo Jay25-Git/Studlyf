@@ -1,15 +1,13 @@
 // Studlyf Engineering Protocol - Core Routing Engine
 import React, { Suspense, lazy, useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { HashRouter as Router, Routes, Route, useLocation, Navigate, useNavigate } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 
 // Core components
-import Navigation from './components/Navigation';
+import { TopBar, ReceiptFooter, SmoothScroll } from './components/receipt';
 import ErrorBoundary from './components/ErrorBoundary';
 
 // Lazy-loaded components (code-split)
-const Footer = lazy(() => import('./components/Footer'));
 const RightHoverPanel = lazy(() => import('./components/RightHoverPanel'));
 const SplashScreen = lazy(() => import('./components/SplashScreen'));
 const RoleFixer = lazy(() => import('./RoleFixer'));
@@ -22,6 +20,7 @@ import { HeroUIProvider } from "@heroui/react";
 
 // Lazy-loaded pages (code-split per route)
 const Home = lazy(() => import('./pages/Home'));
+const Front = lazy(() => import('./pages/Front'));
 const CourseDetail = lazy(() => import('./pages/CourseDetail'));
 const CareerFit = lazy(() => import('./pages/CareerFit'));
 const Assessment = lazy(() => import('./pages/Assessment'));
@@ -161,7 +160,7 @@ const App: React.FC = () => {
   const isPlayer = pathname.startsWith('/learn/course-player');
   const isCheckout = pathname === '/learn/checkout';
   // The old landing page (now at /classic) brings its own navbar
-  const isHome = pathname === '/' || pathname === '/classic';
+  const isHome = pathname === '/classic';
   // The hackathon area (apps/web/hack) brings its own header and footer
   const isHackArea = pathname === '/h' || pathname.startsWith('/h/') || pathname.startsWith('/verify');
   const isResume = pathname.startsWith('/job-prep/resume-builder') || pathname.startsWith('/resume-builder') || pathname.startsWith('/resume');
@@ -304,12 +303,10 @@ const App: React.FC = () => {
           !isCareerOnboarding &&
           !isOpportunityDetail &&
           !pathname.startsWith('/evaluate/') &&
-          !pathname.startsWith('/h/') && pathname !== '/h' &&
-          !pathname.startsWith('/verify') &&
           !pathname.startsWith('/institution-dashboard') &&
           !pathname.startsWith('/judge-portal');
 
-        return showNav && <Navigation />;
+        return showNav && <TopBar />;
       })()}
 
       <main className="flex-grow">
@@ -323,7 +320,7 @@ const App: React.FC = () => {
           <ErrorBoundary key={pathname}>
             <Routes>
               {/* The home page is the new STUDLYF hackathon home; the previous landing page lives at /classic */}
-              <Route path="/" element={<Navigate to="/h" replace />} />
+              <Route path="/" element={<div className="r-under-bar"><Front /></div>} />
               <Route
                 path="/classic"
                 element={
@@ -604,7 +601,8 @@ const App: React.FC = () => {
         </Suspense>
       </main>
 
-      {!isHackArea && <RightHoverPanel />}
+      <SmoothScroll />
+      {!isHackArea && pathname !== '/' && <RightHoverPanel />}
 
       {(() => {
         const isOpportunityDetail =
@@ -619,17 +617,18 @@ const App: React.FC = () => {
           isAdmin ||
           pathname.startsWith('/evaluate/') ||
           pathname.startsWith('/institution-dashboard') ||
-          pathname.startsWith('/judge-portal') ||
-          isHackArea;
+          pathname.startsWith('/judge-portal');
 
-        return !hideFooter && <Footer />;
+        return !hideFooter && <ReceiptFooter />;
       })()}
     </div>
   );
 };
 
 const AppWrapper: React.FC = () => {
+  // The splash screen used to hold every first visit for 2 seconds; pages now open immediately
   const [showSplash, setShowSplash] = useState<boolean>(() => {
+    return false;
     try {
       // The hackathon area (/h, /verify) opens straight away: people arrive from shared links
       const hash = window.location.hash || '';
@@ -656,13 +655,7 @@ const AppWrapper: React.FC = () => {
                 {showSplash ? (
                   <SplashScreen duration={2000} onFinish={handleSplashFinish} />
                 ) : (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.6 }}
-                  >
-                    <App />
-                  </motion.div>
+                  <App />
                 )}
               </Suspense>
             </DashboardDataProvider>

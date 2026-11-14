@@ -1,16 +1,17 @@
 @import "tailwindcss";
 @import "./pages/CoursePlayerStyles.css";
 @import "./ds.css";
+@import "./receipt.css";
 
 @theme {
   /* STUDLYF "Receipts" theme (docs/design/THEME.md). Legacy purple scales are remapped to proof green,
      and the cool grey scales to warm paper/ink, so existing Tailwind classes pick up the new look. */
   --font-sans: 'Manrope', 'Segoe UI', system-ui, sans-serif;
   --font-serif: 'Manrope', 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+  --font-display: 'Archivo', 'Arial Black', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
   --font-poppins: 'Manrope', 'Segoe UI', system-ui, sans-serif;
-  --font-syne: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+  --font-syne: 'Archivo', 'Arial Black', system-ui, sans-serif;
   --font-family-sans: var(--font-sans);
   --font-family-display: var(--font-display);
   --font-family-mono: var(--font-mono);
@@ -352,9 +353,10 @@ body {
 }
 
 .font-display {
-    font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
-    font-weight: 400 !important;
-    letter-spacing: .01em;
+    font-family: 'Archivo', 'Arial Black', system-ui, sans-serif;
+    font-weight: 900 !important;
+    font-stretch: 115%;
+    letter-spacing: -.02em;
 }
 
 .font-mono {
@@ -538,46 +540,45 @@ html, body, #root {
     }
 }
 
-/* ── "Receipts" skin for legacy pages (docs/design/THEME.md) ─────────────────────────────
+/* ── Receipt skin for legacy pages (receipt.css has the full system) ─────────────────────
    Wrap a legacy page in .rcpt to give its plain inputs, buttons and headings the new look
    without rewriting the component. */
-.rcpt { font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif; color: #121212; }
+.rcpt { font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif; color: #141414; }
 .rcpt h1, .rcpt .rcpt-display {
-  font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif; font-weight: 400;
-  text-transform: uppercase; letter-spacing: .005em; line-height: .98;
+  font-family: 'Archivo', 'Arial Black', system-ui, sans-serif; font-weight: 900; font-stretch: 115%;
+  text-transform: uppercase; letter-spacing: -.02em; line-height: .98;
 }
 .rcpt input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
 .rcpt select, .rcpt textarea {
-  background: #FFFDF8 !important; border: 1.5px solid #121212 !important; border-radius: 12px !important;
-  color: #121212 !important; font-weight: 500; box-shadow: none !important;
+  background: #FFFEFA !important; border: 2px solid #141414 !important; border-radius: 12px !important;
+  color: #141414 !important; font-weight: 500; box-shadow: none !important; font-size: 16px !important;
 }
-.rcpt input::placeholder, .rcpt textarea::placeholder { color: #8A857B !important; }
+.rcpt input::placeholder, .rcpt textarea::placeholder { color: #7A766D !important; }
 .rcpt input:focus, .rcpt select:focus, .rcpt textarea:focus {
-  outline: 2.5px solid #1F8A4C !important; outline-offset: 2px; border-color: #121212 !important;
+  outline: 3px solid #157A45 !important; outline-offset: 2px; border-color: #141414 !important;
 }
-.rcpt label { font-weight: 600; color: #121212; }
+.rcpt label { font-weight: 700; color: #141414; font-size: 15px; }
 .rcpt button[type=submit] {
-  border-radius: 999px !important; background: #1F8A4C !important; color: #FFFDF8 !important;
-  border: 1.5px solid #121212 !important; font-weight: 700; transition: transform .15s ease;
+  border-radius: 12px !important; background: #157A45 !important; color: #fff !important;
+  border: 2px solid #157A45 !important; font-weight: 800; transition: transform .15s ease;
 }
-.rcpt button[type=submit]:hover:not(:disabled) { transform: translateY(-1px); background: #166B3A !important; }
+.rcpt button[type=submit]:hover:not(:disabled) { transform: translateY(-2px); background: #0F6337 !important; }
 .rcpt-label {
   display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5E5B55;
+  font-weight: 500; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #4A4741;
 }
-.rcpt-label::before { content: ""; width: 22px; height: 1.5px; background: currentColor; }
+.rcpt-label::before { content: "#"; color: #157A45; font-weight: 700; }
 .rcpt-grid {
-  background:
-    linear-gradient(rgba(18,18,18,.055) 1px, transparent 1px) 0 0/34px 34px,
-    linear-gradient(90deg, rgba(18,18,18,.055) 1px, transparent 1px) 0 0/34px 34px, #F4F1EA;
+  background: linear-gradient(rgba(20,20,20,.045) 1px, transparent 1px) 0 0/100% 32px, #F6F4EE;
 }
-.rcpt-card { background: #FFFDF8; border: 1.5px solid #121212; border-radius: 22px; }
+.rcpt-card { background: #FFFEFA; border: 2px solid #141414; border-radius: 18px; }
 
 /* Page titles everywhere use the display face. Opt out with .no-display. */
-h1:not(.no-display):not(.sl h1) {
-  font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
-  font-weight: 400 !important;
+h1:not(.no-display) {
+  font-family: 'Archivo', 'Arial Black', system-ui, sans-serif;
+  font-weight: 900 !important;
+  font-stretch: 115%;
   text-transform: uppercase;
-  letter-spacing: .005em;
+  letter-spacing: -.02em;
   line-height: 1;
 }

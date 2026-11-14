@@ -39,41 +39,24 @@ export function useNow(intervalMs = 1000) {
 /* ── Shell ────────────────────────────────────────────── */
 
 export function Shell({ children, wide = true }: { children: React.ReactNode; wide?: boolean }) {
-  const { user, role, logout } = useAuth() as any;
+  const { role } = useAuth() as any;
   const { pathname } = useLocation();
-  const next = encodeURIComponent(pathname);
-  useEffect(() => {
-    const prev = document.body.style.background;
-    document.body.style.background = '#F4F1EA';
-    return () => { document.body.style.background = prev; };
-  }, []);
+  // The site-wide Gazette masthead and footer frame these pages; this bar only adds role shortcuts
+  const links: [string, string][] = [['/h', 'All hackathons']];
+  if (role === 'institution') links.push(['/h/host', 'Host']);
+  if (role === 'judge') links.push(['/h/judge', 'Judging']);
   return (
-    <div className="sl">
-      <header className="top">
-        <div className="wrap">
-          <Link to="/h" className="logo">STUDLYF</Link>
-          <nav aria-label="Hackathon">
-            {role === 'institution' && <Link to="/h/host" className={pathname.startsWith('/h/host') ? 'on' : ''}>Host</Link>}
-            {role === 'judge' && <Link to="/h/judge" className={pathname.startsWith('/h/judge') ? 'on' : ''}>Judging</Link>}
-            {user ? (
-              <>
-                <span className="soft hide-sm small">{user.full_name || user.email}</span>
-                <button className="btn xs" onClick={() => logout()}>Log out</button>
-              </>
-            ) : (
-              <>
-                <Link to={`/login?next=${next}`}>Log in</Link>
-                <Link to={`/signup?next=${next}`} className="btn g xs">Sign up</Link>
-              </>
-            )}
-          </nav>
-        </div>
-      </header>
+    <div className="sl r-under-bar">
+      <div className="wrap sl-subnav" aria-label="Hackathons">
+        <span className="sl-section">Hackathons</span>
+        <nav>
+          {links.map(([to, label]) => (
+            <Link key={to} to={to} className={(to === '/h' ? pathname === '/h' : pathname.startsWith(to)) ? 'on' : ''}>{label}</Link>
+          ))}
+          <Link to="/verify" className={pathname.startsWith('/verify') ? 'on' : ''}>Verify</Link>
+        </nav>
+      </div>
       <main className={wide ? 'wrap' : 'narrow'}>{children}</main>
-      <footer className="wrap foot">
-        <b>STUDLYF</b>
-        <span>Receipts, not resumes.</span>
-      </footer>
     </div>
   );
 }

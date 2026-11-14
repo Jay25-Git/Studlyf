@@ -2,11 +2,11 @@
    Everything is scoped under .sl so it never leaks into the older pages (Tailwind + Poppins). */
 
 .sl {
-  --paper: #F4F1EA; --paper2: #ECE7DC; --white: #FFFDF8; --ink: #121212; --soft: #5E5B55;
+  --paper: #F6F4EE; --paper2: #ECE8DE; --white: #FFFEFA; --ink: #141414; --soft: #4A4741;
   --line: rgba(18, 18, 18, .12);
-  --green: #1F8A4C; --green-soft: #DCEFE2; --red: #E2531F; --red-soft: #F9E1D6;
+  --green: #157A45; --green-soft: #B8F0C8; --red: #D13B29; --red-soft: #FFD9D2; --mustard: #FFE24D; --cobalt: #BFE0FF; --serif: "Instrument Serif", Georgia, serif;
   --chalk: #F1EEE6; --chalk-dim: rgba(241, 238, 230, .62); --chalk-green: #7FD3A0;
-  --display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+  --display: "Archivo", "Arial Black", system-ui, sans-serif;
   --body: "Manrope", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --chalkd: "Cabin Sketch", "Kalam", cursive;
@@ -15,8 +15,7 @@
 
   color-scheme: light;
   min-height: 100vh;
-  background: var(--grid), var(--paper);
-  background-attachment: fixed;
+  background: transparent;
   color: var(--ink);
   font-family: var(--body);
   font-size: 17px;
@@ -242,3 +241,13 @@
 @media (prefers-reduced-motion: reduce) {
   .sl *, .sl *::before, .sl *::after { animation: none !important; transition: none !important; }
 }
+
+/* Gazette sub-navigation inside the hackathon area */
+.sl .sl-subnav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 2px solid var(--ink); }
+.sl .sl-section { font-family: var(--display); font-size: 28px; text-transform: uppercase; line-height: 1; }
+.sl .sl-subnav nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.sl .sl-subnav nav a { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; color: var(--ink); text-decoration: none; }
+.sl .sl-subnav nav a:hover, .sl .sl-subnav nav a.on { background: var(--ink); color: var(--white); }
+/* Gazette touches: serif accents and offset-shadow buttons */
+
+.sl .display, .sl .h1, .sl .h2, .sl .h3, .sl .num, .sl .logo, .sl .sl-section, .sl .stamp, .sl .count-big b { font-weight: 900; font-stretch: 112%; letter-spacing: -.02em; }

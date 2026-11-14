@@ -21,7 +21,19 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
     build: {
       emptyOutDir: true,
-      chunkSizeWarningLimit: 1000, 
+      chunkSizeWarningLimit: 1000,
+      rollupOptions: {
+        output: {
+          // Long-lived vendor chunks: cached across deploys, and the heavy ones only load on pages that use them
+          manualChunks(id: string) {
+            if (!id.includes('node_modules')) return;
+            if (/[\/]node_modules[\/](react|react-dom|react-router|react-router-dom|scheduler)[\/]/.test(id)) return 'react';
+            if (/[\/]node_modules[\/](three|@react-three)[\/]/.test(id)) return 'three';
+            if (/[\/]node_modules[\/]fabric[\/]/.test(id)) return 'fabric';
+            if (/[\/]node_modules[\/](jspdf|html2canvas|pdfjs-dist)[\/]/.test(id)) return 'pdf';
+          },
+        },
+      },
     },
     define: {
       // SECURITY FIX: NEVER expose API keys or secrets in define block
