@@ -160,7 +160,8 @@ const App: React.FC = () => {
   const isAdmin = pathname.startsWith('/admin');
   const isPlayer = pathname.startsWith('/learn/course-player');
   const isCheckout = pathname === '/learn/checkout';
-  const isHome = pathname === '/';
+  // The old landing page (now at /classic) brings its own navbar
+  const isHome = pathname === '/' || pathname === '/classic';
   // The hackathon area (apps/web/hack) brings its own header and footer
   const isHackArea = pathname === '/h' || pathname.startsWith('/h/') || pathname.startsWith('/verify');
   const isResume = pathname.startsWith('/job-prep/resume-builder') || pathname.startsWith('/resume-builder') || pathname.startsWith('/resume');
