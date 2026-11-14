@@ -567,3 +567,12 @@ html, body, #root {
     linear-gradient(90deg, rgba(18,18,18,.055) 1px, transparent 1px) 0 0/34px 34px, #F4F1EA;
 }
 .rcpt-card { background: #FFFDF8; border: 1.5px solid #121212; border-radius: 22px; }
+
+/* Page titles everywhere use the display face. Opt out with .no-display. */
+h1:not(.no-display):not(.sl h1) {
+  font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+  font-weight: 400 !important;
+  text-transform: uppercase;
+  letter-spacing: .005em;
+  line-height: 1;
+}
