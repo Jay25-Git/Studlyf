@@ -3032,7 +3032,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         )}
       </AnimatePresence>
 
-      <div className="max-w-[1400px] mx-auto min-h-screen bg-white/90 backdrop-blur-sm pt-0 px-4 sm:px-8 lg:px-12 pb-12 font-sans selection:bg-[#1F8A4C] selection:text-white">
+      <div className="max-w-[1400px] mx-auto min-h-screen bg-transparent/90 backdrop-blur-sm pt-0 px-4 sm:px-8 lg:px-12 pb-12 font-sans selection:bg-[#1F8A4C] selection:text-white">
 
       {/* Header with Back Button */}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mb-6 pt-0 sm:pt-0 lg:pt-1">

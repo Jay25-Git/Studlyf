@@ -283,7 +283,7 @@ const App: React.FC = () => {
       className={`relative min-h-screen flex flex-col selection:bg-[#1F8A4C] selection:text-white ${
         isDashboard || isAdmin || isCompanyModules
           ? 'bg-transparent'
-          : 'bg-[#F4F1EA]'
+          : 'bg-transparent'
       }`}
     >
 

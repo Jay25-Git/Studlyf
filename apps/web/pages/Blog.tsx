@@ -50,7 +50,7 @@ const BlogDetail = ({ post, onBack }: { post: BlogArticle; onBack: () => void })
   const publishDate = post.publishDate || (post.created_at ? new Date(post.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '');
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="min-h-screen bg-white">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="min-h-screen bg-transparent">
       <div className="max-w-4xl mx-auto px-3 sm:px-6 pt-40 pb-20">
         <button onClick={onBack} className="flex items-center gap-2 text-[#94A3B8] hover:text-[#1F8A4C] font-bold uppercase tracking-widest text-[10px] mb-12 transition-colors group">
           <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" /> Back to Standard

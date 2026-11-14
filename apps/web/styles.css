@@ -340,7 +340,12 @@ html {
 body {
     font-family: 'Manrope', sans-serif;
     -webkit-font-smoothing: antialiased;
-    background-color: #F4F1EA;
+    /* Graph-paper grid behind every page (the "Receipts" background) */
+    background:
+        linear-gradient(rgba(18,18,18,.055) 1px, transparent 1px) 0 0/34px 34px,
+        linear-gradient(90deg, rgba(18,18,18,.055) 1px, transparent 1px) 0 0/34px 34px,
+        #F4F1EA;
+    background-attachment: fixed;
     color: #121212;
     overflow-x: hidden;
     width: 100%;

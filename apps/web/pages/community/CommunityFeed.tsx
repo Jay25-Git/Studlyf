@@ -332,7 +332,7 @@ export default function CommunityFeed() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F1EA] text-[#121212] pt-24">
+    <div className="min-h-screen bg-transparent text-[#121212] pt-24">
       {/* Top Nav */}
       <div className="sticky top-24 z-40 bg-white/90 backdrop-blur-xl border-b border-[#ECE7DC]">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-4 flex items-center justify-between">

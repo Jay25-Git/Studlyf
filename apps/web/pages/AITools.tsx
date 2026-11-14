@@ -83,7 +83,7 @@ const AITools: React.FC = () => {
     }, [searchQuery, tools, filterTab, bookmarkedTools]);
 
     return (
-        <div className="min-h-screen bg-white text-[#111827] pt-32 pb-20 px-3 sm:px-6 lg:px-12 relative overflow-hidden">
+        <div className="min-h-screen bg-transparent text-[#111827] pt-32 pb-20 px-3 sm:px-6 lg:px-12 relative overflow-hidden">
             {/* Design Accents */}
             <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-[#1F8A4C]/5 to-transparent pointer-events-none" />
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#1F8A4C]/5 rounded-full blur-[120px] -mr-64 -mt-64 pointer-events-none" />

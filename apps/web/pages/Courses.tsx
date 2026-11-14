@@ -262,7 +262,7 @@ const Courses: React.FC = () => {
   }, [activeCategory, courses]);
 
   if (loading) return (
-    <div className="min-h-screen bg-white px-6 py-32 flex items-start justify-center">
+    <div className="min-h-screen bg-transparent px-6 py-32 flex items-start justify-center">
       <div className="w-full max-w-5xl rounded-[2.5rem] border border-gray-100 bg-white shadow-sm p-8 sm:p-10">
         <div className="flex items-center gap-3 mb-6 text-[#1F8A4C] font-black text-[10px] uppercase tracking-[0.3em]">
           <div className="w-4 h-4 rounded-full border-2 border-[#1F8A4C]/20 border-t-[#1F8A4C] animate-spin" />

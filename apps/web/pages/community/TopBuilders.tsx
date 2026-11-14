@@ -182,7 +182,7 @@ export default function TopBuilders() {
   const totalUpvotes = builders.reduce((sum, b) => sum + b.total_upvotes, 0);
 
   return (
-    <div className="min-h-screen bg-[#F4F1EA] text-[#121212] pt-24">
+    <div className="min-h-screen bg-transparent text-[#121212] pt-24">
       <div className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
         {/* Header */}
         <div className="flex items-center gap-4 mb-6">

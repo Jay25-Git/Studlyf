@@ -113,14 +113,14 @@ export default function MyCourseProjects() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F4F1EA] text-[#121212] pt-24 flex items-center justify-center">
+      <div className="min-h-screen bg-transparent text-[#121212] pt-24 flex items-center justify-center">
         <Loader2 className="animate-spin text-purple-600" size={32} />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F1EA] text-[#121212] pt-24">
+    <div className="min-h-screen bg-transparent text-[#121212] pt-24">
       <div className="max-w-5xl mx-auto px-4 py-6">
         <div className="flex items-center gap-4 mb-8">
           <button onClick={() => navigate(-1)} className="p-2 bg-white hover:bg-[#ECE7DC] rounded-lg transition-colors">

@@ -620,7 +620,7 @@ const CompanyModulesContent: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-white text-slate-800 font-['Manrope'] selection:bg-purple-600 selection:text-white pt-28 sm:pt-32 pb-12 transition-colors duration-500 relative">
+    <div className="min-h-screen bg-transparent text-slate-800 font-['Manrope'] selection:bg-purple-600 selection:text-white pt-28 sm:pt-32 pb-12 transition-colors duration-500 relative">
       
       {/* Background Neon Glowing Orbs */}
       <div className="absolute top-10 left-10 w-[400px] h-[400px] bg-purple-100/30 blur-[120px] rounded-full pointer-events-none z-0" />

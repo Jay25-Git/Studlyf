@@ -190,7 +190,7 @@ const Navigation: React.FC = () => {
                   <button
                     key={id}
                     onMouseEnter={() => handleMouseEnter(id)}
-                    className={`flex items-center space-x-2 transition-all h-full font-mono uppercase tracking-[0.12em] font-medium text-[12px] ${activeMenu === id ? 'text-[#1F8A4C]' : 'text-[#121212]'} hover:text-[#1F8A4C]`}
+                    className={`flex items-center space-x-2 whitespace-nowrap transition-all h-full font-mono uppercase tracking-[0.12em] font-medium text-[12px] ${activeMenu === id ? 'text-[#1F8A4C]' : 'text-[#121212]'} hover:text-[#1F8A4C]`}
                   >
                     <span>{id === 'jobprep' ? 'Job Prep' : id.charAt(0).toUpperCase() + id.slice(1)}</span>
                     <motion.svg animate={{ rotate: activeMenu === id ? 180 : 0 }} className="w-3.5 h-3.5 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" /></motion.svg>

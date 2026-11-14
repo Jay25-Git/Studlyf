@@ -974,7 +974,7 @@ export default function ResumeBuilder() {
         };
 
         return (
-            <div className="min-h-screen bg-white flex flex-col overflow-x-hidden">
+            <div className="min-h-screen bg-transparent flex flex-col overflow-x-hidden">
                 <style>{styles}</style>
                 <Navigation />
 

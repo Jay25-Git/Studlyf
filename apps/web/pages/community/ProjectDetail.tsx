@@ -448,7 +448,7 @@ export default function ProjectDetail() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F4F1EA] text-[#121212] pt-24 flex items-center justify-center">
+      <div className="min-h-screen bg-transparent text-[#121212] pt-24 flex items-center justify-center">
         <Loader2 className="animate-spin text-purple-600" size={32} />
       </div>
     );
@@ -456,7 +456,7 @@ export default function ProjectDetail() {
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-[#F4F1EA] text-[#121212] pt-24 flex flex-col items-center justify-center gap-4">
+      <div className="min-h-screen bg-transparent text-[#121212] pt-24 flex flex-col items-center justify-center gap-4">
         <p className="text-slate-600 text-lg">Post not found</p>
         <Link
           to="/community"
@@ -472,7 +472,7 @@ export default function ProjectDetail() {
   const youtubeId = post.video_url ? extractYouTubeId(post.video_url) : null;
 
   return (
-    <div className="min-h-screen bg-[#F4F1EA] text-[#121212] pt-24">
+    <div className="min-h-screen bg-transparent text-[#121212] pt-24">
       {toast && (
         <div className="fixed top-4 right-4 z-50 px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-medium shadow-lg">
           {toast}

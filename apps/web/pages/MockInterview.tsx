@@ -1013,7 +1013,7 @@ export default function MockInterview() {
     };
 
     return (
-        <div className="min-h-screen bg-white flex flex-col pt-24 pb-0">
+        <div className="min-h-screen bg-transparent flex flex-col pt-24 pb-0">
             <div className="flex-grow pb-20">
                 <style>{`
                 @keyframes sp-shimmer {

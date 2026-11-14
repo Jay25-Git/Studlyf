@@ -138,7 +138,7 @@ const CourseDetail: React.FC = () => {
   const handleGoToCourse = () => navigate(`/learn/course-player/${course?._id}`);
 
   if (loading || !course) return (
-    <div className="min-h-screen bg-white px-6 py-32 flex items-start justify-center">
+    <div className="min-h-screen bg-transparent px-6 py-32 flex items-start justify-center">
       <div className="w-full max-w-5xl rounded-[2.5rem] border border-gray-100 bg-white shadow-sm p-8 sm:p-10">
         <div className="flex items-center gap-3 mb-6 text-[#1F8A4C] font-black text-[10px] uppercase tracking-[0.3em]">
           <div className="w-4 h-4 rounded-full border-2 border-[#1F8A4C]/20 border-t-[#1F8A4C] animate-spin" />
@@ -153,7 +153,7 @@ const CourseDetail: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-sans pb-24 overflow-x-hidden selection:bg-[#1F8A4C]/20 selection:text-gray-900">
+    <div className="min-h-screen bg-transparent text-gray-900 font-sans pb-24 overflow-x-hidden selection:bg-[#1F8A4C]/20 selection:text-gray-900">
 
       {/* 1. HERO SECTION (DARK) */}
       <div className="relative pt-32 pb-20 px-3 sm:px-6 overflow-hidden bg-[#121212] text-white">

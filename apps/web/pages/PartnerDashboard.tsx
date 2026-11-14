@@ -138,7 +138,7 @@ const PartnerDashboard: React.FC = () => {
           ))}
         </div>
       </div>
-      <div className="hidden md:flex w-72 min-h-screen bg-white border-r border-gray-100 p-8 flex-col">
+      <div className="hidden md:flex w-72 min-h-screen bg-transparent border-r border-gray-100 p-8 flex-col">
         <div className="mb-12">
           <h2 className="text-xl font-black uppercase tracking-tighter">Partner</h2>
           <p className="text-[9px] text-gray-400 font-bold uppercase tracking-widest mt-2">Hiring Portal</p>

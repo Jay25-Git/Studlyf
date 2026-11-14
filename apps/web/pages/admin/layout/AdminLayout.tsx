@@ -17,7 +17,7 @@ const AdminLayout: React.FC = () => {
     }
 
     return (
-        <div className="flex min-h-screen bg-[#F4F1EA] text-[#121212] font-sans overflow-hidden">
+        <div className="flex min-h-screen bg-transparent text-[#121212] font-sans overflow-hidden">
             <style>
                 {`
                     .custom-scrollbar::-webkit-scrollbar {

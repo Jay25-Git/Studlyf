@@ -397,7 +397,7 @@ const CoursesOverview: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-white font-sans text-[#1A1A1A]">
+    <div className="min-h-screen bg-transparent font-sans text-[#1A1A1A]">
       {/* Hero Section */}
       <div className="bg-gradient-to-b from-[#F4F1EA] via-[#F4F1EA] to-white pt-32 pb-24 px-3 sm:px-6 relative overflow-hidden">
         {/* Soft background glow orbs */}

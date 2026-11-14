@@ -15,7 +15,8 @@
 
   color-scheme: light;
   min-height: 100vh;
-  background: var(--paper);
+  background: var(--grid), var(--paper);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--body);
   font-size: 17px;
