@@ -10,6 +10,7 @@ and hack/ (already in the new design).
 """
 from __future__ import annotations
 
+import colorsys
 import re
 import sys
 from pathlib import Path
@@ -52,6 +53,27 @@ rgb_re = re.compile(r"rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(\s*[,/
 font_re = re.compile(r"(['\"]?)Poppins\1")
 
 
+def by_hue(r: int, g: int, b: int):
+    """Any other purple/violet/magenta colour, mapped by lightness. Blues and other hues are left alone."""
+    h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    if not (0.68 <= h <= 0.95 and s > 0.12):
+        return None
+    if l >= 0.94:
+        return PAPER
+    if l >= 0.85:
+        return PAPER2
+    if l >= 0.62:
+        return GREEN_LT
+    if l >= 0.35:
+        return GREEN
+    if l >= 0.2:
+        return GREEN_DK
+    return INK
+
+
+any_hex_re = re.compile(r"#([0-9A-Fa-f]{6})(?=(?:[0-9A-Fa-f]{2})?(?![0-9A-Fa-f]))")
+
+
 def rewrite(text: str) -> tuple[str, int]:
     n = 0
 
@@ -63,10 +85,14 @@ def rewrite(text: str) -> tuple[str, int]:
     def r(m):
         nonlocal n
         key = (int(m.group(1)), int(m.group(2)), int(m.group(3)))
-        if key not in RGB:
-            return m.group(0)
+        if key in RGB:
+            a, b, c = RGB[key]
+        else:
+            new = by_hue(*key)
+            if not new:
+                return m.group(0)
+            a, b, c = (int(new[i:i + 2], 16) for i in (1, 3, 5))
         n += 1
-        a, b, c = RGB[key]
         return m.group(0)[: m.group(0).index("(") + 1] + f"{a}, {b}, {c}{m.group(4)}"
 
     def f(m):
@@ -75,7 +101,17 @@ def rewrite(text: str) -> tuple[str, int]:
         q = m.group(1)
         return f"{q}Manrope{q}"
 
+    def h2(m):
+        nonlocal n
+        v = m.group(1) or m.group(2)
+        new = by_hue(int(v[0:2], 16), int(v[2:4], 16), int(v[4:6], 16))
+        if not new:
+            return m.group(0)
+        n += 1
+        return new
+
     text = hex_re.sub(h, text)
+    text = any_hex_re.sub(h2, text)
     text = rgb_re.sub(r, text)
     text = font_re.sub(f, text)
     return text, n

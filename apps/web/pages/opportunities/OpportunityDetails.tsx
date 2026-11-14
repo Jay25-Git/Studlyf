@@ -1545,7 +1545,7 @@ const OpportunityDetails: React.FC = () => {
                 {/* Hero card — reference layout */}
                 <article className="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm overflow-hidden mb-8">
                     {/* Premium Hero Banner Section */}
-                    <div className="relative w-full h-56 md:h-[22rem] overflow-hidden bg-[#0A0118] group">
+                    <div className="relative w-full h-56 md:h-[22rem] overflow-hidden bg-[#121212] group">
                         {opportunity.banner_url ? (
                             <img 
                                 src={getImageUrl(opportunity.banner_url)} 
@@ -1559,7 +1559,7 @@ const OpportunityDetails: React.FC = () => {
                             />
                         ) : null}
                         <div 
-                            className="absolute inset-0 w-full h-full bg-[#0A0118] overflow-hidden"
+                            className="absolute inset-0 w-full h-full bg-[#121212] overflow-hidden"
                             style={{ display: opportunity.banner_url ? 'none' : 'block' }}
                         >
                             {/* Animated Grid Background */}

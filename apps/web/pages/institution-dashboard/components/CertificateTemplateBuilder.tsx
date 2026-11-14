@@ -593,7 +593,7 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
             {showPreview ? <><EyeOff size={14} /> Edit</> : <><Eye size={14} /> Preview</>}
           </button>
           <button onClick={handleSave} disabled={saving}
-            className="flex items-center gap-2 px-5 py-2.5 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-[#5B2EE0] transition-all disabled:opacity-50">
+            className="flex items-center gap-2 px-5 py-2.5 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-[#1F8A4C] transition-all disabled:opacity-50">
             <Save size={14} /> {saving ? 'Saving…' : (savedTemplateId ? 'Update Template' : 'Save Template')}
           </button>
         </div>

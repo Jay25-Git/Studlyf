@@ -118,7 +118,7 @@ const DarkCourseCard = ({
         </div>
 
         <div className="pt-4 border-t border-[#ECE7DC]">
-          <button className="w-full py-2.5 rounded-lg bg-[#1F8A4C] text-white text-sm font-bold group-hover:bg-[#5a1ee6] transition-colors shadow-sm">
+          <button className="w-full py-2.5 rounded-lg bg-[#1F8A4C] text-white text-sm font-bold group-hover:bg-[#1F8A4C] transition-colors shadow-sm">
             {user_state === 'ENROLLED' ? 'Continue Learning' : 'Start Learning'}
           </button>
         </div>
@@ -399,7 +399,7 @@ const CoursesOverview: React.FC = () => {
   return (
     <div className="min-h-screen bg-white font-sans text-[#1A1A1A]">
       {/* Hero Section */}
-      <div className="bg-gradient-to-b from-[#F4F2FE] via-[#FAF9FF] to-white pt-32 pb-24 px-3 sm:px-6 relative overflow-hidden">
+      <div className="bg-gradient-to-b from-[#F4F1EA] via-[#F4F1EA] to-white pt-32 pb-24 px-3 sm:px-6 relative overflow-hidden">
         {/* Soft background glow orbs */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-[#1F8A4C]/10 to-transparent rounded-full blur-[100px] pointer-events-none transform translate-x-1/3 -translate-y-1/3 z-0" />
         <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-[#166B3A]/5 to-transparent rounded-full blur-[80px] pointer-events-none transform -translate-x-1/2 -translate-y-1/2 z-0" />
@@ -490,7 +490,7 @@ const CoursesOverview: React.FC = () => {
                 transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
                 className="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-4 z-20"
               >
-                <div className="bg-[#F4EEFF] p-3 rounded-xl text-[#1F8A4C]">
+                <div className="bg-[#F4F1EA] p-3 rounded-xl text-[#1F8A4C]">
                   <TrendingUp className="w-6 h-6" />
                 </div>
                 <div>
@@ -590,7 +590,7 @@ const CoursesOverview: React.FC = () => {
               <Monitor className="w-12 h-12 text-slate-300 mx-auto mb-4" />
               <div className="text-xl font-bold text-[#121212] mb-2">No Courses Found</div>
               <p className="text-slate-500 text-sm">Try adjusting your filters or search query.</p>
-              <button onClick={() => { setSearchQuery(''); }} className="mt-6 text-[#1F8A4C] hover:text-[#5a1ee6] font-bold underline transition-colors">
+              <button onClick={() => { setSearchQuery(''); }} className="mt-6 text-[#1F8A4C] hover:text-[#1F8A4C] font-bold underline transition-colors">
                 Clear Filters
               </button>
             </div>
@@ -664,7 +664,7 @@ const CoursesOverview: React.FC = () => {
         </div>
       </div>
       {/* Student Outcomes Section */}
-      <div className="bg-gradient-to-b from-[#F8F9FC] to-[#F4F2FE] py-32 px-3 sm:px-6 border-t border-gray-100">
+      <div className="bg-gradient-to-b from-[#F8F9FC] to-[#F4F1EA] py-32 px-3 sm:px-6 border-t border-gray-100">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-4xl mx-auto mb-20">
             <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 tracking-tighter leading-[1.05] flex flex-col items-center justify-center gap-2">
@@ -819,7 +819,7 @@ const CoursesOverview: React.FC = () => {
                   to={res.link}
                   className="flex gap-4 items-start p-4 rounded-2xl hover:bg-[#F8F9FC] transition-colors cursor-pointer border border-transparent hover:border-gray-100"
                 >
-                  <div className="bg-[#F4EEFF] p-3 rounded-xl text-[#1F8A4C]">
+                  <div className="bg-[#F4F1EA] p-3 rounded-xl text-[#1F8A4C]">
                     <res.icon className="w-5 h-5" />
                   </div>
                   <div>
@@ -882,7 +882,7 @@ const CoursesOverview: React.FC = () => {
             <button onClick={() => {
               const el = document.getElementById('courses-section');
               el?.scrollIntoView({ behavior: 'smooth' });
-            }} className="bg-[#1F8A4C] hover:bg-[#4B1DCC] text-white px-10 py-4 rounded-full font-bold transition-all shadow-[0_8px_24px_rgba(31, 138, 76,0.3)]">
+            }} className="bg-[#1F8A4C] hover:bg-[#1F8A4C] text-white px-10 py-4 rounded-full font-bold transition-all shadow-[0_8px_24px_rgba(31, 138, 76,0.3)]">
               Explore Courses →
             </button>
             <Link to="/learn/career-fit" className="bg-white text-[#121212] border border-[#ECE7DC] hover:bg-[#ECE7DC] px-10 py-4 rounded-full font-bold transition-all">

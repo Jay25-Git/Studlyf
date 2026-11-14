@@ -64,7 +64,7 @@ const TermsOverlay: React.FC<TermsOverlayProps> = ({ onClose }) => {
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
       style={{
-        background: "rgba(88, 28, 135, 0.18)",
+        background: "rgba(22, 107, 58, 0.18)",
         backdropFilter: "blur(10px)",
       }}
     >

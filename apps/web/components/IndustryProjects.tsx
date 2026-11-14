@@ -112,7 +112,7 @@ const IndustryProjects: React.FC = () => {
                         transition={{ duration: 0.8 }}
                     >
                         <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight leading-none uppercase text-[#111827]">
-                            Amazing <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#9D7CFF]">Projects</span> Industry People Are Working On
+                            Amazing <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0]">Projects</span> Industry People Are Working On
                         </h2>
                         <p className="text-[#475569] text-lg font-medium max-w-2xl mx-auto">
                             Hands-on real-world projects designed with industry experts.

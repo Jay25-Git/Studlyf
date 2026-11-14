@@ -112,7 +112,7 @@ const StageSubmissionsDashboard: React.FC<StageSubmissionsDashboardProps> = ({ e
                             <button 
                                 onClick={() => handleNotify(false)}
                                 disabled={notifying}
-                                className="px-4 py-2 bg-[#1F8A4C] text-white rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-[#5a32d9] transition-colors"
+                                className="px-4 py-2 bg-[#1F8A4C] text-white rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-[#1F8A4C] transition-colors"
                             >
                                 {notifying ? <Loader2 className="animate-spin" size={16} /> : <CheckCircle size={16} />}
                                 Notify Shortlisted ({selectedIds.size})

@@ -1083,7 +1083,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                             </div>
                             <button
                                 onClick={() => setIsComposeOpen(true)}
-                                className="flex items-center gap-2 px-6 py-3 bg-[#1F8A4C] hover:bg-[#582be6] text-white font-bold text-xs tracking-wider rounded-2xl shadow-lg shadow-purple-100 transition-all uppercase"
+                                className="flex items-center gap-2 px-6 py-3 bg-[#1F8A4C] hover:bg-[#1F8A4C] text-white font-bold text-xs tracking-wider rounded-2xl shadow-lg shadow-purple-100 transition-all uppercase"
                             >
                                 <MessageSquare size={16} />
                                 Compose Broadcast
@@ -1348,7 +1348,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                             <button
                                                 type="submit"
                                                 disabled={compSubmitting || compTargetCount === 0}
-                                                className="flex-1 py-3 bg-[#1F8A4C] hover:bg-[#582be6] disabled:bg-slate-100 disabled:text-slate-400 text-white rounded-2xl text-xs font-black uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-lg shadow-purple-50 font-sans"
+                                                className="flex-1 py-3 bg-[#1F8A4C] hover:bg-[#1F8A4C] disabled:bg-slate-100 disabled:text-slate-400 text-white rounded-2xl text-xs font-black uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-lg shadow-purple-50 font-sans"
                                             >
                                                 {compSubmitting ? (
                                                     <div className="animate-spin rounded-full h-4 w-4 border-2 border-t-white border-purple-200" />

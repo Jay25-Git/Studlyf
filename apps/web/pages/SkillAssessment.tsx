@@ -1303,7 +1303,7 @@ function QuestionScreen({
 
       {/* Sidebar */}
       <div className="flex flex-col gap-3 lg:gap-4 w-full lg:w-56 xl:w-60 flex-shrink-0">
-        <div className="rounded-2xl p-4 sm:p-5 lg:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.3)]" style={{ background: "#0f0a1a" }}>
+        <div className="rounded-2xl p-4 sm:p-5 lg:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.3)]" style={{ background: "#121212" }}>
           <div className="text-[10px] font-bold tracking-[2px] text-[#666] mb-3 lg:mb-4">QUESTION NAVIGATOR</div>
           <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
             {questions.map((_, i) => (

@@ -515,7 +515,7 @@ const SubmissionList: React.FC<SubmissionListProps> = ({ institutionId }) => {
                                         alert(`Sending evaluation notification to judges for ${selectedSubmissions.length} submissions.`);
                                         // Trigger backend API call to notify judges
                                     }}
-                                    className="px-6 py-3.5 bg-[#1F8A4C] text-white border border-[#1F8A4C] rounded-2xl text-sm font-bold hover:bg-[#5a2ed9] transition-all shadow-lg shadow-[#1F8A4C]/20 flex items-center gap-2"
+                                    className="px-6 py-3.5 bg-[#1F8A4C] text-white border border-[#1F8A4C] rounded-2xl text-sm font-bold hover:bg-[#1F8A4C] transition-all shadow-lg shadow-[#1F8A4C]/20 flex items-center gap-2"
                                 >
                                     <Bell size={18} /> Send Bulk Notification
                                 </button>

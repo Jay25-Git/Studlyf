@@ -98,7 +98,7 @@ const WalkingRoad: React.FC = () => {
                 <defs>
                     <linearGradient id="road-sweep" gradientUnits="userSpaceOnUse" x1="0" x2={VB_W} y1="0" y2="0">
                         <stop offset="0%" stopColor="#1F8A4C" />
-                        <stop offset="60%" stopColor="#e0459b" />
+                        <stop offset="60%" stopColor="#1F8A4C" />
                         <stop offset="100%" stopColor="#ff7a45" />
                     </linearGradient>
                     <filter id="road-shadow" x="-5%" y="-30%" width="110%" height="160%">
@@ -119,7 +119,7 @@ const WalkingRoad: React.FC = () => {
                         <span
                             className={cn(
                                 'absolute top-0 left-0 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full ring-4 ring-white transition-colors duration-500',
-                                done ? 'bg-ds-primary' : 'bg-[#cfcadd]',
+                                done ? 'bg-ds-primary' : 'bg-[#7FD3A0]',
                             )}
                         />
                         <div className={cn('absolute top-8 left-0 w-[205px] transition-opacity duration-500', done ? 'opacity-100' : 'opacity-50')}>

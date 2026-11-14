@@ -25,7 +25,7 @@ const QUOTES_DATABASE: QuoteItem[] = [
     title: "Author & Strategist",
     category: "Mastery",
     theme: {
-      gradient: "from-[#F4F1EA] via-[#f3edff] to-[#fdf2f8]",
+      gradient: "from-[#F4F1EA] via-[#F4F1EA] to-[#F4F1EA]",
       accent: "#1F8A4C",
       badgeBg: "bg-purple-500/10",
       badgeText: "text-purple-700 border-purple-500/30",
@@ -67,7 +67,7 @@ const QUOTES_DATABASE: QuoteItem[] = [
     title: "Acclaimed Artist",
     category: "Perseverance",
     theme: {
-      gradient: "from-[#fdf2f8] via-[#fff1f5] to-[#fff5f7]",
+      gradient: "from-[#F4F1EA] via-[#fff1f5] to-[#fff5f7]",
       accent: "#166B3A",
       badgeBg: "bg-pink-500/10",
       badgeText: "text-pink-700 border-pink-500/30",
@@ -123,7 +123,7 @@ const QUOTES_DATABASE: QuoteItem[] = [
     title: "Theoretical Physicist",
     category: "Creativity",
     theme: {
-      gradient: "from-[#F4F1EA] via-[#F4F1EA] to-[#fdf4ff]",
+      gradient: "from-[#F4F1EA] via-[#F4F1EA] to-[#F4F1EA]",
       accent: "#1F8A4C",
       badgeBg: "bg-purple-500/10",
       badgeText: "text-purple-700 border-purple-500/30",
@@ -240,7 +240,7 @@ export const DailyQuoteCard: React.FC = () => {
             <button
               onClick={handleNextQuote}
               title="Next Quote"
-              className="p-2 rounded-xl bg-[#1F8A4C] hover:bg-[#5a1ee6] text-white transition-all hover:rotate-180 duration-500 active:scale-95"
+              className="p-2 rounded-xl bg-[#1F8A4C] hover:bg-[#1F8A4C] text-white transition-all hover:rotate-180 duration-500 active:scale-95"
             >
               <RefreshCw className="w-4 h-4" />
             </button>

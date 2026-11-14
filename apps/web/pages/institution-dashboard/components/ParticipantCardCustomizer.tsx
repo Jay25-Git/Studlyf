@@ -45,8 +45,8 @@ const DESIGNATION_OPTIONS = ['Participant', 'Shortlisted', 'Winner', 'Volunteer'
 
 const DEFAULT_CONFIG: CardConfig = {
   cardStyle: {
-    backgroundFrom: '#2A1758',
-    backgroundTo: '#7c154b',
+    backgroundFrom: '#166B3A',
+    backgroundTo: '#166B3A',
     textColor: '#ffffff',
     accentColor: '#1F8A4C',
   },

@@ -66,7 +66,7 @@ const GetHiredSection: React.FC = () => {
                             justify-content: center;
                             gap: 8px;
                             transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
-                            box-shadow: 0 8px 24px rgba(109,63,240,0.35), 0 1px 0 rgba(255,255,255,0.12) inset;
+                            box-shadow: 0 8px 24px rgba(31, 138, 76,0.35), 0 1px 0 rgba(255,255,255,0.12) inset;
                         }
                         .gs-btn::before {
                             content: '';
@@ -89,7 +89,7 @@ const GetHiredSection: React.FC = () => {
                         }
                         .gs-btn:hover {
                             transform: translateY(-3px) scale(1.03);
-                            box-shadow: 0 0 0 5px rgba(109,63,240,0.18), 0 0 32px 10px rgba(109,63,240,0.35), 0 12px 30px rgba(30,80,180,0.5);
+                            box-shadow: 0 0 0 5px rgba(31, 138, 76,0.18), 0 0 32px 10px rgba(31, 138, 76,0.35), 0 12px 30px rgba(30,80,180,0.5);
                         }
                         .gs-btn:active { transform: scale(0.97); }
                         .gs-orb {

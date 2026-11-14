@@ -17,7 +17,7 @@ const InteractiveCreature: React.FC<InteractiveCreatureProps> = ({
 }) => {
     const variants = {
         purple: {
-            body: "bg-[radial-gradient(circle_at_30%_30%,_#C4B5FD_0%,_#7C3AED_60%,_#5B21B6_100%)] shadow-purple-500/40",
+            body: "bg-[radial-gradient(circle_at_30%_30%,_#ECE7DC_0%,_#1F8A4C_60%,_#1F8A4C_100%)] shadow-purple-500/40",
             arm: "bg-[#1F8A4C]"
         },
         indigo: {

@@ -28,7 +28,7 @@ const LeaderPhoto: React.FC<LeaderPhotoProps> = ({ leader, className, eager }) =
             <span
                 aria-hidden
                 className={cn(
-                    'flex h-full w-full select-none items-center justify-center bg-[linear-gradient(160deg,#8b6cf5_0%,#6d3ff0_45%,#3a1f9e_100%)] text-[56px] font-semibold tracking-[-0.03em] text-white/90',
+                    'flex h-full w-full select-none items-center justify-center bg-[linear-gradient(160deg,#7FD3A0_0%,#1F8A4C_45%,#1F8A4C_100%)] text-[56px] font-semibold tracking-[-0.03em] text-white/90',
                     className,
                 )}
             >

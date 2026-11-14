@@ -123,7 +123,7 @@ const StatsSection: React.FC = () => {
       </div>
       
       {/* Visual Divider to next section */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#FAF9FF] to-transparent opacity-10" />
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F4F1EA] to-transparent opacity-10" />
     </section>
   );
 };

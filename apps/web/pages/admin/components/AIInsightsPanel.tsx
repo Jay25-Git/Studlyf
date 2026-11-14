@@ -93,7 +93,7 @@ const AIInsightsPanel: React.FC = () => {
                                 <div className="text-sm font-bold text-[#121212] mb-1">{insight.title}</div>
                                 <p className="text-xs text-slate-500 leading-relaxed mb-3">{insight.description}</p>
                                 {insight.actionLabel && (
-                                    <button className="text-[10px] font-bold text-[#1F8A4C] uppercase tracking-widest hover:text-[#9F67FF] transition-colors flex items-center gap-1 group/btn">
+                                    <button className="text-[10px] font-bold text-[#1F8A4C] uppercase tracking-widest hover:text-[#7FD3A0] transition-colors flex items-center gap-1 group/btn">
                                         {insight.actionLabel}
                                         <motion.span animate={{ x: [0, 3, 0] }} transition={{ repeat: Infinity, duration: 1 }}>→</motion.span>
                                     </button>

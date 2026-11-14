@@ -225,10 +225,10 @@ const ParticipantPortal: React.FC = () => {
                 </div>
 
                 <section className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-6">
-                        <div className="p-4 sm:p-8 rounded-[2rem] bg-gradient-to-br from-[#2A1758] to-[#7c154b] text-white shadow-2xl">
+                        <div className="p-4 sm:p-8 rounded-[2rem] bg-gradient-to-br from-[#166B3A] to-[#166B3A] text-white shadow-2xl">
                             <div className="flex flex-wrap gap-3 items-center mb-4">
                                 <span className="px-4 py-2 rounded-full bg-white/10 text-[10px] font-black uppercase tracking-[0.25em]">{config.event_name || event.title}</span>
-                                <span className="px-4 py-2 rounded-full bg-[#E32879] text-[10px] font-black uppercase tracking-[0.25em]">{config.event_round || 'Hackathon'}</span>
+                                <span className="px-4 py-2 rounded-full bg-[#1F8A4C] text-[10px] font-black uppercase tracking-[0.25em]">{config.event_round || 'Hackathon'}</span>
                             </div>
                             <h2 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight max-w-[14ch]">Choose the problem your team will own.</h2>
                         <p className="text-white/80 mt-4 max-w-2xl">The institution can publish sponsors, packages, and evaluation context here. Students see the same live data inside this portal.</p>
@@ -321,7 +321,7 @@ const ParticipantPortal: React.FC = () => {
 
                     <div className="flex flex-wrap gap-2">
                         {domains.map((d) => (
-                            <button key={d} onClick={() => setDomain(d)} className={`px-4 py-2 rounded-full text-sm font-bold ${domain === d ? 'bg-[#E32879] text-white' : 'bg-slate-100 text-slate-600'}`}>
+                            <button key={d} onClick={() => setDomain(d)} className={`px-4 py-2 rounded-full text-sm font-bold ${domain === d ? 'bg-[#1F8A4C] text-white' : 'bg-slate-100 text-slate-600'}`}>
                                 {d}
                             </button>
                         ))}
@@ -363,7 +363,7 @@ const ParticipantPortal: React.FC = () => {
                                                         <span className="text-slate-400">{p.slots_left || 0} left</span>
                                                     </div>
                                                     <div className="h-2 mt-3 rounded-full bg-slate-100 overflow-hidden">
-                                                        <div className="h-full bg-gradient-to-r from-[#E32879] to-[#931F6B]" style={{ width: `${p.max_teams ? Math.min(100, ((p.team_count ?? 0) / p.max_teams) * 100) : 0}%` }} />
+                                                        <div className="h-full bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]" style={{ width: `${p.max_teams ? Math.min(100, ((p.team_count ?? 0) / p.max_teams) * 100) : 0}%` }} />
                                                     </div>
                                                 </div>
                                                 <button disabled={joining || !!mySelection || p.is_full} onClick={() => setModalProblem(p)} className="w-full py-3 rounded-full font-black text-white bg-[#1F8A4C] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">

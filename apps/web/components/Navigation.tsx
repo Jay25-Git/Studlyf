@@ -6,14 +6,8 @@ import { API_BASE_URL, authHeaders } from '../apiConfig';
 import { ShoppingCart, User, BookOpen, Briefcase, LogOut, ChevronDown, Sparkles, Compass, Layers, Code, FileText, Bot } from 'lucide-react';
 import AvatarImage from './AvatarImage';
 
-const StudlyfLogo = ({ className = "h-8 sm:h-10" }: { className?: string }) => (
-  <div className={`flex items-center ${className}`}>
-    <img
-      src="/images-optimized/studlyf_secondary.webp"
-      alt="STUDLYF Logo"
-      className="h-full w-auto object-contain"
-    />
-  </div>
+const StudlyfLogo = ({ className = "" }: { className?: string }) => (
+  <span className={`font-display text-[24px] sm:text-[28px] leading-none tracking-wide text-[#121212] ${className}`}>STUDLYF</span>
 );
 
 interface BentoCardProps {
@@ -29,7 +23,7 @@ const BentoCard = ({ title, desc, children, className = "", to = "#", onClick }:
   <Link
     to={to}
     onClick={onClick}
-    className={`bg-white/80 backdrop-blur-sm rounded-[1.5rem] p-5 relative overflow-hidden group border border-transparent hover:border-[#1F8A4C]/20 hover:shadow-xl transition-all ${className}`}
+    className={`bg-[#FFFDF8] rounded-[18px] p-5 relative overflow-hidden group border-[1.5px] border-[#121212] hover:-translate-y-0.5 transition-all ${className}`}
   >
     <div className="relative z-10">
       <h3 className="text-base font-bold text-[#111827] mb-1.5 tracking-tight group-hover:text-[#1F8A4C] transition-colors">{title}</h3>
@@ -171,12 +165,12 @@ const Navigation: React.FC = () => {
           <motion.div
             initial={{ y: -40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            className="relative z-[110] h-12 sm:h-16 bg-[#1F8A4C]/95 backdrop-blur-xl rounded-[1.1rem] sm:rounded-[1.75rem] px-4 sm:px-7 lg:px-10 flex items-center justify-between shadow-[0_18px_40px_rgba(31, 138, 76,0.26)] border border-white/15"
+            className="relative z-[110] h-12 sm:h-16 bg-[#FFFDF8]/95 backdrop-blur-xl rounded-full px-4 sm:px-7 lg:px-8 flex items-center justify-between border-[1.5px] border-[#121212]"
           >
             <div className="flex items-center lg:w-[250px] gap-4">
               <button
                 onClick={toggleMobileMenu}
-                className="lg:hidden text-white p-1 hover:bg-white/10 rounded-lg transition-colors"
+                className="lg:hidden text-[#121212] p-1 hover:bg-[#ECE7DC] rounded-lg transition-colors"
               >
                 {mobileMenuOpen ? (
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -191,12 +185,12 @@ const Navigation: React.FC = () => {
             </div>
 
             <div className="flex-grow flex justify-center h-full">
-              <div className="hidden lg:flex items-center space-x-16 h-full">
+              <div className="hidden lg:flex items-center space-x-10 h-full">
                 {['learn', 'jobprep'].map((id) => (
                   <button
                     key={id}
                     onMouseEnter={() => handleMouseEnter(id)}
-                    className={`flex items-center space-x-2 transition-all h-full uppercase tracking-[0.22em] font-bold text-[10px] ${activeMenu === id ? 'text-white' : 'text-white/80'} hover:text-white`}
+                    className={`flex items-center space-x-2 transition-all h-full font-mono uppercase tracking-[0.12em] font-medium text-[12px] ${activeMenu === id ? 'text-[#1F8A4C]' : 'text-[#121212]'} hover:text-[#1F8A4C]`}
                   >
                     <span>{id === 'jobprep' ? 'Job Prep' : id.charAt(0).toUpperCase() + id.slice(1)}</span>
                     <motion.svg animate={{ rotate: activeMenu === id ? 180 : 0 }} className="w-3.5 h-3.5 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" /></motion.svg>
@@ -204,19 +198,19 @@ const Navigation: React.FC = () => {
                 ))}
                 <Link
                   to="/studott"
-                  className="flex items-center transition-all h-full uppercase tracking-[0.22em] font-bold text-[10px] text-white/80 hover:text-white"
+                  className="flex items-center transition-all h-full font-mono uppercase tracking-[0.12em] font-medium text-[12px] text-[#121212] hover:text-[#1F8A4C]"
                 >
                   STUDOTT
                 </Link>
                 <Link
                   to="/opportunities"
-                  className="flex items-center transition-all h-full uppercase tracking-[0.22em] font-bold text-[10px] text-white/80 hover:text-white"
+                  className="flex items-center transition-all h-full font-mono uppercase tracking-[0.12em] font-medium text-[12px] text-[#121212] hover:text-[#1F8A4C]"
                 >
                   OPPORTUNITIES
                 </Link>
                 <Link
                   to="/community"
-                  className="flex items-center transition-all h-full uppercase tracking-[0.22em] font-bold text-[10px] text-white/80 hover:text-white"
+                  className="flex items-center transition-all h-full font-mono uppercase tracking-[0.12em] font-medium text-[12px] text-[#121212] hover:text-[#1F8A4C]"
                 >
                   COMMUNITY
                 </Link>
@@ -229,19 +223,19 @@ const Navigation: React.FC = () => {
                   {isCoursePage && (
                     <Link
                       to="/learn/cart"
-                      className="relative p-2 hover:bg-white/10 rounded-lg transition-colors group"
+                      className="relative p-2 hover:bg-[#ECE7DC] rounded-lg transition-colors group"
                       title="View Cart"
                     >
-                      <ShoppingCart className="w-5 h-5 text-white" />
+                      <ShoppingCart className="w-5 h-5 text-[#121212]" />
                     </Link>
                   )}
 
                   {(role === 'admin' || role === 'super_admin') && (
                     <Link
                       to="/admin"
-                      className="hidden sm:flex px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl items-center gap-2 group/admin transition-all"
+                      className="hidden sm:flex px-4 py-2 border-[1.5px] border-[#121212] rounded-full items-center gap-2 group/admin transition-all"
                     >
-                      <span className="text-[10px] font-black text-white uppercase tracking-[0.2em]">Matrix Access</span>
+                      <span className="font-mono text-[11px] font-medium text-[#121212] uppercase tracking-[0.12em]">Admin</span>
                       <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                     </Link>
                   )}
@@ -249,12 +243,12 @@ const Navigation: React.FC = () => {
                   <div className="relative hidden sm:block" ref={userDropdownRef}>
                     <button
                       onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
-                      className="flex items-center justify-center w-10 h-10 rounded-full bg-white/20 border border-white/30 hover:bg-white/30 transition-all mr-2 group/profile cursor-pointer outline-none overflow-hidden"
+                      className="flex items-center justify-center w-10 h-10 rounded-full bg-[#ECE7DC] border-[1.5px] border-[#121212] transition-all group/profile cursor-pointer outline-none overflow-hidden"
                     >
                       {profilePhoto ? (
                         <AvatarImage src={profilePhoto} alt="" className="w-full h-full" />
                       ) : (
-                        <User className="w-5 h-5 text-white group-hover/profile:text-[#7FD3A0] transition-colors" />
+                        <User className="w-5 h-5 text-[#121212] group-hover/profile:text-[#1F8A4C] transition-colors" />
                       )}
                     </button>
                     
@@ -265,10 +259,10 @@ const Navigation: React.FC = () => {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 10, scale: 0.95 }}
                           transition={{ duration: 0.2 }}
-                          className="absolute right-0 mt-4 w-[320px] bg-white/95 backdrop-blur-2xl border border-white/40 rounded-[1.5rem] shadow-[0_40px_80px_rgba(0,0,0,0.1),0_0_0_1px_rgba(0,0,0,0.05)] overflow-hidden z-[150] text-left"
+                          className="absolute right-0 mt-4 w-[320px] bg-[#FFFDF8] border-[1.5px] border-[#121212] rounded-[22px] overflow-hidden z-[150] text-left"
                         >
                           {/* Top Profile Header */}
-                          <div className="p-5 flex items-center gap-4 bg-gradient-to-br from-[#F8F7FF] to-white border-b border-slate-100">
+                          <div className="p-5 flex items-center gap-4 bg-[#F4F1EA] border-b border-[rgba(18,18,18,.12)]">
                             <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#1F8A4C] to-[#7FD3A0] flex items-center justify-center text-white font-black text-xl shadow-lg shadow-[#1F8A4C]/20 ring-4 ring-white shrink-0 overflow-hidden">
                               {profilePhoto ? (
                                 <AvatarImage src={profilePhoto} alt="" className="w-full h-full object-cover" />
@@ -350,14 +344,14 @@ const Navigation: React.FC = () => {
                 <div className="flex items-center gap-2 sm:gap-4">
                   <button
                     onClick={() => navigate('/login')}
-                    className="hidden sm:block text-white/80 text-[10px] font-bold uppercase tracking-[0.25em] hover:text-white px-4"
+                    className="hidden sm:block text-[#121212] text-[15px] font-semibold hover:text-[#1F8A4C] px-3"
                   >
                     Login
                   </button>
                   <motion.button
                     onClick={() => navigate('/signup')}
-                    whileHover={{ scale: 0.96, backgroundColor: '#f9fafb' }}
-                    className="bg-white text-[#1F8A4C] px-4 py-2 sm:px-10 sm:py-2.5 rounded-lg sm:rounded-xl font-bold text-[8px] sm:text-[9px] uppercase tracking-[0.15em] sm:tracking-[0.25em] shadow-xl whitespace-nowrap"
+                    whileHover={{ y: -1 }}
+                    className="bg-[#1F8A4C] text-[#FFFDF8] border-[1.5px] border-[#121212] px-4 py-2 sm:px-5 rounded-full font-bold text-[13px] sm:text-[15px] whitespace-nowrap transition-transform hover:-translate-y-px"
                   >
                     Get Started
                   </motion.button>
@@ -384,7 +378,7 @@ const Navigation: React.FC = () => {
                   transition={{ duration: 0.35, ease: "easeOut" }}
                   className="absolute top-[calc(100%+8px)] left-0 right-0 z-[90] lg:hidden px-2 sm:px-0"
                 >
-                  <div className="bg-[#0B0B0F]/95 backdrop-blur-xl border border-white/10 rounded-[2rem] shadow-2xl p-6 sm:p-8 overflow-y-auto max-h-[80vh] no-scrollbar shadow-purple-500/10">
+                  <div className="bg-[#121212]/95 backdrop-blur-xl border border-white/10 rounded-[2rem] shadow-2xl p-6 sm:p-8 overflow-y-auto max-h-[80vh] no-scrollbar shadow-purple-500/10">
                     <div className="flex items-center justify-between mb-6">
                       <h2 className="text-lg font-black text-white uppercase tracking-[0.2em]">
                         {activeMobileOverlay === 'learn' ? 'Learn' : 'Job Prep'}
@@ -433,7 +427,7 @@ const Navigation: React.FC = () => {
                   initial={{ opacity: 0, y: -10, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -5, scale: 0.98 }}
-                  className="hidden lg:block absolute top-[calc(100%+12px)] left-0 right-0 bg-[#F4F1EA] border border-[#1F8A4C]/10 py-10 px-10 z-[90] shadow-[0_40px_80px_rgba(31, 138, 76,0.15)] rounded-[3rem]"
+                  className="hidden lg:block absolute top-[calc(100%+12px)] left-0 right-0 bg-[#F4F1EA] border-[1.5px] border-[#121212] py-8 px-8 z-[90] rounded-[24px]"
                   onMouseEnter={() => handleMouseEnter(activeMenu)}
                   onMouseLeave={handleMouseLeave}
                 >
@@ -461,7 +455,7 @@ const Navigation: React.FC = () => {
                   animate={{ x: 0 }}
                   exit={{ x: '-100%' }}
                   transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                  className="lg:hidden fixed top-0 left-0 bottom-0 w-[280px] sm:w-[320px] bg-[#0B0B0F] z-[120] shadow-2xl flex flex-col border-r border-white/10"
+                  className="lg:hidden fixed top-0 left-0 bottom-0 w-[280px] sm:w-[320px] bg-[#121212] z-[120] shadow-2xl flex flex-col border-r border-white/10"
                 >
                   <div className="p-6 flex items-center justify-between border-b border-white/5">
                     <Link to="/" onClick={() => setMobileMenuOpen(false)}>

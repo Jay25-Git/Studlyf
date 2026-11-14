@@ -861,7 +861,7 @@ const CompanyModulesContent: React.FC = () => {
                 </div>
 
                 {/* Status Indicator */}
-                <div className="bg-[#130E26]/90 p-3 rounded-xl border border-gray-100">
+                <div className="bg-[#121212]/90 p-3 rounded-xl border border-gray-100">
                   <div className="flex justify-between items-center text-[9px] uppercase font-black text-slate-400">
                     <span>Gate Status</span>
                     <span className={`px-2 py-0.5 rounded border ${
@@ -1125,7 +1125,7 @@ const CompanyModulesContent: React.FC = () => {
 
                               {/* Dynamic Step Action Header Bar */}
                               {visualizerState && !visualizerState.unsupported && (
-                                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-4 bg-[#0C061E] text-white p-3.5 sm:px-5 sm:py-3 rounded-2xl border border-purple-500/30 shadow-lg">
+                                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-4 bg-[#121212] text-white p-3.5 sm:px-5 sm:py-3 rounded-2xl border border-purple-500/30 shadow-lg">
                                   <div className="flex items-center gap-2.5 shrink-0">
                                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                                     <span className="text-[10px] font-black uppercase tracking-widest text-purple-300">
@@ -1140,7 +1140,7 @@ const CompanyModulesContent: React.FC = () => {
                               )}
 
                               {/* Canvas visualizer viewport */}
-                              <div className="w-full min-h-[280px] sm:min-h-[360px] lg:min-h-[400px] bg-gradient-to-br from-[#121212] via-[#0C061E] to-black border border-gray-800 rounded-2xl sm:rounded-3xl flex items-center justify-center overflow-hidden relative shadow-[inset_0_0_80px_rgba(0,0,0,0.8)]" style={{ perspective: '1000px' }}>
+                              <div className="w-full min-h-[280px] sm:min-h-[360px] lg:min-h-[400px] bg-gradient-to-br from-[#121212] via-[#121212] to-black border border-gray-800 rounded-2xl sm:rounded-3xl flex items-center justify-center overflow-hidden relative shadow-[inset_0_0_80px_rgba(0,0,0,0.8)]" style={{ perspective: '1000px' }}>
 
                                 {/* Unsupported Visualizer Fallback */}
                                 {visualizerState?.unsupported && (
@@ -1204,7 +1204,7 @@ const CompanyModulesContent: React.FC = () => {
                                             isHighlighted
                                               ? 'bg-yellow-400 border-yellow-200 text-black scale-125 z-30 shadow-[0_0_30px_rgba(250,204,21,0.8)]'
                                               : currentNode
-                                              ? 'bg-fuchsia-500 border-fuchsia-300 text-white z-20 shadow-[0_0_20px_rgba(217,70,239,0.8)]'
+                                              ? 'bg-fuchsia-500 border-fuchsia-300 text-white z-20 shadow-[0_0_20px_rgba(31, 138, 76,0.8)]'
                                               : isEmptySlot
                                               ? 'bg-transparent border border-dashed border-white/20 text-transparent'
                                               : 'bg-white/5 border border-white/20 text-slate-200 shadow-lg backdrop-blur-md'
@@ -1359,7 +1359,7 @@ const CompanyModulesContent: React.FC = () => {
                                               isCurr
                                                 ? 'bg-yellow-400 border-yellow-200 text-black scale-125 z-30 shadow-[0_0_30px_rgba(250,204,21,0.8)]'
                                                 : isPrev
-                                                ? 'bg-fuchsia-500 border-fuchsia-300 text-white z-20 shadow-[0_0_20px_rgba(217,70,239,0.8)]'
+                                                ? 'bg-fuchsia-500 border-fuchsia-300 text-white z-20 shadow-[0_0_20px_rgba(31, 138, 76,0.8)]'
                                                 : 'bg-white/5 border-white/20 text-slate-200 shadow-lg'
                                             }`}
                                           >
@@ -1414,7 +1414,7 @@ const CompanyModulesContent: React.FC = () => {
                                                 isActiveCell
                                                   ? 'bg-yellow-400 border-yellow-200 text-black scale-125 z-20 shadow-[0_0_20px_rgba(250,204,21,0.8)]'
                                                   : isFilled
-                                                  ? (isBoolVal ? (cellVal ? 'bg-green-500/20 border-green-400/50 text-green-300 font-bold shadow-[0_0_10px_rgba(34,197,94,0.3)]' : 'bg-red-500/20 border-red-500/50 text-red-300') : 'bg-fuchsia-500/20 border-fuchsia-400/50 text-fuchsia-200 font-bold shadow-[0_0_10px_rgba(217,70,239,0.3)]')
+                                                  ? (isBoolVal ? (cellVal ? 'bg-green-500/20 border-green-400/50 text-green-300 font-bold shadow-[0_0_10px_rgba(34,197,94,0.3)]' : 'bg-red-500/20 border-red-500/50 text-red-300') : 'bg-fuchsia-500/20 border-fuchsia-400/50 text-fuchsia-200 font-bold shadow-[0_0_10px_rgba(31, 138, 76,0.3)]')
                                                   : 'bg-white/5 border-white/10 text-slate-400 backdrop-blur-sm'
                                               }`}
                                             >
@@ -1457,7 +1457,7 @@ const CompanyModulesContent: React.FC = () => {
                                                 isPivot
                                                   ? 'bg-yellow-400 border-yellow-200 text-black shadow-[0_0_30px_rgba(250,204,21,0.6)] z-20'
                                                   : isActive
-                                                  ? 'bg-fuchsia-500 border-fuchsia-300 text-white shadow-[0_0_20px_rgba(217,70,239,0.6)] z-10 animate-pulse'
+                                                  ? 'bg-fuchsia-500 border-fuchsia-300 text-white shadow-[0_0_20px_rgba(31, 138, 76,0.6)] z-10 animate-pulse'
                                                   : 'bg-white/10 border-white/20 text-slate-300 shadow-lg'
                                               }`}
                                             >
@@ -1526,7 +1526,7 @@ const CompanyModulesContent: React.FC = () => {
                                             nodeState === 'processing' || nodeState === 'highlight'
                                               ? 'bg-yellow-400 border-yellow-200 text-black scale-125 z-30 shadow-[0_0_30px_rgba(250,204,21,0.8)]'
                                               : nodeState === 'processed'
-                                              ? 'bg-fuchsia-500 border-fuchsia-300 text-white z-20 shadow-[0_0_20px_rgba(217,70,239,0.8)]'
+                                              ? 'bg-fuchsia-500 border-fuchsia-300 text-white z-20 shadow-[0_0_20px_rgba(31, 138, 76,0.8)]'
                                               : nodeState === 'error'
                                               ? 'bg-red-500 border-red-300 text-white z-20 shadow-[0_0_20px_rgba(239,68,68,0.8)]'
                                               : 'bg-white/5 border-white/20 text-slate-200 shadow-lg'
@@ -1543,7 +1543,7 @@ const CompanyModulesContent: React.FC = () => {
 
                                     {/* Stats panel for graph */}
                                     {(visualizerState?.steps?.[visStep]?.queue || visualizerState?.steps?.[visStep]?.inDegrees) && (
-                                      <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 flex flex-wrap gap-2 text-[9px] font-black uppercase text-slate-300 z-10 bg-[#0C061E]/90 backdrop-blur border border-purple-500/20 px-3 py-1.5 rounded-xl max-w-[calc(100%-1.5rem)]">
+                                      <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 flex flex-wrap gap-2 text-[9px] font-black uppercase text-slate-300 z-10 bg-[#121212]/90 backdrop-blur border border-purple-500/20 px-3 py-1.5 rounded-xl max-w-[calc(100%-1.5rem)]">
                                         {visualizerState?.steps?.[visStep]?.queue && <span>Queue: [{visualizerState.steps[visStep].queue.join(', ')}]</span>}
                                         {visualizerState?.steps?.[visStep]?.inDegrees && <span>In-degrees: {JSON.stringify(visualizerState.steps[visStep].inDegrees)}</span>}
                                       </div>
@@ -1571,7 +1571,7 @@ const CompanyModulesContent: React.FC = () => {
                                                 isActive
                                                   ? 'bg-yellow-400 border-yellow-200 text-black scale-110 z-20 shadow-[0_0_20px_rgba(250,204,21,0.8)]'
                                                   : isVisited
-                                                  ? 'bg-fuchsia-500 border-fuchsia-300 text-white z-10 shadow-[0_0_15px_rgba(217,70,239,0.5)]'
+                                                  ? 'bg-fuchsia-500 border-fuchsia-300 text-white z-10 shadow-[0_0_15px_rgba(31, 138, 76,0.5)]'
                                                   : 'bg-white/5 border-white/10 text-slate-300 shadow-lg'
                                               }`}
                                             >
@@ -1612,7 +1612,7 @@ const CompanyModulesContent: React.FC = () => {
                                                   isMid
                                                     ? 'bg-yellow-400 border-yellow-200 text-black scale-110 z-20 shadow-[0_0_20px_rgba(250,204,21,0.8)]'
                                                     : isLeftPartition
-                                                    ? 'bg-fuchsia-500/80 border-fuchsia-300 text-white z-10 shadow-[0_0_15px_rgba(217,70,239,0.5)]'
+                                                    ? 'bg-fuchsia-500/80 border-fuchsia-300 text-white z-10 shadow-[0_0_15px_rgba(31, 138, 76,0.5)]'
                                                     : isRightPartition
                                                     ? 'bg-blue-500/80 border-blue-300 text-white z-10 shadow-[0_0_15px_rgba(59,130,246,0.5)]'
                                                     : 'bg-white/5 border-white/10 text-slate-300 shadow-lg'
@@ -1642,7 +1642,7 @@ const CompanyModulesContent: React.FC = () => {
                                                 <div
                                                   className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl border backdrop-blur-md flex items-center justify-center font-black transition-all duration-300 ${
                                                     isLeftPartition
-                                                      ? 'bg-fuchsia-500/80 border-fuchsia-300 text-white z-10 shadow-[0_0_15px_rgba(217,70,239,0.5)]'
+                                                      ? 'bg-fuchsia-500/80 border-fuchsia-300 text-white z-10 shadow-[0_0_15px_rgba(31, 138, 76,0.5)]'
                                                       : isRightPartition
                                                       ? 'bg-blue-500/80 border-blue-300 text-white z-10 shadow-[0_0_15px_rgba(59,130,246,0.5)]'
                                                       : 'bg-white/5 border-white/10 text-slate-300 shadow-lg'
@@ -1765,7 +1765,7 @@ const CompanyModulesContent: React.FC = () => {
                                 </div>
 
                                 {/* Live Code Editor Preview */}
-                                <div className="bg-[#05020F] border border-gray-200 rounded-[2rem] p-6 lg:p-8">
+                                <div className="bg-[#121212] border border-gray-200 rounded-[2rem] p-6 lg:p-8">
                                   <div className="flex justify-between items-center mb-6">
                                     <span className="text-xs font-black uppercase tracking-wider text-slate-200">Algorithmic Production Code</span>
                                     <div className="relative flex items-center">
@@ -1774,13 +1774,13 @@ const CompanyModulesContent: React.FC = () => {
                                         onChange={(e) => setCodeLanguage(e.target.value as any)}
                                         className="appearance-none bg-purple-950/40 border border-purple-500/30 text-purple-300 text-[10px] font-black uppercase tracking-wider pl-3 pr-8 py-1.5 rounded-lg focus:outline-none focus:border-purple-500 cursor-pointer"
                                       >
-                                        <option value="python" className="bg-[#05020F] text-purple-300">Python</option>
-                                        <option value="java" className="bg-[#05020F] text-purple-300">Java</option>
+                                        <option value="python" className="bg-[#121212] text-purple-300">Python</option>
+                                        <option value="java" className="bg-[#121212] text-purple-300">Java</option>
                                       </select>
                                       <ChevronDown className="w-3.5 h-3.5 text-purple-300 absolute right-2 pointer-events-none" />
                                     </div>
                                   </div>
-                                  <pre className="font-mono text-xs text-purple-300 bg-[#0C061E]/90 p-6 rounded-2xl overflow-x-auto border border-purple-500/10 leading-relaxed">
+                                  <pre className="font-mono text-xs text-purple-300 bg-[#121212]/90 p-6 rounded-2xl overflow-x-auto border border-purple-500/10 leading-relaxed">
                                     {selectedQuestion.code[codeLanguage] || selectedQuestion.code.python || selectedQuestion.code.java}
                                   </pre>
                                 </div>
@@ -1957,7 +1957,7 @@ const CompanyModulesContent: React.FC = () => {
                           <p className="text-xs font-semibold text-gray-400">Master real HR behavioral placement assessments for {selectedCompany.name}.</p>
                         </header>
 
-                        <div className="bg-[#120B2E] border border-white/10 p-8 rounded-[2rem] shadow-xl relative overflow-hidden">
+                        <div className="bg-[#121212] border border-white/10 p-8 rounded-[2rem] shadow-xl relative overflow-hidden">
                           <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 blur-[80px] rounded-full pointer-events-none" />
                           
                           <span className="text-[10px] uppercase tracking-widest font-black text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full mb-6 inline-block">
@@ -2049,7 +2049,7 @@ const CompanyModulesContent: React.FC = () => {
 
                         {/* Premium Evaluation Results */}
                         {hrEvaluation && hrEvaluation.results && hrEvaluation.results.length > 0 && (
-                          <div className="mt-8 bg-[#120B2E] border border-white/10 p-8 rounded-[2rem] shadow-xl animate-fade-in-up">
+                          <div className="mt-8 bg-[#121212] border border-white/10 p-8 rounded-[2rem] shadow-xl animate-fade-in-up">
                             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-white/10 pb-6 mb-6">
                               <div>
                                 <h3 className="text-sm font-black uppercase tracking-widest text-white mb-1">Behavioral Evaluation</h3>
@@ -2539,7 +2539,7 @@ const CompanyModulesContent: React.FC = () => {
                           <div className="space-y-6">
                             
                             {/* Streak Score */}
-                            <div className="bg-[#120B2E] border border-gray-200 rounded-[2rem] p-8 text-center flex flex-col items-center justify-center shadow-2xl relative overflow-hidden">
+                            <div className="bg-[#121212] border border-gray-200 rounded-[2rem] p-8 text-center flex flex-col items-center justify-center shadow-2xl relative overflow-hidden">
                               <div className="absolute top-0 right-0 p-4 opacity-5">
                                 <Zap className="w-24 h-24" />
                               </div>

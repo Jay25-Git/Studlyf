@@ -295,7 +295,7 @@ const ShortCard = ({ vid, onPlay, onVideoError, highlight = '' }: { vid: VideoIt
           alt={title || 'Short Thumbnail'} 
         />
       ) : (
-        <div className="w-full h-full bg-gradient-to-br from-[#2e1a2e] to-[#0A0A0F] flex items-center justify-center opacity-80 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105">
+        <div className="w-full h-full bg-gradient-to-br from-[#121212] to-[#0A0A0F] flex items-center justify-center opacity-80 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105">
            <Play className="w-8 h-8 text-white/10" />
         </div>
       )}
@@ -843,7 +843,7 @@ const StudOTT: React.FC = () => {
                 <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
                   <button 
                     onClick={() => handleVideoOpen(heroVideo, heroVideo.title || '', heroVideo.subtitle || '')}
-                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-10 py-4 bg-[#1F8A4C] text-white rounded-xl font-black hover:bg-[#5a1ee6] transition-all hover:scale-105 active:scale-95 shadow-[0_8px_24px_rgba(31, 138, 76,0.3)]"
+                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-10 py-4 bg-[#1F8A4C] text-white rounded-xl font-black hover:bg-[#1F8A4C] transition-all hover:scale-105 active:scale-95 shadow-[0_8px_24px_rgba(31, 138, 76,0.3)]"
                   >
                     <Play className="w-5 h-5 fill-white" />
                     <span className="tracking-widest text-sm uppercase">Watch Now</span>

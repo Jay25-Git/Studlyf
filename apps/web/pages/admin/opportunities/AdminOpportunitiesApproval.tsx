@@ -184,7 +184,7 @@ const AdminOpportunitiesApproval = () => {
                         return (
                             <motion.div key={cat.key} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: idx * 0.06 }}
                                 onClick={() => setSelectedCategory(cat.key)}
-                                className="relative bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-6 hover:bg-[#F4F1EA] hover:border-[#d9d0f0] transition-all cursor-pointer group">
+                                className="relative bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-6 hover:bg-[#F4F1EA] hover:border-[#ECE7DC] transition-all cursor-pointer group">
                                 <div className="flex items-start justify-between mb-4">
                                     <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${cat.color} flex items-center justify-center shadow-lg`}>
                                         <cat.icon size={22} className="text-[#121212]" />
@@ -207,7 +207,7 @@ const AdminOpportunitiesApproval = () => {
                     {other.length > 0 && (
                         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
                             onClick={() => setSelectedCategory('other')}
-                            className="relative bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-6 hover:bg-[#F4F1EA] hover:border-[#d9d0f0] transition-all cursor-pointer group">
+                            className="relative bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-6 hover:bg-[#F4F1EA] hover:border-[#ECE7DC] transition-all cursor-pointer group">
                             <div className="flex items-start justify-between mb-4">
                                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-500 to-gray-600 flex items-center justify-center shadow-lg">
                                     <Zap size={22} className="text-[#121212]" />

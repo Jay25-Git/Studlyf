@@ -58,20 +58,19 @@ const contactLinks = [
 ];
 
 const linkClass =
-    'rounded-ds-control text-sm text-[#5E5B55] transition-colors hover:text-[#1F8A4C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F8A4C]';
+    'rounded-ds-control text-[15px] text-[#121212] transition-colors hover:text-[#1F8A4C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F8A4C]';
 
 const Footer: React.FC = () => {
     return (
-        <footer className="studlyf-ds w-full border-t border-[#ECE7DC] bg-[#F4F1EA] pt-10 pb-5 text-[#121212]">
+        <footer className="studlyf-ds w-full border-t border-[rgba(18,18,18,.12)] bg-[#F4F1EA] pt-12 pb-6 text-[#121212]">
             <div className="ds-container">
                 <div className="grid grid-cols-2 gap-8 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
                     <div className="col-span-2 flex flex-col gap-3 md:col-span-1">
                         <Link to="/" className="flex w-fit items-center gap-2 rounded-ds-control focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F8A4C]">
-                            <img src="/stud.png" alt="" width={28} height={28} className="size-7" />
-                            <span className="text-lg font-bold tracking-tight">STUDLYF</span>
+                            <span className="font-display text-[40px] leading-none tracking-wide">STUDLYF</span>
                         </Link>
                         <p className="max-w-[280px] text-sm leading-relaxed text-[#5E5B55]">
-                            Empowering the next generation of engineers with AI-driven career tools and resources.
+                            Receipts, not resumes. Build real things, get them checked, and keep the proof.
                         </p>
                         {/* Founder and the three ways to reach us */}
                         <div className="flex items-center gap-2">
@@ -94,7 +93,7 @@ const Footer: React.FC = () => {
                                     aria-label={c.label}
                                     title={c.label}
                                     {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                                    className="flex size-9 items-center justify-center rounded-full border border-[#ECE7DC] bg-white text-[#5E5B55] transition-colors hover:border-[#1F8A4C] hover:text-[#1F8A4C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F8A4C]"
+                                    className="flex size-9 items-center justify-center rounded-full border-[1.5px] border-[#121212] bg-[#FFFDF8] text-[#121212] transition-colors hover:border-[#1F8A4C] hover:text-[#1F8A4C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F8A4C]"
                                 >
                                     {c.icon}
                                 </a>
@@ -104,7 +103,7 @@ const Footer: React.FC = () => {
 
                     {columns.map((col) => (
                         <nav key={col.heading} aria-labelledby={`footer-${col.heading.toLowerCase()}`}>
-                            <h3 id={`footer-${col.heading.toLowerCase()}`} className="mb-2.5 text-sm font-semibold text-[#121212]">
+                            <h3 id={`footer-${col.heading.toLowerCase()}`} className="mb-3 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-[#5E5B55]">
                                 {col.heading}
                             </h3>
                             <ul className="flex flex-col gap-1.5">
@@ -122,9 +121,9 @@ const Footer: React.FC = () => {
                     ))}
                 </div>
 
-                <Separator className="mt-7 bg-[#ECE7DC]" />
+                <Separator className="mt-8 bg-[rgba(18,18,18,.12)]" />
                 <div className="flex flex-col items-center justify-between gap-2 pt-4 sm:flex-row">
-                    <p className="text-[13px] text-[#5E5B55]">
+                    <p className="font-mono text-[12px] text-[#5E5B55]">
                         &copy; {new Date().getFullYear()} STUDLYF. All rights reserved.
                     </p>
                     <ul className="flex items-center gap-5">

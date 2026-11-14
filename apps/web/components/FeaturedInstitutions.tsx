@@ -204,7 +204,7 @@ const NetworkCanvas: React.FC = () => {
                             d={curvePath(pointOf(e.from), pointOf(e.to), i)}
                             fill="none"
                             className="net-edge transition-[stroke,opacity] duration-200"
-                            stroke={touches ? 'var(--ds-primary)' : isBridge ? 'var(--ds-coral)' : '#b9a6ff'}
+                            stroke={touches ? 'var(--ds-primary)' : isBridge ? 'var(--ds-coral)' : '#7FD3A0'}
                             strokeWidth={touches ? 3 : 2.5}
                             strokeLinecap="round"
                             strokeDasharray="0 8"

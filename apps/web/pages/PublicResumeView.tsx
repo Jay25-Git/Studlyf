@@ -150,7 +150,7 @@ export const PublicResumeView: React.FC = () => {
           <div className="flex flex-col gap-3">
             <button
               onClick={() => navigate('/login')}
-              className="w-full py-3 bg-[#1F8A4C] hover:bg-[#5b22dc] text-white font-bold rounded-xl text-sm transition-all shadow-md shadow-[#1F8A4C]/20"
+              className="w-full py-3 bg-[#1F8A4C] hover:bg-[#1F8A4C] text-white font-bold rounded-xl text-sm transition-all shadow-md shadow-[#1F8A4C]/20"
             >
               Log In to StudLyf
             </button>
@@ -186,7 +186,7 @@ export const PublicResumeView: React.FC = () => {
 
           <button
             onClick={() => navigate('/')}
-            className="w-full py-3 bg-[#1F8A4C] text-white font-bold rounded-xl text-sm hover:bg-[#5b22dc] transition-all flex items-center justify-center gap-2"
+            className="w-full py-3 bg-[#1F8A4C] text-white font-bold rounded-xl text-sm hover:bg-[#1F8A4C] transition-all flex items-center justify-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" /> Return to StudLyf
           </button>
@@ -235,7 +235,7 @@ export const PublicResumeView: React.FC = () => {
 
             <button
               onClick={handlePrint}
-              className="px-4 py-2 rounded-xl bg-[#1F8A4C] hover:bg-[#5b22dc] text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md shadow-[#1F8A4C]/20"
+              className="px-4 py-2 rounded-xl bg-[#1F8A4C] hover:bg-[#1F8A4C] text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md shadow-[#1F8A4C]/20"
             >
               <Download className="w-4 h-4" />
               <span>Download PDF</span>

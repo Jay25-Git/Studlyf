@@ -58,10 +58,10 @@ const menus: Menu[] = [
         eyebrow: 'Jobs',
         unit: ['tool', 'tools'],
         items: [
-            { title: 'Build portfolio', desc: 'Showcase evidence of your engineering prowess.', to: '/job-prep/portfolio', icon: FolderGit2, tint: '#ECE6FF', ink: '#1F8A4C' },
+            { title: 'Build portfolio', desc: 'Showcase evidence of your engineering prowess.', to: '/job-prep/portfolio', icon: FolderGit2, tint: '#F4F1EA', ink: '#1F8A4C' },
             { title: 'Resume builder', desc: 'Create instant, ATS-friendly resumes.', to: '/job-prep/resume-builder', icon: FileText, tint: '#FFEDEA', ink: '#E5483A' },
             { title: 'Mock tests & interviews', desc: 'Practice clinical logic defense.', to: '/job-prep/mock-interview', icon: MessagesSquare, tint: '#E8F1FF', ink: '#2F6BDB' },
-            { title: 'Build a project', desc: 'Scale industry projects.', to: '/job-prep/projects', icon: Hammer, tint: '#F4F2FA', ink: '#121212' },
+            { title: 'Build a project', desc: 'Scale industry projects.', to: '/job-prep/projects', icon: Hammer, tint: '#F4F1EA', ink: '#121212' },
         ],
         stickers: [
             { key: 'resume', icon: FileText, shape: 'tag', text: 'resume', rotate: -6, className: 'top-6 left-6' },

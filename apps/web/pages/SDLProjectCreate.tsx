@@ -378,7 +378,7 @@ const SDLProjectCreate: React.FC = () => {
                       className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#111827] text-sm focus:outline-none focus:border-violet-500/40 transition-all appearance-none shadow-sm"
                     >
                       {TIMELINE_OPTIONS.map((t) => (
-                        <option key={t} value={t} className="bg-[#1A1030] text-white">{t}</option>
+                        <option key={t} value={t} className="bg-[#121212] text-white">{t}</option>
                       ))}
                     </select>
                   </div>

@@ -67,7 +67,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange, onPost, mobil
             <div className="px-4 mb-4">
                 <button 
                     onClick={() => { onPost(); onCloseMobile?.(); }}
-                    className="w-full py-2.5 bg-gradient-to-r from-[#1F8A4C] to-[#9F6BFF] text-white rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-purple-200 hover:scale-[1.02] transition-all text-sm"
+                    className="w-full py-2.5 bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0] text-white rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-purple-200 hover:scale-[1.02] transition-all text-sm"
                 >
                     <Plus size={20} />
                     Post

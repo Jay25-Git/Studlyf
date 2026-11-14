@@ -195,7 +195,7 @@ const DashboardOverview: React.FC = () => {
                                     <motion.div
                                         initial={{ height: 0 }}
                                         animate={{ height: `${((data.students ?? 0) / Math.max((stats?.totalStudents ?? 1) * 1.2, 10)) * 100}%` }}
-                                        className="w-full bg-gradient-to-t from-[#1F8A4C]/20 to-[#1F8A4C] rounded-t-lg group-hover:from-[#1F8A4C]/40 group-hover:to-[#9F67FF] transition-all relative"
+                                        className="w-full bg-gradient-to-t from-[#1F8A4C]/20 to-[#1F8A4C] rounded-t-lg group-hover:from-[#1F8A4C]/40 group-hover:to-[#7FD3A0] transition-all relative"
                                     />
                                     <span className="text-[10px] font-bold text-slate-500 uppercase">{data.month}</span>
                                     <div className="absolute -top-10 left-1/2 -translate-x-1/2 bg-white text-black text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">

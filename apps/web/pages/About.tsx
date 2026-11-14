@@ -38,7 +38,7 @@ const About: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[{
-                icon: Lightbulb, title: 'Clinical Rigor', desc: 'Assessments designed to measure real engineering judgment.' , color: 'from-[#FF7AB6] to-[#1F8A4C]'
+                icon: Lightbulb, title: 'Clinical Rigor', desc: 'Assessments designed to measure real engineering judgment.' , color: 'from-[#7FD3A0] to-[#1F8A4C]'
               },{
                 icon: Rocket, title: 'Job-Ready Projects', desc: 'Build and ship evidence-grade projects used by hiring partners.', color: 'from-[#06B6D4] to-[#1F8A4C]'
               },{

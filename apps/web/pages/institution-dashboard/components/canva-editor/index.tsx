@@ -73,7 +73,7 @@ export const CanvaEditor: React.FC<CanvaEditorProps> = ({ data, onChange, onSave
           <div className="h-4 w-px bg-slate-200" />
           <h2 className="text-sm font-black text-slate-900 uppercase tracking-widest">StudLyf Design Studio</h2>
         </div>
-        <button onClick={handleSaveInternal} className="px-5 py-2 bg-[#1F8A4C] text-white rounded-lg text-xs font-black uppercase tracking-widest hover:bg-[#5B2EE0] shadow-lg shadow-[#1F8A4C]/20 hover:-translate-y-0.5 transition-all">
+        <button onClick={handleSaveInternal} className="px-5 py-2 bg-[#1F8A4C] text-white rounded-lg text-xs font-black uppercase tracking-widest hover:bg-[#1F8A4C] shadow-lg shadow-[#1F8A4C]/20 hover:-translate-y-0.5 transition-all">
           Save Template
         </button>
       </div>

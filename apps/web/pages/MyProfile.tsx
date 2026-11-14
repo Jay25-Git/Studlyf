@@ -658,7 +658,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
   card.style.boxShadow = '0 24px 80px rgba(15, 23, 42, 0.12)';
 
   const topAccent = document.createElement('div');
-  topAccent.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:260px;background:linear-gradient(135deg,#fde68a 0%,#fbcfe8 100%);clip-path:polygon(0 0,100% 0,100% 62%,0 100%);z-index:1;';
+  topAccent.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:260px;background:linear-gradient(135deg,#fde68a 0%,#ECE7DC 100%);clip-path:polygon(0 0,100% 0,100% 62%,0 100%);z-index:1;';
   card.appendChild(topAccent);
 
   const header = document.createElement('div');
@@ -3295,7 +3295,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
           <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#1F8A4C] via-[#1F8A4C] to-[#166B3A] p-8 text-white shadow-[0_28px_80px_rgba(31, 138, 76,0.22)]">
             <div className="absolute inset-x-0 top-0 h-24 bg-white/10 blur-3xl" />
             <div className="absolute -right-10 top-12 h-28 w-28 rounded-full bg-white/10 blur-2xl" />
-            <div className="absolute left-8 top-16 h-24 w-24 rounded-full bg-[#f9a8d4]/25 blur-2xl" />
+            <div className="absolute left-8 top-16 h-24 w-24 rounded-full bg-[#7FD3A0]/25 blur-2xl" />
             <div className="relative">
               <div className="text-[10px] font-black uppercase tracking-[0.24em] text-white/80">Profile snapshot</div>
               <div className="mt-6 grid gap-4">
@@ -3334,9 +3334,9 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
               <motion.div
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="rounded-[2rem] border border-[#DCEFE2] bg-gradient-to-r from-[#fdf2f8] via-[#fce7f3] to-[#fef2f2] p-5"
+                className="rounded-[2rem] border border-[#DCEFE2] bg-gradient-to-r from-[#F4F1EA] via-[#F4F1EA] to-[#fef2f2] p-5"
               >
-                <div className="text-sm font-black uppercase tracking-[0.18em] text-[#be185d]">Your nickname</div>
+                <div className="text-sm font-black uppercase tracking-[0.18em] text-[#1F8A4C]">Your nickname</div>
                 <div className="mt-3 text-2xl font-black text-[#1f2937]">{formData.oneStrongWord || 'Choose a keyword'}</div>
                 <p className="mt-3 text-sm text-[#6b7280]">This word appears in your professional profile preview.</p>
               </motion.div>

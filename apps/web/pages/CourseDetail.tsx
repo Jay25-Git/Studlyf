@@ -185,7 +185,7 @@ const CourseDetail: React.FC = () => {
 
               <div className="flex flex-wrap gap-3 mb-10">
                 {(course.skills || []).map((skill, idx) => (
-                  <span key={idx} className="bg-[#1A0B3B]/50 border border-[#1F8A4C]/20 text-gray-200 text-sm font-medium px-4 py-2 rounded-full">
+                  <span key={idx} className="bg-[#121212]/50 border border-[#1F8A4C]/20 text-gray-200 text-sm font-medium px-4 py-2 rounded-full">
                     {skill}
                   </span>
                 ))}
@@ -217,7 +217,7 @@ const CourseDetail: React.FC = () => {
               </div>
 
               {/* Feature Pills Box */}
-              <div className="bg-[#1A0B3B]/40 backdrop-blur-md border border-[#1F8A4C]/20 rounded-2xl p-4 sm:p-6 flex flex-wrap gap-4 sm:gap-8 justify-between items-center">
+              <div className="bg-[#121212]/40 backdrop-blur-md border border-[#1F8A4C]/20 rounded-2xl p-4 sm:p-6 flex flex-wrap gap-4 sm:gap-8 justify-between items-center">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-[#121212] border border-[#1F8A4C]/30 flex items-center justify-center">
                     <Award className="w-5 h-5 text-[#7FD3A0]" />
@@ -253,7 +253,7 @@ const CourseDetail: React.FC = () => {
 
             {/* Right Card */}
             <div className="w-full lg:w-[420px] flex-shrink-0">
-              <div className="bg-[#0D081E]/80 backdrop-blur-xl border border-white/10 rounded-[2rem] p-6 sticky top-24 shadow-[0_20px_50px_rgba(31, 138, 76,0.15)]">
+              <div className="bg-[#121212]/80 backdrop-blur-xl border border-white/10 rounded-[2rem] p-6 sticky top-24 shadow-[0_20px_50px_rgba(31, 138, 76,0.15)]">
                 <div className="relative h-56 rounded-2xl overflow-hidden mb-6 group cursor-pointer border border-white/10">
                   <img src={getCourseImageUrl(course.title, course.school || course.role_tag, course.image)} alt={course.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/20 transition-colors">
@@ -434,7 +434,7 @@ const CourseDetail: React.FC = () => {
               <span>{courseModules.length} Modules • Self-Paced</span>
               <button
                 onClick={() => setIsCurriculumModalOpen(true)}
-                className="text-[#1F8A4C] hover:text-[#5B21D6] font-bold transition-colors"
+                className="text-[#1F8A4C] hover:text-[#1F8A4C] font-bold transition-colors"
               >
                 View Full Curriculum →
               </button>
@@ -542,7 +542,7 @@ const CourseDetail: React.FC = () => {
 
       {/* 8. CERTIFICATE (DARK) */}
       <div className="py-20 px-3 sm:px-6 bg-[#121212]">
-        <div className="max-w-7xl mx-auto bg-gradient-to-r from-[#1A0B3B] to-[#0A0514] border border-white/10 rounded-[2rem] p-4 sm:p-8 md:p-16 flex flex-col lg:flex-row items-center gap-6 sm:gap-12 overflow-hidden relative">
+        <div className="max-w-7xl mx-auto bg-gradient-to-r from-[#121212] to-[#121212] border border-white/10 rounded-[2rem] p-4 sm:p-8 md:p-16 flex flex-col lg:flex-row items-center gap-6 sm:gap-12 overflow-hidden relative">
           <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#1F8A4C]/20 rounded-full blur-[100px]" />
           <div className="flex-1 relative z-10">
             <div className="inline-flex items-center gap-2 text-[#7FD3A0] font-bold text-sm tracking-widest uppercase mb-4">
@@ -559,7 +559,7 @@ const CourseDetail: React.FC = () => {
           </div>
           <div className="flex-1 relative z-10 w-full max-w-[600px]">
             {/* Fake certificate mockup */}
-            <div className="bg-[#FAF9FF] text-center p-8 border-[8px] border-[#D1D5DB] rounded-lg shadow-2xl relative transform rotate-2 hover:rotate-0 transition-transform duration-500">
+            <div className="bg-[#F4F1EA] text-center p-8 border-[8px] border-[#D1D5DB] rounded-lg shadow-2xl relative transform rotate-2 hover:rotate-0 transition-transform duration-500">
               <div className="absolute top-4 left-4 w-12 h-12 border-t-2 border-l-2 border-[#111827]" />
               <div className="absolute bottom-4 right-4 w-12 h-12 border-b-2 border-r-2 border-[#111827]" />
               <img src="/images/studlyf.png" alt="STUDLYF" className="h-8 mx-auto mb-4 filter brightness-0" />
@@ -628,7 +628,7 @@ const CourseDetail: React.FC = () => {
               <div>
                 <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-gray-900 tracking-tight">Related Courses <span className="text-[#7FD3A0]">You May Like</span></h2>
               </div>
-              <button onClick={() => navigate('/learn/courses-overview')} className="text-[#1F8A4C] font-bold text-sm flex items-center gap-1 hover:text-[#5B21D6] transition-colors">
+              <button onClick={() => navigate('/learn/courses-overview')} className="text-[#1F8A4C] font-bold text-sm flex items-center gap-1 hover:text-[#1F8A4C] transition-colors">
                 View All Courses <ChevronRight className="w-4 h-4" />
               </button>
             </div>

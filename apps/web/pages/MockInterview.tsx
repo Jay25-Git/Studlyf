@@ -989,12 +989,12 @@ export default function MockInterview() {
                             <rect x="95" y="204" width="30" height="28" rx="10" fill="url(#faceGrad)" />
                         </g>
                         <ellipse cx="110" cy="138" rx="63" ry="68" fill="url(#faceGrad)" />
-                        <path d="M 48 125 Q 46 70 72 52 Q 92 38 110 37 Q 128 38 148 52 Q 174 70 172 125 Q 158 100 142 93 Q 126 87 110 88 Q 94 87 78 93 Q 62 100 48 125 Z" fill={isHR ? "#1b0a33" : "#2c2c2c"} />
+                        <path d="M 48 125 Q 46 70 72 52 Q 92 38 110 37 Q 128 38 148 52 Q 174 70 172 125 Q 158 100 142 93 Q 126 87 110 88 Q 94 87 78 93 Q 62 100 48 125 Z" fill={isHR ? "#121212" : "#2c2c2c"} />
                         <g style={{ transformOrigin: "89px 130px", transform: `scaleY(${eyeScaleY})` }}>
-                            <ellipse cx="89" cy="130" rx="14" ry="11" fill="white" /><circle cx="89" cy="131" r="9" fill="#3a1870" /><circle cx="89" cy="131" r="4.5" fill="#0a0416" /><circle cx="93" cy="127" r="2.8" fill="white" />
+                            <ellipse cx="89" cy="130" rx="14" ry="11" fill="white" /><circle cx="89" cy="131" r="9" fill="#166B3A" /><circle cx="89" cy="131" r="4.5" fill="#121212" /><circle cx="93" cy="127" r="2.8" fill="white" />
                         </g>
                         <g style={{ transformOrigin: "131px 130px", transform: `scaleY(${eyeScaleY})` }}>
-                            <ellipse cx="131" cy="130" rx="14" ry="11" fill="white" /><circle cx="131" cy="131" r="9" fill="#3a1870" /><circle cx="131" cy="131" r="4.5" fill="#0a0416" /><circle cx="135" cy="127" r="2.8" fill="white" />
+                            <ellipse cx="131" cy="130" rx="14" ry="11" fill="white" /><circle cx="131" cy="131" r="9" fill="#166B3A" /><circle cx="131" cy="131" r="4.5" fill="#121212" /><circle cx="135" cy="127" r="2.8" fill="white" />
                         </g>
                         <path d={getMouthPath()} fill={isSpeaking && mouthOpen ? "#8B2040" : "none"} stroke="#b03050" strokeWidth="3" strokeLinecap="round" />
                     </svg>

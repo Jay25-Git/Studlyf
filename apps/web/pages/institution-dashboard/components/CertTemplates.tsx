@@ -316,7 +316,7 @@ export const Template4: React.FC<{ data: CertData }> = ({ data }) => (
 // ══════════════════════════════════════════════════════════
 export const Template5: React.FC<{ data: CertData }> = ({ data }) => (
   <div style={{ fontFamily: 'Manrope, sans-serif', background: '#fff', border: '6px solid #1F8A4C', borderRadius: 8, position: 'relative', overflow: 'hidden' }}>
-    <div style={{ position: 'absolute', top: 0, left: 0, bottom: 0, width: 14, background: 'linear-gradient(180deg,#1F8A4C,#9D7CFF)' }} />
+    <div style={{ position: 'absolute', top: 0, left: 0, bottom: 0, width: 14, background: 'linear-gradient(180deg,#1F8A4C,#7FD3A0)' }} />
     <div style={{ padding: '32px 40px 28px 52px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20 }}>
         <LogoBox src={data.institutionLogo} label="INST" size={52} />

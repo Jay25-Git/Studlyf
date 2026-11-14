@@ -10,14 +10,14 @@ const AdminLayout: React.FC = () => {
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
-    if (loading) return <div className="h-screen w-full bg-[#f8f7fc] flex items-center justify-center text-purple-500 font-bold">Initializing Admin Space...</div>;
+    if (loading) return <div className="h-screen w-full bg-[#F4F1EA] flex items-center justify-center text-purple-500 font-bold">Initializing Admin Space...</div>;
 
     if (!user || !['super_admin', 'admin', 'institution'].includes(user.role)) {
         return <Navigate to="/login" replace />;
     }
 
     return (
-        <div className="flex min-h-screen bg-[#f8f7fc] text-[#121212] font-sans overflow-hidden">
+        <div className="flex min-h-screen bg-[#F4F1EA] text-[#121212] font-sans overflow-hidden">
             <style>
                 {`
                     .custom-scrollbar::-webkit-scrollbar {

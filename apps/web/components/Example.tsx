@@ -18,7 +18,7 @@ const Example = () => {
       gradient: 'from-purple-500 to-indigo-500',
       badgeBg: 'bg-purple-50 text-purple-600 border-purple-100',
       btnBg: 'bg-purple-50 text-purple-600 hover:bg-purple-100',
-      shadowHover: 'hover:shadow-[0_30px_60px_-15px_rgba(108,77,255,0.25)]',
+      shadowHover: 'hover:shadow-[0_30px_60px_-15px_rgba(127, 211, 160,0.25)]',
       phoneAlign: 'right-[10%]',
       objectPosPhone: 'object-left-top'
     },

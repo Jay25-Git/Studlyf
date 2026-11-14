@@ -89,7 +89,7 @@ const DashboardFooter: React.FC<DashboardFooterProps> = ({ variant = 'student' }
                 {[...Array(15)].map((_, i) => (
                     <motion.div
                         key={i}
-                        className="absolute w-1 h-1 bg-[#9D7CFF] rounded-full opacity-30"
+                        className="absolute w-1 h-1 bg-[#7FD3A0] rounded-full opacity-30"
                         initial={{
                             x: Math.random() * 100 + "%",
                             y: Math.random() * 100 + "%",
@@ -121,7 +121,7 @@ const DashboardFooter: React.FC<DashboardFooterProps> = ({ variant = 'student' }
                     className="relative backdrop-blur-3xl bg-white border border-[#ECE7DC] rounded-[2.5rem] p-8 md:p-10 shadow-[0_10px_40px_rgba(18, 18, 18,0.06)] overflow-hidden"
                 >
                     {/* Glowing Top Border Line */}
-                    <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#9D7CFF]/50 to-transparent" />
+                    <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#7FD3A0]/50 to-transparent" />
 
                     <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14 relative z-10">
                         <div className="flex flex-col items-center">

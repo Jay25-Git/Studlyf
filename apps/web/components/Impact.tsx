@@ -17,7 +17,7 @@ const columns: { tiles: Tile[]; drift: [number, number] }[] = [
         tiles: [
             stat(5000, '+', 'Strong community', '#1F8A4C', 'lg:h-[200px]'),
             photo('hackathon', 'AI Hackathon poster with a STUDLYF organizer', 'lg:h-[236px]'),
-            stat(25, '+', 'Colleges partnered', '#b336b4', 'lg:h-[200px]'),
+            stat(25, '+', 'Colleges partnered', '#1F8A4C', 'lg:h-[200px]'),
         ],
     },
     {
@@ -31,7 +31,7 @@ const columns: { tiles: Tile[]; drift: [number, number] }[] = [
     {
         drift: [-40, 0],
         tiles: [
-            stat(15000, '+', 'Students reached', '#d63a8c', 'lg:h-[190px]'),
+            stat(15000, '+', 'Students reached', '#1F8A4C', 'lg:h-[190px]'),
             photo('online_sessions', 'Founders and investors at a panel discussion', 'lg:h-[246px]'),
             stat(15, '+', 'Startup hiring partners', '#e0562f', 'lg:h-[200px]'),
         ],

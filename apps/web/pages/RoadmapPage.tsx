@@ -120,7 +120,7 @@ const RoadmapPage: React.FC = () => {
           </p>
           <button 
             onClick={handleBack}
-            className="w-full py-4 bg-[#1F8A4C] text-white rounded-xl font-bold shadow-md hover:bg-[#5B21D6] transition-colors cursor-pointer border-none"
+            className="w-full py-4 bg-[#1F8A4C] text-white rounded-xl font-bold shadow-md hover:bg-[#1F8A4C] transition-colors cursor-pointer border-none"
           >
             Back to Dashboard
           </button>

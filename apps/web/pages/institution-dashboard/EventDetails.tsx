@@ -2940,7 +2940,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                 <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
                                     <div className="space-y-2">
                                         <h4 className="text-xl font-black tracking-tight flex items-center gap-2">
-                                            <Settings className="text-[#9875FF] animate-spin-slow" size={22} />
+                                            <Settings className="text-[#7FD3A0] animate-spin-slow" size={22} />
                                             Score Thresholds & Auto-Classification
                                         </h4>
                                         <p className="text-slate-400 font-bold text-xs max-w-xl leading-relaxed">
@@ -2992,7 +2992,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                             type="button"
                                             onClick={handleSaveThresholds}
                                             disabled={savingThresholds}
-                                            className="px-6 py-3.5 bg-gradient-to-r from-[#1F8A4C] to-[#8c5eff] hover:from-[#572ee0] hover:to-[#794be6] text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-lg shadow-purple-900/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 h-[46px]"
+                                            className="px-6 py-3.5 bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0] hover:from-[#1F8A4C] hover:to-[#1F8A4C] text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-lg shadow-purple-900/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 h-[46px]"
                                         >
                                             {savingThresholds ? (
                                                 <>
@@ -4221,7 +4221,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                 <button
                                     disabled={regPage === regTotalPages || regLoading}
                                     onClick={() => setRegPage(prev => Math.min(regTotalPages, prev + 1))}
-                                    className="px-5 py-2.5 bg-[#1F8A4C] hover:bg-[#5a2ee6] text-white disabled:opacity-40 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-md shadow-purple-500/10"
+                                    className="px-5 py-2.5 bg-[#1F8A4C] hover:bg-[#1F8A4C] text-white disabled:opacity-40 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-md shadow-purple-500/10"
                                 >
                                     Next
                                 </button>
@@ -5526,7 +5526,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                             <div className="flex items-center gap-3 pr-2">
                                 <button
                                     onClick={() => handleOpenJudgeAssignment('bulk')}
-                                    className="px-8 py-4 bg-[#1F8A4C] hover:bg-[#5a2ee6] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-3 shadow-lg shadow-purple-500/20"
+                                    className="px-8 py-4 bg-[#1F8A4C] hover:bg-[#1F8A4C] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-3 shadow-lg shadow-purple-500/20"
                                 >
                                     <Gavel size={16} />
                                     Assign Judge to Group

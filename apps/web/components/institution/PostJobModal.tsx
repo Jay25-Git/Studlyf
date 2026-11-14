@@ -245,7 +245,7 @@ const PostJobModal: React.FC<PostJobModalProps> = ({ isOpen, onClose, institutio
                     {/* Main Content Area */}
                     <div className="flex-1 flex flex-col bg-white overflow-hidden relative">
                         <button onClick={onClose} className="absolute right-6 top-6 z-20 p-2 hover:bg-slate-100 rounded-full text-slate-400 transition-all"><X size={20} /></button>
-                        <div className="h-16 bg-gradient-to-r from-[#1F8A4C] to-[#8E66FF] w-full shrink-0" />
+                        <div className="h-16 bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0] w-full shrink-0" />
 
                         <div className="flex-1 overflow-y-auto p-12 custom-scrollbar">
                             <div className="max-w-3xl mx-auto space-y-8 pb-20">

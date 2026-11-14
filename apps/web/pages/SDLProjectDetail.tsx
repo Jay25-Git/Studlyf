@@ -320,7 +320,7 @@ const SDLProjectDetail: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#080515] flex items-center justify-center">
+      <div className="min-h-screen bg-[#121212] flex items-center justify-center">
         <div className="text-white/30 text-xs uppercase tracking-[0.3em] font-bold animate-pulse">
           Loading Lab Data...
         </div>
@@ -330,7 +330,7 @@ const SDLProjectDetail: React.FC = () => {
 
   if (!project) {
     return (
-      <div className="min-h-screen bg-[#080515] flex items-center justify-center">
+      <div className="min-h-screen bg-[#121212] flex items-center justify-center">
         <div className="text-center">
           <p className="text-white/20 text-sm mb-4">Project not found</p>
           <button onClick={() => navigate('/job-prep/projects')} className="text-violet-400 text-xs uppercase tracking-[0.2em] font-bold">
@@ -342,7 +342,7 @@ const SDLProjectDetail: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#080515] pt-32 pb-24 px-4 sm:px-6">
+    <div className="min-h-screen bg-[#121212] pt-32 pb-24 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
         <style>{`
             @keyframes tab-shimmer {
@@ -626,9 +626,9 @@ const SDLProjectDetail: React.FC = () => {
                             onChange={(e) => setJoinRole(e.target.value)}
                             className="w-full px-3 py-2 bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-white mb-3 focus:outline-none focus:border-violet-500/40 appearance-none"
                           >
-                            <option value="" className="bg-[#1A1030]">Select role...</option>
+                            <option value="" className="bg-[#121212]">Select role...</option>
                             {project.roles_needed.map((r) => (
-                              <option key={r} value={r} className="bg-[#1A1030]">{ROLE_LABELS[r] || r}</option>
+                              <option key={r} value={r} className="bg-[#121212]">{ROLE_LABELS[r] || r}</option>
                             ))}
                           </select>
                           <textarea
@@ -745,10 +745,10 @@ const SDLProjectDetail: React.FC = () => {
                       onChange={(e) => setNewTaskPriority(e.target.value)}
                       className="tab-label w-full h-full bg-transparent border-none text-white focus:outline-none appearance-none px-6 py-3 font-bold text-xs uppercase tracking-[0.2em] cursor-pointer"
                     >
-                      <option value="low" className="bg-[#1A1030]">Low</option>
-                      <option value="medium" className="bg-[#1A1030]">Medium</option>
-                      <option value="high" className="bg-[#1A1030]">High</option>
-                      <option value="critical" className="bg-[#1A1030]">Critical</option>
+                      <option value="low" className="bg-[#121212]">Low</option>
+                      <option value="medium" className="bg-[#121212]">Medium</option>
+                      <option value="high" className="bg-[#121212]">High</option>
+                      <option value="critical" className="bg-[#121212]">Critical</option>
                     </select>
                   </div>
                   <button

@@ -190,7 +190,7 @@ const DashboardHome: React.FC = () => {
       headline: 'Precision Analytics & Trends',
       desc: 'Precision matters. Advanced analytics evaluate performance trends, interview outcomes, and behavioral signals to provide measurable improvement strategies.',
       image: '/images/impact/mainpagrimages/image copy 2.png',
-      gradient: 'linear-gradient(135deg, #E11D48 0%, #881337 100%)',
+      gradient: 'linear-gradient(135deg, #E11D48 0%, #166B3A 100%)',
       accent: '#F43F5E',
       icon: '📊',
     },

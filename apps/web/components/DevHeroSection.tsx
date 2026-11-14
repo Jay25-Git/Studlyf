@@ -22,7 +22,7 @@ const CARDS = [
     },
     {
         img: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=500&h=500&fit=crop',
-        bg: '#FDF2F8',
+        bg: '#F4F1EA',
         title: 'Cyber Defense<br/>Protocols',
         desc: 'Defend against advanced persistent threats. Master offensive security and defensive architecture mapping.'
     },

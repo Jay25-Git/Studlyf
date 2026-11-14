@@ -8,8 +8,8 @@ const highlights = [
     title: 'Career Pathways', 
     desc: 'Goal-based pathways designed to help students learn, build, and grow faster.', 
     icon: Star, 
-    color: 'from-[#FF7AB6] to-[#1F8A4C]',
-    glow: 'bg-[#FF7AB6]',
+    color: 'from-[#7FD3A0] to-[#1F8A4C]',
+    glow: 'bg-[#7FD3A0]',
     action: 'tracks' as const,
     label: 'Pathways',
     btnText: 'Explore paths'

@@ -289,7 +289,7 @@ const FocusPanel: React.FC<FocusPanelProps> = ({
                 {nextNode ? (
                   <button
                     onClick={handleGoToNext}
-                    className="w-full sm:w-1/2 py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 font-black text-xs uppercase tracking-wider bg-[#1F8A4C] text-white hover:bg-[#5B21D6] shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer border-none"
+                    className="w-full sm:w-1/2 py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 font-black text-xs uppercase tracking-wider bg-[#1F8A4C] text-white hover:bg-[#1F8A4C] shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer border-none"
                   >
                     <span>{isCompleted ? "Next Topic" : "Complete & Next"}</span>
                     <ArrowRight className="w-4 h-4" />

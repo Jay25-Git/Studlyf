@@ -13,7 +13,7 @@ const ProblemSection: React.FC = () => {
   const y = useTransform(scrollYProgress, [0, 1], [-50, 50]);
 
   return (
-    <section ref={containerRef} className="bg-[#FAF9FF] py-32 px-6 border-y border-[#1F8A4C]/5 overflow-hidden">
+    <section ref={containerRef} className="bg-[#F4F1EA] py-32 px-6 border-y border-[#1F8A4C]/5 overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           <motion.div

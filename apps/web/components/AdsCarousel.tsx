@@ -267,7 +267,7 @@ export default function AdsCarousel() {
                                     className={`
                                         relative p-3 sm:p-4 rounded-[1.5rem] cursor-pointer transition-all duration-300 flex gap-4 items-center group
                                         ${isActive
-                                            ? 'bg-white shadow-[0_10px_40px_rgba(108,77,255,0.15)] border-2 border-purple-400'
+                                            ? 'bg-white shadow-[0_10px_40px_rgba(127, 211, 160,0.15)] border-2 border-purple-400'
                                             : 'bg-gray-50 border-2 border-transparent hover:bg-white hover:shadow-lg hover:border-purple-200'}
                                     `}
                                 >

@@ -348,7 +348,7 @@ const EmailTemplatesManager: React.FC<{ eventId: string; institutionId: string }
                 Subject: <span className="font-bold">{activeTemplate.subject}</span>
               </p>
             </div>
-            <button onClick={startEditing} className="px-5 py-3 bg-[#1F8A4C] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#5a2ee6] transition-all">
+            <button onClick={startEditing} className="px-5 py-3 bg-[#1F8A4C] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] transition-all">
               Customize
             </button>
           </div>
@@ -362,7 +362,7 @@ const EmailTemplatesManager: React.FC<{ eventId: string; institutionId: string }
               <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">No active template</span>
               <p className="text-sm text-slate-600 mt-0.5">The default system template will be used until you activate a custom one.</p>
             </div>
-            <button onClick={startEditing} className="px-5 py-3 bg-[#1F8A4C] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#5a2ee6] transition-all flex items-center gap-2">
+            <button onClick={startEditing} className="px-5 py-3 bg-[#1F8A4C] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] transition-all flex items-center gap-2">
               <Plus size={14} /> Create Custom
             </button>
           </div>
@@ -457,7 +457,7 @@ const EmailTemplatesManager: React.FC<{ eventId: string; institutionId: string }
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="px-8 py-3 bg-[#1F8A4C] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#5a2ee6] transition-all flex items-center gap-2 disabled:opacity-50"
+                className="px-8 py-3 bg-[#1F8A4C] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] transition-all flex items-center gap-2 disabled:opacity-50"
               >
                 {saving ? (
                   <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />

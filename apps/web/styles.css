@@ -464,7 +464,7 @@ body {
 @keyframes boot-spin { 100% { transform: rotate(360deg); } }
 .boot-screen {
     position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 50% 50%, #170f1d 0%, #0d0f18 100%);
+    background: radial-gradient(circle at 50% 50%, #121212 0%, #0d0f18 100%);
     z-index: 999999;
     color: white;
 }

@@ -209,7 +209,7 @@ const Topbar: React.FC<{ onNavigateToSettings?: () => void }> = ({ onNavigateToS
                     onClick={onNavigateToSettings}
                     className="flex items-center gap-3 p-1.5 pr-5 bg-white border border-slate-100 rounded-[2rem] shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all cursor-pointer group relative"
                 >
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#1F8A4C] to-[#9F6BFF] flex items-center justify-center text-white font-bold shadow-lg shadow-purple-100 overflow-hidden">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#1F8A4C] to-[#7FD3A0] flex items-center justify-center text-white font-bold shadow-lg shadow-purple-100 overflow-hidden">
                         {getLogoUrl() && !imgError ? (
                             <img 
                                 src={getLogoUrl()!} 

@@ -85,8 +85,8 @@ const BackPanel: React.FC = () => {
         >
             <defs>
                 <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#E4DFF2" />
-                    <stop offset="1" stopColor="#D5CEE8" />
+                    <stop offset="0" stopColor="#ECE7DC" />
+                    <stop offset="1" stopColor="#ECE7DC" />
                 </linearGradient>
             </defs>
             <path d={d} fill={`url(#${gradId})`} />

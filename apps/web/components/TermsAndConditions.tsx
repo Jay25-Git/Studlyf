@@ -69,7 +69,7 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
-      style={{ background: "rgba(10, 5, 30, 0.75)", backdropFilter: "blur(12px)" }}
+      style={{ background: "rgba(18, 18, 18, 0.75)", backdropFilter: "blur(12px)" }}
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 24 }}
@@ -78,7 +78,7 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         className="relative w-full max-w-6xl max-h-[95vh] overflow-hidden rounded-3xl lg:rounded-[2rem] shadow-2xl flex flex-col lg:flex-row"
         style={{
-          background: "linear-gradient(135deg, #fafbff 0%, #f3f0ff 40%, #eaf6ff 100%)",
+          background: "linear-gradient(135deg, #fafbff 0%, #F4F1EA 40%, #eaf6ff 100%)",
         }}
       >
         {/* ── Ambient orbs ── */}
@@ -192,7 +192,7 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
                   transition={{ delay: 0.3 + i * 0.07 }}
                   onClick={() => setActiveSection(isOpen ? null : section.id)}
                   className="cursor-pointer rounded-2xl border bg-white/70 backdrop-blur-sm overflow-hidden group transition-all duration-200 hover:shadow-md hover:border-purple-200"
-                  style={{ border: isOpen ? "1px solid #7FD3A0" : "1px solid #e9e7f5" }}
+                  style={{ border: isOpen ? "1px solid #7FD3A0" : "1px solid #ECE7DC" }}
                 >
                   <div className="flex items-center gap-3 sm:gap-3.5 p-3.5 sm:p-4">
                     <div className={`p-2 sm:p-2.5 rounded-xl ${section.bg} ${section.iconColor} flex-shrink-0`}>
@@ -401,7 +401,7 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
             >
               <div
                 className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-violet-300"
-                style={{ boxShadow: "0 0 10px rgba(196,167,255,0.8)" }}
+                style={{ boxShadow: "0 0 10px rgba(127, 211, 160,0.8)" }}
               />
             </motion.div>
           </div>

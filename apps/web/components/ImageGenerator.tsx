@@ -104,7 +104,7 @@ const ImageGenerator: React.FC<ImageGeneratorProps> = ({
             animate={{ opacity: 1 }}
             className="flex flex-col items-center gap-4 text-center p-6 relative z-10"
           >
-            <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#7C3AED_1px,transparent_1px)] [background-size:16px_16px]" />
+            <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#1F8A4C_1px,transparent_1px)] [background-size:16px_16px]" />
             <div className="space-y-2">
               <p className="text-[#1F8A4C] text-[10px] uppercase tracking-[0.2em] font-black">Quota Limit Reached</p>
               <p className="text-[9px] text-gray-500 uppercase tracking-widest max-w-[200px]">Server processing high demand. Visual reference restricted.</p>
@@ -123,7 +123,7 @@ const ImageGenerator: React.FC<ImageGeneratorProps> = ({
             animate={{ opacity: 1 }}
             className="text-gray-400 text-[10px] uppercase tracking-widest font-bold text-center px-4"
           >
-            <div className="absolute inset-0 opacity-5 bg-[linear-gradient(45deg,#7C3AED_25%,transparent_25%,transparent_50%,#7C3AED_50%,#7C3AED_75%,transparent_75%,transparent)] [background-size:24px_24px]" />
+            <div className="absolute inset-0 opacity-5 bg-[linear-gradient(45deg,#1F8A4C_25%,transparent_25%,transparent_50%,#1F8A4C_50%,#1F8A4C_75%,transparent_75%,transparent)] [background-size:24px_24px]" />
             <span className="relative z-10">[ Protocol Unavailable: {error?.slice(0, 20)}... ]</span>
           </motion.div>
         ) : (
