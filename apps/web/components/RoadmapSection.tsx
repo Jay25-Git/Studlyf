@@ -97,7 +97,7 @@ const WalkingRoad: React.FC = () => {
             <svg viewBox={`0 0 ${VB_W} ${VB_H}`} className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
                 <defs>
                     <linearGradient id="road-sweep" gradientUnits="userSpaceOnUse" x1="0" x2={VB_W} y1="0" y2="0">
-                        <stop offset="0%" stopColor="#8b5cf6" />
+                        <stop offset="0%" stopColor="#1F8A4C" />
                         <stop offset="60%" stopColor="#e0459b" />
                         <stop offset="100%" stopColor="#ff7a45" />
                     </linearGradient>

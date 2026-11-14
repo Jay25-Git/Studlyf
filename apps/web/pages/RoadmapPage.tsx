@@ -114,13 +114,13 @@ const RoadmapPage: React.FC = () => {
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#F8F9FC] font-sans p-6 text-center">
         <div className="bg-white rounded-3xl p-10 max-w-md w-full shadow-lg border border-gray-100">
           <div className="text-5xl mb-4">🗺️</div>
-          <h2 className="text-2xl font-black text-[#1a1a2e] mb-4">Roadmap Not Found</h2>
+          <h2 className="text-2xl font-black text-[#121212] mb-4">Roadmap Not Found</h2>
           <p className="text-gray-500 mb-6">
             The requested skill roadmap does not exist or is currently being prepared.
           </p>
           <button 
             onClick={handleBack}
-            className="w-full py-4 bg-[#6C2BFF] text-white rounded-xl font-bold shadow-md hover:bg-[#5B21D6] transition-colors cursor-pointer border-none"
+            className="w-full py-4 bg-[#1F8A4C] text-white rounded-xl font-bold shadow-md hover:bg-[#5B21D6] transition-colors cursor-pointer border-none"
           >
             Back to Dashboard
           </button>
@@ -130,7 +130,7 @@ const RoadmapPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FC] font-sans selection:bg-[#6C2BFF] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#F8F9FC] font-sans selection:bg-[#1F8A4C] selection:text-white">
       <ProgressHeader 
         completedNodes={completedNodes}
         totalNodes={flatNodes.length}
@@ -145,20 +145,20 @@ const RoadmapPage: React.FC = () => {
           <div className="mb-12">
             <button 
               onClick={handleBack}
-              className="flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-[#6C2BFF] transition-colors mb-6 group border-none bg-transparent cursor-pointer"
+              className="flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-[#1F8A4C] transition-colors mb-6 group border-none bg-transparent cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Assessment
             </button>
             
             {/* Header info */}
             <div className="flex flex-col md:flex-row items-start md:items-center gap-6 mb-10">
-              <div className="w-20 h-20 rounded-[2rem] bg-white border border-gray-200 flex items-center justify-center text-[#6C2BFF] shadow-sm flex-shrink-0">
+              <div className="w-20 h-20 rounded-[2rem] bg-white border border-gray-200 flex items-center justify-center text-[#1F8A4C] shadow-sm flex-shrink-0">
                  {iconMap[selectedRoadmap.iconName] || <Terminal className="w-10 h-10" />}
               </div>
               <div>
                 <h1 className="text-4xl md:text-5xl font-black text-[#1A1A1A] tracking-tight mb-2">
                   {selectedRoadmap.title} <br className="hidden md:block"/>
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C2BFF] to-[#EC4899]">Execution Pathway.</span>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">Execution Pathway.</span>
                 </h1>
                 <p className="text-gray-500 font-medium text-lg max-w-2xl">{selectedRoadmap.description}</p>
               </div>
@@ -168,9 +168,9 @@ const RoadmapPage: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Why This Skill Matters */}
               <div className="bg-white border border-gray-100 rounded-3xl p-8 shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[#6C2BFF]/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110" />
+                <div className="absolute top-0 right-0 w-32 h-32 bg-[#1F8A4C]/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110" />
                 <div className="relative z-10">
-                  <span className="text-[10px] font-black text-[#6C2BFF] uppercase tracking-[0.2em] mb-4 block">Industry Context</span>
+                  <span className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-[0.2em] mb-4 block">Industry Context</span>
                   <h3 className="text-2xl font-black text-[#1A1A1A] mb-4">Why This Skill Matters</h3>
                   <p className="text-gray-600 font-medium text-sm leading-relaxed mb-6">
                     {selectedRoadmap.importanceDescription || "This skill is critical for building modern technology systems and driving business growth."}
@@ -178,7 +178,7 @@ const RoadmapPage: React.FC = () => {
                   <div className="grid grid-cols-2 gap-4">
                     {(selectedRoadmap.importanceStats || []).map((stat, idx) => (
                       <div key={idx} className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded bg-gray-50 flex items-center justify-center text-[#6C2BFF] flex-shrink-0">
+                        <div className="w-6 h-6 rounded bg-gray-50 flex items-center justify-center text-[#1F8A4C] flex-shrink-0">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                         </div>
                         <span className="text-xs font-bold text-gray-700">{stat.label}</span>
@@ -190,9 +190,9 @@ const RoadmapPage: React.FC = () => {
 
               {/* Guide to Using the Roadmap */}
               <div className="bg-[#1A1A1A] text-white border border-gray-800 rounded-3xl p-8 shadow-sm relative overflow-hidden group">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#EC4899]/20 to-transparent pointer-events-none" />
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#166B3A]/20 to-transparent pointer-events-none" />
                 <div className="relative z-10">
-                  <span className="text-[10px] font-black text-[#EC4899] uppercase tracking-[0.2em] mb-4 block">Usage Guide</span>
+                  <span className="text-[10px] font-black text-[#166B3A] uppercase tracking-[0.2em] mb-4 block">Usage Guide</span>
                   <h3 className="text-2xl font-black mb-4">How This Roadmap Works</h3>
                   <p className="text-gray-400 font-medium text-sm leading-relaxed mb-6">
                     This roadmap is designed to remove confusion. You never need to wonder what to learn next. Complete one step at a time, and the next chapter unlocks automatically. Build consistency, not speed.
@@ -221,7 +221,7 @@ const RoadmapPage: React.FC = () => {
                             {/* Phase Header & Progress Pill */}
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2 min-w-0">
-                                <span className="w-2 h-2 rounded-full bg-[#EC4899] animate-pulse flex-shrink-0" />
+                                <span className="w-2 h-2 rounded-full bg-[#166B3A] animate-pulse flex-shrink-0" />
                                 <span className="text-white font-bold tracking-wider truncate">
                                   PHASE {activeChapterIndex + 1}: {currentChapter?.title}
                                 </span>

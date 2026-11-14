@@ -26,7 +26,7 @@ export function LLNodeCube({ node, targetX, isHead, isTail }: LLNodeCubeProps) {
     groupRef.current.scale.setScalar(nextScale);
   });
 
-  const baseColor = node.highlighted ? '#facc15' : isHead ? '#22d3ee' : isTail ? '#f472b6' : '#7c3aed';
+  const baseColor = node.highlighted ? '#facc15' : isHead ? '#22d3ee' : isTail ? '#166B3A' : '#1F8A4C';
 
   return (
     <group ref={groupRef} position={[targetX, 1.5, 0]}>
@@ -35,7 +35,7 @@ export function LLNodeCube({ node, targetX, isHead, isTail }: LLNodeCubeProps) {
       </RoundedBox>
       <Text position={[0, 0, 0.52]} fontSize={0.38} color="white" anchorX="center" anchorY="middle">{node.value.toString()}</Text>
       {isHead && <Text position={[0, 0.75, 0]} fontSize={0.15} color="#22d3ee" anchorX="center" anchorY="middle">HEAD</Text>}
-      {isTail && <Text position={[0, 0.75, 0]} fontSize={0.15} color="#f472b6" anchorX="center" anchorY="middle">TAIL</Text>}
+      {isTail && <Text position={[0, 0.75, 0]} fontSize={0.15} color="#166B3A" anchorX="center" anchorY="middle">TAIL</Text>}
     </group>
   );
 }

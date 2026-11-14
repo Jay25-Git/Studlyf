@@ -97,7 +97,7 @@ const MyCourses: React.FC = () => {
   return (
     <div className="pt-28 sm:pt-40 pb-32 px-3 sm:px-6 bg-white min-h-screen relative overflow-hidden">
       <div className="absolute inset-0 bg-grid-tech opacity-[0.03] pointer-events-none" />
-      <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-[#7C3AED]/5 to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-[#1F8A4C]/5 to-transparent pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
@@ -107,7 +107,7 @@ const MyCourses: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
           >
             <h1 className="text-4xl sm:text-7xl font-black text-[#111827] tracking-tighter uppercase mb-4">
-              My <span className="text-[#7C3AED]">Courses</span>
+              My <span className="text-[#1F8A4C]">Courses</span>
             </h1>
             <p className="text-lg text-[#6B7280] font-medium">
               {enrolledCourses.length} enrolled, {availableCourses.length} available
@@ -124,8 +124,8 @@ const MyCourses: React.FC = () => {
           <button
             onClick={() => setActiveTab('applied')}
             className={`flex-1 sm:flex-none px-4 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all border relative ${activeTab === 'applied'
-              ? 'bg-[#7C3AED] text-white border-[#7C3AED] shadow-xl shadow-[#7C3AED]/20'
-              : 'bg-white text-gray-400 border-gray-100 hover:border-[#7C3AED]/30'
+              ? 'bg-[#1F8A4C] text-white border-[#1F8A4C] shadow-xl shadow-[#1F8A4C]/20'
+              : 'bg-white text-gray-400 border-gray-100 hover:border-[#1F8A4C]/30'
               }`}
           >
             <span className="flex items-center justify-center gap-2">
@@ -142,8 +142,8 @@ const MyCourses: React.FC = () => {
           <button
             onClick={() => setActiveTab('available')}
             className={`flex-1 sm:flex-none px-4 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all border relative ${activeTab === 'available'
-              ? 'bg-[#7C3AED] text-white border-[#7C3AED] shadow-xl shadow-[#7C3AED]/20'
-              : 'bg-white text-gray-400 border-gray-100 hover:border-[#7C3AED]/30'
+              ? 'bg-[#1F8A4C] text-white border-[#1F8A4C] shadow-xl shadow-[#1F8A4C]/20'
+              : 'bg-white text-gray-400 border-gray-100 hover:border-[#1F8A4C]/30'
               }`}
           >
             <span className="flex items-center justify-center gap-2">
@@ -151,7 +151,7 @@ const MyCourses: React.FC = () => {
               Available
             </span>
             {availableCourses.length > 0 && (
-              <span className="absolute -top-2 -right-2 inline-flex items-center justify-center w-5 h-5 bg-[#7C3AED] text-white text-[8px] font-black rounded-full shadow-lg">
+              <span className="absolute -top-2 -right-2 inline-flex items-center justify-center w-5 h-5 bg-[#1F8A4C] text-white text-[8px] font-black rounded-full shadow-lg">
                 {availableCourses.length}
               </span>
             )}
@@ -175,7 +175,7 @@ const MyCourses: React.FC = () => {
                   <p className="text-gray-600 mb-8">Start your learning journey by enrolling in a course</p>
                   <button
                     onClick={() => navigate('/learn/courses')}
-                    className="inline-flex items-center gap-2 px-8 py-4 bg-[#7C3AED] text-white font-black text-sm uppercase tracking-[0.2em] rounded-xl hover:bg-[#6D28D9] transition-all shadow-lg shadow-[#7C3AED]/30"
+                    className="inline-flex items-center gap-2 px-8 py-4 bg-[#1F8A4C] text-white font-black text-sm uppercase tracking-[0.2em] rounded-xl hover:bg-[#166B3A] transition-all shadow-lg shadow-[#1F8A4C]/30"
                   >
                     Browse All Courses
                     <ArrowRight className="w-4 h-4" />
@@ -213,7 +213,7 @@ const MyCourses: React.FC = () => {
                             {/* Progress Bar */}
                             <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-200">
                               <div
-                                className="h-full bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] transition-all duration-500"
+                                className="h-full bg-gradient-to-r from-[#1F8A4C] to-[#166B3A] transition-all duration-500"
                                 style={{ width: `${progress}%` }}
                               />
                             </div>
@@ -222,7 +222,7 @@ const MyCourses: React.FC = () => {
                           <div className="p-6">
                             <div className="flex items-start justify-between mb-3">
                               <div>
-                                <span className="text-[8px] font-black text-[#7C3AED] uppercase tracking-[0.3em]">
+                                <span className="text-[8px] font-black text-[#1F8A4C] uppercase tracking-[0.3em]">
                                   {course.role_tag}
                                 </span>
                                 <h3 className="text-lg font-black text-[#111827] mt-1 leading-tight">{course.title}</h3>
@@ -240,7 +240,7 @@ const MyCourses: React.FC = () => {
 
                             <button
                               onClick={() => handleContinueLearning(course._id)}
-                              className="w-full py-3 bg-[#7C3AED] text-white font-black text-[10px] uppercase tracking-[0.2em] rounded-lg hover:bg-[#6D28D9] active:scale-[0.98] transition-all flex items-center justify-center gap-2 mb-2"
+                              className="w-full py-3 bg-[#1F8A4C] text-white font-black text-[10px] uppercase tracking-[0.2em] rounded-lg hover:bg-[#166B3A] active:scale-[0.98] transition-all flex items-center justify-center gap-2 mb-2"
                             >
                               <BookOpen className="w-4 h-4" />
                               Continue Learning
@@ -283,7 +283,7 @@ const MyCourses: React.FC = () => {
                   <p className="text-gray-600 mb-8">You're enrolled in all available courses. Keep learning!</p>
                   <button
                     onClick={() => setActiveTab('applied')}
-                    className="inline-flex items-center gap-2 px-8 py-4 bg-[#7C3AED] text-white font-black text-sm uppercase tracking-[0.2em] rounded-xl hover:bg-[#6D28D9] transition-all shadow-lg shadow-[#7C3AED]/30"
+                    className="inline-flex items-center gap-2 px-8 py-4 bg-[#1F8A4C] text-white font-black text-sm uppercase tracking-[0.2em] rounded-xl hover:bg-[#166B3A] transition-all shadow-lg shadow-[#1F8A4C]/30"
                   >
                     View My Courses
                     <ArrowRight className="w-4 h-4" />
@@ -314,7 +314,7 @@ const MyCourses: React.FC = () => {
                             {/* Price Badge */}
                             {course.price && course.price > 0 && (
                               <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-md rounded-lg px-3 py-2">
-                                <p className="text-xl font-black text-[#7C3AED]">${course.price.toFixed(2)}</p>
+                                <p className="text-xl font-black text-[#1F8A4C]">${course.price.toFixed(2)}</p>
                               </div>
                             )}
                           </div>
@@ -322,7 +322,7 @@ const MyCourses: React.FC = () => {
                           <div className="p-6">
                             <div className="flex items-start justify-between mb-3">
                               <div>
-                                <span className="text-[8px] font-black text-[#7C3AED] uppercase tracking-[0.3em]">
+                                <span className="text-[8px] font-black text-[#1F8A4C] uppercase tracking-[0.3em]">
                                   {course.role_tag}
                                 </span>
                                 <h3 className="text-lg font-black text-[#111827] mt-1 leading-tight">{course.title}</h3>
@@ -353,7 +353,7 @@ const MyCourses: React.FC = () => {
                               </button>
                               <button
                                 onClick={() => navigate('/learn/courses')}
-                                className="flex-1 py-3 bg-[#7C3AED] text-white font-black text-[10px] uppercase tracking-[0.2em] rounded-lg hover:bg-[#6D28D9] transition-all flex items-center justify-center gap-2"
+                                className="flex-1 py-3 bg-[#1F8A4C] text-white font-black text-[10px] uppercase tracking-[0.2em] rounded-lg hover:bg-[#166B3A] transition-all flex items-center justify-center gap-2"
                               >
                                 <Plus className="w-4 h-4" />
                                 Cart

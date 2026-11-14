@@ -23,7 +23,7 @@ export function BSTNodeCube({ node }: BSTNodeCubeProps) {
     groupRef.current.scale.setScalar(nextScale);
   });
 
-  const baseColor = node.highlighted ? '#facc15' : '#7c3aed';
+  const baseColor = node.highlighted ? '#facc15' : '#1F8A4C';
 
   return (
     <group ref={groupRef} position={[node.x, node.y, 0]}>

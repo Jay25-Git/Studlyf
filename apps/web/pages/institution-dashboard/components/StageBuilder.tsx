@@ -156,7 +156,7 @@ Good luck in the next round!`;
                 <div className="text-xs space-y-1 mt-2">
                     <p className="text-slate-400 font-medium">From: <span className="text-slate-800 font-bold">StudLyf Notifications &lt;no-reply@studlyf.com&gt;</span></p>
                     <p className="text-slate-400 font-medium">To: <span className="text-slate-800 font-bold">Alex Mercer &lt;alex@apex-coders.com&gt;</span></p>
-                    <p className="text-slate-400 font-medium">Subject: <span className="text-[#6C3BFF] font-black">{cleanSubject || <span className="text-slate-300 italic">No subject</span>}</span></p>
+                    <p className="text-slate-400 font-medium">Subject: <span className="text-[#1F8A4C] font-black">{cleanSubject || <span className="text-slate-300 italic">No subject</span>}</span></p>
                 </div>
             </div>
 
@@ -165,7 +165,7 @@ Good luck in the next round!`;
                 <div className="max-w-[440px] mx-auto p-6 rounded-2xl border border-slate-200/50 bg-white shadow-sm flex flex-col">
                     {/* Branded Template Header */}
                     <div className="text-center mb-6">
-                        <div className="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center text-[#6C3BFF] mx-auto mb-3 shadow-inner">
+                        <div className="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center text-[#1F8A4C] mx-auto mb-3 shadow-inner">
                             🎉
                         </div>
                         <h1 className="text-xl font-black text-center text-purple-600 tracking-tight">CONGRATULATIONS!</h1>
@@ -526,7 +526,7 @@ const StageBuilder: React.FC<StageBuilderProps> = ({ stages, onUpdate, onConfigu
                 </div>
                 <button 
                     onClick={addStage}
-                    className="flex items-center gap-2 bg-[#6C3BFF] text-white px-6 py-3 rounded-xl font-bold shadow-lg shadow-purple-100 hover:scale-[1.02] active:scale-95 transition-all"
+                    className="flex items-center gap-2 bg-[#1F8A4C] text-white px-6 py-3 rounded-xl font-bold shadow-lg shadow-purple-100 hover:scale-[1.02] active:scale-95 transition-all"
                 >
                     <Plus size={18} />
                     Add Stage
@@ -549,7 +549,7 @@ const StageBuilder: React.FC<StageBuilderProps> = ({ stages, onUpdate, onConfigu
                         return (
                         <div 
                             key={stage.id}
-                            className={`bg-white border rounded-3xl transition-all ${expandedStage === stage.id ? 'border-[#6C3BFF] shadow-xl shadow-purple-50 ring-1 ring-purple-100' : 'border-slate-100 shadow-sm'}`}
+                            className={`bg-white border rounded-3xl transition-all ${expandedStage === stage.id ? 'border-[#1F8A4C] shadow-xl shadow-purple-50 ring-1 ring-purple-100' : 'border-slate-100 shadow-sm'}`}
                         >
                             {/* Header */}
                             <div 
@@ -710,7 +710,7 @@ const StageBuilder: React.FC<StageBuilderProps> = ({ stages, onUpdate, onConfigu
                                                             key={v}
                                                             onClick={() => updateStage(stage.id, { visibility: v as any })}
                                                             className={`flex-1 py-2.5 rounded-xl text-[10px] font-bold uppercase transition-all border ${
-                                                                stage.visibility === v ? 'bg-[#6C3BFF] text-white border-[#6C3BFF]' : 'bg-white text-slate-400 border-slate-200'
+                                                                stage.visibility === v ? 'bg-[#1F8A4C] text-white border-[#1F8A4C]' : 'bg-white text-slate-400 border-slate-200'
                                                             }`}
                                                         >
                                                             {v}
@@ -766,7 +766,7 @@ const StageBuilder: React.FC<StageBuilderProps> = ({ stages, onUpdate, onConfigu
                                                                     }}
                                                                     className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider border transition-all ${
                                                                         isSelected
-                                                                            ? 'bg-[#6C3BFF] text-white border-[#6C3BFF]'
+                                                                            ? 'bg-[#1F8A4C] text-white border-[#1F8A4C]'
                                                                             : 'bg-white text-slate-400 border-slate-200 hover:border-slate-300'
                                                                     }`}
                                                                 >
@@ -787,7 +787,7 @@ const StageBuilder: React.FC<StageBuilderProps> = ({ stages, onUpdate, onConfigu
                                                     <div className="md:col-span-2 p-4 sm:p-8 bg-purple-50/30 rounded-[2rem] border border-purple-100/50 space-y-6 sm:space-y-8">
                                                         {/* Header */}
                                                         <div className="flex items-center gap-3">
-                                                            <div className="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center text-[#6C3BFF]">
+                                                            <div className="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center text-[#1F8A4C]">
                                                                 <UserCheck size={20} />
                                                             </div>
                                                             <div>
@@ -831,11 +831,11 @@ const StageBuilder: React.FC<StageBuilderProps> = ({ stages, onUpdate, onConfigu
                                                                             onClick={() => updateRegistrationSettings({ approval_mode: 'AUTO_APPROVE' })}
                                                                             className={`p-4 sm:p-5 rounded-2xl border text-left transition-all duration-200 flex items-start gap-3 sm:gap-4 ${
                                                                                 approvalMode === 'AUTO_APPROVE'
-                                                                                    ? 'bg-white border-[#6C3BFF] ring-2 ring-purple-100 shadow-md'
+                                                                                    ? 'bg-white border-[#1F8A4C] ring-2 ring-purple-100 shadow-md'
                                                                                     : 'bg-white/40 border-slate-200 hover:border-slate-300 shadow-sm'
                                                                             }`}
                                                                         >
-                                                                            <div className={`p-2.5 rounded-xl ${approvalMode === 'AUTO_APPROVE' ? 'bg-[#6C3BFF] text-white shadow-md' : 'bg-slate-100 text-slate-400'}`}>
+                                                                            <div className={`p-2.5 rounded-xl ${approvalMode === 'AUTO_APPROVE' ? 'bg-[#1F8A4C] text-white shadow-md' : 'bg-slate-100 text-slate-400'}`}>
                                                                                 <CheckCircle2 size={18} />
                                                                             </div>
                                                                             <div>
@@ -851,11 +851,11 @@ const StageBuilder: React.FC<StageBuilderProps> = ({ stages, onUpdate, onConfigu
                                                                             onClick={() => updateRegistrationSettings({ approval_mode: 'MANUAL_APPROVAL' })}
                                                                             className={`p-4 sm:p-5 rounded-2xl border text-left transition-all duration-200 flex items-start gap-3 sm:gap-4 ${
                                                                                 approvalMode === 'MANUAL_APPROVAL'
-                                                                                    ? 'bg-white border-[#6C3BFF] ring-2 ring-purple-100 shadow-md'
+                                                                                    ? 'bg-white border-[#1F8A4C] ring-2 ring-purple-100 shadow-md'
                                                                                     : 'bg-white/40 border-slate-200 hover:border-slate-300 shadow-sm'
                                                                             }`}
                                                                         >
-                                                                            <div className={`p-2.5 rounded-xl ${approvalMode === 'MANUAL_APPROVAL' ? 'bg-[#6C3BFF] text-white shadow-md' : 'bg-slate-100 text-slate-400'}`}>
+                                                                            <div className={`p-2.5 rounded-xl ${approvalMode === 'MANUAL_APPROVAL' ? 'bg-[#1F8A4C] text-white shadow-md' : 'bg-slate-100 text-slate-400'}`}>
                                                                                 <Gavel size={18} />
                                                                             </div>
                                                                             <div>
@@ -962,7 +962,7 @@ const StageBuilder: React.FC<StageBuilderProps> = ({ stages, onUpdate, onConfigu
                                                                                                                 onClick={() => handleFieldConfigChange(field.key, opt)}
                                                                                                                 className={`px-2.5 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all duration-200 ${
                                                                                                                     isSelected
-                                                                                                                        ? 'bg-[#6C3BFF] text-white shadow-sm'
+                                                                                                                        ? 'bg-[#1F8A4C] text-white shadow-sm'
                                                                                                                         : 'text-slate-400 hover:text-slate-700 hover:bg-white/40'
                                                                                                                 }`}
                                                                                                             >
@@ -986,7 +986,7 @@ const StageBuilder: React.FC<StageBuilderProps> = ({ stages, onUpdate, onConfigu
                                                         {/* Custom Questions Section */}
                                                         <div className="space-y-4 pt-6 border-t border-slate-100">
                                                             <div className="flex items-center gap-2">
-                                                                <Sparkles size={16} className="text-[#6C3BFF]" />
+                                                                <Sparkles size={16} className="text-[#1F8A4C]" />
                                                                 <h6 className="text-xs font-black text-slate-900 uppercase tracking-tight">Custom Registration Questions</h6>
                                                             </div>
                                                             <p className="text-[10px] text-slate-500 font-medium">Add dynamic fields or multi-choice questions unique to this event.</p>
@@ -1340,7 +1340,7 @@ const StageBuilder: React.FC<StageBuilderProps> = ({ stages, onUpdate, onConfigu
                                                             <button
                                                                 type="button"
                                                                 onClick={() => onConfigureQuiz?.(stage.id)}
-                                                                className="px-5 py-3 bg-slate-900 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-[#6C3BFF] transition-all"
+                                                                className="px-5 py-3 bg-slate-900 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-[#1F8A4C] transition-all"
                                                             >
                                                                 Configure questions
                                                             </button>

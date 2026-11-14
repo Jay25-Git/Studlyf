@@ -54,9 +54,9 @@ function getRankStyle(rank: number) {
     };
   return {
     bg: 'bg-white',
-    border: 'border-[#e8e3f5]',
+    border: 'border-[#ECE7DC]',
     text: 'text-slate-600',
-    badge: 'bg-[#f0ecfa] text-slate-700',
+    badge: 'bg-[#ECE7DC] text-slate-700',
     shadow: '',
     icon: null,
   };
@@ -72,16 +72,16 @@ function getOrdinalSuffix(rank: number): string {
 function SkeletonRow() {
   return (
     <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-6 py-3 sm:py-4 animate-pulse">
-      <div className="w-8 h-5 bg-[#f0ecfa] rounded" />
-      <div className="w-10 h-10 bg-[#f0ecfa] rounded-full" />
+      <div className="w-8 h-5 bg-[#ECE7DC] rounded" />
+      <div className="w-10 h-10 bg-[#ECE7DC] rounded-full" />
       <div className="flex-1 space-y-2">
-        <div className="w-32 h-4 bg-[#f0ecfa] rounded" />
+        <div className="w-32 h-4 bg-[#ECE7DC] rounded" />
         <div className="flex gap-3">
-          <div className="w-20 h-3 bg-[#f0ecfa] rounded" />
-          <div className="w-16 h-3 bg-[#f0ecfa] rounded" />
+          <div className="w-20 h-3 bg-[#ECE7DC] rounded" />
+          <div className="w-16 h-3 bg-[#ECE7DC] rounded" />
         </div>
       </div>
-      <div className="w-20 h-8 bg-[#f0ecfa] rounded-lg" />
+      <div className="w-20 h-8 bg-[#ECE7DC] rounded-lg" />
     </div>
   );
 }
@@ -119,10 +119,10 @@ function PodiumCard({
           <img
             src={builder.author_avatar}
             alt=""
-            className="w-20 h-20 rounded-full object-cover mx-auto mb-3 border-2 border-[#e8e3f5]"
+            className="w-20 h-20 rounded-full object-cover mx-auto mb-3 border-2 border-[#ECE7DC]"
           />
         ) : (
-          <div className="w-20 h-20 rounded-full bg-purple-600/30 flex items-center justify-center text-3xl font-bold text-purple-700 mx-auto mb-3 border-2 border-[#e8e3f5]">
+          <div className="w-20 h-20 rounded-full bg-purple-600/30 flex items-center justify-center text-3xl font-bold text-purple-700 mx-auto mb-3 border-2 border-[#ECE7DC]">
             {builder.author_name?.[0]?.toUpperCase()}
           </div>
         )}
@@ -130,7 +130,7 @@ function PodiumCard({
         {/* Name */}
         <Link
           to={`/profile/${builder.user_id}`}
-          className="font-semibold text-[#14102b] hover:text-purple-700 transition-colors text-base truncate block"
+          className="font-semibold text-[#121212] hover:text-purple-700 transition-colors text-base truncate block"
         >
           {builder.author_name}
         </Link>
@@ -182,13 +182,13 @@ export default function TopBuilders() {
   const totalUpvotes = builders.reduce((sum, b) => sum + b.total_upvotes, 0);
 
   return (
-    <div className="min-h-screen bg-[#fbfaff] text-[#14102b] pt-24">
+    <div className="min-h-screen bg-[#F4F1EA] text-[#121212] pt-24">
       <div className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
         {/* Header */}
         <div className="flex items-center gap-4 mb-6">
           <button
             onClick={() => window.history.back()}
-            className="p-2 bg-white hover:bg-[#f0ecfa] rounded-lg transition-colors"
+            className="p-2 bg-white hover:bg-[#ECE7DC] rounded-lg transition-colors"
           >
             <ArrowLeft size={20} />
           </button>
@@ -205,16 +205,16 @@ export default function TopBuilders() {
 
         {/* Stats Bar */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-6">
-          <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] p-4 text-center">
+          <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] p-4 text-center">
             <Users className="mx-auto mb-1 text-purple-600" size={20} />
-            <p className="text-2xl font-bold text-[#14102b]">
+            <p className="text-2xl font-bold text-[#121212]">
               {builders.length}
             </p>
             <p className="text-xs text-slate-500">Builders</p>
           </div>
-          <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] p-4 text-center">
+          <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] p-4 text-center">
             <ArrowUp className="mx-auto mb-1 text-green-600" size={20} />
-            <p className="text-2xl font-bold text-[#14102b]">
+            <p className="text-2xl font-bold text-[#121212]">
               {totalUpvotes}
             </p>
             <p className="text-xs text-slate-500">Total Upvotes</p>
@@ -226,15 +226,15 @@ export default function TopBuilders() {
             {/* Podium skeleton */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-8">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] p-4 sm:p-6 animate-pulse">
-                  <div className="w-12 h-12 bg-[#f0ecfa] rounded-full mx-auto mb-3" />
-                  <div className="w-20 h-20 bg-[#f0ecfa] rounded-full mx-auto mb-3" />
-                  <div className="w-24 h-4 bg-[#f0ecfa] rounded mx-auto mb-2" />
-                  <div className="w-16 h-3 bg-[#f0ecfa] rounded mx-auto" />
+                <div key={i} className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] p-4 sm:p-6 animate-pulse">
+                  <div className="w-12 h-12 bg-[#ECE7DC] rounded-full mx-auto mb-3" />
+                  <div className="w-20 h-20 bg-[#ECE7DC] rounded-full mx-auto mb-3" />
+                  <div className="w-24 h-4 bg-[#ECE7DC] rounded mx-auto mb-2" />
+                  <div className="w-16 h-3 bg-[#ECE7DC] rounded mx-auto" />
                 </div>
               ))}
             </div>
-            <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] overflow-hidden">
+            <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] overflow-hidden">
               {Array.from({ length: 7 }).map((_, i) => (
                 <SkeletonRow key={i} />
               ))}
@@ -276,8 +276,8 @@ export default function TopBuilders() {
 
             {/* Rest of List */}
             {builders.length > 3 && (
-              <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] overflow-hidden">
-                <div className="px-6 py-3 border-b border-[#e8e3f5]">
+              <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] overflow-hidden">
+                <div className="px-6 py-3 border-b border-[#ECE7DC]">
                   <h3 className="text-sm font-medium text-slate-600 flex items-center gap-1.5">
                     <TrendingUp size={14} />
                     More Builders
@@ -291,9 +291,9 @@ export default function TopBuilders() {
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: (idx + 3) * 0.04 }}
-                      className="border-b border-[#e8e3f5] last:border-b-0"
+                      className="border-b border-[#ECE7DC] last:border-b-0"
                     >
-                      <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-6 py-3 sm:py-4 hover:bg-[#f6f3ff] transition-colors">
+                      <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-6 py-3 sm:py-4 hover:bg-[#F4F1EA] transition-colors">
                         <span className="text-sm font-bold text-slate-500 w-8 text-center">
                           #{rank}
                         </span>
@@ -312,7 +312,7 @@ export default function TopBuilders() {
                           <div className="flex items-center gap-2">
                             <Link
                               to={`/profile/${builder.user_id}`}
-                              className="font-medium text-[#14102b] hover:text-purple-700 transition-colors text-sm"
+                              className="font-medium text-[#121212] hover:text-purple-700 transition-colors text-sm"
                             >
                               {builder.author_name}
                             </Link>
@@ -342,7 +342,7 @@ export default function TopBuilders() {
               transition={{ delay: 0.5 }}
               className="bg-gradient-to-r from-purple-600/10 to-purple-800/10 border border-purple-500/20 rounded-xl p-4 sm:p-6 mt-8"
             >
-              <h3 className="font-semibold text-[#14102b] mb-2 flex items-center gap-2">
+              <h3 className="font-semibold text-[#121212] mb-2 flex items-center gap-2">
                 <Star size={18} className="text-yellow-600" />
                 How to earn upvotes
               </h3>

@@ -143,13 +143,13 @@ const RoadmapClone: React.FC = () => {
     // LANDING MODE
     // ----------------------------
     return (
-      <div className="min-h-screen flex flex-col bg-[#F8F9FC] font-sans selection:bg-[#6C2BFF] selection:text-white">
+      <div className="min-h-screen flex flex-col bg-[#F8F9FC] font-sans selection:bg-[#1F8A4C] selection:text-white">
         <div className="flex-grow">
           
         {/* SECTION 1: HERO */}
         <section className="relative pt-32 pb-20 px-6 overflow-hidden flex flex-col items-center text-center">
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-[#6C2BFF]/10 to-transparent rounded-full blur-[100px] pointer-events-none transform translate-x-1/3 -translate-y-1/3 z-0" />
-          <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-[#EC4899]/5 to-transparent rounded-full blur-[80px] pointer-events-none transform -translate-x-1/2 -translate-y-1/2 z-0" />
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-[#1F8A4C]/10 to-transparent rounded-full blur-[100px] pointer-events-none transform translate-x-1/3 -translate-y-1/3 z-0" />
+          <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-[#166B3A]/5 to-transparent rounded-full blur-[80px] pointer-events-none transform -translate-x-1/2 -translate-y-1/2 z-0" />
           
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
@@ -157,12 +157,12 @@ const RoadmapClone: React.FC = () => {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="relative z-10 max-w-4xl mx-auto"
           >
-            <span className="inline-block px-4 py-1.5 bg-white border border-[#6C2BFF]/20 text-[#6C2BFF] text-[10px] font-black uppercase tracking-[0.25em] rounded-full mb-6 shadow-sm">
+            <span className="inline-block px-4 py-1.5 bg-white border border-[#1F8A4C]/20 text-[#1F8A4C] text-[10px] font-black uppercase tracking-[0.25em] rounded-full mb-6 shadow-sm">
               The Execution Operating System
             </span>
             <h1 className="text-5xl md:text-7xl font-black text-[#1A1A1A] mb-6 tracking-tight leading-[1.05]">
               Master Your Career Roadmap <br className="hidden md:block"/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C2BFF] to-[#EC4899]">Without the Noise.</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">Without the Noise.</span>
             </h1>
             <p className="text-gray-500 text-lg md:text-xl font-medium leading-relaxed max-w-2xl mx-auto mb-10">
               A focused, execution-first path to becoming industry ready. No overwhelming graphs. No random tutorials. Just structured progress.
@@ -175,7 +175,7 @@ const RoadmapClone: React.FC = () => {
                   navigate(`/roadmaps/${savedRole}`);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="w-full sm:w-auto px-8 py-4 bg-[#1A1A1A] text-white rounded-xl font-bold text-sm shadow-[0_8px_30px_rgba(0,0,0,0.15)] hover:shadow-[0_8px_30px_rgba(108,43,255,0.3)] hover:bg-[#6C2BFF] transition-all hover:-translate-y-1 cursor-pointer"
+                className="w-full sm:w-auto px-8 py-4 bg-[#1A1A1A] text-white rounded-xl font-bold text-sm shadow-[0_8px_30px_rgba(0,0,0,0.15)] hover:shadow-[0_8px_30px_rgba(31, 138, 76,0.3)] hover:bg-[#1F8A4C] transition-all hover:-translate-y-1 cursor-pointer"
               >
                 Start Your Roadmap
               </button>
@@ -202,7 +202,7 @@ const RoadmapClone: React.FC = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="bg-white/80 backdrop-blur-xl border border-gray-200/60 rounded-[2rem] p-6 md:p-8 shadow-2xl overflow-hidden relative"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-[#6C2BFF]/5 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#1F8A4C]/5 to-transparent pointer-events-none" />
             <div className="flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
               <div className="flex-1 w-full">
                 <div className="flex justify-between items-end mb-3">
@@ -211,7 +211,7 @@ const RoadmapClone: React.FC = () => {
                 </div>
                 <div className="h-3 w-full bg-gray-100 rounded-full overflow-hidden">
                   <motion.div 
-                    className="h-full bg-gradient-to-r from-[#6C2BFF] to-[#EC4899]"
+                    className="h-full bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]"
                     initial={{ width: "0%" }}
                     animate={{ width: "35%" }}
                     transition={{ duration: 2, ease: "easeOut", delay: 0.5 }}
@@ -222,7 +222,7 @@ const RoadmapClone: React.FC = () => {
                 <div>
                   <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest block mb-1">Current Milestone</span>
                   <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-[#6C2BFF] animate-pulse" />
+                    <div className="w-2 h-2 rounded-full bg-[#1F8A4C] animate-pulse" />
                     <span className="font-bold text-[#1A1A1A] text-sm">React Fundamentals</span>
                   </div>
                 </div>
@@ -261,7 +261,7 @@ const RoadmapClone: React.FC = () => {
                 onClick={() => setFilterTab('bookmarked')}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all border ${
                   filterTab === 'bookmarked'
-                    ? 'bg-[#6C2BFF] text-white border-[#6C2BFF] shadow-md'
+                    ? 'bg-[#1F8A4C] text-white border-[#1F8A4C] shadow-md'
                     : 'bg-white text-gray-500 border-gray-200 hover:border-gray-300 hover:shadow-sm hover:text-gray-800'
                 }`}
               >
@@ -293,7 +293,7 @@ const RoadmapClone: React.FC = () => {
                     viewport={{ once: true }}
                     transition={{ delay: idx * 0.05 }}
                     onClick={() => handleRoleSelect(role)}
-                    className="bg-[#F8F9FC] border border-gray-100 rounded-3xl p-6 cursor-pointer group hover:bg-white hover:shadow-[0_20px_50px_rgba(108,43,255,0.1)] hover:border-[#6C2BFF]/20 transition-all duration-300 flex flex-col relative"
+                    className="bg-[#F8F9FC] border border-gray-100 rounded-3xl p-6 cursor-pointer group hover:bg-white hover:shadow-[0_20px_50px_rgba(31, 138, 76,0.1)] hover:border-[#1F8A4C]/20 transition-all duration-300 flex flex-col relative"
                   >
                     <button
                       onClick={(e) => {
@@ -314,7 +314,7 @@ const RoadmapClone: React.FC = () => {
                           setTimeout(() => setCopiedRoleId(null), 2000);
                         });
                       }}
-                      className="absolute top-6 right-6 w-8 h-8 bg-white hover:bg-gray-50 text-gray-400 hover:text-[#6C2BFF] rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200 shadow-sm z-10"
+                      className="absolute top-6 right-6 w-8 h-8 bg-white hover:bg-gray-50 text-gray-400 hover:text-[#1F8A4C] rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200 shadow-sm z-10"
                       title="Share Roadmap"
                     >
                       {copiedRoleId === role.id ? (
@@ -323,11 +323,11 @@ const RoadmapClone: React.FC = () => {
                         <Share2 className="w-3.5 h-3.5" />
                       )}
                     </button>
-                  <div className="w-12 h-12 rounded-2xl bg-white border border-gray-100 flex items-center justify-center text-gray-400 group-hover:text-[#6C2BFF] group-hover:scale-110 transition-all shadow-sm mb-6">
+                  <div className="w-12 h-12 rounded-2xl bg-white border border-gray-100 flex items-center justify-center text-gray-400 group-hover:text-[#1F8A4C] group-hover:scale-110 transition-all shadow-sm mb-6">
                     {iconMap[role.iconName] || <Terminal className="w-6 h-6" />}
                   </div>
                   
-                  <h3 className="text-xl font-black text-[#1A1A1A] mb-2 group-hover:text-[#6C2BFF] transition-colors">{role.title}</h3>
+                  <h3 className="text-xl font-black text-[#1A1A1A] mb-2 group-hover:text-[#1F8A4C] transition-colors">{role.title}</h3>
                   <p className="text-sm text-gray-500 leading-relaxed mb-6 flex-grow">{role.description}</p>
                   
                   <div className="flex flex-wrap items-center gap-3 mt-auto">
@@ -353,7 +353,7 @@ const RoadmapClone: React.FC = () => {
         <section className="py-24 px-6 bg-white border-t border-gray-100 text-[#1A1A1A]">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16">
-              <span className="text-[#6C2BFF] text-[10px] font-black uppercase tracking-widest mb-4 block">The Problem & The Solution</span>
+              <span className="text-[#1F8A4C] text-[10px] font-black uppercase tracking-widest mb-4 block">The Problem & The Solution</span>
               <h2 className="text-3xl md:text-5xl font-black text-[#1A1A1A] tracking-tight">Why This Roadmap Is Different</h2>
             </div>
             
@@ -364,8 +364,8 @@ const RoadmapClone: React.FC = () => {
                 { title: 'Track Progress Automatically', desc: 'Your progress saves directly on your device using local storage. No accounts, no passwords, zero friction.', icon: <Database className="w-6 h-6" /> },
                 { title: 'Curated Resources Only', desc: 'We provide exactly ONE official or highly trusted documentation link per node. No YouTube tutorial chaos.', icon: <Target className="w-6 h-6" /> }
               ].map((item, i) => (
-                <div key={i} className="bg-[#F8F9FC] border border-gray-100 rounded-3xl p-8 hover:bg-white hover:border-[#6C2BFF]/20 hover:shadow-md transition-colors">
-                  <div className="w-12 h-12 bg-[#6C2BFF]/10 rounded-xl flex items-center justify-center text-[#6C2BFF] mb-6">
+                <div key={i} className="bg-[#F8F9FC] border border-gray-100 rounded-3xl p-8 hover:bg-white hover:border-[#1F8A4C]/20 hover:shadow-md transition-colors">
+                  <div className="w-12 h-12 bg-[#1F8A4C]/10 rounded-xl flex items-center justify-center text-[#1F8A4C] mb-6">
                     {item.icon}
                   </div>
                   <h3 className="text-xl font-black mb-3">{item.title}</h3>
@@ -384,7 +384,7 @@ const RoadmapClone: React.FC = () => {
   // EXECUTION MODE
   // ----------------------------
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FC] font-sans selection:bg-[#6C2BFF] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#F8F9FC] font-sans selection:bg-[#1F8A4C] selection:text-white">
       <div className="flex-grow pb-32">
         <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28">
           
@@ -392,19 +392,19 @@ const RoadmapClone: React.FC = () => {
         <div className="mb-10">
           <button 
             onClick={handleBackToRoles}
-            className="flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-[#6C2BFF] transition-colors mb-6 group"
+            className="flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-[#1F8A4C] transition-colors mb-6 group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Back to Roles
           </button>
           
           <div className="flex flex-col md:flex-row items-start md:items-center gap-6 mb-10">
-            <div className="w-20 h-20 rounded-[2rem] bg-white border border-gray-200 flex items-center justify-center text-[#6C2BFF] shadow-sm flex-shrink-0">
+            <div className="w-20 h-20 rounded-[2rem] bg-white border border-gray-200 flex items-center justify-center text-[#1F8A4C] shadow-sm flex-shrink-0">
                {iconMap[selectedRole.iconName] || <Terminal className="w-10 h-10" />}
             </div>
             <div>
               <h1 className="text-4xl md:text-5xl font-black text-[#1A1A1A] tracking-tight mb-2">
                 Become {['a','e','i','o','u'].includes(selectedRole.title.charAt(0).toLowerCase()) ? 'an' : 'a'} {selectedRole.title} <br className="hidden md:block"/>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C2BFF] to-[#EC4899]">Without the Chaos.</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">Without the Chaos.</span>
               </h1>
               <p className="text-gray-500 font-medium text-lg max-w-2xl">{selectedRole.description}</p>
             </div>
@@ -413,9 +413,9 @@ const RoadmapClone: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Why This Role Matters Card */}
             <div className="bg-white border border-gray-100 rounded-3xl p-8 shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#6C2BFF]/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110" />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#1F8A4C]/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110" />
               <div className="relative z-10">
-                <span className="text-[10px] font-black text-[#6C2BFF] uppercase tracking-[0.2em] mb-4 block">Industry Context</span>
+                <span className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-[0.2em] mb-4 block">Industry Context</span>
                 <h3 className="text-2xl font-black text-[#1A1A1A] mb-4">Why This Role Matters</h3>
                 <p className="text-gray-600 font-medium text-sm leading-relaxed mb-6">
                   {selectedRole.importanceDescription || "This role is critical for building modern technology systems and driving business growth."}
@@ -423,7 +423,7 @@ const RoadmapClone: React.FC = () => {
                 <div className="grid grid-cols-2 gap-4">
                   {(selectedRole.importanceStats || []).map((stat, idx) => (
                     <div key={idx} className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded bg-gray-50 flex items-center justify-center text-[#6C2BFF] flex-shrink-0">
+                      <div className="w-6 h-6 rounded bg-gray-50 flex items-center justify-center text-[#1F8A4C] flex-shrink-0">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                       </div>
                       <span className="text-xs font-bold text-gray-700">{stat.label}</span>
@@ -435,9 +435,9 @@ const RoadmapClone: React.FC = () => {
 
             {/* How This Roadmap Works */}
             <div className="bg-white text-[#1A1A1A] border border-gray-200 rounded-3xl p-8 shadow-sm relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#EC4899]/10 to-transparent pointer-events-none" />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#166B3A]/10 to-transparent pointer-events-none" />
               <div className="relative z-10">
-                <span className="text-[10px] font-black text-[#EC4899] uppercase tracking-[0.2em] mb-4 block">Usage Guide</span>
+                <span className="text-[10px] font-black text-[#166B3A] uppercase tracking-[0.2em] mb-4 block">Usage Guide</span>
                 <h3 className="text-2xl font-black mb-4">How This Roadmap Works</h3>
                 <p className="text-gray-500 font-medium text-sm leading-relaxed mb-6">
                   This roadmap is designed to remove confusion. You never need to wonder what to learn next. Complete one step at a time, and the next chapter unlocks automatically. Build consistency, not speed.
@@ -466,7 +466,7 @@ const RoadmapClone: React.FC = () => {
                           {/* Phase Header & Progress Pill */}
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2 min-w-0">
-                              <span className="w-2 h-2 rounded-full bg-[#EC4899] animate-pulse flex-shrink-0" />
+                              <span className="w-2 h-2 rounded-full bg-[#166B3A] animate-pulse flex-shrink-0" />
                               <span className="text-[#1A1A1A] font-bold tracking-wider truncate">
                                 PHASE {activeChapterIndex + 1}: {currentChapter?.title}
                               </span>
@@ -508,7 +508,7 @@ const RoadmapClone: React.FC = () => {
               onClick={() => setViewMode('visual')}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
                 viewMode === 'visual'
-                  ? 'bg-[#6C2BFF] text-white shadow-md'
+                  ? 'bg-[#1F8A4C] text-white shadow-md'
                   : 'text-gray-500 hover:text-gray-800'
               }`}
             >
@@ -519,7 +519,7 @@ const RoadmapClone: React.FC = () => {
               onClick={() => setViewMode('list')}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
                 viewMode === 'list'
-                  ? 'bg-[#6C2BFF] text-white shadow-md'
+                  ? 'bg-[#1F8A4C] text-white shadow-md'
                   : 'text-gray-500 hover:text-gray-800'
               }`}
             >

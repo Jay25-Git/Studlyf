@@ -80,11 +80,11 @@ export const PropertiesPanel: React.FC<PropertiesPanelProps> = ({ activeObject, 
               <div className="w-px bg-slate-200 mx-1" />
               
               <button onClick={() => updateActiveProperty('textAlign', 'left')}
-                className={`flex-1 p-1.5 rounded flex justify-center ${(activeObject as any).textAlign === 'left' ? 'bg-white shadow-sm text-[#6C3BFF]' : 'text-slate-500'}`}><AlignLeft size={14} /></button>
+                className={`flex-1 p-1.5 rounded flex justify-center ${(activeObject as any).textAlign === 'left' ? 'bg-white shadow-sm text-[#1F8A4C]' : 'text-slate-500'}`}><AlignLeft size={14} /></button>
               <button onClick={() => updateActiveProperty('textAlign', 'center')}
-                className={`flex-1 p-1.5 rounded flex justify-center ${(activeObject as any).textAlign === 'center' ? 'bg-white shadow-sm text-[#6C3BFF]' : 'text-slate-500'}`}><AlignCenter size={14} /></button>
+                className={`flex-1 p-1.5 rounded flex justify-center ${(activeObject as any).textAlign === 'center' ? 'bg-white shadow-sm text-[#1F8A4C]' : 'text-slate-500'}`}><AlignCenter size={14} /></button>
               <button onClick={() => updateActiveProperty('textAlign', 'right')}
-                className={`flex-1 p-1.5 rounded flex justify-center ${(activeObject as any).textAlign === 'right' ? 'bg-white shadow-sm text-[#6C3BFF]' : 'text-slate-500'}`}><AlignRight size={14} /></button>
+                className={`flex-1 p-1.5 rounded flex justify-center ${(activeObject as any).textAlign === 'right' ? 'bg-white shadow-sm text-[#1F8A4C]' : 'text-slate-500'}`}><AlignRight size={14} /></button>
             </div>
           </div>
         </div>

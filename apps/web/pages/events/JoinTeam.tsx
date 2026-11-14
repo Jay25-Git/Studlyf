@@ -135,7 +135,7 @@ const JoinTeam: React.FC = () => {
                             }
                             setJoinError(null);
                             doJoin(code);
-                        }} disabled={loading || !!preview?.team && preview.team.members_count >= preview.team.max_team_size || !!joinedTeamId} className="px-4 py-2 rounded-xl bg-[#6C3BFF] text-white font-bold">
+                        }} disabled={loading || !!preview?.team && preview.team.members_count >= preview.team.max_team_size || !!joinedTeamId} className="px-4 py-2 rounded-xl bg-[#1F8A4C] text-white font-bold">
                             {loading ? 'Joining…' : 'Join Team'}
                         </button>
                     </div>

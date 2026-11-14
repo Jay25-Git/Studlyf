@@ -99,7 +99,7 @@ const EvaluationMatrixView: React.FC<EvaluationMatrixViewProps> = ({ eventId, cr
     if (loading) {
         return (
             <div className="flex flex-col items-center justify-center py-24 space-y-4">
-                <Loader2 className="animate-spin text-[#6C3BFF]" size={48} />
+                <Loader2 className="animate-spin text-[#1F8A4C]" size={48} />
                 <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Compiling Evaluation Matrix...</p>
             </div>
         );
@@ -110,20 +110,20 @@ const EvaluationMatrixView: React.FC<EvaluationMatrixViewProps> = ({ eventId, cr
             {/* Header / Actions */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
                 <div className="relative flex-1 max-w-md group">
-                    <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#6C3BFF] transition-colors" size={20} />
+                    <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#1F8A4C] transition-colors" size={20} />
                     <input 
                         type="text"
                         placeholder="Search teams or participants..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-14 pr-6 py-4 bg-white border border-slate-100 rounded-2xl text-sm font-bold text-slate-900 outline-none focus:ring-4 focus:ring-[#6C3BFF]/5 focus:border-[#6C3BFF] transition-all shadow-sm"
+                        className="w-full pl-14 pr-6 py-4 bg-white border border-slate-100 rounded-2xl text-sm font-bold text-slate-900 outline-none focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C] transition-all shadow-sm"
                     />
                 </div>
                 <div className="flex items-center gap-4">
                     <button 
                         onClick={handleExportCSV}
                         disabled={exporting}
-                        className="px-4 sm:px-8 py-3 sm:py-4 bg-slate-900 text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#6C3BFF] transition-all shadow-xl shadow-slate-900/10 flex items-center gap-2"
+                        className="px-4 sm:px-8 py-3 sm:py-4 bg-slate-900 text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] transition-all shadow-xl shadow-slate-900/10 flex items-center gap-2"
                     >
                         {exporting ? <Loader2 className="animate-spin" size={14} /> : <FileSpreadsheet size={16} />}
                         Export Analytics (CSV)
@@ -162,7 +162,7 @@ const EvaluationMatrixView: React.FC<EvaluationMatrixViewProps> = ({ eventId, cr
                                     >
                                         <td className="px-10 py-8">
                                             <div className="flex items-center gap-4">
-                                                <div className="w-12 h-12 bg-purple-50 text-[#6C3BFF] rounded-2xl flex items-center justify-center font-black text-sm shadow-inner group-hover:bg-[#6C3BFF] group-hover:text-white transition-all">
+                                                <div className="w-12 h-12 bg-purple-50 text-[#1F8A4C] rounded-2xl flex items-center justify-center font-black text-sm shadow-inner group-hover:bg-[#1F8A4C] group-hover:text-white transition-all">
                                                     {sub.team_name?.charAt(0) || sub.user_name?.charAt(0) || '?'}
                                                 </div>
                                                 <div>
@@ -175,7 +175,7 @@ const EvaluationMatrixView: React.FC<EvaluationMatrixViewProps> = ({ eventId, cr
                                             const score = getScoreForDimension(sub._id, cIdx);
                                             return (
                                                 <td key={cIdx} className="px-6 py-8 text-center">
-                                                    <span className={`px-4 py-2 rounded-xl text-sm font-black ${score === '-' ? 'text-slate-300 bg-slate-100' : 'text-[#6C3BFF] bg-purple-50'}`}>
+                                                    <span className={`px-4 py-2 rounded-xl text-sm font-black ${score === '-' ? 'text-slate-300 bg-slate-100' : 'text-[#1F8A4C] bg-purple-50'}`}>
                                                         {score}
                                                     </span>
                                                 </td>
@@ -209,14 +209,14 @@ const EvaluationMatrixView: React.FC<EvaluationMatrixViewProps> = ({ eventId, cr
             {/* Stats Summary */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
                 <div className="p-4 sm:p-8 bg-slate-900 rounded-[2.5rem] text-white shadow-2xl shadow-slate-900/20">
-                    <TrendingUp className="text-[#6C3BFF] mb-4" size={32} />
+                    <TrendingUp className="text-[#1F8A4C] mb-4" size={32} />
                     <div className="text-xl sm:text-3xl font-black tracking-tighter">
                         {submissions.length > 0 ? (scores.length / submissions.length * 100).toFixed(0) : 0}%
                     </div>
                     <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-2">Evaluation Progress</div>
                 </div>
                 <div className="p-4 sm:p-8 bg-white border border-slate-100 rounded-[2.5rem] shadow-sm">
-                    <Users className="text-[#6C3BFF] mb-4" size={32} />
+                    <Users className="text-[#1F8A4C] mb-4" size={32} />
                     <div className="text-xl sm:text-3xl font-black text-slate-900 tracking-tighter">
                         {submissions.length}
                     </div>

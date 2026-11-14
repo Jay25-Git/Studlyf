@@ -1,128 +1,74 @@
-
 import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useLocation, useNavigate } from 'react-router-dom';
-const AuthLayout = lazy(() => import('../components/AuthLayout'));
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 const LoginForm = lazy(() => import('../components/LoginForm'));
 const SignupForm = lazy(() => import('../components/SignupForm'));
-const LoginBranding = lazy(() => import('../components/LoginBranding'));
-const SignupBranding = lazy(() => import('../components/SignupBranding'));
 
+/** Login and signup in the STUDLYF "Receipts" design: a claim on the left, the form on a receipt card. */
 const UnifiedAuth: React.FC = () => {
     const location = useLocation();
     const navigate = useNavigate();
     const [isLogin, setIsLogin] = useState(location.pathname === '/login');
-    const [isMobileView, setIsMobileView] = useState(() => window.innerWidth < 1024);
 
     useEffect(() => {
         setIsLogin(location.pathname === '/login');
     }, [location.pathname]);
 
-    useEffect(() => {
-        const mq = window.matchMedia('(max-width: 1023px)');
-        const onChange = (ev: MediaQueryListEvent) => setIsMobileView(ev.matches);
-        setIsMobileView(mq.matches);
-        mq.addEventListener('change', onChange);
-        return () => mq.removeEventListener('change', onChange);
-    }, []);
-
     const handleToggle = () => {
-        const newIsLogin = !isLogin;
-        setIsLogin(newIsLogin);
-        navigate({
-            pathname: newIsLogin ? '/login' : '/signup',
-            search: location.search
-        });
+        const next = !isLogin;
+        setIsLogin(next);
+        navigate({ pathname: next ? '/login' : '/signup', search: location.search });
     };
 
+    const points = isLogin
+        ? ['Your projects and profile', 'Hackathons, teams and results', 'Certificates anyone can verify']
+        : ['Register for hackathons in a minute', 'Team up with an invite code', 'Every result comes with a receipt'];
+
     return (
-        <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading Auth...</div>}>
-            <AuthLayout
-                fullWidth={true}
-                creatureVariant={isLogin ? 'purple' : 'indigo'}
-            >
-                <div className="w-full max-w-[1100px] flex items-center justify-center py-4 sm:py-8">
-                    {/* 
-                        The Stage: Fixed Height to fit 100% zoom (Reduced)
-                    */}
-                    <div className="w-full min-h-[620px] max-h-[700px] h-[75vh] relative overflow-hidden rounded-[32px] border border-[#e8e3f5] bg-[#f6f3ff] shadow-[0_20px_60px_rgba(20,16,43,0.08)] flex flex-col">
+        <div className="rcpt rcpt-grid min-h-screen">
+            <header className="mx-auto flex max-w-[1180px] items-center justify-between px-5 py-5">
+                <Link to="/" className="font-display text-[28px] leading-none tracking-wide text-[#121212]">STUDLYF</Link>
+                <button
+                    type="button"
+                    onClick={handleToggle}
+                    className="rounded-full border-[1.5px] border-[#121212] px-4 py-2 text-sm font-bold text-[#121212] transition-transform hover:-translate-y-px"
+                >
+                    {isLogin ? 'Create account' : 'Log in'}
+                </button>
+            </header>
 
-                        {/* Background Layers (Fixed Content) */}
-                        <div className="hidden lg:flex flex-1 flex-row w-full h-full relative z-10">
-                            <div className="w-full lg:w-1/2 h-full flex items-center justify-center p-6 lg:p-10">
-                                {isLogin ? (
-                                    <Suspense fallback={<div className="w-full h-40" />}>
-                                        <LoginBranding />
-                                    </Suspense>
-                                ) : (
-                                    <div className="w-full h-full opacity-20" />
-                                )}
-                            </div>
-                            <div className="w-full lg:w-1/2 h-full flex items-center justify-center p-6 lg:p-10">
-                                {!isLogin ? (
-                                    <Suspense fallback={<div className="w-full h-40" />}>
-                                        <SignupBranding />
-                                    </Suspense>
-                                ) : (
-                                    <div className="w-full h-full opacity-20" />
-                                )}
-                            </div>
-                        </div>
+            <main className="mx-auto grid max-w-[1180px] items-start gap-10 px-5 pb-16 pt-4 lg:grid-cols-[1fr_480px] lg:gap-16 lg:pt-10">
+                <section className="hidden lg:block lg:pt-10">
+                    <span className="rcpt-label">{isLogin ? 'Welcome back' : 'New here'}</span>
+                    <h1 className="mt-5 text-[clamp(3rem,6vw,5.2rem)] text-[#121212]">
+                        {isLogin ? <>Pick up where<br />you <span className="text-[#1F8A4C]">left off.</span></> : <>Ship it.<br /><span className="text-[#1F8A4C]">Get the receipt.</span></>}
+                    </h1>
+                    <p className="mt-6 max-w-[30em] text-[1.12rem] leading-relaxed text-[#5E5B55]">
+                        {isLogin
+                            ? 'Sign in to see your hackathons, your team and every result you have earned.'
+                            : 'Judges score the work, not the résumé. Make an account and start building a record people can check.'}
+                    </p>
+                    <ul className="mt-8 max-w-[26rem] divide-y divide-[rgba(18,18,18,.12)] border-y border-[rgba(18,18,18,.12)]">
+                        {points.map((p) => (
+                            <li key={p} className="flex items-center justify-between py-3 text-[15px] font-medium text-[#121212]">
+                                {p}
+                                <span className="font-mono text-xs font-bold text-[#1F8A4C]">✓</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
 
-                        {/* THE SLIDING BOX CONTAINER */}
-                        {!isMobileView ? (
-                            <motion.div
-                                initial={false}
-                                animate={{
-                                    x: isLogin ? '100%' : '0%',
-                                }}
-                                transition={{
-                                    type: "spring",
-                                    stiffness: 90,
-                                    damping: 20,
-                                    mass: 0.8
-                                }}
-                                className="absolute top-0 left-0 w-1/2 h-full z-50 p-4 pointer-events-none items-center justify-center flex"
-                            >
-                                {/* The High-End Box */}
-                                <div className="w-full h-full bg-white rounded-[32px] shadow-[-6px_0_30px_rgba(20,16,43,0.06)] pointer-events-auto flex items-center justify-center p-6 lg:p-10 overflow-hidden">
-                                    <AnimatePresence mode="wait">
-                                        <motion.div
-                                            key={isLogin ? 'login' : 'signup'}
-                                            initial={{ opacity: 0, x: isLogin ? -30 : 30 }}
-                                            animate={{ opacity: 1, x: 0 }}
-                                            exit={{ opacity: 0, x: isLogin ? 30 : -30 }}
-                                            transition={{ duration: 0.4, ease: "easeInOut" }}
-                                            className="w-full"
-                                        >
-                                            {isLogin ? (
-                                                <LoginForm onSwitchToSignup={handleToggle} transparent={true} />
-                                            ) : (
-                                                <SignupForm onSwitchToLogin={handleToggle} transparent={true} />
-                                            )}
-                                        </motion.div>
-                                    </AnimatePresence>
-                                </div>
-                            </motion.div>
+                <section className="rcpt-card w-full p-6 sm:p-9">
+                    <Suspense fallback={<div className="h-80" aria-busy="true" />}>
+                        {isLogin ? (
+                            <LoginForm onSwitchToSignup={handleToggle} transparent={true} />
                         ) : (
-                            <div className="absolute inset-0 z-[60] p-4 sm:p-6 flex items-center justify-center bg-transparent overflow-y-auto">
-                                <div className="w-full max-w-[calc(100vw-2rem)] max-w-md bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl">
-                                    <AnimatePresence mode="wait">
-                                        {isLogin ? (
-                                            <LoginForm onSwitchToSignup={handleToggle} transparent={true} />
-                                        ) : (
-                                            <SignupForm onSwitchToLogin={handleToggle} transparent={true} />
-                                        )}
-                                    </AnimatePresence>
-                                </div>
-                            </div>
+                            <SignupForm onSwitchToLogin={handleToggle} transparent={true} />
                         )}
-                    </div>
-                </div>
-            </AuthLayout>
-        </Suspense>
+                    </Suspense>
+                </section>
+            </main>
+        </div>
     );
 };
 
 export default UnifiedAuth;
-

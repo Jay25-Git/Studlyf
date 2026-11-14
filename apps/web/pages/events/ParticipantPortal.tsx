@@ -208,7 +208,7 @@ const ParticipantPortal: React.FC = () => {
                             <ArrowLeft size={20} />
                         </button>
                         <div>
-                            <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#6C3BFF]">Participant Portal</p>
+                            <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#1F8A4C]">Participant Portal</p>
                             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">{event.title}</h1>
                             <p className="text-slate-500 font-medium mt-1">Browse problem statements, make a selection, and use the package links posted by the institution.</p>
                         </div>
@@ -218,7 +218,7 @@ const ParticipantPortal: React.FC = () => {
                             {copied ? <CheckCircle2 size={16} className="text-emerald-500" /> : <Copy size={16} />}
                             {copied ? 'Copied' : 'Copy Link'}
                         </button>
-                        <button onClick={() => navigate(`/events/${eventId}/package/card`)} className="px-4 py-3 rounded-full bg-[#6C3BFF] text-white font-bold text-sm flex items-center gap-2">
+                        <button onClick={() => navigate(`/events/${eventId}/package/card`)} className="px-4 py-3 rounded-full bg-[#1F8A4C] text-white font-bold text-sm flex items-center gap-2">
                             <Share2 size={16} /> Participant Card
                         </button>
                     </div>
@@ -282,8 +282,8 @@ const ParticipantPortal: React.FC = () => {
                                 <p className="text-[10px] font-black uppercase tracking-[0.25em] text-slate-400 mb-2">Event packages</p>
                                 <div className="space-y-2">
                                     {packages.map((pkg: any, idx: number) => (
-                                        <button key={idx} onClick={() => navigate(`/events/${eventId}/package/card`)} className="w-full text-left px-4 py-3 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#6C3BFF]/30 transition-colors">
-                                            <div className="text-sm font-bold text-[#6C3BFF]">{pkg.title || pkg.name || 'Package'}</div>
+                                        <button key={idx} onClick={() => navigate(`/events/${eventId}/package/card`)} className="w-full text-left px-4 py-3 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#1F8A4C]/30 transition-colors">
+                                            <div className="text-sm font-bold text-[#1F8A4C]">{pkg.title || pkg.name || 'Package'}</div>
                                             <div className="text-xs text-slate-400 mt-1 truncate">{pkg.description || pkg.url || 'Open in participant card'}</div>
                                         </button>
                                     ))}
@@ -303,7 +303,7 @@ const ParticipantPortal: React.FC = () => {
                 <section className="p-4 sm:p-6 rounded-[2rem] bg-white border border-slate-200 shadow-sm space-y-4">
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         <div>
-                            <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#6C3BFF]">Problem Board</p>
+                            <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#1F8A4C]">Problem Board</p>
                             <h3 className="text-xl sm:text-2xl font-black">Browse available problem statements</h3>
                         </div>
                         <div className="flex flex-col lg:flex-row gap-3 w-full lg:w-auto">
@@ -366,7 +366,7 @@ const ParticipantPortal: React.FC = () => {
                                                         <div className="h-full bg-gradient-to-r from-[#E32879] to-[#931F6B]" style={{ width: `${p.max_teams ? Math.min(100, ((p.team_count ?? 0) / p.max_teams) * 100) : 0}%` }} />
                                                     </div>
                                                 </div>
-                                                <button disabled={joining || !!mySelection || p.is_full} onClick={() => setModalProblem(p)} className="w-full py-3 rounded-full font-black text-white bg-[#6C3BFF] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                                                <button disabled={joining || !!mySelection || p.is_full} onClick={() => setModalProblem(p)} className="w-full py-3 rounded-full font-black text-white bg-[#1F8A4C] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
                                                     {joining ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
                                                     {mySelection ? 'Already Selected' : p.is_full ? 'Slots Filled' : 'Select This Problem'}
                                                 </button>
@@ -382,7 +382,7 @@ const ParticipantPortal: React.FC = () => {
 
                 <section className="p-4 sm:p-6 rounded-[2rem] bg-white border border-slate-200 shadow-sm">
                     <div className="flex items-center gap-3 mb-4">
-                        <Users size={18} className="text-[#6C3BFF]" />
+                        <Users size={18} className="text-[#1F8A4C]" />
                         <h3 className="text-lg sm:text-xl font-black">Sponsors & Partners</h3>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
@@ -402,7 +402,7 @@ const ParticipantPortal: React.FC = () => {
                     <div className="w-full max-w-lg p-6 sm:p-8 rounded-[2rem] bg-white shadow-2xl space-y-6">
                         <div className="flex items-start justify-between">
                             <div>
-                                <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#6C3BFF]">Confirm selection</p>
+                                <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#1F8A4C]">Confirm selection</p>
                                 <h3 className="text-xl font-black mt-1">{modalProblem.title}</h3>
                                 <p className="text-sm text-slate-500 mt-1">{modalProblem.brief || modalProblem.description || ''}</p>
                             </div>
@@ -422,7 +422,7 @@ const ParticipantPortal: React.FC = () => {
                                 <input value={modalMobile} onChange={e => setModalMobile(e.target.value)} type="tel" placeholder="+91 9876543210" className="mt-2 w-full p-4 rounded-2xl border border-slate-200 bg-slate-50 outline-none" />
                             </div>
                         </div>
-                        <button disabled={joining} onClick={confirmSelection} className="w-full py-4 rounded-full font-black text-white bg-[#6C3BFF] disabled:opacity-50 flex items-center justify-center gap-2">
+                        <button disabled={joining} onClick={confirmSelection} className="w-full py-4 rounded-full font-black text-white bg-[#1F8A4C] disabled:opacity-50 flex items-center justify-center gap-2">
                             {joining ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
                             Confirm & Lock Selection
                         </button>

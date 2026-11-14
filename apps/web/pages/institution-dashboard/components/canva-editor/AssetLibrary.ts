@@ -13,14 +13,14 @@ export const AssetLibrary = {
     {
       id: 'bg-modern-gradient',
       label: 'Modern Purple',
-      svg: `<svg viewBox="0 0 1122 793" width="1122" height="793" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#F8FAFC;stop-opacity:1" /><stop offset="100%" style="stop-color:#F3E8FF;stop-opacity:1" /></linearGradient></defs><rect width="1122" height="793" fill="url(#grad1)"/><rect x="60" y="60" width="1002" height="673" fill="none" stroke="#6C3BFF" stroke-width="2" stroke-dasharray="10,10"/></svg>`
+      svg: `<svg viewBox="0 0 1122 793" width="1122" height="793" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#F8FAFC;stop-opacity:1" /><stop offset="100%" style="stop-color:#DCEFE2;stop-opacity:1" /></linearGradient></defs><rect width="1122" height="793" fill="url(#grad1)"/><rect x="60" y="60" width="1002" height="673" fill="none" stroke="#1F8A4C" stroke-width="2" stroke-dasharray="10,10"/></svg>`
     }
   ],
   borders: [
     {
       id: 'border-classic',
       label: 'Classic Double',
-      svg: `<svg viewBox="0 0 800 600" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><rect x="20" y="20" width="760" height="560" fill="none" stroke="#6C3BFF" stroke-width="8"/><rect x="30" y="30" width="740" height="540" fill="none" stroke="#6C3BFF" stroke-width="2"/></svg>`
+      svg: `<svg viewBox="0 0 800 600" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><rect x="20" y="20" width="760" height="560" fill="none" stroke="#1F8A4C" stroke-width="8"/><rect x="30" y="30" width="740" height="540" fill="none" stroke="#1F8A4C" stroke-width="2"/></svg>`
     },
     {
       id: 'border-minimal',

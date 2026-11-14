@@ -86,9 +86,9 @@ const allDiscounts = [
     verification: 'GitHub Auth',
     link: 'https://bootstrapstudio.io/student',
     icon: Code,
-    color: 'text-[#6C2BFF]',
-    bg: 'bg-[#6C2BFF]/10',
-    btnHover: 'hover:bg-[#6C2BFF]/10'
+    color: 'text-[#1F8A4C]',
+    bg: 'bg-[#1F8A4C]/10',
+    btnHover: 'hover:bg-[#1F8A4C]/10'
   },
 
   // AI Tools
@@ -218,9 +218,9 @@ const allDiscounts = [
     verification: '.edu email / GitHub',
     link: 'https://www.canva.com/education/students/',
     icon: PenTool,
-    color: 'text-[#6C2BFF]',
-    bg: 'bg-[#6C2BFF]/10',
-    btnHover: 'hover:bg-[#6C2BFF]/10'
+    color: 'text-[#1F8A4C]',
+    bg: 'bg-[#1F8A4C]/10',
+    btnHover: 'hover:bg-[#1F8A4C]/10'
   },
   {
     id: 15,
@@ -480,7 +480,7 @@ const StudentDiscounts: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC] text-gray-800 pt-28 font-sans selection:bg-[#6C2BFF]/20 flex flex-col">
+    <div className="min-h-screen bg-[#F8F9FC] text-gray-800 pt-28 font-sans selection:bg-[#1F8A4C]/20 flex flex-col">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 pb-24 flex-grow w-full relative z-10">
         
         {/* Navigation */}
@@ -493,13 +493,13 @@ const StudentDiscounts: React.FC = () => {
 
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto mb-16 relative">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-xl h-[250px] bg-[#6C2BFF]/10 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-xl h-[250px] bg-[#1F8A4C]/10 rounded-full blur-[100px] pointer-events-none" />
           
-          <div className="inline-flex items-center gap-2 bg-[#6C2BFF]/10 text-[#6C2BFF] px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-6 border border-[#6C2BFF]/20 relative z-10 shadow-sm">
+          <div className="inline-flex items-center gap-2 bg-[#1F8A4C]/10 text-[#1F8A4C] px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-6 border border-[#1F8A4C]/20 relative z-10 shadow-sm">
             <Tag className="w-4 h-4" /> Real Leverage
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black mb-6 tracking-tight text-[#1A1A1A] relative z-10 leading-[1.1]">
-            Student <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C2BFF] to-[#EC4899]">Discounts</span>
+            Student <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">Discounts</span>
           </h1>
           <p className="text-base sm:text-lg text-gray-500 font-medium relative z-10">
             Your `.edu` email is powerful. Unlock thousands of dollars in premium software, AI tools, and cloud credits for free.
@@ -515,7 +515,7 @@ const StudentDiscounts: React.FC = () => {
               placeholder="Search discounts, brands, or benefits..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-gray-200 rounded-full py-4 pl-14 pr-6 text-gray-800 font-medium placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#6C2BFF]/20 focus:border-[#6C2BFF]/50 transition-all shadow-sm text-sm"
+              className="w-full bg-white border border-gray-200 rounded-full py-4 pl-14 pr-6 text-gray-800 font-medium placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1F8A4C]/20 focus:border-[#1F8A4C]/50 transition-all shadow-sm text-sm"
             />
           </div>
 
@@ -550,7 +550,7 @@ const StudentDiscounts: React.FC = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 onClick={() => handleLinkClick(discount.link)}
-                className="bg-white border border-gray-200 rounded-[2rem] p-4 sm:p-6 hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] hover:-translate-y-1 hover:border-[#6C2BFF]/30 transition-all duration-300 group flex flex-col h-full cursor-pointer relative"
+                className="bg-white border border-gray-200 rounded-[2rem] p-4 sm:p-6 hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] hover:-translate-y-1 hover:border-[#1F8A4C]/30 transition-all duration-300 group flex flex-col h-full cursor-pointer relative"
               >
                 <div className="flex justify-between items-start mb-6">
                   <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${discount.bg} group-hover:scale-110 transition-transform duration-300 shrink-0 shadow-sm`}>
@@ -569,7 +569,7 @@ const StudentDiscounts: React.FC = () => {
                     </button>
                     <button
                       onClick={(e) => handleShare(e, discount.link, discount.id)}
-                      className="p-1.5 bg-[#F8F9FC] hover:bg-gray-100 text-gray-400 hover:text-[#6C2BFF] rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
+                      className="p-1.5 bg-[#F8F9FC] hover:bg-gray-100 text-gray-400 hover:text-[#1F8A4C] rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
                       title="Share Discount"
                     >
                       {copiedDiscountId === discount.id ? (
@@ -585,7 +585,7 @@ const StudentDiscounts: React.FC = () => {
                 </div>
 
                 <div className="mb-6 flex-grow">
-                  <h3 className="text-xl font-black text-[#1A1A1A] group-hover:text-[#6C2BFF] transition-colors leading-tight mb-2">{discount.brand}</h3>
+                  <h3 className="text-xl font-black text-[#1A1A1A] group-hover:text-[#1F8A4C] transition-colors leading-tight mb-2">{discount.brand}</h3>
                   <p className="text-sm text-gray-500 font-medium leading-relaxed">{discount.benefit}</p>
                 </div>
 
@@ -596,7 +596,7 @@ const StudentDiscounts: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-[9px] font-bold uppercase tracking-widest text-gray-400 block mb-0.5">Verification</span>
-                    <p className="text-xs text-[#6C2BFF] font-bold truncate">{discount.verification}</p>
+                    <p className="text-xs text-[#1F8A4C] font-bold truncate">{discount.verification}</p>
                   </div>
                 </div>
 

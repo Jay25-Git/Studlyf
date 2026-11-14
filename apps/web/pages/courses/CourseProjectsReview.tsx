@@ -109,14 +109,14 @@ export default function CourseProjectsReview() {
 
   if (loading) {
     return (
-      <div className="min-h-full bg-[#fbfaff] text-[#14102b] flex items-center justify-center">
+      <div className="min-h-full bg-[#F4F1EA] text-[#121212] flex items-center justify-center">
         <Loader2 className="animate-spin text-purple-600" size={32} />
       </div>
     );
   }
 
   return (
-    <div className="min-h-full bg-[#fbfaff] text-[#14102b]">
+    <div className="min-h-full bg-[#F4F1EA] text-[#121212]">
       <div className="max-w-7xl mx-auto px-4 py-6">
         <div className="mb-8">
           <h1 className="text-2xl font-bold flex items-center gap-2">
@@ -128,24 +128,24 @@ export default function CourseProjectsReview() {
 
         {stats && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] p-4 text-center">
+            <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] p-4 text-center">
               <Users className="mx-auto mb-1 text-purple-600" size={20} />
-              <p className="text-2xl font-bold text-[#14102b]">{stats.total_submissions}</p>
+              <p className="text-2xl font-bold text-[#121212]">{stats.total_submissions}</p>
               <p className="text-xs text-slate-500">Total Submissions</p>
             </div>
-            <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] p-4 text-center">
+            <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] p-4 text-center">
               <Clock className="mx-auto mb-1 text-blue-600" size={20} />
-              <p className="text-2xl font-bold text-[#14102b]">{stats.by_status?.submitted || 0}</p>
+              <p className="text-2xl font-bold text-[#121212]">{stats.by_status?.submitted || 0}</p>
               <p className="text-xs text-slate-500">Pending Review</p>
             </div>
-            <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] p-4 text-center">
+            <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] p-4 text-center">
               <CheckCircle className="mx-auto mb-1 text-green-600" size={20} />
-              <p className="text-2xl font-bold text-[#14102b]">{stats.by_status?.evaluated || 0}</p>
+              <p className="text-2xl font-bold text-[#121212]">{stats.by_status?.evaluated || 0}</p>
               <p className="text-xs text-slate-500">Evaluated</p>
             </div>
-            <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] p-4 text-center">
+            <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] p-4 text-center">
               <TrendingUp className="mx-auto mb-1 text-yellow-600" size={20} />
-              <p className="text-2xl font-bold text-[#14102b]">{stats.score_stats?.average || 0}</p>
+              <p className="text-2xl font-bold text-[#121212]">{stats.score_stats?.average || 0}</p>
               <p className="text-xs text-slate-500">Avg Score</p>
             </div>
           </div>
@@ -154,30 +154,30 @@ export default function CourseProjectsReview() {
         <div className="flex flex-col sm:flex-row gap-3 mb-6">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
-            <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search by title, student, or course..." className="w-full bg-white border border-[#e8e3f5] rounded-lg pl-10 pr-4 py-2.5 text-sm text-[#14102b] placeholder-slate-400 focus:outline-none focus:border-purple-500" />
+            <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search by title, student, or course..." className="w-full bg-white border border-[#ECE7DC] rounded-lg pl-10 pr-4 py-2.5 text-sm text-[#121212] placeholder-slate-400 focus:outline-none focus:border-purple-500" />
           </div>
           <div className="flex gap-2 overflow-x-auto">
             {['all', 'submitted', 'under_review', 'evaluated', 'needs_revision'].map(s => (
-              <button key={s} onClick={() => setFilter(s)} className={`px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${filter === s ? 'bg-purple-600 text-white' : 'bg-white text-slate-600 hover:bg-[#f0ecfa]'}`}>
+              <button key={s} onClick={() => setFilter(s)} className={`px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${filter === s ? 'bg-purple-600 text-white' : 'bg-white text-slate-600 hover:bg-[#ECE7DC]'}`}>
                 {s === 'all' ? 'All' : s.replace('_', ' ')}
               </button>
             ))}
           </div>
         </div>
 
-        <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] overflow-hidden">
+        <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] overflow-hidden">
           {filteredSubmissions.length === 0 ? (
             <div className="text-center py-16">
               <p className="text-slate-600 text-lg">No submissions found</p>
             </div>
           ) : (
-            <div className="divide-y divide-[#f0ecfa]">
+            <div className="divide-y divide-[#ECE7DC]">
               {filteredSubmissions.map(sub => (
-                <div key={sub.id} className="p-4 hover:bg-[#f6f3ff] transition-colors">
+                <div key={sub.id} className="p-4 hover:bg-[#F4F1EA] transition-colors">
                   <div className="flex items-start gap-4">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 mb-1">
-                        <h3 className="font-semibold text-[#14102b] text-sm">{sub.title}</h3>
+                        <h3 className="font-semibold text-[#121212] text-sm">{sub.title}</h3>
                         <StatusBadge status={sub.status} />
                       </div>
                       <p className="text-xs text-slate-500 mb-1">
@@ -195,11 +195,11 @@ export default function CourseProjectsReview() {
                       {sub.evaluation && (
                         <span className="text-lg font-bold text-purple-600 mr-2">{sub.evaluation.total_score}</span>
                       )}
-                      <a href={sub.deployed_link} target="_blank" rel="noopener noreferrer" className="p-2 bg-white hover:bg-[#f0ecfa] rounded-lg transition-colors text-slate-600 hover:text-[#14102b]">
+                      <a href={sub.deployed_link} target="_blank" rel="noopener noreferrer" className="p-2 bg-white hover:bg-[#ECE7DC] rounded-lg transition-colors text-slate-600 hover:text-[#121212]">
                         <ExternalLink size={14} />
                       </a>
                       {sub.github_link && (
-                        <a href={sub.github_link} target="_blank" rel="noopener noreferrer" className="p-2 bg-white hover:bg-[#f0ecfa] rounded-lg transition-colors text-slate-600 hover:text-[#14102b]">
+                        <a href={sub.github_link} target="_blank" rel="noopener noreferrer" className="p-2 bg-white hover:bg-[#ECE7DC] rounded-lg transition-colors text-slate-600 hover:text-[#121212]">
                           <Github size={14} />
                         </a>
                       )}

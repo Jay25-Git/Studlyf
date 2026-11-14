@@ -98,7 +98,7 @@ const JudgeManagement: React.FC = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-6">
                 <div>
                     <h1 className="text-2xl font-black text-slate-900 flex items-center gap-3">
-                        <Gavel className="text-[#6C3BFF]" size={28} />
+                        <Gavel className="text-[#1F8A4C]" size={28} />
                         Judge Management
                     </h1>
                     <p className="text-sm text-slate-500 font-medium mt-1">
@@ -107,7 +107,7 @@ const JudgeManagement: React.FC = () => {
                 </div>
                 <button 
                     onClick={() => setIsInviteModalOpen(true)}
-                    className="px-6 py-3 bg-gradient-to-r from-[#6C3BFF] to-[#8b5cf6] text-white rounded-2xl text-xs font-black uppercase tracking-widest flex items-center gap-2 hover:scale-[1.02] hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300"
+                    className="px-6 py-3 bg-gradient-to-r from-[#1F8A4C] to-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-widest flex items-center gap-2 hover:scale-[1.02] hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300"
                 >
                     <UserPlus size={16} /> Invite New Judge
                 </button>
@@ -116,13 +116,13 @@ const JudgeManagement: React.FC = () => {
             {/* Filters & Search */}
             <div className="bg-white p-4 rounded-[2rem] border border-slate-100 shadow-sm flex flex-col md:flex-row gap-4">
                 <div className="flex-1 relative group">
-                    <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#6C3BFF] transition-colors" size={18} />
+                    <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#1F8A4C] transition-colors" size={18} />
                     <input 
                         type="text" 
                         placeholder="Search by name or email..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-12 pr-6 py-3 bg-slate-50 border border-slate-50 rounded-2xl outline-none focus:bg-white focus:border-[#6C3BFF] transition-all font-medium text-sm"
+                        className="w-full pl-12 pr-6 py-3 bg-slate-50 border border-slate-50 rounded-2xl outline-none focus:bg-white focus:border-[#1F8A4C] transition-all font-medium text-sm"
                     />
                 </div>
                 <button 
@@ -136,7 +136,7 @@ const JudgeManagement: React.FC = () => {
             {/* Judges Grid */}
             {loading && judges.length === 0 ? (
                 <div className="py-20 flex justify-center">
-                    <div className="w-10 h-10 border-4 border-[#6C3BFF] border-t-transparent rounded-full animate-spin" />
+                    <div className="w-10 h-10 border-4 border-[#1F8A4C] border-t-transparent rounded-full animate-spin" />
                 </div>
             ) : filteredJudges.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6">
@@ -145,12 +145,12 @@ const JudgeManagement: React.FC = () => {
                             key={judge._id}
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="relative bg-white p-7 rounded-[2.5rem] border border-slate-100/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgb(108,59,255,0.08)] hover:-translate-y-1 transition-all duration-300 group overflow-hidden"
+                            className="relative bg-white p-7 rounded-[2.5rem] border border-slate-100/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgb(31, 138, 76,0.08)] hover:-translate-y-1 transition-all duration-300 group overflow-hidden"
                         >
-                            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#6C3BFF] to-[#a78bfa] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                             
                             <div className="flex justify-between items-start mb-6">
-                                <div className="w-16 h-16 bg-gradient-to-br from-purple-50 to-indigo-50/50 rounded-2xl flex items-center justify-center text-[#6C3BFF] shadow-sm border border-purple-100/50 group-hover:scale-110 transition-transform duration-300">
+                                <div className="w-16 h-16 bg-gradient-to-br from-purple-50 to-indigo-50/50 rounded-2xl flex items-center justify-center text-[#1F8A4C] shadow-sm border border-purple-100/50 group-hover:scale-110 transition-transform duration-300">
                                     <Mail size={26} strokeWidth={2.5} />
                                 </div>
                                 <div className="flex gap-2">
@@ -189,7 +189,7 @@ const JudgeManagement: React.FC = () => {
                                         </span>
                                     </div>
                                     <div className="flex flex-col items-end">
-                                        <span className="text-lg font-black text-[#6C3BFF] leading-none">
+                                        <span className="text-lg font-black text-[#1F8A4C] leading-none">
                                             {judge.assignment_count ?? 0}
                                         </span>
                                         <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1">assigned</span>
@@ -203,7 +203,7 @@ const JudgeManagement: React.FC = () => {
                                             navigator.clipboard.writeText(link);
                                             alert('Invite link copied to clipboard!');
                                         }}
-                                        className="w-full mt-2 px-4 py-3 bg-indigo-50/80 hover:bg-indigo-100 text-[#6C3BFF] text-sm font-black rounded-xl transition-all duration-300 flex items-center justify-center gap-2.5 shadow-sm group-hover:bg-[#6C3BFF] group-hover:text-white"
+                                        className="w-full mt-2 px-4 py-3 bg-indigo-50/80 hover:bg-indigo-100 text-[#1F8A4C] text-sm font-black rounded-xl transition-all duration-300 flex items-center justify-center gap-2.5 shadow-sm group-hover:bg-[#1F8A4C] group-hover:text-white"
                                     >
                                         <Link size={16} className="group-hover:rotate-12 transition-transform" /> Copy Invite Link
                                     </button>
@@ -227,7 +227,7 @@ const JudgeManagement: React.FC = () => {
                     </p>
                     <button 
                         onClick={() => setIsInviteModalOpen(true)}
-                        className="px-8 py-4 bg-[#6C3BFF] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:scale-[1.05] transition-all shadow-xl shadow-purple-500/20"
+                        className="px-8 py-4 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:scale-[1.05] transition-all shadow-xl shadow-purple-500/20"
                     >
                         Send First Invitation
                     </button>

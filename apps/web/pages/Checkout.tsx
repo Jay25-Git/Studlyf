@@ -60,7 +60,7 @@ const Checkout: React.FC = () => {
           <h1 className="text-3xl font-black text-[#111827] mb-4">No courses to checkout</h1>
           <button
             onClick={() => navigate('/learn/courses')}
-            className="px-8 py-4 bg-[#7C3AED] text-white font-black text-sm uppercase tracking-[0.2em] rounded-xl hover:bg-[#6D28D9]"
+            className="px-8 py-4 bg-[#1F8A4C] text-white font-black text-sm uppercase tracking-[0.2em] rounded-xl hover:bg-[#166B3A]"
           >
             Back to Courses
           </button>
@@ -72,7 +72,7 @@ const Checkout: React.FC = () => {
   return (
     <div className="pt-40 pb-32 px-3 sm:px-6 bg-white min-h-screen relative overflow-hidden">
       <div className="absolute inset-0 bg-grid-tech opacity-[0.03] pointer-events-none" />
-      <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-[#7C3AED]/5 to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-[#1F8A4C]/5 to-transparent pointer-events-none" />
 
       <div className="max-w-3xl mx-auto relative z-10">
         {!completed ? (
@@ -84,7 +84,7 @@ const Checkout: React.FC = () => {
               className="mb-16 text-center"
             >
               <h1 className="text-4xl sm:text-6xl sm:text-7xl font-black text-[#111827] tracking-tighter uppercase mb-4">
-                Complete Your <span className="text-[#7C3AED]">Enrollment</span>
+                Complete Your <span className="text-[#1F8A4C]">Enrollment</span>
               </h1>
               <p className="text-lg text-[#6B7280] font-medium">
                 Confirm your enrollment in {enrolledCourses.length} {enrolledCourses.length === 1 ? 'course' : 'courses'}
@@ -106,9 +106,9 @@ const Checkout: React.FC = () => {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: idx * 0.1 }}
-                    className="flex items-start gap-4 p-4 bg-gradient-to-r from-[#7C3AED]/5 to-transparent rounded-xl border border-[#7C3AED]/10"
+                    className="flex items-start gap-4 p-4 bg-gradient-to-r from-[#1F8A4C]/5 to-transparent rounded-xl border border-[#1F8A4C]/10"
                   >
-                    <div className="w-10 h-10 bg-[#7C3AED] rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                    <div className="w-10 h-10 bg-[#1F8A4C] rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
                       <BookOpen className="w-5 h-5 text-white" />
                     </div>
                     <div className="flex-1">
@@ -127,7 +127,7 @@ const Checkout: React.FC = () => {
               transition={{ delay: 0.2 }}
               onClick={handleConfirmEnrollment}
               disabled={confirming}
-              className="w-full py-6 bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white font-black text-lg uppercase tracking-[0.3em] rounded-xl hover:shadow-lg hover:shadow-[#7C3AED]/40 active:scale-[0.98] transition-all shadow-lg shadow-[#7C3AED]/30 disabled:opacity-50 flex items-center justify-center gap-3"
+              className="w-full py-6 bg-gradient-to-r from-[#1F8A4C] to-[#166B3A] text-white font-black text-lg uppercase tracking-[0.3em] rounded-xl hover:shadow-lg hover:shadow-[#1F8A4C]/40 active:scale-[0.98] transition-all shadow-lg shadow-[#1F8A4C]/30 disabled:opacity-50 flex items-center justify-center gap-3"
             >
               {confirming ? (
                 <>
@@ -208,7 +208,7 @@ const Checkout: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.7 }}
                 onClick={() => enrolledCourses.length > 0 ? navigate(`/learn/course-player/${enrolledCourses[0].course_id}`) : navigate('/dashboard/my-courses')}
-                className="px-8 py-4 bg-[#7C3AED] text-white font-black text-sm uppercase tracking-[0.2em] rounded-xl hover:bg-[#6D28D9] transition-all shadow-lg shadow-[#7C3AED]/30"
+                className="px-8 py-4 bg-[#1F8A4C] text-white font-black text-sm uppercase tracking-[0.2em] rounded-xl hover:bg-[#166B3A] transition-all shadow-lg shadow-[#1F8A4C]/30"
               >
                 Start Learning Now
               </motion.button>

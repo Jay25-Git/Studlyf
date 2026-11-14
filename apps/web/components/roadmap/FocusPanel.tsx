@@ -74,7 +74,7 @@ const FocusPanel: React.FC<FocusPanelProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-[200] bg-[#14102b]/30 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 z-[200] bg-[#121212]/30 backdrop-blur-sm transition-opacity"
           />
 
           {/* Slide-out Panel / Full Page View on Mobile */}
@@ -83,12 +83,12 @@ const FocusPanel: React.FC<FocusPanelProps> = ({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 350, damping: 32 }}
-            className="fixed top-0 right-0 bottom-0 z-[201] w-full max-w-full sm:max-w-xl md:max-w-2xl bg-white shadow-[0_0_60px_rgba(108,43,255,0.2)] flex flex-col overflow-hidden border-l border-gray-100 font-sans"
+            className="fixed top-0 right-0 bottom-0 z-[201] w-full max-w-full sm:max-w-xl md:max-w-2xl bg-white shadow-[0_0_60px_rgba(31, 138, 76,0.2)] flex flex-col overflow-hidden border-l border-gray-100 font-sans"
           >
             {/* Sticky Panel Header */}
             <div className="sticky top-0 z-20 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-gray-100 flex items-center justify-between shadow-sm">
               <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#6C2BFF]/10 text-[#6C2BFF] text-[11px] font-black uppercase tracking-[0.2em] rounded-full">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#1F8A4C]/10 text-[#1F8A4C] text-[11px] font-black uppercase tracking-[0.2em] rounded-full">
                   <Sparkles className="w-3 h-3" /> Execution Workspace
                 </span>
                 {currentIndex !== -1 && allNodes.length > 0 && (
@@ -107,7 +107,7 @@ const FocusPanel: React.FC<FocusPanelProps> = ({
                       disabled={!prevNode}
                       className={`p-1.5 rounded-full transition-all border-none ${
                         prevNode 
-                          ? 'hover:bg-white text-gray-700 hover:text-[#6C2BFF] cursor-pointer shadow-sm' 
+                          ? 'hover:bg-white text-gray-700 hover:text-[#1F8A4C] cursor-pointer shadow-sm' 
                           : 'text-gray-300 cursor-not-allowed'
                       }`}
                       title={prevNode ? `Previous: ${prevNode.title}` : "First Topic"}
@@ -119,7 +119,7 @@ const FocusPanel: React.FC<FocusPanelProps> = ({
                       disabled={!nextNode}
                       className={`p-1.5 rounded-full transition-all border-none ${
                         nextNode 
-                          ? 'hover:bg-white text-gray-700 hover:text-[#6C2BFF] cursor-pointer shadow-sm' 
+                          ? 'hover:bg-white text-gray-700 hover:text-[#1F8A4C] cursor-pointer shadow-sm' 
                           : 'text-gray-300 cursor-not-allowed'
                       }`}
                       title={nextNode ? `Next: ${nextNode.title}` : "Last Topic"}
@@ -149,7 +149,7 @@ const FocusPanel: React.FC<FocusPanelProps> = ({
                   <div className="flex items-center gap-2">
                     <span>CHAPTER TOPIC</span>
                     <span>•</span>
-                    <span className="text-[#6C2BFF]">Interactive Module</span>
+                    <span className="text-[#1F8A4C]">Interactive Module</span>
                   </div>
                   {isCompleted && (
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-emerald-50 text-emerald-600 border border-emerald-200 text-[10px] font-bold rounded-full">
@@ -160,14 +160,14 @@ const FocusPanel: React.FC<FocusPanelProps> = ({
                 <h2 className="text-2xl md:text-3xl font-black text-[#111827] tracking-tight leading-tight mb-3">
                   {node.title}
                 </h2>
-                <div className="h-1 w-16 bg-gradient-to-r from-[#6C2BFF] to-[#EC4899] rounded-full" />
+                <div className="h-1 w-16 bg-gradient-to-r from-[#1F8A4C] to-[#166B3A] rounded-full" />
               </div>
 
               {/* Simple Explanation Card */}
-              <div className="bg-gradient-to-br from-[#6C2BFF]/5 via-purple-50/50 to-white p-6 rounded-2xl border border-[#6C2BFF]/15 shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-24 h-24 bg-[#6C2BFF]/5 rounded-bl-full pointer-events-none" />
-                <span className="text-[10px] font-black text-[#6C2BFF] uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
-                  <Brain className="w-4 h-4 text-[#6C2BFF]" /> 
+              <div className="bg-gradient-to-br from-[#1F8A4C]/5 via-purple-50/50 to-white p-6 rounded-2xl border border-[#1F8A4C]/15 shadow-sm relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-24 h-24 bg-[#1F8A4C]/5 rounded-bl-full pointer-events-none" />
+                <span className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
+                  <Brain className="w-4 h-4 text-[#1F8A4C]" /> 
                   Simple Explanation
                 </span>
                 <p className="text-gray-800 font-medium leading-relaxed text-base">
@@ -192,13 +192,13 @@ const FocusPanel: React.FC<FocusPanelProps> = ({
               {((node.keyConcepts?.length > 0) || ((node as any).executionSteps?.length > 0)) && (
                 <div className="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-sm">
                   <span className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-[#6C2BFF]" />
+                    <BookOpen className="w-4 h-4 text-[#1F8A4C]" />
                     What You Actually Need To Learn
                   </span>
                   <div className="space-y-3">
                     {(node.keyConcepts || (node as any).executionSteps || []).map((step: string, idx: number) => (
-                      <div key={idx} className="flex items-start gap-3 p-3 bg-gray-50 rounded-xl border border-gray-100 hover:border-[#6C2BFF]/30 transition-colors">
-                        <div className="flex-shrink-0 w-6 h-6 rounded-lg bg-[#6C2BFF]/10 text-[#6C2BFF] flex items-center justify-center text-xs font-black mt-0.5">
+                      <div key={idx} className="flex items-start gap-3 p-3 bg-gray-50 rounded-xl border border-gray-100 hover:border-[#1F8A4C]/30 transition-colors">
+                        <div className="flex-shrink-0 w-6 h-6 rounded-lg bg-[#1F8A4C]/10 text-[#1F8A4C] flex items-center justify-center text-xs font-black mt-0.5">
                           {idx + 1}
                         </div>
                         <span className="text-sm font-bold text-gray-800 leading-snug pt-0.5">{step}</span>
@@ -232,16 +232,16 @@ const FocusPanel: React.FC<FocusPanelProps> = ({
                           href={res.url} 
                           target="_blank" 
                           rel="noreferrer"
-                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gray-50 border border-gray-200 p-4 rounded-xl hover:bg-white hover:border-[#6C2BFF] hover:shadow-[0_4px_20px_rgba(108,43,255,0.1)] transition-all group cursor-pointer"
+                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gray-50 border border-gray-200 p-4 rounded-xl hover:bg-white hover:border-[#1F8A4C] hover:shadow-[0_4px_20px_rgba(31, 138, 76,0.1)] transition-all group cursor-pointer"
                         >
-                          <span className="text-sm font-bold text-[#111827] group-hover:text-[#6C2BFF] transition-colors line-clamp-1">
+                          <span className="text-sm font-bold text-[#111827] group-hover:text-[#1F8A4C] transition-colors line-clamp-1">
                             {res.title}
                           </span>
                           <div className="flex items-center gap-3 justify-between sm:justify-end">
                             <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border ${colorClass} whitespace-nowrap`}>
                               {res.type}
                             </span>
-                            <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-[#6C2BFF] transition-colors flex-shrink-0" />
+                            <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-[#1F8A4C] transition-colors flex-shrink-0" />
                           </div>
                         </a>
                       );
@@ -250,12 +250,12 @@ const FocusPanel: React.FC<FocusPanelProps> = ({
                         href={(node as any).docLink?.url} 
                         target="_blank" 
                         rel="noreferrer"
-                        className="flex items-center justify-between bg-gray-50 border border-gray-200 p-4 rounded-xl hover:bg-white hover:border-[#6C2BFF] hover:shadow-md transition-all group cursor-pointer"
+                        className="flex items-center justify-between bg-gray-50 border border-gray-200 p-4 rounded-xl hover:bg-white hover:border-[#1F8A4C] hover:shadow-md transition-all group cursor-pointer"
                       >
-                        <span className="text-sm font-bold text-[#111827] group-hover:text-[#6C2BFF] transition-colors">
+                        <span className="text-sm font-bold text-[#111827] group-hover:text-[#1F8A4C] transition-colors">
                           {(node as any).docLink?.title}
                         </span>
-                        <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-[#6C2BFF] transition-colors" />
+                        <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-[#1F8A4C] transition-colors" />
                       </a>
                     )}
                   </div>
@@ -289,7 +289,7 @@ const FocusPanel: React.FC<FocusPanelProps> = ({
                 {nextNode ? (
                   <button
                     onClick={handleGoToNext}
-                    className="w-full sm:w-1/2 py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 font-black text-xs uppercase tracking-wider bg-[#6C2BFF] text-white hover:bg-[#5B21D6] shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer border-none"
+                    className="w-full sm:w-1/2 py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 font-black text-xs uppercase tracking-wider bg-[#1F8A4C] text-white hover:bg-[#5B21D6] shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer border-none"
                   >
                     <span>{isCompleted ? "Next Topic" : "Complete & Next"}</span>
                     <ArrowRight className="w-4 h-4" />

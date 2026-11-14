@@ -64,7 +64,7 @@ const ValidatedDateField = ({ label, value, onChange }: { label: string; value: 
         onChange={handleInput}
         placeholder="DD-MM-YYYY"
         maxLength={10}
-        className={`w-full px-3 py-2.5 bg-slate-50 border ${error ? 'border-red-300' : 'border-slate-100'} rounded-xl text-sm font-medium focus:outline-none focus:border-[#6C3BFF] transition-all`} />
+        className={`w-full px-3 py-2.5 bg-slate-50 border ${error ? 'border-red-300' : 'border-slate-100'} rounded-xl text-sm font-medium focus:outline-none focus:border-[#1F8A4C] transition-all`} />
       {error && <p className="text-[9px] text-red-500 font-bold">{errorMessage}</p>}
     </div>
   );
@@ -94,13 +94,13 @@ const Field = ({ label, value, onChange, placeholder, onFileChange }: { label: s
       <div className="flex justify-between items-center">
         <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{label}</label>
         {onFileChange && (
-          <button type="button" onClick={() => fileInputRef.current?.click()} className="text-[10px] text-[#6C3BFF] flex items-center gap-1 hover:underline">
+          <button type="button" onClick={() => fileInputRef.current?.click()} className="text-[10px] text-[#1F8A4C] flex items-center gap-1 hover:underline">
             <Upload size={10} /> Upload
           </button>
         )}
       </div>
       <input value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder}
-        className="w-full px-3 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm font-medium focus:outline-none focus:border-[#6C3BFF] transition-all" />
+        className="w-full px-3 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-sm font-medium focus:outline-none focus:border-[#1F8A4C] transition-all" />
       {onFileChange && <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={e => e.target.files?.[0] && onFileChange(e.target.files[0])} />}
     </div>
   );
@@ -132,7 +132,7 @@ const buildHtmlContent = (data: CertData, templateLabel?: string) => {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Poppins', sans-serif; }
+    body { margin: 0; font-family: 'Manrope', sans-serif; }
     .bg-cert { width: 100%; height: 100vh; min-height: 600px; position: relative; overflow: hidden; background-color: #fff; background-image: url('${data.customBackground}'); background-size: cover; background-position: center; background-repeat: no-repeat; }
     .content { position: relative; z-index: 2; padding: 60px 48px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
     .cert-type { font-size: 38px; font-weight: 900; color: #0F172A; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px; text-shadow: 0 2px 10px rgba(255,255,255,0.8); }
@@ -175,20 +175,20 @@ const buildHtmlContent = (data: CertData, templateLabel?: string) => {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 32px; font-family: 'Poppins', sans-serif; background: #f8fafc; }
-    .certificate { max-width: 1100px; margin: 0 auto; background: #fff; border: 8px solid #6C3BFF; border-radius: 24px; padding: 36px 44px; }
+    body { margin: 0; padding: 32px; font-family: 'Manrope', sans-serif; background: #f8fafc; }
+    .certificate { max-width: 1100px; margin: 0 auto; background: #fff; border: 8px solid #1F8A4C; border-radius: 24px; padding: 36px 44px; }
     .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .title { text-align: center; flex: 1; }
-    .institution { text-transform: uppercase; letter-spacing: 2px; font-family: 'Poppins', sans-serif; font-size: 14px; color: #6C3BFF; font-weight: 800; }
-    .template { text-transform: uppercase; letter-spacing: 4px; font-family: 'Poppins', sans-serif; font-size: 11px; color: #94A3B8; margin-top: 4px; }
+    .institution { text-transform: uppercase; letter-spacing: 2px; font-family: 'Manrope', sans-serif; font-size: 14px; color: #1F8A4C; font-weight: 800; }
+    .template { text-transform: uppercase; letter-spacing: 4px; font-family: 'Manrope', sans-serif; font-size: 11px; color: #94A3B8; margin-top: 4px; }
     .heading { margin-top: 26px; text-align: center; font-size: 44px; font-weight: 900; letter-spacing: 4px; color: #0f172a; }
-    .cert-type { text-align: center; font-size: 18px; font-family: 'Poppins', sans-serif; font-weight: 800; color: #6C3BFF; text-transform: uppercase; letter-spacing: 2px; margin-top: 6px; }
+    .cert-type { text-align: center; font-size: 18px; font-family: 'Manrope', sans-serif; font-weight: 800; color: #1F8A4C; text-transform: uppercase; letter-spacing: 2px; margin-top: 6px; }
     .recipient { margin: 24px auto 12px; width: fit-content; padding: 0 36px; border-bottom: 2px solid #0f172a; font-size: 32px; font-weight: 700; font-style: italic; color: #0f172a; text-align: center; }
-    .body { text-align: center; font-family: 'Poppins', sans-serif; font-size: 15px; line-height: 1.8; color: #334155; max-width: 760px; margin: 18px auto 0; }
-    .meta { display: flex; justify-content: center; gap: 28px; margin-top: 16px; font-family: 'Poppins', sans-serif; font-size: 13px; color: #475569; }
+    .body { text-align: center; font-family: 'Manrope', sans-serif; font-size: 15px; line-height: 1.8; color: #334155; max-width: 760px; margin: 18px auto 0; }
+    .meta { display: flex; justify-content: center; gap: 28px; margin-top: 16px; font-family: 'Manrope', sans-serif; font-size: 13px; color: #475569; }
     .signatures { display: flex; justify-content: space-around; gap: 24px; margin-top: 36px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
-    .signatory { text-align: center; font-family: 'Poppins', sans-serif; min-width: 180px; }
-    .line { height: 26px; border-bottom: 1.5px solid #6C3BFF; margin: 0 auto 6px; width: 120px; }
+    .signatory { text-align: center; font-family: 'Manrope', sans-serif; min-width: 180px; }
+    .line { height: 26px; border-bottom: 1.5px solid #1F8A4C; margin: 0 auto 6px; width: 120px; }
     .name { font-size: 13px; font-weight: 800; color: #0f172a; }
     .title, .org { font-size: 11px; color: #64748b; }
     .sponsors { margin-top: 24px; padding-top: 14px; border-top: 1px solid #e2e8f0; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
@@ -200,7 +200,7 @@ const buildHtmlContent = (data: CertData, templateLabel?: string) => {
     <div class="top">
       ${data.institutionLogo
       ? `<img src="${data.institutionLogo}" alt="Institution Logo" style="width:96px;height:96px;object-fit:contain;border-radius:16px;" />`
-      : `<div style="width:96px;height:96px;border:2px dashed #CBD5E1;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:10px;font-weight:800;color:#94A3B8;">INST</div>`
+      : `<div style="width:96px;height:96px;border:2px dashed #CBD5E1;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:'Manrope',sans-serif;font-size:10px;font-weight:800;color:#94A3B8;">INST</div>`
     }
       <div class="title">
         <div class="institution">${data.institutionName || 'Institution Name'}</div>
@@ -208,7 +208,7 @@ const buildHtmlContent = (data: CertData, templateLabel?: string) => {
       </div>
       ${data.eventLogo
       ? `<img src="${data.eventLogo}" alt="Event Logo" style="width:96px;height:96px;object-fit:contain;border-radius:16px;" />`
-      : `<div style="width:96px;height:96px;border:2px dashed #CBD5E1;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:10px;font-weight:800;color:#94A3B8;">EVENT</div>`
+      : `<div style="width:96px;height:96px;border:2px dashed #CBD5E1;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:'Manrope',sans-serif;font-size:10px;font-weight:800;color:#94A3B8;">EVENT</div>`
     }
     </div>
     <div class="heading">CERTIFICATE</div>
@@ -286,9 +286,9 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
 <head>
   <meta charset="utf-8" />
   <style>
-    body { font-family: 'Poppins', sans-serif; text-align: center; padding: 50px; background: #f8fafc; margin: 0; }
-    .card { background: white; padding: 60px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: inline-block; border: 8px solid #6C3BFF; max-width: 900px; width: 100%; }
-    h1 { color: #6C3BFF; font-size: 36px; margin-bottom: 20px; }
+    body { font-family: 'Manrope', sans-serif; text-align: center; padding: 50px; background: #f8fafc; margin: 0; }
+    .card { background: white; padding: 60px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: inline-block; border: 8px solid #1F8A4C; max-width: 900px; width: 100%; }
+    h1 { color: #1F8A4C; font-size: 36px; margin-bottom: 20px; }
     .name { font-size: 28px; font-weight: bold; border-bottom: 2px solid #0f172a; width: fit-content; margin: 20px auto; padding: 0 30px; }
   </style>
 </head>
@@ -321,9 +321,9 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
 <head>
   <meta charset="utf-8" />
   <style>
-    body { font-family: 'Poppins', sans-serif; text-align: center; padding: 50px; background: #f8fafc; margin: 0; }
-    .card { background: white; padding: 60px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: inline-block; border: 8px solid #6C3BFF; max-width: 900px; width: 100%; }
-    h1 { color: #6C3BFF; font-size: 36px; margin-bottom: 20px; }
+    body { font-family: 'Manrope', sans-serif; text-align: center; padding: 50px; background: #f8fafc; margin: 0; }
+    .card { background: white; padding: 60px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: inline-block; border: 8px solid #1F8A4C; max-width: 900px; width: 100%; }
+    h1 { color: #1F8A4C; font-size: 36px; margin-bottom: 20px; }
     .name { font-size: 28px; font-weight: bold; border-bottom: 2px solid #0f172a; width: fit-content; margin: 20px auto; padding: 0 30px; }
   </style>
 </head>
@@ -458,7 +458,7 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
               createNewTemplate();
               setShowCanva(true);
             }} 
-            className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#6C3BFF] to-[#3B82F6] text-white rounded-xl text-sm font-black uppercase tracking-widest shadow-lg shadow-[#6C3BFF]/20 hover:shadow-xl hover:shadow-[#6C3BFF]/30 transition-all hover:-translate-y-0.5"
+            className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#1F8A4C] to-[#3B82F6] text-white rounded-xl text-sm font-black uppercase tracking-widest shadow-lg shadow-[#1F8A4C]/20 hover:shadow-xl hover:shadow-[#1F8A4C]/30 transition-all hover:-translate-y-0.5"
           >
             <LayoutTemplate size={18} />
             Build with Canvas Editor
@@ -475,18 +475,18 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
                 const instName = st.cert_data?.institutionName || '';
                 return (
                   <div key={st.template_id}
-                    className="group text-left bg-white rounded-[1.5rem] border-2 border-slate-100 hover:border-[#6C3BFF] shadow-sm hover:shadow-lg transition-all overflow-hidden relative">
+                    className="group text-left bg-white rounded-[1.5rem] border-2 border-slate-100 hover:border-[#1F8A4C] shadow-sm hover:shadow-lg transition-all overflow-hidden relative">
                     <button onClick={() => openSavedTemplate(st)}
                       className="w-full text-left">
                       <div className="px-5 py-4 flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-xl bg-[#6C3BFF]/10 flex items-center justify-center flex-shrink-0">
-                          <Edit3 size={18} className="text-[#6C3BFF]" />
+                        <div className="w-10 h-10 rounded-xl bg-[#1F8A4C]/10 flex items-center justify-center flex-shrink-0">
+                          <Edit3 size={18} className="text-[#1F8A4C]" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="font-black text-slate-900 text-sm truncate">{eventName || 'Untitled Template'}</p>
                           <p className="text-[10px] text-slate-400 font-bold truncate">{instName || st.description || 'Saved template'}</p>
                         </div>
-                        <div className="w-7 h-7 rounded-full border-2 border-slate-100 group-hover:border-[#6C3BFF] group-hover:bg-[#6C3BFF] flex items-center justify-center transition-all flex-shrink-0">
+                        <div className="w-7 h-7 rounded-full border-2 border-slate-100 group-hover:border-[#1F8A4C] group-hover:bg-[#1F8A4C] flex items-center justify-center transition-all flex-shrink-0">
                           <svg className="w-3.5 h-3.5 text-slate-300 group-hover:text-white transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
                         </div>
                       </div>
@@ -530,7 +530,7 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
               const Preview = t.component;
               return (
                 <button key={t.id} onClick={() => { setSelectedId(t.id); setSavedTemplateId(null); }}
-                  className="group text-left bg-white rounded-[2rem] border-2 border-slate-100 hover:border-[#6C3BFF] shadow-sm hover:shadow-xl transition-all overflow-hidden">
+                  className="group text-left bg-white rounded-[2rem] border-2 border-slate-100 hover:border-[#1F8A4C] shadow-sm hover:shadow-xl transition-all overflow-hidden">
                   <div className="relative bg-slate-50 overflow-hidden" style={{ height: 220 }}>
                     <div className="absolute inset-0 p-4" style={{ pointerEvents: 'none' }}>
                       {Preview ? (
@@ -538,16 +538,16 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
                           <Preview data={{ ...DEFAULT, certType: t.label, eventName: 'Sample Hackathon', institutionName: 'Your Institution', duration: '1st-2nd Jan 2025', signatories: [{ name: 'Dr. A. Kumar', title: 'Principal', org: 'Institution' }, { name: 'Prof. B. Singh', title: 'Director', org: 'Dept.' }] }} />
                         </div>
                       ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-3 border-4 border-dashed border-slate-200 rounded-3xl bg-white group-hover:border-[#6C3BFF]/30 transition-all">
-                          <div className="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center group-hover:bg-[#6C3BFF]/5 group-hover:text-[#6C3BFF] transition-all">
+                        <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-3 border-4 border-dashed border-slate-200 rounded-3xl bg-white group-hover:border-[#1F8A4C]/30 transition-all">
+                          <div className="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center group-hover:bg-[#1F8A4C]/5 group-hover:text-[#1F8A4C] transition-all">
                             <Plus size={24} />
                           </div>
-                          <span className="text-sm font-black uppercase tracking-widest group-hover:text-[#6C3BFF]">Custom HTML</span>
+                          <span className="text-sm font-black uppercase tracking-widest group-hover:text-[#1F8A4C]">Custom HTML</span>
                         </div>
                       )}
                     </div>
-                    <div className="absolute inset-0 bg-[#6C3BFF]/0 group-hover:bg-[#6C3BFF]/10 transition-all flex items-center justify-center opacity-0 group-hover:opacity-100">
-                      <span className="bg-[#6C3BFF] text-white text-xs font-black uppercase tracking-widest px-6 py-3 rounded-full shadow-lg">Use This Template</span>
+                    <div className="absolute inset-0 bg-[#1F8A4C]/0 group-hover:bg-[#1F8A4C]/10 transition-all flex items-center justify-center opacity-0 group-hover:opacity-100">
+                      <span className="bg-[#1F8A4C] text-white text-xs font-black uppercase tracking-widest px-6 py-3 rounded-full shadow-lg">Use This Template</span>
                     </div>
                   </div>
                   <div className="px-5 py-4 flex items-center justify-between">
@@ -555,7 +555,7 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
                       <p className="font-black text-slate-900 text-sm">{t.label}</p>
                       <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-0.5">{t.tag}</p>
                     </div>
-                    <div className="w-8 h-8 rounded-full border-2 border-slate-100 group-hover:border-[#6C3BFF] group-hover:bg-[#6C3BFF] flex items-center justify-center transition-all">
+                    <div className="w-8 h-8 rounded-full border-2 border-slate-100 group-hover:border-[#1F8A4C] group-hover:bg-[#1F8A4C] flex items-center justify-center transition-all">
                       <svg className="w-4 h-4 text-slate-300 group-hover:text-white transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
                     </div>
                   </div>
@@ -578,7 +578,7 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div className="flex items-center gap-4">
-          <button onClick={createNewTemplate} className="flex items-center gap-2 text-xs font-black text-slate-400 hover:text-[#6C3BFF] uppercase tracking-widest transition-all">
+          <button onClick={createNewTemplate} className="flex items-center gap-2 text-xs font-black text-slate-400 hover:text-[#1F8A4C] uppercase tracking-widest transition-all">
             <ChevronLeft size={16} /> All Templates
           </button>
           <div className="h-4 w-px bg-slate-200" />
@@ -589,11 +589,11 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
         </div>
         <div className="flex gap-3">
           <button onClick={() => setShowPreview(p => !p)}
-            className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 text-slate-600 rounded-2xl text-xs font-black uppercase tracking-widest hover:border-[#6C3BFF] transition-all">
+            className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 text-slate-600 rounded-2xl text-xs font-black uppercase tracking-widest hover:border-[#1F8A4C] transition-all">
             {showPreview ? <><EyeOff size={14} /> Edit</> : <><Eye size={14} /> Preview</>}
           </button>
           <button onClick={handleSave} disabled={saving}
-            className="flex items-center gap-2 px-5 py-2.5 bg-[#6C3BFF] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-[#5B2EE0] transition-all disabled:opacity-50">
+            className="flex items-center gap-2 px-5 py-2.5 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-[#5B2EE0] transition-all disabled:opacity-50">
             <Save size={14} /> {saving ? 'Saving…' : (savedTemplateId ? 'Update Template' : 'Save Template')}
           </button>
         </div>
@@ -622,8 +622,8 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
             {selectedId === 'custom_bg' && (
               <div className="space-y-3 pb-4 border-b border-slate-100">
                 <div className="flex justify-between items-center">
-                  <label className="text-[10px] font-black text-[#6C3BFF] uppercase tracking-widest">Background Image (PDF/Image)</label>
-                  <button type="button" onClick={() => document.getElementById('bg-upload-input')?.click()} className="text-[10px] text-slate-500 font-bold hover:text-[#6C3BFF] hover:underline flex items-center gap-1">
+                  <label className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-widest">Background Image (PDF/Image)</label>
+                  <button type="button" onClick={() => document.getElementById('bg-upload-input')?.click()} className="text-[10px] text-slate-500 font-bold hover:text-[#1F8A4C] hover:underline flex items-center gap-1">
                     <Upload size={12} /> Upload File
                   </button>
                   <input id="bg-upload-input" type="file" accept="image/*" className="hidden"
@@ -648,7 +648,7 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
                 ) : (
                   <div className="w-full h-32 rounded-xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center bg-slate-50">
                     <p className="text-xs font-medium text-slate-400">No background uploaded</p>
-                    <button type="button" onClick={() => document.getElementById('bg-upload-input')?.click()} className="mt-2 px-4 py-2 bg-white border border-slate-200 rounded-lg text-xs font-bold text-[#6C3BFF]">Upload Image</button>
+                    <button type="button" onClick={() => document.getElementById('bg-upload-input')?.click()} className="mt-2 px-4 py-2 bg-white border border-slate-200 rounded-lg text-xs font-bold text-[#1F8A4C]">Upload Image</button>
                   </div>
                 )}
                 <p className="text-[10px] text-slate-400 font-medium">Upload a blank certificate design as an image. The system will overlay recipient names, event details, and signatures on top of it automatically.</p>
@@ -658,8 +658,8 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
             {selectedId === 'custom_html' && (
               <div className="space-y-2 pb-4 border-b border-slate-100">
                 <div className="flex justify-between items-center">
-                  <label className="text-[10px] font-black text-[#6C3BFF] uppercase tracking-widest">Custom HTML Code</label>
-                  <button type="button" onClick={() => htmlFileInputRef.current?.click()} className="text-[10px] text-slate-500 font-bold hover:text-[#6C3BFF] hover:underline flex items-center gap-1">
+                  <label className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-widest">Custom HTML Code</label>
+                  <button type="button" onClick={() => htmlFileInputRef.current?.click()} className="text-[10px] text-slate-500 font-bold hover:text-[#1F8A4C] hover:underline flex items-center gap-1">
                     <Upload size={12} /> Upload File
                   </button>
                   <input type="file" ref={htmlFileInputRef} accept=".html,.txt" className="hidden"
@@ -675,9 +675,9 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
                   value={data.customHtml || ''}
                   onChange={e => set({ customHtml: e.target.value })}
                   placeholder="Paste your custom HTML code here... Use {student_name}, {course_title}, {date} placeholders."
-                  className="w-full h-[220px] font-mono p-4 bg-slate-900 text-green-400 border-none rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#6C3BFF] placeholder:text-slate-600"
+                  className="w-full h-[220px] font-mono p-4 bg-slate-900 text-green-400 border-none rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#1F8A4C] placeholder:text-slate-600"
                 />
-                <p className="text-[10px] text-slate-400 font-medium">Use placeholders: <code className="bg-slate-100 px-1 py-0.5 rounded text-[#6C3BFF]">{'{student_name}'}</code> <code className="bg-slate-100 px-1 py-0.5 rounded text-[#6C3BFF]">{'{course_title}'}</code>. Fill out the fields below to customize the design.</p>
+                <p className="text-[10px] text-slate-400 font-medium">Use placeholders: <code className="bg-slate-100 px-1 py-0.5 rounded text-[#1F8A4C]">{'{student_name}'}</code> <code className="bg-slate-100 px-1 py-0.5 rounded text-[#1F8A4C]">{'{course_title}'}</code>. Fill out the fields below to customize the design.</p>
               </div>
             )}
             <Field label="Institution Name" value={data.institutionName} onChange={v => set({ institutionName: v })} placeholder="e.g. Rajkiya Engineering College" />
@@ -701,7 +701,7 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
                     <input type="checkbox" checked={data.showSponsorSection} onChange={e => set({ showSponsorSection: e.target.checked })} /> Show
                   </label>
                   {data.sponsorLogos.length < 5 && (
-                    <button onClick={() => set({ sponsorLogos: [...data.sponsorLogos, ''] })} className="flex items-center gap-1 text-[10px] font-black text-[#6C3BFF] hover:underline">
+                    <button onClick={() => set({ sponsorLogos: [...data.sponsorLogos, ''] })} className="flex items-center gap-1 text-[10px] font-black text-[#1F8A4C] hover:underline">
                       <Plus size={10} /> Add
                     </button>
                   )}
@@ -711,7 +711,7 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
                 <div key={i} className="flex gap-2">
                   <input value={url} onChange={e => set({ sponsorLogos: data.sponsorLogos.map((s, x) => x === i ? e.target.value : s) })}
                     placeholder={`Sponsor ${i + 1} logo URL`}
-                    className="flex-1 px-3 py-2 bg-slate-50 border border-slate-100 rounded-xl text-sm font-medium focus:outline-none focus:border-[#6C3BFF]" />
+                    className="flex-1 px-3 py-2 bg-slate-50 border border-slate-100 rounded-xl text-sm font-medium focus:outline-none focus:border-[#1F8A4C]" />
                   <button type="button" onClick={async () => {
                     const input = document.createElement('input');
                     input.type = 'file';
@@ -721,7 +721,7 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
                       if (f) { const url = await uploadFile(f); set({ sponsorLogos: data.sponsorLogos.map((s, x) => x === i ? url : s) }); }
                     };
                     input.click();
-                  }} className="text-[#6C3BFF]"><Upload size={16} /></button>
+                  }} className="text-[#1F8A4C]"><Upload size={16} /></button>
                   {data.sponsorLogos.length > 1 && (
                     <button onClick={() => set({ sponsorLogos: data.sponsorLogos.filter((_, x) => x !== i) })} className="text-red-400 hover:text-red-600"><Trash2 size={14} /></button>
                   )}
@@ -734,7 +734,7 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
               <div className="flex items-center justify-between">
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Signatories</label>
                 {data.signatories.length < 3 && (
-                  <button onClick={addSig} className="flex items-center gap-1 text-[10px] font-black text-[#6C3BFF] hover:underline"><Plus size={10} /> Add</button>
+                  <button onClick={addSig} className="flex items-center gap-1 text-[10px] font-black text-[#1F8A4C] hover:underline"><Plus size={10} /> Add</button>
                 )}
               </div>
               {data.signatories.map((s, i) => (
@@ -743,12 +743,12 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
                     <button onClick={() => removeSig(i)} className="absolute top-3 right-3 text-red-400 hover:text-red-600"><Trash2 size={13} /></button>
                   )}
                   <input value={s.name} onChange={e => setSig(i, { name: e.target.value })} placeholder="Full Name"
-                    className="w-full px-3 py-2 bg-white border border-slate-100 rounded-xl text-sm font-medium focus:outline-none focus:border-[#6C3BFF]" />
+                    className="w-full px-3 py-2 bg-white border border-slate-100 rounded-xl text-sm font-medium focus:outline-none focus:border-[#1F8A4C]" />
                   <div className="grid grid-cols-2 gap-2">
                     <input value={s.title} onChange={e => setSig(i, { title: e.target.value })} placeholder="Title (e.g. Principal)"
-                      className="px-3 py-2 bg-white border border-slate-100 rounded-xl text-sm font-medium focus:outline-none focus:border-[#6C3BFF]" />
+                      className="px-3 py-2 bg-white border border-slate-100 rounded-xl text-sm font-medium focus:outline-none focus:border-[#1F8A4C]" />
                     <input value={s.org} onChange={e => setSig(i, { org: e.target.value })} placeholder="Organization"
-                      className="px-3 py-2 bg-white border border-slate-100 rounded-xl text-sm font-medium focus:outline-none focus:border-[#6C3BFF]" />
+                      className="px-3 py-2 bg-white border border-slate-100 rounded-xl text-sm font-medium focus:outline-none focus:border-[#1F8A4C]" />
                   </div>
                 </div>
               ))}

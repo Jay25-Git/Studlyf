@@ -10,7 +10,7 @@ const NavBar: React.FC = () => {
       <button
         onClick={() => navigate(-1)}
         className="flex items-center gap-2 px-6 py-3 rounded-xl text-white font-bold text-base shadow-lg border border-purple-400/40 cursor-pointer transition-all duration-200 hover:scale-105 hover:shadow-purple-500/40 hover:shadow-xl"
-        style={{ background: 'linear-gradient(135deg, #7c3aed, #a855f7)' }}
+        style={{ background: 'linear-gradient(135deg, #1F8A4C, #1F8A4C)' }}
       >
         <ArrowLeft size={20} strokeWidth={2.5} />
         <span>Back</span>

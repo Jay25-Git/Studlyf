@@ -27,7 +27,7 @@ const WebImage: React.FC<WebImageProps> = ({ src, alt, className = "", aspectRat
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-tr from-[#7C3AED]/10 to-transparent opacity-60 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-tr from-[#1F8A4C]/10 to-transparent opacity-60 pointer-events-none" />
       </motion.div>
     </div>
   );

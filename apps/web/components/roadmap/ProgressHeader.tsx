@@ -29,7 +29,7 @@ const ProgressHeader: React.FC<ProgressHeaderProps> = ({
           </div>
           <div className="h-2 w-full bg-gray-100 rounded-full overflow-hidden">
             <motion.div 
-              className="h-full bg-gradient-to-r from-[#6C2BFF] to-[#EC4899]"
+              className="h-full bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]"
               initial={{ width: 0 }}
               animate={{ width: `${progressPercentage}%` }}
               transition={{ duration: 0.8, ease: "easeOut" }}
@@ -41,7 +41,7 @@ const ProgressHeader: React.FC<ProgressHeaderProps> = ({
         <div className="flex flex-col md:flex-row items-start md:items-center gap-4 w-full md:w-auto text-sm">
           {activeNode ? (
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-[#6C2BFF] animate-pulse" />
+              <div className="w-2 h-2 rounded-full bg-[#1F8A4C] animate-pulse" />
               <span className="text-gray-500 font-medium">Focusing on:</span>
               <span className="font-bold text-[#1A1A1A]">{activeNode.title}</span>
             </div>

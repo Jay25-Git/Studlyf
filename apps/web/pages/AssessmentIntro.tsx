@@ -21,7 +21,7 @@ const AssessmentIntro: React.FC = () => {
     return (
         <div className="pt-32 pb-24 px-6 bg-[#FAFAFA] min-h-screen relative overflow-hidden font-sans">
             {/* Decorative background elements */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#7C3AED]/5 rounded-full blur-[120px] -z-10 translate-x-1/2 -translate-y-1/2" />
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#1F8A4C]/5 rounded-full blur-[120px] -z-10 translate-x-1/2 -translate-y-1/2" />
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#1D74F2]/5 rounded-full blur-[100px] -z-10 -translate-x-1/2 translate-y-1/2" />
 
             <div className="max-w-7xl mx-auto relative z-10">
@@ -29,7 +29,7 @@ const AssessmentIntro: React.FC = () => {
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="inline-flex items-center gap-2 bg-[#7C3AED]/10 text-[#7C3AED] px-6 py-2 rounded-full mb-8 border border-[#7C3AED]/10"
+                        className="inline-flex items-center gap-2 bg-[#1F8A4C]/10 text-[#1F8A4C] px-6 py-2 rounded-full mb-8 border border-[#1F8A4C]/10"
                     >
                         <Sparkles className="w-4 h-4" />
                         <span className="text-[10px] font-black uppercase tracking-[0.4em]">Proprietary Clinical Engine</span>
@@ -41,7 +41,7 @@ const AssessmentIntro: React.FC = () => {
                         transition={{ delay: 0.1 }}
                         className="text-6xl sm:text-8xl font-black text-[#111827] mb-8 leading-[0.9] tracking-tighter uppercase italic"
                     >
-                        Measure What <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B] inline-block">ACTUALLY MATTERS.</span>
+                        Measure What <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block">ACTUALLY MATTERS.</span>
                     </motion.h1>
 
                     <motion.p
@@ -58,8 +58,8 @@ const AssessmentIntro: React.FC = () => {
                     {/* Methodology Section */}
                     <div className="space-y-12">
                         <div className="space-y-4">
-                            <h2 className="text-4xl font-black text-gray-900 tracking-tighter uppercase">The <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B] inline-block">Clinical</span> Edge.</h2>
-                            <div className="h-1 w-20 bg-[#7C3AED] rounded-full" />
+                            <h2 className="text-4xl font-black text-gray-900 tracking-tighter uppercase">The <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block">Clinical</span> Edge.</h2>
+                            <div className="h-1 w-20 bg-[#1F8A4C] rounded-full" />
                         </div>
 
                         <div className="grid gap-8">
@@ -87,8 +87,8 @@ const AssessmentIntro: React.FC = () => {
                                     transition={{ delay: 0.3 + (i * 0.1) }}
                                     className="flex items-start gap-6 group"
                                 >
-                                    <div className="w-14 h-14 rounded-2xl bg-white border border-gray-100 flex items-center justify-center shadow-sm group-hover:shadow-xl group-hover:border-[#7C3AED]/20 transition-all">
-                                        <item.icon className="w-6 h-6 text-[#7C3AED]" />
+                                    <div className="w-14 h-14 rounded-2xl bg-white border border-gray-100 flex items-center justify-center shadow-sm group-hover:shadow-xl group-hover:border-[#1F8A4C]/20 transition-all">
+                                        <item.icon className="w-6 h-6 text-[#1F8A4C]" />
                                     </div>
                                     <div>
                                         <h3 className="text-lg font-black text-gray-900 uppercase tracking-tight mb-2">{item.title}</h3>
@@ -163,9 +163,9 @@ const AssessmentIntro: React.FC = () => {
                                 z-index: 2;
                             }
                             .as-btn:hover {
-                                background: #7C3AED;
+                                background: #1F8A4C;
                                 transform: translateY(-3px) scale(1.02);
-                                box-shadow: 0 0 0 5px rgba(139,92,246,0.18), 0 0 32px 12px rgba(139,92,246,0.45), 0 16px 40px rgba(109,40,217,0.5);
+                                box-shadow: 0 0 0 5px rgba(31, 138, 76,0.18), 0 0 32px 12px rgba(31, 138, 76,0.45), 0 16px 40px rgba(22, 107, 58,0.5);
                             }
                             .as-btn:active { transform: scale(0.97); }
                             .as-orb {
@@ -175,9 +175,9 @@ const AssessmentIntro: React.FC = () => {
                                 filter: blur(7px);
                                 z-index: 1;
                             }
-                            .as-orb1 { width:28px; height:28px; background:radial-gradient(circle,rgba(196,168,255,0.95),transparent 70%); top:-4px; left:18px; animation:as-orb1 3.2s ease-in-out infinite; }
+                            .as-orb1 { width:28px; height:28px; background:radial-gradient(circle,rgba(127, 211, 160,0.95),transparent 70%); top:-4px; left:18px; animation:as-orb1 3.2s ease-in-out infinite; }
                             .as-orb2 { width:22px; height:22px; background:radial-gradient(circle,rgba(255,255,255,0.8),transparent 70%);  bottom:-2px; right:48px; animation:as-orb2 4s ease-in-out infinite; }
-                            .as-orb3 { width:18px; height:18px; background:radial-gradient(circle,rgba(167,139,250,0.9),transparent 70%); top:4px; right:18px;  animation:as-orb3 2.6s ease-in-out infinite; }
+                            .as-orb3 { width:18px; height:18px; background:radial-gradient(circle,rgba(127, 211, 160,0.9),transparent 70%); top:4px; right:18px;  animation:as-orb3 2.6s ease-in-out infinite; }
                             .as-label { position:relative; z-index:5; display:flex; align-items:center; gap:16px; }
                         `}</style>
                         <button
@@ -203,7 +203,7 @@ const AssessmentIntro: React.FC = () => {
                         <div className="bg-[#111827] rounded-[3rem] p-10 sm:p-14 text-white shadow-[0_50px_100px_-20px_rgba(0,0,0,0.4)] relative overflow-hidden border border-white/5">
                             <div className="flex justify-between items-center mb-12">
                                 <div>
-                                    <p className="text-[10px] font-black text-[#7C3AED] uppercase tracking-[0.5em] mb-2">Sample Audit Report</p>
+                                    <p className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-[0.5em] mb-2">Sample Audit Report</p>
                                     <h4 className="text-2xl font-black uppercase tracking-tighter">Candidate Verdict</h4>
                                 </div>
                                 <div className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
@@ -216,7 +216,7 @@ const AssessmentIntro: React.FC = () => {
                                     <p className="text-[9px] font-black text-gray-500 uppercase tracking-widest">Role Readiness</p>
                                     <div className="flex items-center gap-3">
                                         <span className="text-4xl font-black text-white">94%</span>
-                                        <BarChart3 className="w-5 h-5 text-[#7C3AED]" />
+                                        <BarChart3 className="w-5 h-5 text-[#1F8A4C]" />
                                     </div>
                                 </div>
                                 <div className="space-y-2">
@@ -238,13 +238,13 @@ const AssessmentIntro: React.FC = () => {
                                     </div>
                                 </div>
 
-                                <div className="flex items-center gap-4 text-xs font-bold text-white/50 bg-[#7C3AED]/10 p-4 rounded-xl border border-[#7C3AED]/20 italic">
+                                <div className="flex items-center gap-4 text-xs font-bold text-white/50 bg-[#1F8A4C]/10 p-4 rounded-xl border border-[#1F8A4C]/20 italic">
                                     "Exhibits elite high-entropy decision making under simulation pressure."
                                 </div>
                             </div>
 
                             {/* Decorative mesh */}
-                            <div className="absolute top-0 right-0 w-64 h-64 bg-[#7C3AED]/20 rounded-full blur-[80px] -z-0 opacity-50" />
+                            <div className="absolute top-0 right-0 w-64 h-64 bg-[#1F8A4C]/20 rounded-full blur-[80px] -z-0 opacity-50" />
                         </div>
 
                         {/* Floating UI elements for added premium feel */}

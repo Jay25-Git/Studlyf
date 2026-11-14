@@ -203,7 +203,7 @@ const OrganizerApprovals: React.FC = () => {
                                 </div>
                             </td></tr>
                         ) : data.items.map((o) => (
-                            <tr key={o.user_id} className="border-b border-ds-border last:border-0 hover:bg-[#f6f3ff]">
+                            <tr key={o.user_id} className="border-b border-ds-border last:border-0 hover:bg-[#F4F1EA]">
                                 <td className="px-5 py-3.5">
                                     <div className="font-medium">{o.full_name || '—'}</div>
                                     <div className="text-[13px] text-ds-muted-foreground">{o.email}</div>

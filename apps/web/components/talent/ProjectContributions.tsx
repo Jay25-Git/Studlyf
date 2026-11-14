@@ -44,7 +44,7 @@ const MAX_SKILLS = 15;
 const MODULE_CARD = 'rounded-[2.5rem] border-gray-100 bg-white shadow-sm';
 const MODULE_HEADER = 'gap-2 p-5 sm:p-8 sm:pb-5';
 const MODULE_TITLE = 'flex items-center gap-3 text-base font-black uppercase tracking-tight text-gray-900';
-const MODULE_ICON = 'flex size-9 shrink-0 items-center justify-center rounded-full bg-[#7C3AED]/10 text-[#7C3AED]';
+const MODULE_ICON = 'flex size-9 shrink-0 items-center justify-center rounded-full bg-[#1F8A4C]/10 text-[#1F8A4C]';
 const MODULE_CONTENT = 'grid min-w-0 grid-cols-1 gap-3 px-5 pb-5 sm:px-8 sm:pb-8';
 
 async function readError(res: Response, fallback: string) {

@@ -271,7 +271,7 @@ const CourseCard: React.FC<CardProps> = ({ course, enrolledSeed, onClick }) => {
           </div>
 
           {/* dark square arrow button */}
-          <div className="w-9 h-9 rounded-xl bg-[#1a1a2e] flex items-center justify-center flex-shrink-0 hover:bg-[#7C3AED] transition-colors duration-200">
+          <div className="w-9 h-9 rounded-xl bg-[#121212] flex items-center justify-center flex-shrink-0 hover:bg-[#1F8A4C] transition-colors duration-200">
             <ChevronRight className="w-4 h-4 text-white" />
           </div>
         </div>

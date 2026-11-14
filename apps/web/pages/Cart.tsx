@@ -77,7 +77,7 @@ const Cart: React.FC = () => {
   if (loading) {
     return (
       <div className="pt-40 pb-32 px-3 sm:px-6 bg-white min-h-screen flex items-center justify-center">
-        <div className="font-mono text-xs tracking-widest uppercase text-[#7C3AED]">Synchronizing Cart...</div>
+        <div className="font-mono text-xs tracking-widest uppercase text-[#1F8A4C]">Synchronizing Cart...</div>
       </div>
     );
   }
@@ -85,7 +85,7 @@ const Cart: React.FC = () => {
   return (
     <div className="pt-40 pb-32 px-3 sm:px-6 bg-white min-h-screen relative overflow-hidden">
       <div className="absolute inset-0 bg-grid-tech opacity-[0.03] pointer-events-none" />
-      <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-[#7C3AED]/5 to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-[#1F8A4C]/5 to-transparent pointer-events-none" />
 
       <div className="max-w-4xl mx-auto relative z-10">
         {/* Header */}
@@ -95,7 +95,7 @@ const Cart: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
           >
             <h1 className="text-4xl sm:text-6xl sm:text-7xl font-black text-[#111827] tracking-tighter uppercase mb-4">
-              Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B] inline-block">CART</span>
+              Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block">CART</span>
             </h1>
             <p className="text-lg text-[#6B7280] font-medium">
               {cartItems.length} {cartItems.length === 1 ? 'course' : 'courses'} ready to enroll
@@ -170,7 +170,7 @@ const Cart: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
                 onClick={() => navigate('/learn/courses')}
-                className="w-full mt-8 py-4 text-[#7C3AED] font-black text-sm uppercase tracking-[0.2em] border border-[#7C3AED]/30 rounded-xl hover:bg-[#F5F3FF] transition-all"
+                className="w-full mt-8 py-4 text-[#1F8A4C] font-black text-sm uppercase tracking-[0.2em] border border-[#1F8A4C]/30 rounded-xl hover:bg-[#F4F1EA] transition-all"
               >
                 Continue Shopping
               </motion.button>
@@ -201,7 +201,7 @@ const Cart: React.FC = () => {
 
               <div className="flex items-center justify-between mb-8 pb-8 border-b border-gray-200">
                 <span className="text-lg font-black text-[#111827]">Total</span>
-                <span className="text-3xl font-black text-[#7C3AED]">₹{Number(totalPrice).toLocaleString('en-IN')}</span>
+                <span className="text-3xl font-black text-[#1F8A4C]">₹{Number(totalPrice).toLocaleString('en-IN')}</span>
               </div>
 
               <button

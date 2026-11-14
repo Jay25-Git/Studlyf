@@ -52,10 +52,10 @@ const OurPartners: React.FC = () => {
 
             {/* Section Title */}
             <div className="text-center mb-12 px-4">
-                <h2 className="text-3xl md:text-5xl font-['Poppins'] font-extrabold text-black mb-4 tracking-tight uppercase">
-                    Trusted by <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B]">People From</span>
+                <h2 className="text-3xl md:text-5xl font-['Manrope'] font-extrabold text-black mb-4 tracking-tight uppercase">
+                    Trusted by <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">People From</span>
                 </h2>
-                <p className="text-base md:text-lg text-gray-500 font-['Poppins'] font-medium max-w-3xl mx-auto">
+                <p className="text-base md:text-lg text-gray-500 font-['Manrope'] font-medium max-w-3xl mx-auto">
                     Learners, professionals, and aspirants from leading companies, institutions, and ecosystems grow with STUDLYF.
                 </p>
             </div>
@@ -80,7 +80,7 @@ const OurPartners: React.FC = () => {
                                     target.style.display = 'none';
                                     const parent = target.parentElement;
                                     if (parent) {
-                                        parent.innerHTML = `<span class="text-sm font-['Poppins'] font-semibold text-gray-400">${partner.name}</span>`;
+                                        parent.innerHTML = `<span class="text-sm font-['Manrope'] font-semibold text-gray-400">${partner.name}</span>`;
                                     }
                                 }}
                             />

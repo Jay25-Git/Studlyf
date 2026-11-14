@@ -71,7 +71,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
             url: '',
             startDate: '',
             endDate: '',
-            themeColor: '#6C3BFF',
+            themeColor: '#1F8A4C',
             details: '',
             logo: null,
             mobileBanner: null,
@@ -210,7 +210,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                         url: '',
                         startDate: '',
                         endDate: '',
-                        themeColor: '#6C3BFF',
+                        themeColor: '#1F8A4C',
                         details: '',
                         logo: null,
                         mobileBanner: null,
@@ -361,7 +361,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                             url: data.festivalData.url || '',
                             startDate: data.festivalData.startDate || '',
                             endDate: data.festivalData.endDate || '',
-                            themeColor: data.festivalData.themeColor || '#6C3BFF',
+                            themeColor: data.festivalData.themeColor || '#1F8A4C',
                             details: data.festivalData.details || '',
                             logo: null,
                             mobileBanner: null,
@@ -514,7 +514,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                 }
                 
                 // Log the full payload being sent for debugging
-                console.group('%c[Studlyf] 📤 Submitting Opportunity Payload', 'color: #6C3BFF; font-weight: bold;');
+                console.group('%c[Studlyf] 📤 Submitting Opportunity Payload', 'color: #1F8A4C; font-weight: bold;');
                 console.log('institutionId:', institutionId);
                 console.log('title:', submitFormData.title);
                 console.log('organisation:', submitFormData.organisation);
@@ -800,13 +800,13 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                         {steps.map((s, idx) => (
                             <div key={s.id} className="flex items-start gap-4 mb-8 relative">
                                 <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs z-10 transition-all ${
-                                    step === s.id ? 'bg-[#6C3BFF] text-white shadow-lg shadow-purple-100' : 
+                                    step === s.id ? 'bg-[#1F8A4C] text-white shadow-lg shadow-purple-100' : 
                                     step > s.id ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-400'
                                 }`}>
                                     {step > s.id ? '✓' : s.id}
                                 </div>
                                 <div className="flex flex-col pt-1">
-                                    <span className={`text-[13px] font-bold ${step === s.id ? 'text-[#6C3BFF]' : 'text-slate-500'}`}>Step {s.id}</span>
+                                    <span className={`text-[13px] font-bold ${step === s.id ? 'text-[#1F8A4C]' : 'text-slate-500'}`}>Step {s.id}</span>
                                     <span className={`text-[13px] font-medium mt-0.5 ${step === s.id ? 'text-slate-800' : 'text-slate-400'}`}>{s.label}</span>
                                 </div>
                                 {idx < steps.length - 1 && (
@@ -828,14 +828,14 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                             Facing any issues or need any help?
                         </p>
                         <p className="text-[11px] font-bold text-slate-900 mb-1">Reach us at {import.meta.env.VITE_SUPPORT_EMAIL || 'support@studlyf.com'}</p>
-                        <button onClick={() => setIsSupportDrawerOpen(true)} className="text-[11px] font-black text-[#6C3BFF] tracking-widest hover:underline">Get in touch with us here</button>
+                        <button onClick={() => setIsSupportDrawerOpen(true)} className="text-[11px] font-black text-[#1F8A4C] tracking-widest hover:underline">Get in touch with us here</button>
                     </div>
                 </div>
 
                 {/* 2. Main Form Content */}
                 <div className="flex-1 flex flex-col bg-white overflow-hidden relative">
                     <button onClick={onClose} className="absolute right-6 top-6 z-20 p-2 hover:bg-slate-100 rounded-full text-slate-400 transition-all"><X size={20} /></button>
-                    <div className="h-16 bg-gradient-to-r from-[#6C3BFF] to-[#8E66FF] w-full shrink-0" />
+                    <div className="h-16 bg-gradient-to-r from-[#1F8A4C] to-[#8E66FF] w-full shrink-0" />
 
                     <div className="flex-1 overflow-y-auto p-12 custom-scrollbar">
                         <div className="max-w-3xl mx-auto">
@@ -843,12 +843,12 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                 <div className="space-y-8 animate-in slide-in-from-right-4 duration-500">
                                     {/* Logo Upload */}
                                     <div className="flex items-center gap-8 mb-12">
-                                        <label className="group relative w-32 h-32 bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:bg-slate-50 hover:border-[#6C3BFF] transition-all overflow-hidden">
+                                        <label className="group relative w-32 h-32 bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:bg-slate-50 hover:border-[#1F8A4C] transition-all overflow-hidden">
                                             {logoPreview ? (
                                                 <img src={logoPreview} alt="Logo" className="w-full h-full object-cover" />
                                             ) : (
                                                 <>
-                                                    <div className="w-10 h-10 bg-[#6C3BFF]/10 text-[#6C3BFF] rounded-full flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                                                    <div className="w-10 h-10 bg-[#1F8A4C]/10 text-[#1F8A4C] rounded-full flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                                                         <Upload size={18} />
                                                     </div>
                                                     <span className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">Add Logo</span>
@@ -871,7 +871,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                 value={formData.title}
                                                 onChange={(e) => setFormData({...formData, title: e.target.value})}
                                                 placeholder="Enter Opportunity Title"
-                                                className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-xl focus:ring-2 focus:ring-[#6C3BFF]/20 outline-none transition-all text-slate-900 font-medium placeholder:text-slate-300"
+                                                className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-xl focus:ring-2 focus:ring-[#1F8A4C]/20 outline-none transition-all text-slate-900 font-medium placeholder:text-slate-300"
                                             />
                                             <p className="text-[10px] text-slate-300 mt-2 font-bold uppercase tracking-widest">{formData.title.length}/100 characters</p>
                                         </div>
@@ -882,7 +882,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                 type="text" 
                                                 value={formData.organisation}
                                                 onChange={(e) => setFormData({...formData, organisation: e.target.value})}
-                                                className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-xl focus:ring-2 focus:ring-[#6C3BFF]/20 outline-none transition-all text-slate-900 font-medium"
+                                                className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-xl focus:ring-2 focus:ring-[#1F8A4C]/20 outline-none transition-all text-slate-900 font-medium"
                                             />
                                         </div>
 
@@ -923,7 +923,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                         <div className="grid grid-cols-1">
                                             <div>
                                                 <label className="block text-[11px] font-black text-slate-400 uppercase tracking-widest mb-4">Add Banner (700x400)</label>
-                                                <label className="group relative h-48 border-2 border-dashed border-slate-200 rounded-[2rem] flex flex-col items-center justify-center bg-white cursor-pointer hover:border-[#6C3BFF] transition-all overflow-hidden">
+                                                <label className="group relative h-48 border-2 border-dashed border-slate-200 rounded-[2rem] flex flex-col items-center justify-center bg-white cursor-pointer hover:border-[#1F8A4C] transition-all overflow-hidden">
                                                     {opportunityBannerPreview ? (
                                                         <img src={opportunityBannerPreview} alt="Banner" className="w-full h-full object-cover" />
                                                     ) : (
@@ -944,7 +944,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                     <label className="block text-[11px] font-black text-slate-400 uppercase tracking-widest">Link Festival/Campaign (Optional)</label>
                                                     <button 
                                                         onClick={() => setIsCreatingFestival(true)}
-                                                        className="text-[10px] font-black text-[#6C3BFF] uppercase tracking-widest hover:underline"
+                                                        className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-widest hover:underline"
                                                     >
                                                         Can't find festival? Create New
                                                     </button>
@@ -986,7 +986,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                         <div>
                                             <div className="flex items-center justify-between mb-3">
                                                 <label className="block text-[11px] font-black text-slate-400 uppercase tracking-widest">About the Opportunity *</label>
-                                                <button className="text-[10px] font-black text-[#6C3BFF] uppercase tracking-widest bg-[#6C3BFF]/5 px-3 py-1.5 rounded-lg hover:bg-[#6C3BFF]/10 transition-all flex items-center gap-2">
+                                                <button className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-widest bg-[#1F8A4C]/5 px-3 py-1.5 rounded-lg hover:bg-[#1F8A4C]/10 transition-all flex items-center gap-2">
                                                     ✨ Generate with AI
                                                 </button>
                                             </div>
@@ -1014,7 +1014,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                 ref={editorRef}
                                                 contentEditable
                                                 onInput={(e) => setFormData({...formData, description: e.currentTarget.innerHTML})}
-                                                className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-b-2xl outline-none transition-all text-slate-900 font-medium min-h-[150px] focus:border-[#6C3BFF]/30 overflow-y-auto"
+                                                className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-b-2xl outline-none transition-all text-slate-900 font-medium min-h-[150px] focus:border-[#1F8A4C]/30 overflow-y-auto"
                                             />
                                         </div>
 
@@ -1035,7 +1035,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                     <div>
                                                         <label className="block text-[11px] font-black text-slate-400 uppercase tracking-widest mb-3">Mode of Event</label>
                                                         <div className="flex gap-3">
-                                                            <button className="flex-1 py-3 bg-white border border-[#6C3BFF] text-[#6C3BFF] rounded-xl font-bold text-xs">Online</button>
+                                                            <button className="flex-1 py-3 bg-white border border-[#1F8A4C] text-[#1F8A4C] rounded-xl font-bold text-xs">Online</button>
                                                             <button className="flex-1 py-3 bg-white border border-slate-200 text-slate-400 rounded-xl font-bold text-xs">Offline</button>
                                                         </div>
                                                     </div>
@@ -1055,7 +1055,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                 <div>
                                                     <label className="block text-[11px] font-black text-slate-400 uppercase tracking-widest mb-4">Theme Colour</label>
                                                     <div className="flex flex-wrap gap-2.5">
-                                                        {['#3B82F6', '#60A5FA', '#1E40AF', '#1D4ED8', '#1E3A8A', '#92400E', '#F97316', '#EA580C', '#991B1B', '#10B981', '#059669', '#8B5CF6', '#4C1D95', '#5B21B6', '#6366F1', '#D81B60', '#374151'].map(color => (
+                                                        {['#3B82F6', '#60A5FA', '#1E40AF', '#1D4ED8', '#1E3A8A', '#92400E', '#F97316', '#EA580C', '#991B1B', '#10B981', '#059669', '#1F8A4C', '#166B3A', '#166B3A', '#1F8A4C', '#D81B60', '#374151'].map(color => (
                                                             <button 
                                                                 key={color} 
                                                                 onClick={() => setFormData({...formData, festivalData: {...formData.festivalData, themeColor: color}})}
@@ -1073,7 +1073,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                         value={formData.organisation} 
                                                         onChange={(e) => setFormData({...formData, organisation: e.target.value})}
                                                         placeholder="Enter organisation name"
-                                                        className="w-full px-6 py-4 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF] transition-all" 
+                                                        className="w-full px-6 py-4 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C] transition-all" 
                                                     />
                                                     <p className="text-[9px] text-orange-600 font-bold mt-1.5 uppercase text-right">Mandatory Field</p>
                                                 </div>
@@ -1083,7 +1083,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                         <label className="block text-[11px] font-black text-slate-400 uppercase tracking-widest">Details *</label>
                                                         <Info size={14} className="text-slate-300" />
                                                     </div>
-                                                    <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden focus-within:border-[#6C3BFF] transition-all">
+                                                    <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden focus-within:border-[#1F8A4C] transition-all">
                                                         <div className="p-3 border-b border-slate-100 flex items-center gap-3 bg-slate-50/50">
                                                             {['B', 'I', 'U', '≡', '≡', '≡', '≡', '✂️', '📋', '•', '1.', '↺', '↻', '🖼️'].map((btn, i) => (
                                                                 <button key={i} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white text-slate-500 font-bold transition-all">{btn}</button>
@@ -1104,7 +1104,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                 <div className="grid grid-cols-2 gap-8">
                                                     <div>
                                                         <label className="block text-[11px] font-black text-slate-400 uppercase tracking-widest mb-4">Upload Festival Logo</label>
-                                                        <label className="group relative h-48 border-2 border-dashed border-slate-200 rounded-[2rem] flex items-center justify-center bg-white cursor-pointer hover:border-[#6C3BFF] transition-all overflow-hidden">
+                                                        <label className="group relative h-48 border-2 border-dashed border-slate-200 rounded-[2rem] flex items-center justify-center bg-white cursor-pointer hover:border-[#1F8A4C] transition-all overflow-hidden">
                                                             {festivalLogoPreview ? (
                                                                 <img src={festivalLogoPreview} alt="Fest Logo" className="w-full h-full object-contain p-4" />
                                                             ) : (
@@ -1115,7 +1115,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                     </div>
                                                     <div>
                                                         <label className="block text-[11px] font-black text-slate-400 uppercase tracking-widest mb-4">Upload Festival Mobile Banner (700x400)</label>
-                                                        <label className="group relative h-48 border-2 border-dashed border-slate-200 rounded-[2rem] flex flex-col items-center justify-center bg-white cursor-pointer hover:border-[#6C3BFF] transition-all overflow-hidden">
+                                                        <label className="group relative h-48 border-2 border-dashed border-slate-200 rounded-[2rem] flex flex-col items-center justify-center bg-white cursor-pointer hover:border-[#1F8A4C] transition-all overflow-hidden">
                                                             {festivalBannerPreview ? (
                                                                 <img src={festivalBannerPreview} alt="Fest Banner" className="w-full h-full object-cover" />
                                                             ) : (
@@ -1135,23 +1135,23 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                     
                                                     <div 
                                                         onClick={() => setFormData({...formData, registrationLevel: 'festival'})}
-                                                        className={`p-6 border-2 rounded-[1.5rem] cursor-pointer transition-all ${formData.registrationLevel === 'festival' ? 'border-[#6C3BFF] bg-[#6C3BFF]/5 shadow-sm' : 'border-slate-100 bg-slate-50/50 hover:border-slate-200'}`}
+                                                        className={`p-6 border-2 rounded-[1.5rem] cursor-pointer transition-all ${formData.registrationLevel === 'festival' ? 'border-[#1F8A4C] bg-[#1F8A4C]/5 shadow-sm' : 'border-slate-100 bg-slate-50/50 hover:border-slate-200'}`}
                                                     >
-                                                        <p className={`text-[12px] font-bold ${formData.registrationLevel === 'festival' ? 'text-[#6C3BFF]' : 'text-slate-600'}`}>Yes: Registrations will be open only at festival level.</p>
+                                                        <p className={`text-[12px] font-bold ${formData.registrationLevel === 'festival' ? 'text-[#1F8A4C]' : 'text-slate-600'}`}>Yes: Registrations will be open only at festival level.</p>
                                                     </div>
 
                                                     <div 
                                                         onClick={() => setFormData({...formData, registrationLevel: 'both'})}
-                                                        className={`p-6 border-2 rounded-[1.5rem] cursor-pointer transition-all ${formData.registrationLevel === 'both' ? 'border-[#6C3BFF] bg-[#6C3BFF]/5 shadow-sm' : 'border-slate-100 bg-slate-50/50 hover:border-slate-200'}`}
+                                                        className={`p-6 border-2 rounded-[1.5rem] cursor-pointer transition-all ${formData.registrationLevel === 'both' ? 'border-[#1F8A4C] bg-[#1F8A4C]/5 shadow-sm' : 'border-slate-100 bg-slate-50/50 hover:border-slate-200'}`}
                                                     >
-                                                        <p className={`text-[12px] font-bold ${formData.registrationLevel === 'both' ? 'text-[#6C3BFF]' : 'text-slate-600'}`}>Both: Registration will be open on both festival and Competitions.</p>
+                                                        <p className={`text-[12px] font-bold ${formData.registrationLevel === 'both' ? 'text-[#1F8A4C]' : 'text-slate-600'}`}>Both: Registration will be open on both festival and Competitions.</p>
                                                     </div>
 
                                                     <div 
                                                         onClick={() => setFormData({...formData, registrationLevel: 'competition'})}
-                                                        className={`p-6 border-2 rounded-[1.5rem] cursor-pointer transition-all ${formData.registrationLevel === 'competition' ? 'border-[#6C3BFF] bg-[#6C3BFF]/5 shadow-sm' : 'border-slate-100 bg-slate-50/50 hover:border-slate-200'}`}
+                                                        className={`p-6 border-2 rounded-[1.5rem] cursor-pointer transition-all ${formData.registrationLevel === 'competition' ? 'border-[#1F8A4C] bg-[#1F8A4C]/5 shadow-sm' : 'border-slate-100 bg-slate-50/50 hover:border-slate-200'}`}
                                                     >
-                                                        <p className={`text-[12px] font-bold ${formData.registrationLevel === 'competition' ? 'text-[#6C3BFF]' : 'text-slate-600'}`}>No: Registration will be open only at competition level.</p>
+                                                        <p className={`text-[12px] font-bold ${formData.registrationLevel === 'competition' ? 'text-[#1F8A4C]' : 'text-slate-600'}`}>No: Registration will be open only at competition level.</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1323,7 +1323,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                             const updated = [...(formData.stages || []), { name: '', type: '', startDate: '', endDate: '', description: '', mode: '', status: '' }];
                                                             setFormData({...formData, stages: updated});
                                                         }}
-                                                        className="mt-3 flex items-center gap-2 px-4 py-2.5 bg-white border border-dashed border-slate-300 rounded-xl text-[11px] font-bold text-slate-500 hover:border-[#6C3BFF] hover:text-[#6C3BFF] transition-all"
+                                                        className="mt-3 flex items-center gap-2 px-4 py-2.5 bg-white border border-dashed border-slate-300 rounded-xl text-[11px] font-bold text-slate-500 hover:border-[#1F8A4C] hover:text-[#1F8A4C] transition-all"
                                                     >
                                                         <Plus size={14} />
                                                         Add Stage
@@ -1485,7 +1485,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                             const updated = [...(formData.prizes || []), {}];
                                                             setFormData({...formData, prizes: updated});
                                                         }}
-                                                        className="mt-3 flex items-center gap-2 px-4 py-2.5 bg-white border border-dashed border-slate-300 rounded-xl text-[11px] font-bold text-slate-500 hover:border-[#6C3BFF] hover:text-[#6C3BFF] transition-all"
+                                                        className="mt-3 flex items-center gap-2 px-4 py-2.5 bg-white border border-dashed border-slate-300 rounded-xl text-[11px] font-bold text-slate-500 hover:border-[#1F8A4C] hover:text-[#1F8A4C] transition-all"
                                                     >
                                                         <Plus size={14} />
                                                         Add Prize
@@ -1552,7 +1552,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                     const newBenefits = currentBenefits ? `${currentBenefits}, ${perk}` : perk;
                                                                     setFormData({...formData, benefits: newBenefits});
                                                                 }}
-                                                                className="px-4 py-2 bg-white border border-slate-200 rounded-full text-[10px] font-medium text-slate-600 hover:border-[#6C3BFF] hover:bg-[#6C3BFF]/5 hover:text-[#6C3BFF] transition-all"
+                                                                className="px-4 py-2 bg-white border border-slate-200 rounded-full text-[10px] font-medium text-slate-600 hover:border-[#1F8A4C] hover:bg-[#1F8A4C]/5 hover:text-[#1F8A4C] transition-all"
                                                             >
                                                                 + {perk}
                                                             </button>
@@ -1574,19 +1574,19 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                     <div className="flex p-1.5 bg-slate-100 rounded-2xl w-fit">
                                                         <button 
                                                             onClick={() => setFormData({...formData, participationType: 'individual'})}
-                                                            className={`px-6 py-2.5 rounded-xl text-[11px] font-black uppercase transition-all ${formData.participationType === 'individual' ? 'bg-white text-[#6C3BFF] shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+                                                            className={`px-6 py-2.5 rounded-xl text-[11px] font-black uppercase transition-all ${formData.participationType === 'individual' ? 'bg-white text-[#1F8A4C] shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
                                                         >
                                                             👤 Individual
                                                         </button>
                                                         <button 
                                                             onClick={() => setFormData({...formData, participationType: 'team'})}
-                                                            className={`px-6 py-2.5 rounded-xl text-[11px] font-black uppercase transition-all ${formData.participationType === 'team' ? 'bg-white text-[#6C3BFF] shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+                                                            className={`px-6 py-2.5 rounded-xl text-[11px] font-black uppercase transition-all ${formData.participationType === 'team' ? 'bg-white text-[#1F8A4C] shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
                                                         >
                                                             👥 Team Participation
                                                         </button>
                                                         <button 
                                                             onClick={() => setFormData({...formData, participationType: 'both'})}
-                                                            className={`px-6 py-2.5 rounded-xl text-[11px] font-black uppercase transition-all ${formData.participationType === 'both' ? 'bg-white text-[#6C3BFF] shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+                                                            className={`px-6 py-2.5 rounded-xl text-[11px] font-black uppercase transition-all ${formData.participationType === 'both' ? 'bg-white text-[#1F8A4C] shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
                                                         >
                                                             🤝 Both
                                                         </button>
@@ -1603,7 +1603,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                             type="number" 
                                                                             value={formData.minTeamSize ?? ''}
                                                                             onChange={(e) => setFormData({...formData, minTeamSize: e.target.value ? parseInt(e.target.value, 10) : undefined})}
-                                                                            className="w-full pl-12 pr-4 py-3 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF] font-bold text-sm"
+                                                                            className="w-full pl-12 pr-4 py-3 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C] font-bold text-sm"
                                                                         />
                                                                     </div>
                                                                     <div className="relative flex-1">
@@ -1612,7 +1612,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                             type="number" 
                                                                             value={formData.maxTeamSize ?? ''}
                                                                             onChange={(e) => setFormData({...formData, maxTeamSize: e.target.value ? parseInt(e.target.value, 10) : undefined})}
-                                                                            className="w-full pl-12 pr-4 py-3 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF] font-bold text-sm"
+                                                                            className="w-full pl-12 pr-4 py-3 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C] font-bold text-sm"
                                                                         />
                                                                     </div>
                                                                 </div>
@@ -1629,16 +1629,16 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                     <div className="flex gap-4">
                                                         <button 
                                                             onClick={() => setFormData({...formData, opportunityMode: 'online'})}
-                                                            className={`flex-1 flex items-center justify-center gap-3 p-4 rounded-2xl border-2 transition-all ${formData.opportunityMode === 'online' ? 'bg-white border-[#6C3BFF] text-[#6C3BFF]' : 'bg-white border-slate-100 text-slate-400 hover:border-slate-200 border-dashed'}`}
+                                                            className={`flex-1 flex items-center justify-center gap-3 p-4 rounded-2xl border-2 transition-all ${formData.opportunityMode === 'online' ? 'bg-white border-[#1F8A4C] text-[#1F8A4C]' : 'bg-white border-slate-100 text-slate-400 hover:border-slate-200 border-dashed'}`}
                                                         >
-                                                            <div className={`w-6 h-6 rounded-full flex items-center justify-center ${formData.opportunityMode === 'online' ? 'bg-[#6C3BFF] text-white' : 'bg-slate-100'}`}>🌐</div>
+                                                            <div className={`w-6 h-6 rounded-full flex items-center justify-center ${formData.opportunityMode === 'online' ? 'bg-[#1F8A4C] text-white' : 'bg-slate-100'}`}>🌐</div>
                                                             <span className="text-[11px] font-black uppercase tracking-widest">Online</span>
                                                         </button>
                                                         <button 
                                                             onClick={() => setFormData({...formData, opportunityMode: 'offline'})}
-                                                            className={`flex-1 flex items-center justify-center gap-3 p-4 rounded-2xl border-2 transition-all ${formData.opportunityMode === 'offline' ? 'bg-white border-[#6C3BFF] text-[#6C3BFF]' : 'bg-white border-slate-100 text-slate-400 hover:border-slate-200 border-dashed'}`}
+                                                            className={`flex-1 flex items-center justify-center gap-3 p-4 rounded-2xl border-2 transition-all ${formData.opportunityMode === 'offline' ? 'bg-white border-[#1F8A4C] text-[#1F8A4C]' : 'bg-white border-slate-100 text-slate-400 hover:border-slate-200 border-dashed'}`}
                                                         >
-                                                            <div className={`w-6 h-6 rounded-full flex items-center justify-center ${formData.opportunityMode === 'offline' ? 'bg-[#6C3BFF] text-white' : 'bg-slate-100'}`}>📍</div>
+                                                            <div className={`w-6 h-6 rounded-full flex items-center justify-center ${formData.opportunityMode === 'offline' ? 'bg-[#1F8A4C] text-white' : 'bg-slate-100'}`}>📍</div>
                                                             <span className="text-[11px] font-black uppercase tracking-widest">Offline</span>
                                                         </button>
                                                     </div>
@@ -1654,7 +1654,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                             value={formData.venueAddress}
                                                             onChange={(e) => setFormData({...formData, venueAddress: e.target.value})}
                                                             placeholder="Enter address of the location where opportunity will be held"
-                                                            className="w-full px-6 py-4 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF] font-medium text-sm"
+                                                            className="w-full px-6 py-4 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C] font-medium text-sm"
                                                         />
                                                         <p className="text-[10px] text-red-500 font-bold mt-2 uppercase tracking-widest">Address is required.</p>
                                                     </div>
@@ -1662,7 +1662,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                     <div>
                                                         <div className="flex items-center justify-between mb-3">
                                                             <label className="block text-[11px] font-black text-slate-400 uppercase tracking-widest">Event Location *</label>
-                                                            <button className="text-[10px] font-black text-[#6C3BFF] flex items-center gap-2">
+                                                            <button className="text-[10px] font-black text-[#1F8A4C] flex items-center gap-2">
                                                                 🎯 Current location
                                                             </button>
                                                         </div>
@@ -1671,7 +1671,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                             value={formData.city}
                                                             onChange={(e) => setFormData({...formData, city: e.target.value})}
                                                             placeholder="Select Location / City"
-                                                            className="w-full px-6 py-4 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF] font-medium text-sm"
+                                                            className="w-full px-6 py-4 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C] font-medium text-sm"
                                                         />
                                                         <p className="text-[10px] text-red-500 font-bold mt-2 uppercase tracking-widest">Event Location is required</p>
                                                     </div>
@@ -1691,7 +1691,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                             ...formData,
                                                             submission_requirements: [...(formData.submission_requirements || []), { type: 'URL', label: '', maxSizeMB: 10 }]
                                                         })}
-                                                        className="px-4 py-2 bg-[#6C3BFF]/10 text-[#6C3BFF] hover:bg-[#6C3BFF]/20 rounded-xl text-[10px] font-black uppercase tracking-widest transition-colors flex items-center gap-2"
+                                                        className="px-4 py-2 bg-[#1F8A4C]/10 text-[#1F8A4C] hover:bg-[#1F8A4C]/20 rounded-xl text-[10px] font-black uppercase tracking-widest transition-colors flex items-center gap-2"
                                                     >
                                                         <Plus size={14} /> Add Requirement
                                                     </button>
@@ -1730,7 +1730,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                                 newReqs[idx].type = e.target.value as any;
                                                                                 setFormData({...formData, submission_requirements: newReqs});
                                                                             }}
-                                                                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF] font-medium text-sm text-slate-700"
+                                                                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C] font-medium text-sm text-slate-700"
                                                                         >
                                                                             <option value="URL">Link / URL (e.g. GitHub)</option>
                                                                             <option value="FILE">File Upload (e.g. PPT, PDF)</option>
@@ -1747,7 +1747,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                                 setFormData({...formData, submission_requirements: newReqs});
                                                                             }}
                                                                             placeholder="e.g. GitHub Repository Link"
-                                                                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF] font-medium text-sm"
+                                                                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C] font-medium text-sm"
                                                                         />
                                                                     </div>
                                                                     {req.type === 'FILE' && (
@@ -1763,7 +1763,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                                 }}
                                                                                 min={1}
                                                                                 max={500}
-                                                                                className="w-32 px-4 py-3 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF] font-medium text-sm"
+                                                                                className="w-32 px-4 py-3 bg-white border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C] font-medium text-sm"
                                                                             />
                                                                         </div>
                                                                     )}
@@ -1788,7 +1788,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                 onClick={() => toggleCandidateType(opt)}
                                                                 className={`px-6 py-2.5 rounded-full text-[11px] font-black uppercase transition-all border ${
                                                                     formData.candidateTypes.includes(opt) 
-                                                                    ? 'bg-[#6C3BFF] border-[#6C3BFF] text-white shadow-lg shadow-purple-100' 
+                                                                    ? 'bg-[#1F8A4C] border-[#1F8A4C] text-white shadow-lg shadow-purple-100' 
                                                                     : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300'
                                                                 }`}
                                                             >
@@ -1800,10 +1800,10 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
 
                                                 <div className="space-y-6">
                                                     {/* College Restriction */}
-                                                    <div className={`p-8 bg-slate-50 rounded-[1.5rem] border transition-all ${showCollegeFilter ? "border-[#6C3BFF] bg-white shadow-xl shadow-purple-50" : "border-slate-100"}`}>
+                                                    <div className={`p-8 bg-slate-50 rounded-[1.5rem] border transition-all ${showCollegeFilter ? "border-[#1F8A4C] bg-white shadow-xl shadow-purple-50" : "border-slate-100"}`}>
                                                         <div className="flex items-center justify-between mb-6">
                                                             <div className="flex items-center gap-4">
-                                                                <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm text-[#6C3BFF]">🏢</div>
+                                                                <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm text-[#1F8A4C]">🏢</div>
                                                                 <div>
                                                                     <p className="text-[11px] font-black text-slate-900 uppercase tracking-widest mb-1">College/Organization</p>
                                                                     <p className="text-[10px] text-slate-400 font-medium">Restrict applicants by college/organization</p>
@@ -1814,7 +1814,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                 {showCollegeFilter ? (
                                                                     <button onClick={() => setShowCollegeFilter(false)} className="px-4 py-2 bg-red-50 text-red-500 rounded-xl text-[10px] font-black uppercase tracking-widest flex items-center gap-2">✕ Cancel</button>
                                                                 ) : (
-                                                                    <button onClick={() => setShowCollegeFilter(true)} className="px-5 py-2 bg-white border border-slate-200 rounded-xl text-[10px] font-black text-[#6C3BFF] uppercase tracking-widest hover:bg-slate-50 transition-all flex items-center gap-2">🖊️ Change</button>
+                                                                    <button onClick={() => setShowCollegeFilter(true)} className="px-5 py-2 bg-white border border-slate-200 rounded-xl text-[10px] font-black text-[#1F8A4C] uppercase tracking-widest hover:bg-slate-50 transition-all flex items-center gap-2">🖊️ Change</button>
                                                                 )}
                                                             </div>
                                                         </div>
@@ -1826,7 +1826,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                         onClick={() => toggleOrganizationRestriction("all")}
                                                                         className={`px-6 py-2.5 rounded-full text-[11px] font-black uppercase transition-all ${
                                                                             formData.eligibleOrganizations.includes("Allow All") 
-                                                                            ? "bg-white border-2 border-[#6C3BFF] text-[#6C3BFF]" 
+                                                                            ? "bg-white border-2 border-[#1F8A4C] text-[#1F8A4C]" 
                                                                             : "bg-white border-2 border-dashed border-slate-200 text-slate-400"
                                                                         }`}
                                                                     >
@@ -1836,7 +1836,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                         onClick={() => toggleOrganizationRestriction("specific")}
                                                                         className={`px-6 py-2.5 rounded-full text-[11px] font-black uppercase transition-all ${
                                                                             !formData.eligibleOrganizations.includes("Allow All") 
-                                                                            ? "bg-white border-2 border-[#6C3BFF] text-[#6C3BFF]" 
+                                                                            ? "bg-white border-2 border-[#1F8A4C] text-[#1F8A4C]" 
                                                                             : "bg-white border-2 border-dashed border-slate-200 text-slate-400"
                                                                         }`}
                                                                     >
@@ -1857,12 +1857,12 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                                         e.currentTarget.value = "";
                                                                                     }
                                                                                 }}
-                                                                                className="flex-1 px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl focus:ring-2 focus:ring-[#6C3BFF]/20 outline-none text-sm font-medium"
+                                                                                className="flex-1 px-5 py-3 bg-slate-50 border border-slate-100 rounded-xl focus:ring-2 focus:ring-[#1F8A4C]/20 outline-none text-sm font-medium"
                                                                             />
                                                                         </div>
                                                                         <div className="flex flex-wrap gap-2">
                                                                             {formData.eligibleOrganizations.map(org => (
-                                                                                <span key={org} className="px-4 py-2 bg-[#6C3BFF]/10 text-[#6C3BFF] rounded-lg text-[10px] font-black uppercase tracking-widest flex items-center gap-2">
+                                                                                <span key={org} className="px-4 py-2 bg-[#1F8A4C]/10 text-[#1F8A4C] rounded-lg text-[10px] font-black uppercase tracking-widest flex items-center gap-2">
                                                                                     {org}
                                                                                     <button onClick={() => setFormData({...formData, eligibleOrganizations: formData.eligibleOrganizations.filter(o => o !== org)})} className="hover:text-red-500">✕</button>
                                                                                 </span>
@@ -1878,7 +1878,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                             type="checkbox" 
                                                                             checked={formData.sameOrgTeam}
                                                                             onChange={(e) => setFormData({...formData, sameOrgTeam: e.target.checked})}
-                                                                            className="w-5 h-5 rounded-md border-slate-300 text-[#6C3BFF] focus:ring-[#6C3BFF]" 
+                                                                            className="w-5 h-5 rounded-md border-slate-300 text-[#1F8A4C] focus:ring-[#1F8A4C]" 
                                                                         />
                                                                         <span className="text-sm text-slate-600 font-medium group-hover:text-slate-900 transition-all">Member of a team should be from same organizations.</span>
                                                                     </label>
@@ -1888,7 +1888,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                     </div>
 
                                                     {/* Gender Restriction */}
-                                                    <div className={`p-8 bg-slate-50 rounded-[1.5rem] border transition-all ${showGenderFilter ? 'border-[#6C3BFF] bg-white shadow-xl shadow-purple-50' : 'border-slate-100'}`}>
+                                                    <div className={`p-8 bg-slate-50 rounded-[1.5rem] border transition-all ${showGenderFilter ? 'border-[#1F8A4C] bg-white shadow-xl shadow-purple-50' : 'border-slate-100'}`}>
                                                         <div className="flex items-center justify-between mb-6">
                                                             <div className="flex items-center gap-4">
                                                                 <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm text-pink-500">🚻</div>
@@ -1902,7 +1902,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                 {showGenderFilter ? (
                                                                     <button onClick={() => setShowGenderFilter(false)} className="px-4 py-2 bg-red-50 text-red-500 rounded-xl text-[10px] font-black uppercase tracking-widest flex items-center gap-2">✕ Cancel</button>
                                                                 ) : (
-                                                                    <button onClick={() => setShowGenderFilter(true)} className="px-5 py-2 bg-white border border-slate-200 rounded-xl text-[10px] font-black text-[#6C3BFF] uppercase tracking-widest hover:bg-slate-50 transition-all flex items-center gap-2">🖊️ Change</button>
+                                                                    <button onClick={() => setShowGenderFilter(true)} className="px-5 py-2 bg-white border border-slate-200 rounded-xl text-[10px] font-black text-[#1F8A4C] uppercase tracking-widest hover:bg-slate-50 transition-all flex items-center gap-2">🖊️ Change</button>
                                                                 )}
                                                             </div>
                                                         </div>
@@ -1914,7 +1914,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                         onClick={() => toggleGenderRestriction('all')}
                                                                         className={`px-6 py-2.5 rounded-full text-[11px] font-black uppercase transition-all border-2 ${
                                                                             formData.eligibleGenders.includes('Allow All') 
-                                                                            ? 'bg-white border-[#6C3BFF] text-[#6C3BFF]' 
+                                                                            ? 'bg-white border-[#1F8A4C] text-[#1F8A4C]' 
                                                                             : 'border-dashed border-slate-200 text-slate-400'
                                                                         }`}
                                                                     >
@@ -1926,7 +1926,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                             onClick={() => toggleGender(g)}
                                                                             className={`px-6 py-2.5 rounded-full text-[11px] font-black uppercase transition-all border-2 ${
                                                                                 formData.eligibleGenders.includes(g) 
-                                                                                ? 'bg-white border-[#6C3BFF] text-[#6C3BFF]' 
+                                                                                ? 'bg-white border-[#1F8A4C] text-[#1F8A4C]' 
                                                                                 : 'border-dashed border-slate-200 text-slate-400 hover:border-slate-300 hover:text-slate-500'
                                                                             }`}
                                                                         >
@@ -1986,7 +1986,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                         const updated = [...(formData.contacts || []), { email: '' }];
                                                         setFormData({...formData, contacts: updated});
                                                     }}
-                                                    className="flex items-center gap-2 px-4 py-2.5 bg-white border border-dashed border-slate-300 rounded-xl text-[11px] font-bold text-slate-500 hover:border-[#6C3BFF] hover:text-[#6C3BFF] transition-all"
+                                                    className="flex items-center gap-2 px-4 py-2.5 bg-white border border-dashed border-slate-300 rounded-xl text-[11px] font-bold text-slate-500 hover:border-[#1F8A4C] hover:text-[#1F8A4C] transition-all"
                                                 >
                                                     <Plus size={14} />
                                                     Add Contact
@@ -2180,7 +2180,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                 const updated = [...(faqRef.current || []), {}];
                                                 faqRef.current = updated; setFormData(prev => ({ ...prev, faqs: updated }));
                                             }}
-                                            className="flex items-center gap-2 px-4 py-2.5 bg-white border border-dashed border-slate-300 rounded-xl text-[11px] font-bold text-slate-500 hover:border-[#6C3BFF] hover:text-[#6C3BFF] transition-all"
+                                            className="flex items-center gap-2 px-4 py-2.5 bg-white border border-dashed border-slate-300 rounded-xl text-[11px] font-bold text-slate-500 hover:border-[#1F8A4C] hover:text-[#1F8A4C] transition-all"
                                         >
                                             <Plus size={14} />
                                             Add FAQ
@@ -2382,7 +2382,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                             <button 
                                 disabled={loading}
                                 onClick={handleNext} 
-                                className={`px-10 py-4 bg-[#6C3BFF] text-white rounded-full font-bold text-sm transition-all flex items-center gap-3 shadow-lg ${loading ? "opacity-50 cursor-not-allowed" : "hover:shadow-xl hover:shadow-purple-200 hover:scale-[1.02]"}`}
+                                className={`px-10 py-4 bg-[#1F8A4C] text-white rounded-full font-bold text-sm transition-all flex items-center gap-3 shadow-lg ${loading ? "opacity-50 cursor-not-allowed" : "hover:shadow-xl hover:shadow-purple-200 hover:scale-[1.02]"}`}
                             >
                                 <span>{loading ? "Processing..." : (step === steps.length ? "🚀 Post Opportunity" : "Save and next")}</span>
                                 {step === steps.length ? <Upload size={18} /> : <ChevronRight size={18} />}
@@ -2437,7 +2437,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                             <button 
                                                 key={type.id}
                                                 onClick={() => setSelectedFieldType(type.id)}
-                                                className="flex items-center gap-4 p-4 bg-slate-50 border border-slate-100 rounded-2xl hover:border-[#6C3BFF] hover:bg-white hover:shadow-lg hover:shadow-purple-50 transition-all text-left"
+                                                className="flex items-center gap-4 p-4 bg-slate-50 border border-slate-100 rounded-2xl hover:border-[#1F8A4C] hover:bg-white hover:shadow-lg hover:shadow-purple-50 transition-all text-left"
                                             >
                                                 <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center text-white text-lg shadow-sm">
                                                     {type.icon}
@@ -2454,7 +2454,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                             <span className="text-lg">⚙️</span>
                                             <span className="text-xs font-black uppercase tracking-widest">{selectedFieldType.replace("_", " ")}</span>
                                         </div>
-                                        <div className="w-10 h-10 border-2 border-[#6C3BFF] rounded-xl flex items-center justify-center text-[#6C3BFF]">
+                                        <div className="w-10 h-10 border-2 border-[#1F8A4C] rounded-xl flex items-center justify-center text-[#1F8A4C]">
                                             <Lock size={18} />
                                         </div>
                                     </div>
@@ -2467,7 +2467,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                 value={newFieldConfig.label}
                                                 onChange={(e) => setNewFieldConfig({ ...newFieldConfig, label: e.target.value })}
                                                 placeholder="Enter question label" 
-                                                className="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-xl focus:ring-2 focus:ring-[#6C3BFF]/20 outline-none font-medium text-sm" 
+                                                className="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-xl focus:ring-2 focus:ring-[#1F8A4C]/20 outline-none font-medium text-sm" 
                                             />
                                         </div>
                                         {(selectedFieldType === "radio" || selectedFieldType === "checkbox" || selectedFieldType === "dropdown") && (
@@ -2484,7 +2484,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                                 setNewFieldConfig({ ...newFieldConfig, options: updatedOptions });
                                                             }}
                                                             placeholder={`Option ${i+1}`} 
-                                                            className="flex-1 px-5 py-3 bg-white border border-slate-100 rounded-xl focus:border-[#6C3BFF] outline-none text-sm" 
+                                                            className="flex-1 px-5 py-3 bg-white border border-slate-100 rounded-xl focus:border-[#1F8A4C] outline-none text-sm" 
                                                         />
                                                         {i > 0 && (
                                                             <button 
@@ -2499,7 +2499,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                         )}
                                                     </div>
                                                 ))}
-                                                <button onClick={() => setNewFieldConfig({...newFieldConfig, options: [...newFieldConfig.options, ""]})} className="text-[11px] font-black text-[#6C3BFF] uppercase tracking-widest flex items-center gap-2">
+                                                <button onClick={() => setNewFieldConfig({...newFieldConfig, options: [...newFieldConfig.options, ""]})} className="text-[11px] font-black text-[#1F8A4C] uppercase tracking-widest flex items-center gap-2">
                                                     <Plus size={14} /> Add another Options
                                                 </button>
                                             </div>
@@ -2534,7 +2534,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                         setSelectedFieldType(null); 
                                         setNewFieldConfig({ label: '', hint: '', errorMessage: '', options: [''], maxSize: 50, checkboxText: '' });
                                     }} 
-                                    className="px-8 py-2.5 bg-[#6C3BFF] text-white rounded-xl text-xs font-bold hover:shadow-lg hover:shadow-purple-200 transition-all"
+                                    className="px-8 py-2.5 bg-[#1F8A4C] text-white rounded-xl text-xs font-bold hover:shadow-lg hover:shadow-purple-200 transition-all"
                                 >
                                     Save
                                 </button>
@@ -2589,7 +2589,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                             </div>
                         </div>
                         <div className="p-8 border-t border-slate-100">
-                            <button className="w-full py-4 bg-[#6C3BFF] text-white rounded-xl font-black text-xs uppercase tracking-widest hover:shadow-xl hover:shadow-purple-200 transition-all">Submit your details</button>
+                            <button className="w-full py-4 bg-[#1F8A4C] text-white rounded-xl font-black text-xs uppercase tracking-widest hover:shadow-xl hover:shadow-purple-200 transition-all">Submit your details</button>
                         </div>
                     </motion.div>
                 </>

@@ -63,7 +63,7 @@ const CourseHoverPanel: React.FC<CourseHoverPanelProps> = ({
               {/* Header with close button */}
               <div className="sticky top-0 bg-white border-b border-gray-100 p-6 flex items-start justify-between z-10">
                 <div className="flex-1">
-                  <div className="text-xs font-black text-[#7C3AED] uppercase tracking-[0.3em] mb-2">
+                  <div className="text-xs font-black text-[#1F8A4C] uppercase tracking-[0.3em] mb-2">
                     {instructor}
                   </div>
                   <h2 className="text-3xl font-black text-[#111827] tracking-tight mb-2">{course.title}</h2>
@@ -111,14 +111,14 @@ const CourseHoverPanel: React.FC<CourseHoverPanelProps> = ({
                         <div className="text-3xl font-black text-[#111827]">${price.toFixed(2)}</div>
                       </>
                     ) : (
-                      <div className="text-2xl font-black text-[#7C3AED]">FREE</div>
+                      <div className="text-2xl font-black text-[#1F8A4C]">FREE</div>
                     )}
                   </div>
                 </div>
 
                 {/* Description */}
                 <div>
-                  <h3 className="text-sm font-black text-[#7C3AED] uppercase tracking-[0.2em] mb-2">Overview</h3>
+                  <h3 className="text-sm font-black text-[#1F8A4C] uppercase tracking-[0.2em] mb-2">Overview</h3>
                   <p className="text-sm text-gray-600 leading-relaxed">{course.description}</p>
                 </div>
 
@@ -126,21 +126,21 @@ const CourseHoverPanel: React.FC<CourseHoverPanelProps> = ({
                 <div className="grid grid-cols-3 gap-4 bg-gray-50 p-4 rounded-xl">
                   <div className="text-center">
                     <div className="flex justify-center mb-2">
-                      <Clock className="w-5 h-5 text-[#7C3AED]" />
+                      <Clock className="w-5 h-5 text-[#1F8A4C]" />
                     </div>
                     <div className="text-xs font-black text-[#111827] uppercase tracking-wider">{totalHours}</div>
                     <div className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Duration</div>
                   </div>
                   <div className="text-center">
                     <div className="flex justify-center mb-2">
-                      <BarChart3 className="w-5 h-5 text-[#7C3AED]" />
+                      <BarChart3 className="w-5 h-5 text-[#1F8A4C]" />
                     </div>
                     <div className="text-xs font-black text-[#111827] uppercase tracking-wider">{level}</div>
                     <div className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Level</div>
                   </div>
                   <div className="text-center">
                     <div className="flex justify-center mb-2">
-                      <Calendar className="w-5 h-5 text-[#7C3AED]" />
+                      <Calendar className="w-5 h-5 text-[#1F8A4C]" />
                     </div>
                     <div className="text-xs font-black text-[#111827] uppercase tracking-wider">Updated</div>
                     <div className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">{lastUpdated}</div>
@@ -149,12 +149,12 @@ const CourseHoverPanel: React.FC<CourseHoverPanelProps> = ({
 
                 {/* Key Topics */}
                 <div>
-                  <h3 className="text-sm font-black text-[#7C3AED] uppercase tracking-[0.2em] mb-3">What You'll Learn</h3>
+                  <h3 className="text-sm font-black text-[#1F8A4C] uppercase tracking-[0.2em] mb-3">What You'll Learn</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                     {topics.map((topic: string, idx: number) => (
                       <div key={idx} className="flex items-start gap-2">
-                        <div className="w-5 h-5 rounded-full bg-[#7C3AED]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <div className="w-2 h-2 rounded-full bg-[#7C3AED]" />
+                        <div className="w-5 h-5 rounded-full bg-[#1F8A4C]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <div className="w-2 h-2 rounded-full bg-[#1F8A4C]" />
                         </div>
                         <span className="text-sm text-gray-700">{topic}</span>
                       </div>
@@ -174,7 +174,7 @@ const CourseHoverPanel: React.FC<CourseHoverPanelProps> = ({
                   <button
                     onClick={onAddToCart}
                     disabled={loading}
-                    className="w-full py-4 bg-[#7C3AED] text-white font-black text-sm uppercase tracking-[0.3em] rounded-xl hover:bg-[#6D28D9] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-[#7C3AED]/30 flex items-center justify-center gap-2"
+                    className="w-full py-4 bg-[#1F8A4C] text-white font-black text-sm uppercase tracking-[0.3em] rounded-xl hover:bg-[#166B3A] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-[#1F8A4C]/30 flex items-center justify-center gap-2"
                   >
                     <ShoppingCart className="w-5 h-5" />
                     {loading ? 'Adding...' : 'Add to Cart'}

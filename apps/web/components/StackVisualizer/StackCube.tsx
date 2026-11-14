@@ -25,7 +25,7 @@ export function StackCube({ element, targetY, isTop }: StackCubeProps) {
     groupRef.current.scale.setScalar(nextScale);
   });
 
-  const baseColor = element.highlighted ? '#facc15' : isTop ? '#818cf8' : '#7c3aed';
+  const baseColor = element.highlighted ? '#facc15' : isTop ? '#7FD3A0' : '#1F8A4C';
 
   return (
     <group ref={groupRef} position={[0, targetY, 0]}>
@@ -33,7 +33,7 @@ export function StackCube({ element, targetY, isTop }: StackCubeProps) {
         <meshStandardMaterial color={baseColor} emissive={baseColor} emissiveIntensity={0.35} metalness={0.3} roughness={0.4} transparent opacity={0.9} />
       </RoundedBox>
       <Text position={[0, 0, 0.62]} fontSize={0.35} color="white" anchorX="center" anchorY="middle">{element.value.toString()}</Text>
-      <Text position={[0.85, 0, 0]} fontSize={0.18} color="#a78bfa" anchorX="center" anchorY="middle">[{element.index}]</Text>
+      <Text position={[0.85, 0, 0]} fontSize={0.18} color="#7FD3A0" anchorX="center" anchorY="middle">[{element.index}]</Text>
       {isTop && <Text position={[-0.85, 0, 0]} fontSize={0.16} color="#facc15" anchorX="center" anchorY="middle">TOP</Text>}
     </group>
   );

@@ -11,7 +11,7 @@ import { Plus, Sparkles, GraduationCap, Briefcase } from 'lucide-react';
 // @ts-ignore
 import html2pdf from "html2pdf.js";
 
-const CircularProgress = ({ value, size = 180, strokeWidth = 12, color = "#7C3AED", label = "Score" }: { value: number, size?: number, strokeWidth?: number, color?: string, label: string }) => {
+const CircularProgress = ({ value, size = 180, strokeWidth = 12, color = "#1F8A4C", label = "Score" }: { value: number, size?: number, strokeWidth?: number, color?: string, label: string }) => {
   const radius = (size - strokeWidth) / 2;
   const circumference = radius * 2 * Math.PI;
   const offset = circumference - (value / 100) * circumference;
@@ -158,7 +158,7 @@ const LearnerDashboard: React.FC = () => {
               </div>
               <button 
                 onClick={() => setActiveView('profile')}
-                className="px-8 py-3 bg-[#7C3AED] text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#6D28D9] transition-all shadow-xl shadow-[#7C3AED]/20"
+                className="px-8 py-3 bg-[#1F8A4C] text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#166B3A] transition-all shadow-xl shadow-[#1F8A4C]/20"
               >
                 Edit Professional Profile
               </button>
@@ -168,12 +168,12 @@ const LearnerDashboard: React.FC = () => {
               {/* Stats Grid */}
               <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 {[
-                  { label: "Profile Strength", value: `${dashboardStats?.profile_strength || 88}%`, color: "#7C3AED", icon: "✨" },
+                  { label: "Profile Strength", value: `${dashboardStats?.profile_strength || 88}%`, color: "#1F8A4C", icon: "✨" },
                   { label: "Course Progress", value: `${dashboardStats?.course_progress || 64}%`, color: "#0052CC", icon: "📚" },
                   { label: "Certificates Claimed", value: `${dashboardStats?.certificates || 0}`, color: "#059669", icon: "🎓" },
                   { label: "Global Rank", value: `#${dashboardStats?.global_rank || 42}`, color: "#D97706", icon: "🏆" }
                 ].map((stat, i) => (
-                  <div key={i} className="bg-white border border-gray-100 rounded-[2rem] p-5 sm:p-8 hover:border-[#7C3AED]/30 transition-all shadow-sm group">
+                  <div key={i} className="bg-white border border-gray-100 rounded-[2rem] p-5 sm:p-8 hover:border-[#1F8A4C]/30 transition-all shadow-sm group">
                     <div className="flex items-center justify-between mb-3 sm:mb-4">
                       <div className="w-10 h-10 bg-gray-50 rounded-xl flex items-center justify-center text-lg">{stat.icon}</div>
                       <span className="text-[10px] font-black text-gray-300 uppercase tracking-widest">Live Sync</span>
@@ -197,7 +197,7 @@ const LearnerDashboard: React.FC = () => {
                   <button onClick={() => setActiveView('certificates')} className="w-full p-4 bg-white/10 hover:bg-white/20 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all text-left flex items-center justify-between">
                     Claim Certificates <GraduationCap className="w-4 h-4" />
                   </button>
-                  <button onClick={() => navigate('/opportunities')} className="w-full p-4 bg-[#7C3AED] hover:bg-[#6D28D9] rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all text-left flex items-center justify-between shadow-xl shadow-[#7C3AED]/20">
+                  <button onClick={() => navigate('/opportunities')} className="w-full p-4 bg-[#1F8A4C] hover:bg-[#166B3A] rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all text-left flex items-center justify-between shadow-xl shadow-[#1F8A4C]/20">
                     Explore Jobs <Briefcase className="w-4 h-4" />
                   </button>
                 </div>
@@ -210,17 +210,17 @@ const LearnerDashboard: React.FC = () => {
           <div className="space-y-6 sm:space-y-8">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-[#111827]">Knowledge Graph</h2>
             <div className="bg-white border border-gray-100 rounded-[2rem] p-6 sm:p-8 md:p-12 flex flex-col items-center text-center space-y-6 sm:space-y-8 shadow-sm relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#7C3AED] to-[#A78BFA]" />
-              <div className="w-24 h-24 bg-[#F5F3FF] rounded-full flex items-center justify-center text-4xl shadow-inner relative">
+              <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0]" />
+              <div className="w-24 h-24 bg-[#F4F1EA] rounded-full flex items-center justify-center text-4xl shadow-inner relative">
                 <span className="relative z-10">🕸️</span>
-                <div className="absolute inset-0 rounded-full border-4 border-[#7C3AED]/10" />
+                <div className="absolute inset-0 rounded-full border-4 border-[#1F8A4C]/10" />
               </div>
               <div className="max-w-xl space-y-4">
                 <h3 className="text-2xl font-black uppercase tracking-tight text-[#111827]">Skill Entropy Map</h3>
                 <p className="text-gray-500 uppercase tracking-widest text-xs font-bold leading-relaxed">
                   Visualizing your architectural reach across the Studlyf Standard.
                   <br />
-                  <span className="text-[#7C3AED]">Current Entropy: Low (Highly Organized)</span>
+                  <span className="text-[#1F8A4C]">Current Entropy: Low (Highly Organized)</span>
                 </p>
               </div>
 
@@ -233,14 +233,14 @@ const LearnerDashboard: React.FC = () => {
                   { label: "Security", score: 95, draft: "Elite" },
                   { label: "DevOps", score: 82, draft: "Mid" }
                 ].map((skill, i) => (
-                  <div key={i} className="bg-gray-50 rounded-2xl p-4 sm:p-6 border border-gray-100 flex flex-col items-start gap-2 sm:gap-3 hover:border-[#7C3AED]/30 transition-all group cursor-default">
+                  <div key={i} className="bg-gray-50 rounded-2xl p-4 sm:p-6 border border-gray-100 flex flex-col items-start gap-2 sm:gap-3 hover:border-[#1F8A4C]/30 transition-all group cursor-default">
                     <div className="w-full flex justify-between items-start">
                       <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">{skill.draft} Tier</span>
-                      <div className="w-2 h-2 rounded-full bg-[#7C3AED]" />
+                      <div className="w-2 h-2 rounded-full bg-[#1F8A4C]" />
                     </div>
-                    <h4 className="text-lg font-bold text-[#111827] uppercase tracking-tight group-hover:text-[#7C3AED] transition-colors">{skill.label}</h4>
+                    <h4 className="text-lg font-bold text-[#111827] uppercase tracking-tight group-hover:text-[#1F8A4C] transition-colors">{skill.label}</h4>
                     <div className="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden mt-2">
-                      <div className="h-full bg-[#7C3AED]" style={{ width: `${skill.score}%` }} />
+                      <div className="h-full bg-[#1F8A4C]" style={{ width: `${skill.score}%` }} />
                     </div>
                     <span className="text-xs font-mono font-bold text-gray-500 mt-1">{skill.score}% Coverage</span>
                   </div>
@@ -261,9 +261,9 @@ const LearnerDashboard: React.FC = () => {
                 { rank: 4, name: "Mira K.", score: 74.1, status: "Active", movement: "▼" },
                 { rank: 5, name: "Chen W.", score: 72.8, status: "Active", movement: "▲" }
               ]).map((u, i) => (
-                <div key={i} className={`flex items-center justify-between p-4 sm:p-6 border-b border-gray-50 last:border-0 hover:bg-gray-50 transition-colors ${u.highlighted ? 'bg-[#F5F3FF] hover:bg-[#F5F3FF]' : ''}`}>
+                <div key={i} className={`flex items-center justify-between p-4 sm:p-6 border-b border-gray-50 last:border-0 hover:bg-gray-50 transition-colors ${u.highlighted ? 'bg-[#F4F1EA] hover:bg-[#F4F1EA]' : ''}`}>
                   <div className="flex items-center gap-3 sm:gap-6">
-                    <div className={`w-8 h-8 flex items-center justify-center font-black ${i < 3 ? 'text-[#7C3AED]' : 'text-gray-400'}`}>
+                    <div className={`w-8 h-8 flex items-center justify-center font-black ${i < 3 ? 'text-[#1F8A4C]' : 'text-gray-400'}`}>
                       {i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#0${u.rank}`}
                     </div>
                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center font-bold text-xs text-gray-500 border-2 border-white shadow-sm">
@@ -272,7 +272,7 @@ const LearnerDashboard: React.FC = () => {
                     <span className="font-bold text-sm uppercase tracking-tight text-[#111827]">{u.name}</span>
                   </div>
                   <div className="flex items-center gap-3 sm:gap-8">
-                    <span className="hidden sm:inline-block text-[10px] font-bold text-[#7C3AED] uppercase tracking-widest bg-white px-3 py-1 rounded-md border border-[#7C3AED]/10">{u.status}</span>
+                    <span className="hidden sm:inline-block text-[10px] font-bold text-[#1F8A4C] uppercase tracking-widest bg-white px-3 py-1 rounded-md border border-[#1F8A4C]/10">{u.status}</span>
                     <div className="text-right">
                       <span className="block font-black text-lg tracking-tighter text-[#111827]">{u.score}</span>
                       <span className={`text-[10px] font-bold ${u.movement === '▲' ? 'text-green-500' : u.movement === '▼' ? 'text-red-500' : 'text-gray-400'}`}>{u.movement} This Week</span>
@@ -281,7 +281,7 @@ const LearnerDashboard: React.FC = () => {
                 </div>
               ))}
               <div className="p-4 bg-gray-50 text-center">
-                <button className="text-[10px] font-black uppercase tracking-widest text-[#7C3AED] hover:underline">View Top 100</button>
+                <button className="text-[10px] font-black uppercase tracking-widest text-[#1F8A4C] hover:underline">View Top 100</button>
               </div>
             </div>
           </div>
@@ -292,17 +292,17 @@ const LearnerDashboard: React.FC = () => {
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-[#111827]">Certifications</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {certificates.map((cert) => (
-                <div key={cert.certificate_id} className="bg-white border border-gray-100 rounded-[2rem] p-5 sm:p-8 flex flex-col justify-between group hover:border-[#7C3AED]/30 transition-all shadow-sm">
+                <div key={cert.certificate_id} className="bg-white border border-gray-100 rounded-[2rem] p-5 sm:p-8 flex flex-col justify-between group hover:border-[#1F8A4C]/30 transition-all shadow-sm">
                   <div>
                     <div className="flex items-center gap-3 mb-4">
-                      <span className="text-[10px] font-black tracking-[0.2em] text-[#7C3AED] uppercase">Official Credential</span>
+                      <span className="text-[10px] font-black tracking-[0.2em] text-[#1F8A4C] uppercase">Official Credential</span>
                       {cert.is_dummy && (
                         <span className="text-[9px] font-bold text-amber-500 uppercase tracking-widest bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">Starter</span>
                       )}
                     </div>
                     <h3 className="text-2xl font-black text-[#111827] uppercase tracking-tighter mb-2">{cert.course_title}</h3>
                     {(cert.achievement_type || cert.category) && (
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F3FF] text-[#7C3AED] text-[10px] font-black uppercase tracking-[0.2em] mb-4">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F1EA] text-[#1F8A4C] text-[10px] font-black uppercase tracking-[0.2em] mb-4">
                         {cert.achievement_type || cert.category}
                       </div>
                     )}
@@ -322,7 +322,7 @@ const LearnerDashboard: React.FC = () => {
                         const iframe = document.getElementById('cert-iframe') as HTMLIFrameElement;
                         if (el && iframe) { iframe.src = url; el.style.display = 'flex'; }
                       }}
-                      className="flex-1 py-4 bg-[#F5F3FF] text-[#7C3AED] rounded-xl text-[10px] font-black uppercase tracking-[0.2em] hover:bg-[#7C3AED] hover:text-white transition-all flex justify-center items-center gap-2"
+                      className="flex-1 py-4 bg-[#F4F1EA] text-[#1F8A4C] rounded-xl text-[10px] font-black uppercase tracking-[0.2em] hover:bg-[#1F8A4C] hover:text-white transition-all flex justify-center items-center gap-2"
                     >
                       👁 Preview
                     </button>
@@ -333,7 +333,7 @@ const LearnerDashboard: React.FC = () => {
                         setDownloadingCertId(null);
                       }}
                       disabled={downloadingCertId === cert.certificate_id}
-                      className="flex-1 py-4 bg-[#111827] text-white rounded-xl text-[10px] font-black uppercase tracking-[0.2em] hover:bg-[#7C3AED] transition-all flex justify-center items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="flex-1 py-4 bg-[#111827] text-white rounded-xl text-[10px] font-black uppercase tracking-[0.2em] hover:bg-[#1F8A4C] transition-all flex justify-center items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {downloadingCertId === cert.certificate_id ? (
                         <><span className="animate-spin inline-block w-3 h-3 border-2 border-white/40 border-t-white rounded-full"></span> Generating...</>
@@ -369,7 +369,7 @@ const LearnerDashboard: React.FC = () => {
                         setDownloadingCertId(null);
                       }}
                       disabled={downloadingCertId === 'modal'}
-                      className="px-5 py-2.5 bg-[#7C3AED] text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-xl hover:bg-[#6D28D9] transition-all disabled:opacity-60"
+                      className="px-5 py-2.5 bg-[#1F8A4C] text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-xl hover:bg-[#166B3A] transition-all disabled:opacity-60"
                     >
                       {downloadingCertId === 'modal' ? 'Generating...' : '⬇ Download PDF'}
                     </button>
@@ -399,10 +399,10 @@ const LearnerDashboard: React.FC = () => {
           <div className="space-y-6 sm:space-y-8">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-[#111827]">My Resume</h2>
             <div className="bg-white border border-gray-100 rounded-[2rem] p-6 sm:p-8 md:p-12 flex flex-col items-center text-center space-y-6 sm:space-y-8 shadow-sm relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#7C3AED] to-[#A78BFA]" />
-              <div className="w-24 h-24 bg-[#F5F3FF] rounded-full flex items-center justify-center text-4xl shadow-inner relative">
+              <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0]" />
+              <div className="w-24 h-24 bg-[#F4F1EA] rounded-full flex items-center justify-center text-4xl shadow-inner relative">
                 <span className="relative z-10">📄</span>
-                <div className="absolute inset-0 rounded-full border-4 border-[#7C3AED]/10" />
+                <div className="absolute inset-0 rounded-full border-4 border-[#1F8A4C]/10" />
               </div>
               <div className="max-w-xl space-y-4">
                 <h3 className="text-2xl font-black tracking-tight text-[#111827] uppercase">Stored Resume</h3>
@@ -448,12 +448,12 @@ const LearnerDashboard: React.FC = () => {
                       alert("Error fetching your resume.");
                     }
                   }}
-                  className="py-4 px-8 bg-[#F5F3FF] text-[#7C3AED] rounded-xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#7C3AED] hover:text-white transition-all flex justify-center items-center gap-2"
+                  className="py-4 px-8 bg-[#F4F1EA] text-[#1F8A4C] rounded-xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#1F8A4C] hover:text-white transition-all flex justify-center items-center gap-2"
                 >
                   ⬇ Download PDF
                 </button>
 
-                <Link to="/job-prep/resume-builder" className="py-4 px-8 bg-[#111827] text-white rounded-xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#7C3AED] transition-all flex justify-center items-center gap-2">
+                <Link to="/job-prep/resume-builder" className="py-4 px-8 bg-[#111827] text-white rounded-xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#1F8A4C] transition-all flex justify-center items-center gap-2">
                   Edit / Create Resume
                 </Link>
               </div>
@@ -466,7 +466,7 @@ const LearnerDashboard: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] flex flex-col font-sans text-[#111827] selection:bg-[#7C3AED] selection:text-white pt-20 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FFFFFF] flex flex-col font-sans text-[#111827] selection:bg-[#1F8A4C] selection:text-white pt-20 overflow-x-hidden">
       <main className="flex-grow p-4 sm:p-6 lg:p-12 overflow-y-auto">
         <AnimatePresence mode="wait">
           <motion.div

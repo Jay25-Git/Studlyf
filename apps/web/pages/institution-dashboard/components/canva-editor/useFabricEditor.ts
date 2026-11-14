@@ -108,7 +108,7 @@ export const useFabricEditor = (initialDataJSON?: any) => {
     if (!canvas) return;
     const obj = new fabric.Textbox(text, {
       left: CANVAS_WIDTH / 2, top: CANVAS_HEIGHT / 2, originX: 'center', originY: 'center',
-      fontSize: 32, fontFamily: 'Poppins', fill: '#0F172A', width: 400, textAlign: 'center',
+      fontSize: 32, fontFamily: 'Manrope', fill: '#0F172A', width: 400, textAlign: 'center',
       ...options,
     });
     if (placeholder) (obj as any).placeholder = placeholder;

@@ -53,7 +53,7 @@ const MockInterviews: React.FC = () => {
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-bold text-[#14102b] tracking-tight">AI Interview Monitor</h1>
+                    <h1 className="text-3xl font-bold text-[#121212] tracking-tight">AI Interview Monitor</h1>
                     <p className="text-slate-500 mt-1">Review real-time AI-moderated interview sessions and scores.</p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -63,7 +63,7 @@ const MockInterviews: React.FC = () => {
                             type="text"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="bg-white border border-[#e8e3f5] rounded-xl pl-9 pr-4 py-2 text-sm text-[#14102b] w-64 focus:ring-1 focus:ring-purple-500"
+                            className="bg-white border border-[#ECE7DC] rounded-xl pl-9 pr-4 py-2 text-sm text-[#121212] w-64 focus:ring-1 focus:ring-purple-500"
                             placeholder="Search sessions..."
                         />
                     </div>
@@ -71,11 +71,11 @@ const MockInterviews: React.FC = () => {
             </div>
 
             {/* Session List */}
-            <div className="bg-white shadow-sm border border-[#e8e3f5] rounded-2xl overflow-hidden">
+            <div className="bg-white shadow-sm border border-[#ECE7DC] rounded-2xl overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left">
                         <thead>
-                            <tr className="bg-white text-xs font-semibold text-slate-500 uppercase tracking-widest border-b border-[#e8e3f5]">
+                            <tr className="bg-white text-xs font-semibold text-slate-500 uppercase tracking-widest border-b border-[#ECE7DC]">
                                 <th className="px-6 py-4">Candidate</th>
                                 <th className="px-6 py-4">Company Context</th>
                                 <th className="px-6 py-4 text-center">AI Score</th>
@@ -83,7 +83,7 @@ const MockInterviews: React.FC = () => {
                                 <th className="px-6 py-4 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#e8e3f5]">
+                        <tbody className="divide-y divide-[#ECE7DC]">
                             {loading ? (
                                 <tr>
                                     <td colSpan={5} className="px-6 py-12 text-center text-slate-400 font-mono text-xs">Accessing Session Logs...</td>
@@ -94,14 +94,14 @@ const MockInterviews: React.FC = () => {
                                 </tr>
                             ) : (
                                 filteredInterviews.map((session) => (
-                                    <tr key={session.id} className="hover:bg-[#f6f3ff] transition-colors group">
+                                    <tr key={session.id} className="hover:bg-[#F4F1EA] transition-colors group">
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-10 h-10 rounded-full bg-[#7C3AED]/20 border border-[#7C3AED]/30 flex items-center justify-center text-[#7C3AED]">
+                                                <div className="w-10 h-10 rounded-full bg-[#1F8A4C]/20 border border-[#1F8A4C]/30 flex items-center justify-center text-[#1F8A4C]">
                                                     <Mic2 size={18} />
                                                 </div>
                                                 <div>
-                                                    <div className="text-sm font-semibold text-[#14102b]">{session.name}</div>
+                                                    <div className="text-sm font-semibold text-[#121212]">{session.name}</div>
                                                     <div className="text-[10px] text-slate-500 uppercase tracking-widest mt-0.5">{session.tier}</div>
                                                 </div>
                                             </div>
@@ -111,24 +111,24 @@ const MockInterviews: React.FC = () => {
                                         </td>
                                         <td className="px-6 py-4 text-center">
                                             <div className="inline-flex items-center gap-2">
-                                                <div className="text-lg font-bold text-[#14102b]">{session.score}%</div>
+                                                <div className="text-lg font-bold text-[#121212]">{session.score}%</div>
                                                 <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
                                             <span className={`px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${session.status === 'Interviewing' ? 'bg-blue-500/10 text-blue-500 border border-blue-500/20' :
                                                     session.status === 'Ready' ? 'bg-green-500/10 text-green-500 border border-green-500/20' :
-                                                        'bg-white text-slate-500 border border-[#e8e3f5]'
+                                                        'bg-white text-slate-500 border border-[#ECE7DC]'
                                                 }`}>
                                                 {session.status}
                                             </span>
                                         </td>
                                         <td className="px-6 py-4 text-right">
                                             <div className="flex items-center justify-end gap-2">
-                                                <button className="p-2 hover:bg-[#f6f3ff] rounded-lg text-slate-500 hover:text-[#14102b] transition-all shadow-sm">
+                                                <button className="p-2 hover:bg-[#F4F1EA] rounded-lg text-slate-500 hover:text-[#121212] transition-all shadow-sm">
                                                     <BarChart3 size={16} />
                                                 </button>
-                                                <button className="p-2 hover:bg-[#f6f3ff] rounded-lg text-slate-500 hover:text-[#14102b] transition-all shadow-sm">
+                                                <button className="p-2 hover:bg-[#F4F1EA] rounded-lg text-slate-500 hover:text-[#121212] transition-all shadow-sm">
                                                     <ExternalLink size={16} />
                                                 </button>
                                             </div>
@@ -142,15 +142,15 @@ const MockInterviews: React.FC = () => {
             </div>
 
             {/* Analytics Alert Footer */}
-            <div className="bg-gradient-to-r from-[#f6f3ff] to-white border border-[#e8e3f5] rounded-2xl p-6 flex flex-col md:flex-row items-center gap-6">
+            <div className="bg-gradient-to-r from-[#F4F1EA] to-white border border-[#ECE7DC] rounded-2xl p-6 flex flex-col md:flex-row items-center gap-6">
                 <div className="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center flex-shrink-0">
                     <AlertCircle size={24} className="text-blue-600" />
                 </div>
                 <div>
-                    <h4 className="text-[#14102b] font-bold text-sm">System Latency Optimizer</h4>
+                    <h4 className="text-[#121212] font-bold text-sm">System Latency Optimizer</h4>
                     <p className="text-slate-500 text-xs">AI Interview agents are currently operating at 98.4% efficiency with a 240ms response floor.</p>
                 </div>
-                <button className="md:ml-auto px-6 py-2 bg-[#7C3AED] text-white rounded-xl text-xs font-bold active:scale-95 transition-all">
+                <button className="md:ml-auto px-6 py-2 bg-[#1F8A4C] text-white rounded-xl text-xs font-bold active:scale-95 transition-all">
                     Agent Settings
                 </button>
             </div>

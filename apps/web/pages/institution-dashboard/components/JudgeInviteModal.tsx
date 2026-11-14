@@ -75,7 +75,7 @@ const JudgeInviteModal: React.FC<JudgeInviteModalProps> = ({ isOpen, onClose, on
                                         value={formData.name}
                                         onChange={(e) => setFormData({...formData, name: e.target.value})}
                                         placeholder="e.g. Dr. Sarah Chen"
-                                        className="w-full pl-12 pr-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:ring-2 focus:ring-[#6C3BFF]/10 focus:border-[#6C3BFF] transition-all font-medium"
+                                        className="w-full pl-12 pr-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:ring-2 focus:ring-[#1F8A4C]/10 focus:border-[#1F8A4C] transition-all font-medium"
                                     />
                                 </div>
                             </div>
@@ -92,7 +92,7 @@ const JudgeInviteModal: React.FC<JudgeInviteModalProps> = ({ isOpen, onClose, on
                                         value={formData.email}
                                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                         placeholder="judge@university.com"
-                                        className="w-full pl-12 pr-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:ring-2 focus:ring-[#6C3BFF]/10 focus:border-[#6C3BFF] transition-all font-medium"
+                                        className="w-full pl-12 pr-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:ring-2 focus:ring-[#1F8A4C]/10 focus:border-[#1F8A4C] transition-all font-medium"
                                     />
                                 </div>
                             </div>
@@ -109,7 +109,7 @@ const JudgeInviteModal: React.FC<JudgeInviteModalProps> = ({ isOpen, onClose, on
                                         value={formData.expertise}
                                         onChange={(e) => setFormData({...formData, expertise: e.target.value})}
                                         placeholder="e.g. Artificial Intelligence, CSE"
-                                        className="w-full pl-12 pr-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:ring-2 focus:ring-[#6C3BFF]/10 focus:border-[#6C3BFF] transition-all font-medium"
+                                        className="w-full pl-12 pr-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:ring-2 focus:ring-[#1F8A4C]/10 focus:border-[#1F8A4C] transition-all font-medium"
                                     />
                                 </div>
                             </div>
@@ -126,7 +126,7 @@ const JudgeInviteModal: React.FC<JudgeInviteModalProps> = ({ isOpen, onClose, on
                             <button 
                                 type="submit"
                                 disabled={loading}
-                                className="flex-[2] py-4 bg-[#6C3BFF] text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-purple-500/20 flex items-center justify-center gap-2 disabled:opacity-50"
+                                className="flex-[2] py-4 bg-[#1F8A4C] text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-purple-500/20 flex items-center justify-center gap-2 disabled:opacity-50"
                             >
                                 {loading ? 'Sending Invitation...' : (
                                     <>

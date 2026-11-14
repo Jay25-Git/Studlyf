@@ -23,7 +23,7 @@ export default function OperationLog({ logs }: OperationLogProps) {
             key={log.id}
             className="text-xs text-white/80 py-1.5 px-2 rounded bg-white/10 border border-white/20"
           >
-            <span className="text-[#C4B5FD] mr-1.5">*</span>
+            <span className="text-[#7FD3A0] mr-1.5">*</span>
             {log.message}
           </div>
         ))}

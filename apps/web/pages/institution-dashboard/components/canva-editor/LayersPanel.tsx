@@ -71,7 +71,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({ canvas, objectsList, a
               <div 
                 key={i} 
                 onClick={() => handleSelect(obj)}
-                className={`flex items-center gap-2 p-2 px-3 border-b border-slate-100 cursor-pointer hover:bg-slate-100 transition-colors ${isActive ? 'bg-[#6C3BFF]/10 border-l-4 border-l-[#6C3BFF]' : 'border-l-4 border-l-transparent'}`}
+                className={`flex items-center gap-2 p-2 px-3 border-b border-slate-100 cursor-pointer hover:bg-slate-100 transition-colors ${isActive ? 'bg-[#1F8A4C]/10 border-l-4 border-l-[#1F8A4C]' : 'border-l-4 border-l-transparent'}`}
               >
                 <div className="flex-1 flex items-center gap-2 overflow-hidden">
                   {getIcon(obj)}
@@ -79,10 +79,10 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({ canvas, objectsList, a
                 </div>
                 
                 <div className="flex items-center gap-1 opacity-40 hover:opacity-100">
-                  <button onClick={(e) => { e.stopPropagation(); toggleVisibility(obj); }} className="p-1 hover:text-[#6C3BFF]" title="Toggle Visibility">
+                  <button onClick={(e) => { e.stopPropagation(); toggleVisibility(obj); }} className="p-1 hover:text-[#1F8A4C]" title="Toggle Visibility">
                     {obj.visible === false ? <EyeOff size={14} /> : <Eye size={14} />}
                   </button>
-                  <button onClick={(e) => { e.stopPropagation(); toggleLock(obj); }} className="p-1 hover:text-[#6C3BFF]" title="Toggle Lock">
+                  <button onClick={(e) => { e.stopPropagation(); toggleLock(obj); }} className="p-1 hover:text-[#1F8A4C]" title="Toggle Lock">
                     {(obj as any).locked ? <Lock size={14} /> : <Unlock size={14} />}
                   </button>
                   <button onClick={(e) => deleteObj(e, obj)} className="p-1 hover:text-red-500" title="Delete">

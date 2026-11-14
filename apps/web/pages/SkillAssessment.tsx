@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../apiConfig";
 import Navigation from "../components/Navigation";
-const PURPLE = "#7C3AED";
+const PURPLE = "#1F8A4C";
 const BG = "#F4F4F6";
 
 // ─── Gemini Integration Constants & Helpers ─────────────────────────────────
@@ -94,13 +94,13 @@ function ApiKeyScreen({ onValidate }: { onValidate: (key: string) => void }) {
   return (
     <div
       className="min-h-screen flex items-center justify-center p-4"
-      style={{ background: BG, fontFamily: "'Poppins', sans-serif" }}
+      style={{ background: BG, fontFamily: "'Manrope', sans-serif" }}
     >
-      <div className="bg-white rounded-3xl p-6 sm:p-10 max-w-md w-full shadow-[0_20px_60px_rgba(124,58,237,0.12)] border border-gray-100 flex flex-col gap-6">
+      <div className="bg-white rounded-3xl p-6 sm:p-10 max-w-md w-full shadow-[0_20px_60px_rgba(31, 138, 76,0.12)] border border-gray-100 flex flex-col gap-6">
         {/* Icon + heading */}
         <div className="text-center">
           <div className="text-5xl mb-4">🔑</div>
-          <h2 className="text-2xl font-black text-[#1a1a2e] uppercase tracking-wide">
+          <h2 className="text-2xl font-black text-[#121212] uppercase tracking-wide">
             Enter Gemini API Key
           </h2>
           <p className="text-gray-500 text-xs sm:text-sm leading-relaxed mt-2">
@@ -155,7 +155,7 @@ function RoadmapSection({ skillId }: { skillId: string }) {
       <div className="text-[11px] font-bold tracking-wide mb-3 uppercase" style={{ color: PURPLE }}>
         🗺️ DEVELOPER ROADMAP
       </div>
-      <h3 className="text-lg font-black text-[#1a1a2e] mb-2 uppercase">
+      <h3 className="text-lg font-black text-[#121212] mb-2 uppercase">
         Your {skillId.toUpperCase()} Learning Path
       </h3>
       <p className="text-gray-500 text-xs sm:text-sm leading-relaxed mb-4">
@@ -164,7 +164,7 @@ function RoadmapSection({ skillId }: { skillId: string }) {
       <button
         onClick={() => navigate(`/roadmap/${skillId}`)}
         className="inline-block text-white rounded-xl py-3 px-6 font-black text-xs tracking-wide text-center transition-all hover:scale-[1.01] border-none cursor-pointer"
-        style={{ background: PURPLE, boxShadow: "0 4px 16px rgba(124,58,237,0.3)" }}
+        style={{ background: PURPLE, boxShadow: "0 4px 16px rgba(31, 138, 76,0.3)" }}
       >
         OPEN ROADMAP →
       </button>
@@ -179,7 +179,7 @@ function LearningPlanSection({ weakAreas, skillId }: { weakAreas: string[]; skil
       <div className="text-[11px] font-bold tracking-wide mb-3 uppercase" style={{ color: "#F59E0B" }}>
         📚 PERSONALIZED LEARNING PLAN
       </div>
-      <h3 className="text-lg font-black text-[#1a1a2e] mb-2 uppercase">Focus Areas for You</h3>
+      <h3 className="text-lg font-black text-[#121212] mb-2 uppercase">Focus Areas for You</h3>
       <p className="text-gray-500 text-xs sm:text-sm leading-relaxed mb-4">
         Based on the gaps identified in this assessment, prioritise these key topics:
       </p>
@@ -250,9 +250,9 @@ const SKILLS = [
   { id: "dsa",       label: "Data Structures & Algorithms", icon: "🧩", category: "Technical",     color: "#EF4444" },
   { id: "react",     label: "React",                        icon: "⚛️", category: "Technical",     color: "#06B6D4" },
   { id: "nodejs",    label: "Node.js",                      icon: "🟢", category: "Technical",     color: "#84CC16" },
-  { id: "uiux",      label: "UI/UX",                        icon: "🎨", category: "Non-Technical", color: "#EC4899" },
+  { id: "uiux",      label: "UI/UX",                        icon: "🎨", category: "Non-Technical", color: "#166B3A" },
   { id: "marketing", label: "Marketing",                    icon: "📣", category: "Non-Technical", color: "#F97316" },
-  { id: "pm",        label: "Product Management",           icon: "📋", category: "Non-Technical", color: "#8B5CF6" },
+  { id: "pm",        label: "Product Management",           icon: "📋", category: "Non-Technical", color: "#1F8A4C" },
 ];
 
 const typeColors: Record<QuestionType, { bg: string; text: string; label: string }> = {
@@ -744,7 +744,7 @@ const getLevel = (score: number): string => {
 
 const getLevelStyle = (score: number) => {
   if (score >= 90) return { color: "#10B981", bg: "#ECFDF5" };
-  if (score >= 70) return { color: PURPLE,    bg: "#F5F3FF" };
+  if (score >= 70) return { color: PURPLE,    bg: "#F4F1EA" };
   if (score >= 40) return { color: "#F59E0B", bg: "#FFFBEB" };
   return              { color: "#EF4444", bg: "#FEF2F2" };
 };
@@ -936,16 +936,16 @@ export function SkillSelectScreen({
 
       {/* Left column */}
       <div className="flex flex-col justify-start w-full lg:w-auto">
-        <div className="inline-flex items-center gap-2 bg-[rgba(124,58,237,0.1)] border border-[rgba(124,58,237,0.3)] rounded-2xl px-3.5 py-1.5 mb-7 w-fit">
-          <span className="text-[#7C3AED] font-bold text-[10px] sm:text-[11px] tracking-[1.5px] sm:tracking-[2px]">
+        <div className="inline-flex items-center gap-2 bg-[rgba(31, 138, 76,0.1)] border border-[rgba(31, 138, 76,0.3)] rounded-2xl px-3.5 py-1.5 mb-7 w-fit">
+          <span className="text-[#1F8A4C] font-bold text-[10px] sm:text-[11px] tracking-[1.5px] sm:tracking-[2px]">
             🎯 SKILL ASSESSMENT ENGINE V2.0
           </span>
         </div>
-        <div className="text-3xl sm:text-4xl font-[900] leading-[1.05] text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B] inline-block uppercase">KNOW YOUR</div>
-        <div className="text-3xl sm:text-4xl font-[900] leading-[1.05] italic mb-6 text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B] inline-block uppercase">TRUE LEVEL.</div>
+        <div className="text-3xl sm:text-4xl font-[900] leading-[1.05] text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block uppercase">KNOW YOUR</div>
+        <div className="text-3xl sm:text-4xl font-[900] leading-[1.05] italic mb-6 text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block uppercase">TRUE LEVEL.</div>
         <p className="text-[#666] text-sm leading-relaxed max-w-full lg:max-w-[340px]">
           Select a skill. We will prepare{" "}
-          <span className="text-[#7C3AED] font-semibold">10 Multiple Choice Questions designed to assess your knowledge.</span>
+          <span className="text-[#1F8A4C] font-semibold">10 Multiple Choice Questions designed to assess your knowledge.</span>
         </p>
 
         {/* Stats grid */}
@@ -981,8 +981,8 @@ export function SkillSelectScreen({
               className="w-full appearance-none bg-white border-2 rounded-xl px-4 py-3.5 pr-10 text-sm font-semibold outline-none transition-all cursor-pointer"
               style={{
                 borderColor:  selected ? PURPLE : "#e5e7eb",
-                color:        selected ? "#1a1a2e" : "#9CA3AF",
-                boxShadow:    selected ? `0 0 0 3px rgba(124,58,237,0.1)` : "none",
+                color:        selected ? "#121212" : "#9CA3AF",
+                boxShadow:    selected ? `0 0 0 3px rgba(31, 138, 76,0.1)` : "none",
               }}
             >
               <option value="" disabled>— Choose a skill to assess —</option>
@@ -1083,10 +1083,10 @@ function SyncScreen({ skill, onStart }: { skill: any; onStart: () => void }) {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen px-4 text-center" style={{ background: BG }}>
-      <div style={{ width: 80, height: 80, background: PURPLE, borderRadius: 20, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36, marginBottom: 28, boxShadow: "0 8px 30px rgba(124,58,237,0.4)" }}>
+      <div style={{ width: 80, height: 80, background: PURPLE, borderRadius: 20, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36, marginBottom: 28, boxShadow: "0 8px 30px rgba(31, 138, 76,0.4)" }}>
         {skill.icon}
       </div>
-      <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-[#1a1a2e] m-0 uppercase leading-tight">
+      <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-[#121212] m-0 uppercase leading-tight">
         ASSESSMENT <span style={{ color: PURPLE }}>READY.</span>
       </h1>
       <p className="text-[#555] text-sm sm:text-base mt-4 mb-10 max-w-sm sm:max-w-md">
@@ -1204,7 +1204,7 @@ function QuestionScreen({
 
         {/* Question card */}
         <div className="bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-4 sm:p-6 flex-1">
-          <p className="text-sm sm:text-base font-black text-[#1a1a2e] leading-relaxed mb-5 break-words">{q.question}</p>
+          <p className="text-sm sm:text-base font-black text-[#121212] leading-relaxed mb-5 break-words">{q.question}</p>
 
           {!isAnswered ? (
             <>
@@ -1212,8 +1212,8 @@ function QuestionScreen({
                 {q.options!.map(opt => (
                   <button key={opt} onClick={() => setAnswers(p => ({ ...p, [qIdx]: opt }))}
                     className="w-full text-left rounded-xl px-3 sm:px-4 py-3 text-xs sm:text-sm transition-all duration-100 break-words flex items-center gap-3"
-                    style={{ border: `2px solid ${curAnswer === opt ? PURPLE : "#e5e7eb"}`, background: curAnswer === opt ? "#F5F3FF" : "white", fontWeight: curAnswer === opt ? 700 : 400, color: curAnswer === opt ? PURPLE : "#374151", cursor: "pointer" }}>
-                    <input type="radio" checked={curAnswer === opt} readOnly className="accent-[#7C3AED]" />
+                    style={{ border: `2px solid ${curAnswer === opt ? PURPLE : "#e5e7eb"}`, background: curAnswer === opt ? "#F4F1EA" : "white", fontWeight: curAnswer === opt ? 700 : 400, color: curAnswer === opt ? PURPLE : "#374151", cursor: "pointer" }}>
+                    <input type="radio" checked={curAnswer === opt} readOnly className="accent-[#1F8A4C]" />
                     <span>{opt}</span>
                   </button>
                 ))}
@@ -1268,8 +1268,8 @@ function QuestionScreen({
               )}
 
               {feedback[qIdx]?.correctAnswer && (
-                <div className="bg-[#F5F3FF] border border-[#DDD6FE] rounded-xl p-4">
-                  <div className="text-[10px] font-bold text-[#7C3AED] tracking-wider uppercase mb-1">💡 Correct Answer / Model Solution</div>
+                <div className="bg-[#F4F1EA] border border-[#DCEFE2] rounded-xl p-4">
+                  <div className="text-[10px] font-bold text-[#1F8A4C] tracking-wider uppercase mb-1">💡 Correct Answer / Model Solution</div>
                   <p className="text-xs sm:text-sm text-gray-700 break-words leading-relaxed">{feedback[qIdx].correctAnswer}</p>
                 </div>
               )}
@@ -1309,7 +1309,7 @@ function QuestionScreen({
             {questions.map((_, i) => (
               <div key={i}
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-[10px] sm:text-[11px] font-black"
-                style={{ background: answeredIdx[i] ? "#10B981" : i === qIdx ? PURPLE : "#1a1a2e", color: i === qIdx || answeredIdx[i] ? "white" : "#555", border: i === qIdx ? `2px solid ${PURPLE}` : "2px solid transparent" }}>
+                style={{ background: answeredIdx[i] ? "#10B981" : i === qIdx ? PURPLE : "#121212", color: i === qIdx || answeredIdx[i] ? "white" : "#555", border: i === qIdx ? `2px solid ${PURPLE}` : "2px solid transparent" }}>
                 {i + 1}
               </div>
             ))}
@@ -1321,7 +1321,7 @@ function QuestionScreen({
           <div className="flex items-center gap-2 sm:gap-3">
             <span className="text-2xl">{skill.icon}</span>
             <div>
-              <div className="text-sm font-black text-[#1a1a2e]">{skill.label}</div>
+              <div className="text-sm font-black text-[#121212]">{skill.label}</div>
               <div className="text-[10px] text-[#888]">{skill.category}</div>
             </div>
           </div>
@@ -1367,7 +1367,7 @@ function ReportScreen({
       {/* Header */}
       <div className="text-center mb-8 sm:mb-10">
         <div className="text-4xl sm:text-5xl mb-3 sm:mb-4">{skill.icon}</div>
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#1a1a2e] m-0 uppercase leading-tight">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#121212] m-0 uppercase leading-tight">
           SKILL REPORT <span style={{ color: PURPLE }}>COMPLETE.</span>
         </h1>
         <p className="text-[#666] mt-2 sm:mt-3 text-sm sm:text-base">
@@ -1465,7 +1465,7 @@ function ReportScreen({
                   {m.expectedApproach}
                 </div>
               </div>
-              <div className="bg-[#F5F3FF] rounded-lg px-3 sm:px-4 py-2.5">
+              <div className="bg-[#F4F1EA] rounded-lg px-3 sm:px-4 py-2.5">
                 <div className="text-[10px] font-bold tracking-wide mb-1 uppercase" style={{ color: PURPLE }}>IMPROVEMENT</div>
                 <div className="text-xs sm:text-sm text-[#374151] leading-relaxed break-words">{m.improvementSuggestion}</div>
               </div>
@@ -1513,7 +1513,7 @@ function ReportScreen({
         {recs.map((rec, i) => (
           <div key={i} className="flex items-center gap-3 sm:gap-4 mb-3">
             <div className="w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-black flex-shrink-0"
-              style={{ background: i === 0 ? PURPLE : "#F5F3FF", color: i === 0 ? "white" : PURPLE }}>
+              style={{ background: i === 0 ? PURPLE : "#F4F1EA", color: i === 0 ? "white" : PURPLE }}>
               {i + 1}
             </div>
             <span className="text-xs sm:text-sm text-[#374151] break-words flex-1" style={{ fontWeight: i === 0 ? 700 : 400 }}>{rec}</span>
@@ -1528,7 +1528,7 @@ function ReportScreen({
       <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center items-stretch sm:items-center pb-10">
         <button onClick={onRestart}
           className="w-full sm:w-auto text-white border-none rounded-xl py-4 px-6 sm:px-10 font-black text-xs sm:text-sm tracking-wide cursor-pointer text-center"
-          style={{ background: PURPLE, boxShadow: "0 4px 20px rgba(124,58,237,0.4)" }}>
+          style={{ background: PURPLE, boxShadow: "0 4px 20px rgba(31, 138, 76,0.4)" }}>
           TAKE ANOTHER ASSESSMENT →
         </button>
         <button onClick={() => navigate("/skill-assessment/history")}
@@ -1578,7 +1578,7 @@ export default function SkillAssessment() {
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: BG, fontFamily: "'Poppins', sans-serif" }}>
+    <div style={{ minHeight: "100vh", background: BG, fontFamily: "'Manrope', sans-serif" }}>
       <Navigation />
 
       {!apiKey ? (

@@ -60,7 +60,7 @@ const FilePreviewPanel: React.FC<FilePreviewPanelProps> = ({ url, filename, mime
                                     href={url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="w-full py-4 bg-[#6C3BFF] text-white rounded-2xl text-xs font-black uppercase tracking-widest shadow-xl shadow-purple-500/20"
+                                    className="w-full py-4 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-widest shadow-xl shadow-purple-500/20"
                                 >
                                     Open {badge} File
                                 </a>

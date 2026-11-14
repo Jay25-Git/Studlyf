@@ -642,7 +642,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
   container.style.padding = '0';
   container.style.boxSizing = 'border-box';
   container.style.background = '#e5e7eb';
-  container.style.fontFamily = "'Poppins', sans-serif";
+  container.style.fontFamily = "'Manrope', sans-serif";
   container.style.position = 'fixed';
   container.style.left = '-99999px';
   container.style.top = '0';
@@ -667,7 +667,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
   const nameBlock = document.createElement('div');
   nameBlock.style.cssText = 'display:flex;flex-direction:column;gap:10px;max-width:620px;';
   const nameTitle = document.createElement('div');
-  nameTitle.style.cssText = 'font-size:42px;font-weight:900;color:#0f172a;line-height:1.05;font-family: "Poppins", sans-serif;';
+  nameTitle.style.cssText = 'font-size:42px;font-weight:900;color:#0f172a;line-height:1.05;font-family: "Manrope", sans-serif;';
   nameTitle.innerText = profileDisplayName || 'Your Name';
   const roleSubtitle = document.createElement('div');
   roleSubtitle.style.cssText = 'font-size:18px;font-weight:700;color:#334155;letter-spacing:0.01em;';
@@ -858,7 +858,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
       languagesRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;';
       githubAnalytics.topLanguages.slice(0, 5).forEach(lang => {
         const chip = document.createElement('div');
-        chip.style.cssText = 'padding:8px 12px;border-radius:999px;background:#e0e7ff;color:#3730a3;font-size:12px;font-weight:800;';
+        chip.style.cssText = 'padding:8px 12px;border-radius:999px;background:#DCEFE2;color:#166B3A;font-size:12px;font-weight:800;';
         chip.innerText = lang;
         languagesRow.appendChild(chip);
       });
@@ -959,7 +959,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         container.style.padding = '0';
         container.style.boxSizing = 'border-box';
         container.style.background = '#0f0f13';
-        container.style.fontFamily = "'Poppins', sans-serif";
+        container.style.fontFamily = "'Manrope', sans-serif";
         container.style.position = 'fixed';
         container.style.left = '-99999px';
         container.style.top = '0';
@@ -974,7 +974,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
         // ── Background blobs ──
         const blob1 = document.createElement('div');
-        blob1.style.cssText = `position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,#7C3AED55,transparent 70%);top:-100px;left:-100px;pointer-events:none;`;
+        blob1.style.cssText = `position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,#1F8A4C55,transparent 70%);top:-100px;left:-100px;pointer-events:none;`;
         const blob2 = document.createElement('div');
         blob2.style.cssText = `position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,#06b6d455,transparent 70%);bottom:-80px;right:-80px;pointer-events:none;`;
         const blob3 = document.createElement('div');
@@ -985,7 +985,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
         // ── Top accent bar ──
         const accentBar = document.createElement('div');
-        accentBar.style.cssText = `height:5px;background:linear-gradient(90deg,#7C3AED,#06b6d4,#f59e0b);width:100%;`;
+        accentBar.style.cssText = `height:5px;background:linear-gradient(90deg,#1F8A4C,#06b6d4,#f59e0b);width:100%;`;
         card.appendChild(accentBar);
 
         // ── Header section ──
@@ -998,9 +998,9 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
         // Photo
         const photoRing = document.createElement('div');
-        photoRing.style.cssText = `width:110px;height:110px;border-radius:28px;padding:3px;background:linear-gradient(135deg,#7C3AED,#06b6d4);flex-shrink:0;box-shadow:0 0 40px #7C3AED55;`;
+        photoRing.style.cssText = `width:110px;height:110px;border-radius:28px;padding:3px;background:linear-gradient(135deg,#1F8A4C,#06b6d4);flex-shrink:0;box-shadow:0 0 40px #1F8A4C55;`;
         const photoInner = document.createElement('div');
-        photoInner.style.cssText = `width:100%;height:100%;border-radius:25px;overflow:hidden;background:#1a1a2e;`;
+        photoInner.style.cssText = `width:100%;height:100%;border-radius:25px;overflow:hidden;background:#121212;`;
         if (formData.profilePhoto) {
           const img = document.createElement('img');
           img.src = formData.profilePhoto;
@@ -1010,7 +1010,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         } else {
           photoInner.style.cssText += `display:flex;align-items:center;justify-content:center;`;
           const userIcon = document.createElement('div');
-          userIcon.style.cssText = `width:54px;height:54px;border-radius:50%;border:3px solid #7C3AED;color:#7C3AED;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;`;
+          userIcon.style.cssText = `width:54px;height:54px;border-radius:50%;border:3px solid #1F8A4C;color:#1F8A4C;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;`;
           userIcon.innerText = '◎';
           photoInner.appendChild(userIcon);
         }
@@ -1020,14 +1020,14 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
         // Right: score circle
         const scoreCircle = document.createElement('div');
-        scoreCircle.style.cssText = `width:100px;height:100px;border-radius:50%;background:conic-gradient(#7C3AED ${profileCompletion * 3.6}deg, #ffffff11 0deg);display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px #7C3AED44;flex-shrink:0;`;
+        scoreCircle.style.cssText = `width:100px;height:100px;border-radius:50%;background:conic-gradient(#1F8A4C ${profileCompletion * 3.6}deg, #ffffff11 0deg);display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px #1F8A4C44;flex-shrink:0;`;
         const scoreInner = document.createElement('div');
         scoreInner.style.cssText = `width:80px;height:80px;border-radius:50%;background:#0f0f13;display:flex;flex-direction:column;align-items:center;justify-content:center;`;
         const scoreNum = document.createElement('div');
         scoreNum.style.cssText = `font-size:22px;font-weight:900;color:#fff;line-height:1;`;
         scoreNum.innerText = `${profileCompletion}%`;
         const scoreLabel = document.createElement('div');
-        scoreLabel.style.cssText = `font-size:8px;font-weight:800;color:#7C3AED;text-transform:uppercase;letter-spacing:0.1em;margin-top:2px;`;
+        scoreLabel.style.cssText = `font-size:8px;font-weight:800;color:#1F8A4C;text-transform:uppercase;letter-spacing:0.1em;margin-top:2px;`;
         scoreLabel.innerText = 'Score';
         scoreInner.appendChild(scoreNum);
         scoreInner.appendChild(scoreLabel);
@@ -1040,7 +1040,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         // ── Bio ──
         if (formData.bio || formData.careerGoal) {
           const bioWrap = document.createElement('div');
-          bioWrap.style.cssText = `margin:0 56px 32px;padding:20px 24px;background:#ffffff08;border:1px solid #ffffff11;border-radius:20px;position:relative;z-index:2;border-left:3px solid #7C3AED;`;
+          bioWrap.style.cssText = `margin:0 56px 32px;padding:20px 24px;background:#ffffff08;border:1px solid #ffffff11;border-radius:20px;position:relative;z-index:2;border-left:3px solid #1F8A4C;`;
           const bioText = document.createElement('div');
           bioText.style.cssText = `font-size:13px;color:#cbd5e1;line-height:1.7;font-weight:500;`;
           bioText.innerText = formData.bio || formData.careerGoal;
@@ -1052,7 +1052,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         const statsRow = document.createElement('div');
         statsRow.style.cssText = `display:flex;gap:16px;padding:0 56px 36px;position:relative;z-index:2;`;
         const stats = [
-          { label: 'Skills', value: formData.skills.length, color: '#7C3AED' },
+          { label: 'Skills', value: formData.skills.length, color: '#1F8A4C' },
           { label: 'Projects', value: formData.projects.length, color: '#06b6d4' },
           { label: 'Experience', value: formData.experienceList.length, color: '#f59e0b' },
           { label: 'Certificates', value: formData.certifications.length, color: '#10b981' },
@@ -1157,7 +1157,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
           const skillsSec = document.createElement('div');
           skillsSec.style.cssText = `background:#ffffff08;border:1px solid #ffffff11;border-radius:20px;padding:20px 22px;`;
           const skillTitle = document.createElement('div');
-          skillTitle.style.cssText = `font-size:10px;font-weight:900;color:#7C3AED;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:14px;display:flex;align-items:center;gap:8px;`;
+          skillTitle.style.cssText = `font-size:10px;font-weight:900;color:#1F8A4C;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:14px;display:flex;align-items:center;gap:8px;`;
           skillTitle.innerText = '⚡ Skills & Expertise';
           skillsSec.appendChild(skillTitle);
           const chipsWrap = document.createElement('div');
@@ -1165,7 +1165,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
           formData.skills.slice(0, 14).forEach((sk: any) => {
             const chip = document.createElement('div');
             const name = typeof sk === 'string' ? sk : sk.name;
-            chip.style.cssText = `padding:5px 12px;border-radius:20px;background:#7C3AED22;border:1px solid #7C3AED44;font-size:11px;font-weight:700;color:#a78bfa;`;
+            chip.style.cssText = `padding:5px 12px;border-radius:20px;background:#1F8A4C22;border:1px solid #1F8A4C44;font-size:11px;font-weight:700;color:#7FD3A0;`;
             chip.innerText = name;
             chipsWrap.appendChild(chip);
           });
@@ -1206,7 +1206,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         const achItems = formData.achievements.slice(0,4).map((a: any) =>
           `${a.title || ''}${a.organization ? ' · ' + a.organization : ''}`
         );
-        const achSec = makeSection('Achievements', '#8b5cf6', achItems, '⭐');
+        const achSec = makeSection('Achievements', '#1F8A4C', achItems, '⭐');
         if (achSec) rightCol.appendChild(achSec);
 
         // Contact / links
@@ -1224,14 +1224,14 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         const footer = document.createElement('div');
         footer.style.cssText = `display:flex;align-items:center;justify-content:space-between;padding:20px 56px 32px;position:relative;z-index:2;border-top:1px solid #ffffff11;`;
         const footerBrand = document.createElement('div');
-        footerBrand.style.cssText = `font-size:11px;font-weight:900;color:#7C3AED;letter-spacing:0.1em;text-transform:uppercase;`;
+        footerBrand.style.cssText = `font-size:11px;font-weight:900;color:#1F8A4C;letter-spacing:0.1em;text-transform:uppercase;`;
         footerBrand.innerText = 'Studlyf';
         footer.appendChild(footerBrand);
         card.appendChild(footer);
 
         // ── Bottom accent bar ──
         const bottomBar = document.createElement('div');
-        bottomBar.style.cssText = `height:5px;background:linear-gradient(90deg,#f59e0b,#7C3AED,#06b6d4);width:100%;`;
+        bottomBar.style.cssText = `height:5px;background:linear-gradient(90deg,#f59e0b,#1F8A4C,#06b6d4);width:100%;`;
         card.appendChild(bottomBar);
 
         container.appendChild(card);
@@ -1661,7 +1661,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                  <div className="flex flex-col lg:flex-row lg:items-center gap-8">
                    <div 
                      onClick={() => fileInputRef.current?.click()}
-                     className="w-32 h-32 bg-white rounded-[2rem] shadow-xl flex items-center justify-center relative group cursor-pointer overflow-hidden border-2 border-white ring-4 ring-[#7C3AED]/10 shrink-0"
+                     className="w-32 h-32 bg-white rounded-[2rem] shadow-xl flex items-center justify-center relative group cursor-pointer overflow-hidden border-2 border-white ring-4 ring-[#1F8A4C]/10 shrink-0"
                    >
                       {formData.profilePhoto ? (
                         <AvatarImage src={formData.profilePhoto} alt="Profile" className="w-full h-full object-cover" />
@@ -1688,7 +1688,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                      <button
                        type="button"
                        onClick={() => fileInputRef.current?.click()}
-                       className="rounded-full bg-[#7C3AED] px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-white shadow-sm hover:bg-[#6D28D9] transition-all"
+                       className="rounded-full bg-[#1F8A4C] px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-white shadow-sm hover:bg-[#166B3A] transition-all"
                      >
                        Upload Photo
                      </button>
@@ -1715,8 +1715,8 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                               onClick={() => setFormData(prev => ({ ...prev, profilePhoto: cropUrl }))}
                               className={`rounded-full border-2 overflow-hidden aspect-square transition-all ${
                                 isSelected
-                                  ? 'border-[#7C3AED] shadow-lg shadow-purple-200 ring-2 ring-[#7C3AED]/30 scale-110'
-                                  : 'border-transparent hover:border-[#7C3AED]/40 hover:scale-105'
+                                  ? 'border-[#1F8A4C] shadow-lg shadow-purple-200 ring-2 ring-[#1F8A4C]/30 scale-110'
+                                  : 'border-transparent hover:border-[#1F8A4C]/40 hover:scale-105'
                               }`}
                             >
                               <AvatarImage src={cropUrl} alt={option.label} className="w-full h-full" />
@@ -1729,31 +1729,31 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                </div>
 
                <div className="space-y-2 group">
-                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#7C3AED] transition-colors">First Name *</label>
+                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#1F8A4C] transition-colors">First Name *</label>
                   <input 
                     type="text" 
                     name="firstName"
                     value={formData.firstName}
                     onChange={handleChange}
-                    className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/5 focus:border-[#7C3AED]/30 transition-all" 
+                    className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C]/30 transition-all" 
                     placeholder="Enter first name" 
                   />
                </div>
 
                <div className="space-y-2 group">
-                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#7C3AED] transition-colors">Last Name *</label>
+                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#1F8A4C] transition-colors">Last Name *</label>
                   <input 
                     type="text" 
                     name="lastName"
                     value={formData.lastName}
                     onChange={handleChange}
-                    className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/5 focus:border-[#7C3AED]/30 transition-all" 
+                    className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C]/30 transition-all" 
                     placeholder="Enter last name" 
                   />
                </div>
 
                <div className="md:col-span-2 space-y-2 group">
-                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#7C3AED] transition-colors">Username *</label>
+                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#1F8A4C] transition-colors">Username *</label>
                   <div className="relative">
                     <span className="absolute left-6 top-1/2 -translate-y-1/2 text-gray-400 font-bold">@</span>
                     <input 
@@ -1761,25 +1761,25 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                       name="username"
                       value={formData.username}
                       onChange={handleChange}
-                      className="w-full pl-10 pr-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/5 focus:border-[#7C3AED]/30 transition-all" 
+                      className="w-full pl-10 pr-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C]/30 transition-all" 
                       placeholder="handle_name" 
                     />
                   </div>
                </div>
 
                <div className="md:col-span-2 space-y-2 group relative">
-                 <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#7C3AED] transition-colors">Email Address *</label>
+                 <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#1F8A4C] transition-colors">Email Address *</label>
                  <input 
                    type="email" 
                    value={formData.email} 
                    onChange={e => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                   className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold text-gray-900 focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/5 focus:border-[#7C3AED]/30 transition-all" 
+                   className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold text-gray-900 focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C]/30 transition-all" 
                    placeholder="Enter email address"
                  />
                </div>
 
                <div className="space-y-2 group">
-                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#7C3AED] transition-colors">Mobile *</label>
+                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#1F8A4C] transition-colors">Mobile *</label>
                   <div className="flex gap-2">
                     <div className="w-24 px-4 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold flex items-center gap-2">
                       <img src="https://flagcdn.com/w20/in.png" className="w-4 h-3" alt="IN" />
@@ -1790,19 +1790,19 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="flex-grow px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/5 focus:border-[#7C3AED]/30 transition-all" 
+                      className="flex-grow px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C]/30 transition-all" 
                       placeholder="Enter number" 
                     />
                   </div>
                </div>
 
                <div className="space-y-2 group">
-                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#7C3AED] transition-colors">Gender</label>
+                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#1F8A4C] transition-colors">Gender</label>
                   <select 
                     name="gender"
                     value={formData.gender}
                     onChange={handleChange}
-                    className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/5 focus:border-[#7C3AED]/30 transition-all appearance-none"
+                    className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C]/30 transition-all appearance-none"
                   >
                     <option value="">Select Gender</option>
                     <option value="male">Male</option>
@@ -1813,23 +1813,23 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                </div>
 
                <div className="space-y-2 group">
-                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#7C3AED] transition-colors">Date of Birth</label>
+                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#1F8A4C] transition-colors">Date of Birth</label>
                   <input 
                     type="date" 
                     name="dob"
                     value={formData.dob}
                     onChange={handleChange}
-                    className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/5 focus:border-[#7C3AED]/30 transition-all" 
+                    className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C]/30 transition-all" 
                   />
                </div>
 
                <div className="space-y-2 group">
-                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#7C3AED] transition-colors">User Type</label>
+                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#1F8A4C] transition-colors">User Type</label>
                   <select 
                     name="userType"
                     value={formData.userType}
                     onChange={handleChange}
-                    className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/5 focus:border-[#7C3AED]/30 transition-all appearance-none"
+                    className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C]/30 transition-all appearance-none"
                   >
                     <option value="">Select Type</option>
                     <option value="student">College Students</option>
@@ -1843,7 +1843,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                <button 
                 onClick={() => handleSave('Basic Details')}
                 disabled={isSaving}
-                className="px-12 py-4 bg-[#7C3AED] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#6D28D9] transition-all duration-300 ease-out shadow-xl shadow-[#7C3AED]/20 flex items-center gap-3 disabled:opacity-50 active:scale-95"
+                className="px-12 py-4 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#166B3A] transition-all duration-300 ease-out shadow-xl shadow-[#1F8A4C]/20 flex items-center gap-3 disabled:opacity-50 active:scale-95"
                >
                  {isSaving ? <Plus className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                  {isSaving ? 'Saving...' : 'Save Changes'}
@@ -1862,7 +1862,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
           >
             <div className="flex items-center justify-between border-b border-gray-100 pb-6">
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-purple-50 rounded-full flex items-center justify-center text-[#7C3AED]">
+                <div className="w-10 h-10 bg-purple-50 rounded-full flex items-center justify-center text-[#1F8A4C]">
                   <User className="w-6 h-6" />
                 </div>
                 <h2 className="text-xl font-black uppercase text-gray-900 tracking-tight">About Me</h2>
@@ -1872,26 +1872,26 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
             <div className="space-y-8">
               <div className="space-y-3 group">
                 <div className="flex justify-between items-center px-1">
-                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] group-focus-within:text-[#7C3AED] transition-colors">Professional Summary</label>
+                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] group-focus-within:text-[#1F8A4C] transition-colors">Professional Summary</label>
                   <span className="text-[9px] font-bold text-gray-300 uppercase tracking-widest">{formData.bio.length} / 500</span>
                 </div>
                 <textarea 
                   name="bio"
                   value={formData.bio}
                   onChange={handleChange}
-                  className="w-full px-8 py-6 bg-gray-50 border border-transparent rounded-[2rem] text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/5 focus:border-[#7C3AED]/30 transition-all min-h-[200px] leading-relaxed"
+                  className="w-full px-8 py-6 bg-gray-50 border border-transparent rounded-[2rem] text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C]/30 transition-all min-h-[200px] leading-relaxed"
                   placeholder="Describe your professional journey, key achievements, and what makes you unique..."
                 />
               </div>
 
               <div className="space-y-2 group">
-                <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#7C3AED] transition-colors">Career Goal</label>
+                <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#1F8A4C] transition-colors">Career Goal</label>
                 <input 
                   type="text" 
                   name="careerGoal"
                   value={formData.careerGoal}
                   onChange={handleChange}
-                  className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/5 focus:border-[#7C3AED]/30 transition-all" 
+                  className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C]/30 transition-all" 
                   placeholder="e.g. Aspiring AI Research Engineer at a top tech firm" 
                 />
               </div>
@@ -1900,7 +1900,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                 <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1">Interests & Hobbies</label>
                 <div className="flex flex-wrap gap-2 p-6 bg-gray-50/50 border border-gray-100 border-dashed rounded-[2rem]">
                   {formData.interests.map(tag => (
-                    <span key={tag} className="px-4 py-2 bg-white border border-gray-100 rounded-xl text-[10px] font-bold text-gray-600 flex items-center gap-2 hover:border-[#7C3AED]/30 transition-all cursor-default">
+                    <span key={tag} className="px-4 py-2 bg-white border border-gray-100 rounded-xl text-[10px] font-bold text-gray-600 flex items-center gap-2 hover:border-[#1F8A4C]/30 transition-all cursor-default">
                       {tag}
                       <button 
                         onClick={() => removeInterest(tag)}
@@ -1915,7 +1915,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                         setFormData(prev => ({ ...prev, interests: [...prev.interests, tag.trim()] }));
                       }
                     }}
-                    className="px-4 py-2 bg-[#F5F3FF] text-[#7C3AED] border border-dashed border-[#7C3AED]/30 rounded-xl text-[10px] font-black uppercase tracking-widest flex items-center gap-2 hover:bg-[#7C3AED] hover:text-white transition-all"
+                    className="px-4 py-2 bg-[#F4F1EA] text-[#1F8A4C] border border-dashed border-[#1F8A4C]/30 rounded-xl text-[10px] font-black uppercase tracking-widest flex items-center gap-2 hover:bg-[#1F8A4C] hover:text-white transition-all"
                   >
                     <Plus className="w-3 h-3" />
                     Add Tag
@@ -1928,7 +1928,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                <button 
                 onClick={() => handleSave('About')}
                 disabled={isSaving}
-                className="px-12 py-4 bg-[#7C3AED] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#6D28D9] transition-all shadow-xl shadow-[#7C3AED]/20 flex items-center gap-3 disabled:opacity-50"
+                className="px-12 py-4 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#166B3A] transition-all shadow-xl shadow-[#1F8A4C]/20 flex items-center gap-3 disabled:opacity-50"
                >
                  {isSaving ? <Plus className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                  {isSaving ? 'Saving...' : 'Save About'}
@@ -1961,7 +1961,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                   ...prev,
                   educationList: [...prev.educationList, { institution: '', degree: '', specialization: '', startYear: '2022', endYear: '2026', cgpa: '' }]
                 }))}
-                className="flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#7C3AED] transition-all shadow-lg shadow-black/10"
+                className="flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] transition-all shadow-lg shadow-black/10"
               >
                 <Plus className="w-4 h-4" /> Add Education
               </button>
@@ -1976,7 +1976,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
             <div className="space-y-6">
               {formData.educationList.map((edu, i) => (
-                <div key={`edu-${i}`} className="bg-white border border-gray-100 rounded-[2.5rem] p-8 relative group hover:border-[#7C3AED]/30 transition-all shadow-sm">
+                <div key={`edu-${i}`} className="bg-white border border-gray-100 rounded-[2.5rem] p-8 relative group hover:border-[#1F8A4C]/30 transition-all shadow-sm">
                   <button
                     onClick={() => handleDeleteItem('education', i, 'educationList')}
                     className="absolute top-3 right-3 p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all opacity-0 group-hover:opacity-100 z-20"
@@ -1985,16 +1985,16 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                   </button>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
                     <div className="md:col-span-2 space-y-2">
-                      <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#7C3AED] transition-colors">Institution Name</label>
-                      <input type="text" value={edu.institution} onChange={e => { const u = [...formData.educationList]; u[i] = { ...u[i], institution: e.target.value }; setFormData(prev => ({ ...prev, educationList: u })); }} className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/5 focus:border-[#7C3AED]/30 transition-all" placeholder="Enter college or university name" />
+                      <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#1F8A4C] transition-colors">Institution Name</label>
+                      <input type="text" value={edu.institution} onChange={e => { const u = [...formData.educationList]; u[i] = { ...u[i], institution: e.target.value }; setFormData(prev => ({ ...prev, educationList: u })); }} className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C]/30 transition-all" placeholder="Enter college or university name" />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#7C3AED] transition-colors">Degree</label>
-                      <input type="text" value={edu.degree} onChange={e => { const u = [...formData.educationList]; u[i] = { ...u[i], degree: e.target.value }; setFormData(prev => ({ ...prev, educationList: u })); }} className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/5 focus:border-[#7C3AED]/30 transition-all" placeholder="e.g. Bachelor of Technology" />
+                      <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#1F8A4C] transition-colors">Degree</label>
+                      <input type="text" value={edu.degree} onChange={e => { const u = [...formData.educationList]; u[i] = { ...u[i], degree: e.target.value }; setFormData(prev => ({ ...prev, educationList: u })); }} className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C]/30 transition-all" placeholder="e.g. Bachelor of Technology" />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#7C3AED] transition-colors">Specialization</label>
-                      <input type="text" value={edu.specialization} onChange={e => { const u = [...formData.educationList]; u[i] = { ...u[i], specialization: e.target.value }; setFormData(prev => ({ ...prev, educationList: u })); }} className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/5 focus:border-[#7C3AED]/30 transition-all" placeholder="e.g. Computer Science" />
+                      <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#1F8A4C] transition-colors">Specialization</label>
+                      <input type="text" value={edu.specialization} onChange={e => { const u = [...formData.educationList]; u[i] = { ...u[i], specialization: e.target.value }; setFormData(prev => ({ ...prev, educationList: u })); }} className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C]/30 transition-all" placeholder="e.g. Computer Science" />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
@@ -2011,8 +2011,8 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#7C3AED] transition-colors">CGPA / Percentage</label>
-                      <input type="text" value={edu.cgpa} onChange={e => { const u = [...formData.educationList]; u[i] = { ...u[i], cgpa: e.target.value }; setFormData(prev => ({ ...prev, educationList: u })); }} className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/5 focus:border-[#7C3AED]/30 transition-all" placeholder="e.g. 9.4 or 88%" />
+                      <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-[#1F8A4C] transition-colors">CGPA / Percentage</label>
+                      <input type="text" value={edu.cgpa} onChange={e => { const u = [...formData.educationList]; u[i] = { ...u[i], cgpa: e.target.value }; setFormData(prev => ({ ...prev, educationList: u })); }} className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C]/30 transition-all" placeholder="e.g. 9.4 or 88%" />
                     </div>
                   </div>
                 </div>
@@ -2025,7 +2025,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                   <button 
                     onClick={() => handleSave('Education')}
                     disabled={isSaving}
-                    className="px-12 py-4 bg-[#7C3AED] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#6D28D9] transition-all shadow-xl shadow-[#7C3AED]/20 flex items-center gap-3 disabled:opacity-50"
+                    className="px-12 py-4 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#166B3A] transition-all shadow-xl shadow-[#1F8A4C]/20 flex items-center gap-3 disabled:opacity-50"
                   >
                     {isSaving ? <Plus className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                     {isSaving ? 'Saving...' : 'Save Education'}
@@ -2058,10 +2058,10 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
             </div>
 
             {/* Trending Suggestions */}
-            <div className="bg-[#F5F3FF]/50 border border-[#7C3AED]/10 p-8 rounded-[2.5rem]">
+            <div className="bg-[#F4F1EA]/50 border border-[#1F8A4C]/10 p-8 rounded-[2.5rem]">
               <div className="flex items-center gap-3 mb-5">
-                <Sparkles className="w-4 h-4 text-[#7C3AED]" />
-                <span className="text-[10px] font-black text-[#7C3AED] uppercase tracking-widest">Trending for ML Engineers — Click to Add</span>
+                <Sparkles className="w-4 h-4 text-[#1F8A4C]" />
+                <span className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-widest">Trending for ML Engineers — Click to Add</span>
               </div>
               <div className="flex flex-wrap gap-3">
                 {['TensorFlow', 'PyTorch', 'Scikit-Learn', 'Deep Learning', 'SQL', 'LangChain', 'Docker', 'AWS'].map(skill => {
@@ -2077,7 +2077,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                           }));
                         }
                       }}
-                      className={`px-5 py-2 rounded-xl text-[10px] font-bold transition-all shadow-sm ${alreadyAdded ? 'bg-[#7C3AED] text-white border border-[#7C3AED] cursor-default' : 'bg-white border border-white hover:border-[#7C3AED] hover:text-[#7C3AED] text-gray-600'}`}
+                      className={`px-5 py-2 rounded-xl text-[10px] font-bold transition-all shadow-sm ${alreadyAdded ? 'bg-[#1F8A4C] text-white border border-[#1F8A4C] cursor-default' : 'bg-white border border-white hover:border-[#1F8A4C] hover:text-[#1F8A4C] text-gray-600'}`}
                     >
                       {alreadyAdded ? '✓ ' : '+ '}{skill}
                     </button>
@@ -2099,7 +2099,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
               <button
                 onClick={addSkillToList}
                 disabled={!newSkillInput.trim()}
-                className="px-8 py-4 bg-[#7C3AED] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#6D28D9] transition-all flex items-center gap-2 disabled:opacity-40"
+                className="px-8 py-4 bg-[#1F8A4C] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#166B3A] transition-all flex items-center gap-2 disabled:opacity-40"
               >
                 <Plus className="w-4 h-4" /> Add Skill
               </button>
@@ -2126,7 +2126,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, x: 20 }}
                     transition={{ delay: i * 0.02 }}
-                    className="bg-white border border-gray-100 rounded-3xl p-5 flex flex-col md:flex-row items-center gap-5 group hover:border-[#7C3AED]/30 transition-all shadow-sm"
+                    className="bg-white border border-gray-100 rounded-3xl p-5 flex flex-col md:flex-row items-center gap-5 group hover:border-[#1F8A4C]/30 transition-all shadow-sm"
                   >
                     {/* Rank badge */}
                     <div className="w-8 h-8 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center text-[10px] font-black text-gray-400 shrink-0">
@@ -2139,7 +2139,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                         type="text"
                         value={sk.name}
                         onChange={e => updateSkillField(i, 'name', e.target.value)}
-                        className="w-full bg-transparent text-sm font-bold text-gray-900 outline-none border-b border-transparent focus:border-[#7C3AED]/30 transition-all pb-1"
+                        className="w-full bg-transparent text-sm font-bold text-gray-900 outline-none border-b border-transparent focus:border-[#1F8A4C]/30 transition-all pb-1"
                         placeholder="Skill name"
                       />
                     </div>
@@ -2176,7 +2176,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                         className="h-full rounded-full transition-all"
                         style={{
                           width: sk.proficiency === 'Expert' ? '100%' : sk.proficiency === 'Advanced' ? '75%' : sk.proficiency === 'Intermediate' ? '50%' : '25%',
-                          backgroundColor: sk.proficiency === 'Expert' ? '#7C3AED' : sk.proficiency === 'Advanced' ? '#3B82F6' : sk.proficiency === 'Intermediate' ? '#F59E0B' : '#9CA3AF'
+                          backgroundColor: sk.proficiency === 'Expert' ? '#1F8A4C' : sk.proficiency === 'Advanced' ? '#3B82F6' : sk.proficiency === 'Intermediate' ? '#F59E0B' : '#9CA3AF'
                         }}
                       />
                     </div>
@@ -2198,7 +2198,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                 <button
                   onClick={() => handleSave('Skills')}
                   disabled={isSaving}
-                  className="px-12 py-4 bg-[#7C3AED] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#6D28D9] transition-all shadow-xl shadow-[#7C3AED]/20 flex items-center gap-3 disabled:opacity-50"
+                  className="px-12 py-4 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#166B3A] transition-all shadow-xl shadow-[#1F8A4C]/20 flex items-center gap-3 disabled:opacity-50"
                 >
                   {isSaving ? <Plus className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   {isSaving ? 'Saving...' : `Save ${formData.skills.length} Skills`}
@@ -2240,20 +2240,20 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
             <div
               onClick={() => !isUploading && resumeInputRef.current?.click()}
               className={`relative border-2 border-dashed rounded-[3rem] p-12 flex flex-col items-center justify-center text-center transition-all cursor-pointer overflow-hidden
-                ${isUploading ? 'border-[#7C3AED]/50 bg-[#F5F3FF]/30 cursor-not-allowed' : 'border-gray-100 bg-gray-50/50 hover:border-[#7C3AED]/30 hover:bg-[#F5F3FF]/20 group'}`}
+                ${isUploading ? 'border-[#1F8A4C]/50 bg-[#F4F1EA]/30 cursor-not-allowed' : 'border-gray-100 bg-gray-50/50 hover:border-[#1F8A4C]/30 hover:bg-[#F4F1EA]/20 group'}`}
             >
               {/* Upload progress fill */}
               {isUploading && (
                 <div
-                  className="absolute inset-0 bg-[#7C3AED]/10 transition-all duration-300"
+                  className="absolute inset-0 bg-[#1F8A4C]/10 transition-all duration-300"
                   style={{ width: `${uploadProgress}%` }}
                 />
               )}
 
               <div className={`w-20 h-20 bg-white rounded-3xl shadow-xl flex items-center justify-center mb-6 transition-transform relative z-10 ${isUploading ? 'animate-pulse' : 'group-hover:scale-110'}`}>
                 {isUploading
-                  ? <div className="w-8 h-8 border-4 border-[#7C3AED]/20 border-t-[#7C3AED] rounded-full animate-spin" />
-                  : <Plus className="w-8 h-8 text-[#7C3AED]" />
+                  ? <div className="w-8 h-8 border-4 border-[#1F8A4C]/20 border-t-[#1F8A4C] rounded-full animate-spin" />
+                  : <Plus className="w-8 h-8 text-[#1F8A4C]" />
                 }
               </div>
               <h3 className="text-lg font-black uppercase text-gray-900 mb-2 relative z-10">
@@ -2265,7 +2265,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
               {isUploading && (
                 <div className="w-64 h-1.5 bg-gray-100 rounded-full mt-6 overflow-hidden relative z-10">
                   <div
-                    className="h-full bg-[#7C3AED] rounded-full transition-all duration-300"
+                    className="h-full bg-[#1F8A4C] rounded-full transition-all duration-300"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -2330,7 +2330,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                   <button
                     onClick={() => resumeInputRef.current?.click()}
                     disabled={isUploading}
-                    className="flex-1 min-w-[140px] py-3 border-2 border-dashed border-gray-200 rounded-2xl text-[10px] font-black uppercase tracking-widest text-gray-500 hover:border-[#7C3AED] hover:text-[#7C3AED] transition-all disabled:opacity-50"
+                    className="flex-1 min-w-[140px] py-3 border-2 border-dashed border-gray-200 rounded-2xl text-[10px] font-black uppercase tracking-widest text-gray-500 hover:border-[#1F8A4C] hover:text-[#1F8A4C] transition-all disabled:opacity-50"
                   >
                     {isUploading ? 'Parsing...' : (formData.resume.fileName !== 'No resume uploaded' ? 'Re-upload Resume' : 'Upload Resume')}
                   </button>
@@ -2359,7 +2359,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                   <button
                     onClick={() => handleSave('Resume')}
                     disabled={isSaving || formData.resume.atsScore === 0}
-                    className="px-6 py-3 bg-[#7C3AED] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#6D28D9] transition-all flex items-center gap-2 shadow-lg shadow-[#7C3AED]/20 disabled:opacity-40"
+                    className="px-6 py-3 bg-[#1F8A4C] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#166B3A] transition-all flex items-center gap-2 shadow-lg shadow-[#1F8A4C]/20 disabled:opacity-40"
                   >
                     {isSaving ? <Plus className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                     Save
@@ -2373,12 +2373,12 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-[#F5F3FF]/50 border border-[#7C3AED]/10 rounded-[2.5rem] p-8"
+                className="bg-[#F4F1EA]/50 border border-[#1F8A4C]/10 rounded-[2.5rem] p-8"
               >
                 <div className="flex items-center justify-between mb-5">
                   <div className="flex items-center gap-3">
-                    <Sparkles className="w-4 h-4 text-[#7C3AED]" />
-                    <span className="text-[10px] font-black text-[#7C3AED] uppercase tracking-widest">
+                    <Sparkles className="w-4 h-4 text-[#1F8A4C]" />
+                    <span className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-widest">
                       {resumeParseResult ? `${formData.skills.length} Skills Auto-Extracted` : `${formData.skills.length} Skills`}
                     </span>
                   </div>
@@ -2391,12 +2391,12 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ delay: i * 0.03 }}
-                      className="px-4 py-2 bg-white border border-[#7C3AED]/20 rounded-xl text-[10px] font-bold text-[#7C3AED] flex items-center gap-2 shadow-sm hover:shadow-md transition-all"
+                      className="px-4 py-2 bg-white border border-[#1F8A4C]/20 rounded-xl text-[10px] font-bold text-[#1F8A4C] flex items-center gap-2 shadow-sm hover:shadow-md transition-all"
                     >
                       {sk.name}
                       <button
                         onClick={() => removeSkillFromList(i)}
-                        className="text-[#7C3AED]/40 hover:text-red-400 transition-colors ml-1"
+                        className="text-[#1F8A4C]/40 hover:text-red-400 transition-colors ml-1"
                       >
                         ×
                       </button>
@@ -2444,7 +2444,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                   ...prev,
                   experienceList: [...prev.experienceList, { company: '', role: '', type: 'Full-time', responsibilities: '', location: '' }]
                 }))}
-                className="flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#7C3AED] transition-all shadow-lg shadow-black/10"
+                className="flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] transition-all shadow-lg shadow-black/10"
               >
                 <Plus className="w-4 h-4" /> Add Experience
               </button>
@@ -2459,7 +2459,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
             <div className="space-y-6">
               {formData.experienceList.map((exp, i) => (
-                <div key={`exp-${i}`} className="bg-white border border-gray-100 rounded-[2.5rem] p-8 relative group hover:border-[#7C3AED]/30 transition-all shadow-sm">
+                <div key={`exp-${i}`} className="bg-white border border-gray-100 rounded-[2.5rem] p-8 relative group hover:border-[#1F8A4C]/30 transition-all shadow-sm">
                   <button
                     onClick={() => handleDeleteItem('experience', i, 'experienceList')}
                     className="absolute top-3 right-3 p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all opacity-0 group-hover:opacity-100 z-20"
@@ -2499,7 +2499,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                 <button
                   onClick={() => handleSave('Work Experience')}
                   disabled={isSaving}
-                  className="px-12 py-4 bg-[#7C3AED] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#6D28D9] transition-all shadow-xl shadow-[#7C3AED]/20 flex items-center gap-3 disabled:opacity-50"
+                  className="px-12 py-4 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#166B3A] transition-all shadow-xl shadow-[#1F8A4C]/20 flex items-center gap-3 disabled:opacity-50"
                 >
                   {isSaving ? <Plus className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   {isSaving ? 'Saving...' : `Save ${formData.experienceList.length} Experiences`}
@@ -2533,7 +2533,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                   ...prev,
                   projects: [...prev.projects, { title: '', description: '', link: '', isFeatured: false, tags: [] }]
                 }))}
-                className="flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#7C3AED] transition-all"
+                className="flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] transition-all"
               >
                 <Plus className="w-4 h-4" /> New Project
               </button>
@@ -2548,7 +2548,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
             <div className="space-y-8">
               {formData.projects.map((proj, i) => (
-                <div key={`proj-${i}`} className="bg-white border border-gray-100 rounded-[2.5rem] p-8 relative group hover:border-[#7C3AED]/30 transition-all shadow-sm">
+                <div key={`proj-${i}`} className="bg-white border border-gray-100 rounded-[2.5rem] p-8 relative group hover:border-[#1F8A4C]/30 transition-all shadow-sm">
                   <button
                     onClick={() => handleDeleteItem('project', i, 'projects')}
                     className="absolute top-3 right-3 p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all opacity-0 group-hover:opacity-100 z-20"
@@ -2615,7 +2615,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                 <button
                   onClick={() => handleSave('Projects')}
                   disabled={isSaving}
-                  className="px-12 py-4 bg-[#7C3AED] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#6D28D9] transition-all shadow-xl shadow-[#7C3AED]/20 flex items-center gap-3 disabled:opacity-50"
+                  className="px-12 py-4 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#166B3A] transition-all shadow-xl shadow-[#1F8A4C]/20 flex items-center gap-3 disabled:opacity-50"
                 >
                   {isSaving ? <Plus className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   {isSaving ? 'Saving...' : `Save ${formData.projects.length} Projects`}
@@ -2654,7 +2654,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                   ...prev,
                   certifications: [...prev.certifications, { name: '', issuer: '', date: '', link: '' }]
                 }))}
-                className="flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#7C3AED] transition-all"
+                className="flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] transition-all"
               >
                 <Plus className="w-4 h-4" /> Add Certificate
               </button>
@@ -2669,7 +2669,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {formData.certifications.map((cert, i) => (
-                <div key={`cert-${i}`} className="bg-white border border-gray-100 rounded-[2.5rem] p-8 group hover:border-[#7C3AED]/30 transition-all shadow-sm relative">
+                <div key={`cert-${i}`} className="bg-white border border-gray-100 rounded-[2.5rem] p-8 group hover:border-[#1F8A4C]/30 transition-all shadow-sm relative">
                   <button
                     onClick={() => handleDeleteItem('certification', i, 'certifications')}
                     className="absolute top-3 right-3 p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all opacity-0 group-hover:opacity-100 z-20"
@@ -2709,7 +2709,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                <button 
                 onClick={() => handleSave('Certifications')}
                 disabled={isSaving}
-                className="px-12 py-4 bg-[#7C3AED] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#6D28D9] transition-all shadow-xl shadow-[#7C3AED]/20 flex items-center gap-3 disabled:opacity-50"
+                className="px-12 py-4 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#166B3A] transition-all shadow-xl shadow-[#1F8A4C]/20 flex items-center gap-3 disabled:opacity-50"
                >
                  {isSaving ? <Plus className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                  {isSaving ? 'Saving...' : 'Save Certificates'}
@@ -2742,7 +2742,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                   ...prev,
                   achievements: [...prev.achievements, { title: '', organization: '', month: 'Jan', year: '2024', category: 'Competition', description: '', link: '', isFeatured: false }]
                 }))}
-                className="flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#7C3AED] transition-all"
+                className="flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] transition-all"
               >
                 <Plus className="w-4 h-4" /> Add Achievement
               </button>
@@ -2757,7 +2757,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
             <div className="space-y-6">
               {formData.achievements.map((ach, i) => (
-                <div key={`ach-${i}`} className="bg-white border border-gray-100 rounded-[2.5rem] p-8 relative group hover:border-[#7C3AED]/30 transition-all shadow-sm">
+                <div key={`ach-${i}`} className="bg-white border border-gray-100 rounded-[2.5rem] p-8 relative group hover:border-[#1F8A4C]/30 transition-all shadow-sm">
                   <button
                     onClick={() => handleDeleteItem('achievement', i, 'achievements')}
                     className="absolute top-3 right-3 p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all opacity-0 group-hover:opacity-100 z-20"
@@ -2812,7 +2812,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                <button 
                 onClick={() => handleSave('Achievements')}
                 disabled={isSaving}
-                className="px-12 py-4 bg-[#7C3AED] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#6D28D9] transition-all shadow-xl shadow-[#7C3AED]/20 flex items-center gap-3 disabled:opacity-50"
+                className="px-12 py-4 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#166B3A] transition-all shadow-xl shadow-[#1F8A4C]/20 flex items-center gap-3 disabled:opacity-50"
                >
                  {isSaving ? <Plus className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                  {isSaving ? 'Saving...' : 'Save Achievements'}
@@ -2844,21 +2844,21 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                  { id: 'github', label: 'GitHub', icon: Github, color: '#333333', placeholder: 'github.com/...' },
                  { id: 'linkedin', label: 'LinkedIn', icon: Linkedin, color: '#0077B5', placeholder: 'linkedin.com/in/...' },
                  { id: 'leetcode', label: 'LeetCode', icon: Code, color: '#FFA116', placeholder: 'leetcode.com/u/...' },
-                 { id: 'portfolio', label: 'Portfolio', icon: Globe, color: '#7C3AED', placeholder: 'yourwebsite.com' },
+                 { id: 'portfolio', label: 'Portfolio', icon: Globe, color: '#1F8A4C', placeholder: 'yourwebsite.com' },
                ].map(social => (
                  <div key={social.label} className="space-y-3 group">
                    <div className="flex items-center gap-3 ml-1">
                       <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-white shadow-lg`} style={{ backgroundColor: social.color }}>
                          <social.icon className="w-4 h-4" />
                       </div>
-                      <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] group-focus-within:text-[#7C3AED] transition-colors">{social.label}</label>
+                      <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] group-focus-within:text-[#1F8A4C] transition-colors">{social.label}</label>
                    </div>
                    <input
                     type="text"
                     name={social.id}
                     value={(formData as any)[social.id] || ''}
                     onChange={handleChange}
-                    className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold text-gray-900 focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/5 focus:border-[#7C3AED]/30 transition-all outline-none"
+                    className="w-full px-6 py-4 bg-gray-50 border border-transparent rounded-2xl text-sm font-bold text-gray-900 focus:outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 focus:border-[#1F8A4C]/30 transition-all outline-none"
                     placeholder={social.placeholder}
                    />
                  </div>
@@ -2888,7 +2888,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                <button
                 onClick={() => handleSave('Social Links')}
                 disabled={isSaving}
-                className="px-12 py-4 bg-[#7C3AED] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#6D28D9] transition-all shadow-xl shadow-[#7C3AED]/20 flex items-center gap-3 disabled:opacity-50"
+                className="px-12 py-4 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#166B3A] transition-all shadow-xl shadow-[#1F8A4C]/20 flex items-center gap-3 disabled:opacity-50"
                >
                  {isSaving ? <Plus className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                  {isSaving ? 'Saving...' : 'Save All Profiles'}
@@ -2916,10 +2916,10 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
             </div>
 
             <div className="space-y-10">
-               <div className="p-8 bg-[#F5F3FF]/60 rounded-[2.5rem] border border-[#7C3AED]/10 space-y-4">
+               <div className="p-8 bg-[#F4F1EA]/60 rounded-[2.5rem] border border-[#1F8A4C]/10 space-y-4">
                   <div className="flex items-center justify-between gap-4 flex-wrap">
                     <div>
-                      <h4 className="text-[10px] font-black text-[#7C3AED] uppercase tracking-[0.2em]">Public Profile</h4>
+                      <h4 className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-[0.2em]">Public Profile</h4>
                       <p className="text-sm font-medium text-gray-600 mt-2 max-w-2xl">This URL is what you can share publicly. It uses your user ID so your profile can be opened across devices without changing the backend contract.</p>
                     </div>
                     <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600 bg-emerald-50 px-3 py-2 rounded-full">
@@ -2928,9 +2928,9 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                   </div>
                   <div className="rounded-2xl border border-white/70 bg-white px-4 py-3 text-sm font-medium text-gray-700 break-all shadow-sm">{publicProfileUrl || 'Save your profile to generate a public link.'}</div>
                   <div className="flex flex-col sm:flex-row gap-3">
-                    <button type="button" onClick={() => copyProfileLink('accountShare')} disabled={!publicProfileUrl} className="flex-1 px-5 py-3 rounded-2xl bg-white border border-gray-200 text-[10px] font-black uppercase tracking-[0.2em] text-gray-900 hover:border-[#7C3AED]/30 transition-all disabled:opacity-50 cursor-pointer touch-manipulation">Copy Profile Link</button>
-                    <button type="button" onClick={downloadProfileTemplate} disabled={!publicProfileUrl || isGeneratingTemplate} className="flex-1 px-5 py-3 rounded-2xl bg-white border border-gray-200 text-[10px] font-black uppercase tracking-[0.2em] text-gray-900 hover:border-[#7C3AED]/30 transition-all disabled:opacity-50 cursor-pointer touch-manipulation">Download Template</button>
-                    <button type="button" onClick={shareProfile} disabled={!publicProfileUrl || isGeneratingTemplate} className="flex-1 px-5 py-3 rounded-2xl bg-[#7C3AED] text-white text-[10px] font-black uppercase tracking-[0.2em] hover:bg-[#6D28D9] transition-all disabled:opacity-50 cursor-pointer touch-manipulation">Share Template</button>
+                    <button type="button" onClick={() => copyProfileLink('accountShare')} disabled={!publicProfileUrl} className="flex-1 px-5 py-3 rounded-2xl bg-white border border-gray-200 text-[10px] font-black uppercase tracking-[0.2em] text-gray-900 hover:border-[#1F8A4C]/30 transition-all disabled:opacity-50 cursor-pointer touch-manipulation">Copy Profile Link</button>
+                    <button type="button" onClick={downloadProfileTemplate} disabled={!publicProfileUrl || isGeneratingTemplate} className="flex-1 px-5 py-3 rounded-2xl bg-white border border-gray-200 text-[10px] font-black uppercase tracking-[0.2em] text-gray-900 hover:border-[#1F8A4C]/30 transition-all disabled:opacity-50 cursor-pointer touch-manipulation">Download Template</button>
+                    <button type="button" onClick={shareProfile} disabled={!publicProfileUrl || isGeneratingTemplate} className="flex-1 px-5 py-3 rounded-2xl bg-[#1F8A4C] text-white text-[10px] font-black uppercase tracking-[0.2em] hover:bg-[#166B3A] transition-all disabled:opacity-50 cursor-pointer touch-manipulation">Share Template</button>
                   </div>
                   {copyFeedback?.target === 'accountShare' && (
                     <div className={`mt-3 text-[10px] font-bold ${copyFeedback.type === 'success' ? 'text-emerald-600' : 'text-red-500'}`}>{copyFeedback.message}</div>
@@ -2948,11 +2948,11 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                        <button 
                         key={status.id} 
                         onClick={() => setFormData(prev => ({ ...prev, searchStatus: status.id }))}
-                        className={`p-6 rounded-3xl border text-left transition-all ${formData.searchStatus === status.id ? 'bg-white border-[#7C3AED] shadow-lg shadow-[#7C3AED]/5' : 'bg-gray-50 border-transparent hover:border-gray-200'}`}
+                        className={`p-6 rounded-3xl border text-left transition-all ${formData.searchStatus === status.id ? 'bg-white border-[#1F8A4C] shadow-lg shadow-[#1F8A4C]/5' : 'bg-gray-50 border-transparent hover:border-gray-200'}`}
                        >
                           <div className="flex items-center justify-between mb-3">
-                             <div className={`w-3 h-3 rounded-full ${formData.searchStatus === status.id ? 'bg-[#7C3AED]' : 'bg-gray-300'}`} />
-                             {formData.searchStatus === status.id && <ShieldCheck className="w-4 h-4 text-[#7C3AED]" />}
+                             <div className={`w-3 h-3 rounded-full ${formData.searchStatus === status.id ? 'bg-[#1F8A4C]' : 'bg-gray-300'}`} />
+                             {formData.searchStatus === status.id && <ShieldCheck className="w-4 h-4 text-[#1F8A4C]" />}
                           </div>
                           <h5 className="text-[10px] font-black uppercase tracking-widest text-gray-900 mb-1">{status.label}</h5>
                           <p className="text-[9px] font-bold text-gray-400 leading-tight">{status.desc}</p>
@@ -2964,13 +2964,13 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div 
                    onClick={() => setFormData(prev => ({ ...prev, profileVisible: !prev.profileVisible }))}
-                   className="p-8 bg-white border border-gray-100 rounded-[2.5rem] flex items-center justify-between group cursor-pointer hover:border-[#7C3AED]/30 transition-all shadow-sm"
+                   className="p-8 bg-white border border-gray-100 rounded-[2.5rem] flex items-center justify-between group cursor-pointer hover:border-[#1F8A4C]/30 transition-all shadow-sm"
                   >
                      <div className="space-y-1">
                         <h5 className="text-[11px] font-black uppercase tracking-widest text-gray-900">Profile Visibility</h5>
                         <p className="text-[10px] font-bold text-gray-400">Control who can see your profile details</p>
                      </div>
-                     <div className={`w-12 h-6 rounded-full relative transition-colors ${formData.profileVisible ? 'bg-[#7C3AED]' : 'bg-gray-200'}`}>
+                     <div className={`w-12 h-6 rounded-full relative transition-colors ${formData.profileVisible ? 'bg-[#1F8A4C]' : 'bg-gray-200'}`}>
                         <motion.div 
                          animate={{ x: formData.profileVisible ? 24 : 4 }}
                          className="absolute top-1 w-4 h-4 bg-white rounded-full shadow-sm" 
@@ -2980,13 +2980,13 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
                   <div 
                    onClick={() => setFormData(prev => ({ ...prev, newsletter: !prev.newsletter }))}
-                   className="p-8 bg-white border border-gray-100 rounded-[2.5rem] flex items-center justify-between group cursor-pointer hover:border-[#7C3AED]/30 transition-all shadow-sm"
+                   className="p-8 bg-white border border-gray-100 rounded-[2.5rem] flex items-center justify-between group cursor-pointer hover:border-[#1F8A4C]/30 transition-all shadow-sm"
                   >
                      <div className="space-y-1">
                         <h5 className="text-[11px] font-black uppercase tracking-widest text-gray-900">Newsletter Alerts</h5>
                         <p className="text-[10px] font-bold text-gray-400">Get weekly job and skill insights</p>
                      </div>
-                     <div className={`w-12 h-6 rounded-full relative transition-colors ${formData.newsletter ? 'bg-[#7C3AED]' : 'bg-gray-200'}`}>
+                     <div className={`w-12 h-6 rounded-full relative transition-colors ${formData.newsletter ? 'bg-[#1F8A4C]' : 'bg-gray-200'}`}>
                         <motion.div 
                          animate={{ x: formData.newsletter ? 24 : 4 }}
                          className="absolute top-1 w-4 h-4 bg-white rounded-full shadow-sm" 
@@ -3002,7 +3002,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                <button 
                 onClick={() => handleSave('Preferences')}
                 disabled={isSaving}
-                className="px-12 py-4 bg-[#7C3AED] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#6D28D9] transition-all shadow-xl shadow-[#7C3AED]/20 flex items-center gap-3 disabled:opacity-50"
+                className="px-12 py-4 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#166B3A] transition-all shadow-xl shadow-[#1F8A4C]/20 flex items-center gap-3 disabled:opacity-50"
                >
                  {isSaving ? <Plus className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                  {isSaving ? 'Saving...' : 'Save Preferences'}
@@ -3032,7 +3032,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         )}
       </AnimatePresence>
 
-      <div className="max-w-[1400px] mx-auto min-h-screen bg-white/90 backdrop-blur-sm pt-0 px-4 sm:px-8 lg:px-12 pb-12 font-sans selection:bg-[#7C3AED] selection:text-white">
+      <div className="max-w-[1400px] mx-auto min-h-screen bg-white/90 backdrop-blur-sm pt-0 px-4 sm:px-8 lg:px-12 pb-12 font-sans selection:bg-[#1F8A4C] selection:text-white">
 
       {/* Header with Back Button */}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mb-6 pt-0 sm:pt-0 lg:pt-1">
@@ -3040,7 +3040,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
           onClick={() => navigate('/dashboard/learner')}
           className="w-12 h-12 bg-white flex items-center justify-center rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all group"
         >
-          <ChevronLeft className="w-6 h-6 text-gray-600 group-hover:text-[#7C3AED] group-hover:-translate-x-1 transition-all" />
+          <ChevronLeft className="w-6 h-6 text-gray-600 group-hover:text-[#1F8A4C] group-hover:-translate-x-1 transition-all" />
         </button>
         <div>
           <h1 className="text-3xl font-black uppercase tracking-tight text-gray-900 leading-tight">Edit Profile</h1>
@@ -3053,8 +3053,8 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
       </div>
 
       {profileLoading && (
-        <div className="mb-6 inline-flex items-center gap-3 rounded-2xl border border-[#7C3AED]/10 bg-white px-4 py-3 shadow-sm">
-          <div className="w-4 h-4 rounded-full border-2 border-[#7C3AED]/20 border-t-[#7C3AED] animate-spin" />
+        <div className="mb-6 inline-flex items-center gap-3 rounded-2xl border border-[#1F8A4C]/10 bg-white px-4 py-3 shadow-sm">
+          <div className="w-4 h-4 rounded-full border-2 border-[#1F8A4C]/20 border-t-[#1F8A4C] animate-spin" />
           <span className="text-[10px] font-black uppercase tracking-[0.24em] text-gray-400">Loading profile data</span>
         </div>
       )}
@@ -3065,7 +3065,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
           animate={{ opacity: 1, y: 0 }}
           className="relative overflow-hidden rounded-[3rem] border border-gray-100 bg-white p-8 sm:p-10 shadow-[0_18px_50px_rgba(15,23,42,0.05)]"
         >
-          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-br from-[#7C3AED]/10 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-br from-[#1F8A4C]/10 via-transparent to-transparent pointer-events-none" />
           <div className="relative grid gap-8">
             <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
               <div className="space-y-8">
@@ -3076,7 +3076,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                       <h2 className="text-4xl sm:text-5xl font-black uppercase tracking-tight text-gray-900">{profileDisplayName}</h2>
                       <p className="mt-3 uppercase tracking-[0.24em] text-sm font-bold text-gray-600">{profileRole}</p>
                       {formData.oneStrongWord && (
-                        <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#7C3AED]/10 px-4 py-2 text-sm font-black uppercase tracking-[0.18em] text-[#1D4ED8]">
+                        <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#1F8A4C]/10 px-4 py-2 text-sm font-black uppercase tracking-[0.18em] text-[#1D4ED8]">
                           <Sparkles className="w-4 h-4" /> {formData.oneStrongWord}
                         </div>
                       )}
@@ -3099,7 +3099,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                     <div className="mt-5 space-y-4 text-sm text-gray-700">
                       {formData.location && (
                         <div className="flex items-start gap-3">
-                          <span className="mt-1 w-2 h-2 rounded-full bg-[#7C3AED]" />
+                          <span className="mt-1 w-2 h-2 rounded-full bg-[#1F8A4C]" />
                           <div>
                             <div className="font-bold text-gray-900">Location</div>
                             <div>{formData.location}</div>
@@ -3108,7 +3108,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                       )}
                       {formData.phone && (
                         <div className="flex items-start gap-3">
-                          <span className="mt-1 w-2 h-2 rounded-full bg-[#7C3AED]" />
+                          <span className="mt-1 w-2 h-2 rounded-full bg-[#1F8A4C]" />
                           <div>
                             <div className="font-bold text-gray-900">Phone</div>
                             <div>{formData.phone}</div>
@@ -3117,7 +3117,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                       )}
                       {(user?.email || formData.linkedin || formData.portfolio) && (
                         <div className="flex items-start gap-3">
-                          <span className="mt-1 w-2 h-2 rounded-full bg-[#7C3AED]" />
+                          <span className="mt-1 w-2 h-2 rounded-full bg-[#1F8A4C]" />
                           <div>
                             <div className="font-bold text-gray-900">Reach</div>
                             <div className="space-y-1 text-sm text-gray-700">
@@ -3131,10 +3131,10 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                     </div>
                   </div>
 
-                  <div className="relative overflow-hidden rounded-[2rem] border border-[#7C3AED]/20 bg-gradient-to-br from-[#eef2ff] via-[#eff6ff] to-[#eef2ff] p-6 shadow-lg shadow-[#7C3AED]/10">
-                    <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-[#7C3AED]/20 blur-2xl" />
+                  <div className="relative overflow-hidden rounded-[2rem] border border-[#1F8A4C]/20 bg-gradient-to-br from-[#F4F1EA] via-[#eff6ff] to-[#F4F1EA] p-6 shadow-lg shadow-[#1F8A4C]/10">
+                    <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-[#1F8A4C]/20 blur-2xl" />
                     <div className="pointer-events-none absolute left-4 top-12 h-16 w-16 rounded-full bg-[#93c5fd]/30 blur-xl" />
-                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#4338ca]">Describe yourself</div>
+                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#166B3A]">Describe yourself</div>
                     <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                       <div>
                         <h3 className="text-2xl font-black text-[#1e40af] uppercase tracking-tight">One strong word</h3>
@@ -3144,7 +3144,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                         <button
                           type="button"
                           onClick={() => setIsEditingStrongWord(true)}
-                          className="self-start rounded-full border border-[#7C3AED]/30 bg-white px-4 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#1D4ED8] shadow-sm transition hover:bg-[#7C3AED]/5"
+                          className="self-start rounded-full border border-[#1F8A4C]/30 bg-white px-4 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#1D4ED8] shadow-sm transition hover:bg-[#1F8A4C]/5"
                         >
                           Change
                         </button>
@@ -3156,10 +3156,10 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, ease: 'easeOut' }}
-                        className="mt-6 rounded-[1.75rem] bg-white/95 p-6 shadow-xl ring-1 ring-[#7C3AED]/20"
+                        className="mt-6 rounded-[1.75rem] bg-white/95 p-6 shadow-xl ring-1 ring-[#1F8A4C]/20"
                       >
-                        <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#4338ca]">Live preview</div>
-                        <div className="mt-2 text-sm font-black uppercase tracking-[0.18em] text-[#4338ca]">One strong word which describes me:</div>
+                        <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#166B3A]">Live preview</div>
+                        <div className="mt-2 text-sm font-black uppercase tracking-[0.18em] text-[#166B3A]">One strong word which describes me:</div>
                         <p className="mt-4 text-5xl sm:text-6xl font-black italic tracking-tight text-[#1D4ED8]">{formData.oneStrongWord}</p>
                       </motion.div>
                     ) : (
@@ -3175,7 +3175,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                             }
                           }}
                           placeholder="Aspiring entrepreneur"
-                          className="mt-5 w-full rounded-[1.75rem] border border-gray-200 bg-white px-5 py-4 text-lg font-semibold text-gray-900 outline-none transition-all focus:border-[#7C3AED]/50 focus:ring-4 focus:ring-[#7C3AED]/10"
+                          className="mt-5 w-full rounded-[1.75rem] border border-gray-200 bg-white px-5 py-4 text-lg font-semibold text-gray-900 outline-none transition-all focus:border-[#1F8A4C]/50 focus:ring-4 focus:ring-[#1F8A4C]/10"
                         />
                         <div className="mt-4 flex flex-wrap gap-2">
                           {['Bold', 'Curious', 'Driven', 'Purposeful'].map(tag => (
@@ -3183,7 +3183,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                               key={tag}
                               type="button"
                               onClick={() => chooseStrongWord(tag)}
-                              className={`rounded-full border px-4 py-2 text-xs font-black uppercase tracking-[0.18em] transition ${tag === 'Purposeful' ? 'border-pink-600 bg-pink-100 text-pink-700 text-[9px]' : 'border-[#7C3AED]/20 bg-[#7C3AED]/10 text-[#1D4ED8] hover:border-[#7C3AED] hover:bg-[#7C3AED]/15'}`}
+                              className={`rounded-full border px-4 py-2 text-xs font-black uppercase tracking-[0.18em] transition ${tag === 'Purposeful' ? 'border-pink-600 bg-pink-100 text-pink-700 text-[9px]' : 'border-[#1F8A4C]/20 bg-[#1F8A4C]/10 text-[#1D4ED8] hover:border-[#1F8A4C] hover:bg-[#1F8A4C]/15'}`}
                             >
                               {tag}
                             </button>
@@ -3201,11 +3201,11 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
-              className="rounded-[2rem] border border-[#7C3AED]/10 bg-gradient-to-br from-[#eef2ff] via-[#eff6ff] to-[#eef2ff] p-6 shadow-xl shadow-[#7C3AED]/10"
+              className="rounded-[2rem] border border-[#1F8A4C]/10 bg-gradient-to-br from-[#F4F1EA] via-[#eff6ff] to-[#F4F1EA] p-6 shadow-xl shadow-[#1F8A4C]/10"
             >
               <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                 <div>
-                  <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#4338ca]">GitHub Developer Score</div>
+                  <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#166B3A]">GitHub Developer Score</div>
                   <h3 className="mt-3 text-2xl font-black text-[#1e40af] uppercase tracking-tight">Analyze your GitHub impact</h3>
                   <p className="mt-3 max-w-xl text-sm leading-7 text-[#334155]">Enter your GitHub username to generate a professional score based on repos, stars, forks, and language coverage.</p>
                 </div>
@@ -3213,7 +3213,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                   type="button"
                   onClick={analyzeGithubProfile}
                   disabled={isFetchingGithub || !formData.githubUsername.trim()}
-                  className="inline-flex items-center justify-center rounded-full bg-[#4338ca] px-6 py-3 text-xs font-black uppercase tracking-[0.22em] text-white shadow-lg shadow-[#4338ca]/20 transition hover:bg-[#3730a3] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex items-center justify-center rounded-full bg-[#166B3A] px-6 py-3 text-xs font-black uppercase tracking-[0.22em] text-white shadow-lg shadow-[#166B3A]/20 transition hover:bg-[#166B3A] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isFetchingGithub ? 'Analyzing…' : 'Analyze GitHub'}
                 </button>
@@ -3226,7 +3226,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                     value={formData.githubUsername}
                     onChange={handleChange}
                     placeholder="e.g. githubusername"
-                    className="mt-3 w-full rounded-[1.5rem] border border-gray-200 bg-gray-50 px-5 py-4 text-sm font-semibold text-gray-900 outline-none transition-all focus:border-[#7C3AED]/40 focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/10"
+                    className="mt-3 w-full rounded-[1.5rem] border border-gray-200 bg-gray-50 px-5 py-4 text-sm font-semibold text-gray-900 outline-none transition-all focus:border-[#1F8A4C]/40 focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/10"
                   />
                 </div>
                 <div className="rounded-[1.75rem] border border-gray-100 bg-white p-5 shadow-sm">
@@ -3243,20 +3243,20 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, ease: 'easeOut' }}
-                  className="mt-6 rounded-[2rem] border border-[#c7d2fe] bg-white p-6 shadow-lg"
+                  className="mt-6 rounded-[2rem] border border-[#DCEFE2] bg-white p-6 shadow-lg"
                 >
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                     <div className="flex items-center gap-4">
-                      <div className="inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-[#4338ca]/10 text-2xl text-[#4338ca]">🐙</div>
+                      <div className="inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-[#166B3A]/10 text-2xl text-[#166B3A]">🐙</div>
                       <div>
-                        <div className="text-sm font-black uppercase tracking-[0.18em] text-[#4338ca]">{githubAnalytics.displayName}</div>
-                        <a href={githubAnalytics.profileUrl} target="_blank" rel="noreferrer" className="text-xs font-bold uppercase tracking-[0.24em] text-[#7c3aed] hover:text-[#4338ca]">View GitHub profile</a>
+                        <div className="text-sm font-black uppercase tracking-[0.18em] text-[#166B3A]">{githubAnalytics.displayName}</div>
+                        <a href={githubAnalytics.profileUrl} target="_blank" rel="noreferrer" className="text-xs font-bold uppercase tracking-[0.24em] text-[#1F8A4C] hover:text-[#166B3A]">View GitHub profile</a>
                       </div>
                     </div>
-                    <div className="rounded-full bg-[#eef2ff] px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-[#4338ca]">Updated {githubAnalytics.computedAt}</div>
+                    <div className="rounded-full bg-[#F4F1EA] px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-[#166B3A]">Updated {githubAnalytics.computedAt}</div>
                   </div>
                   <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-[1.75rem] border border-[#e0e7ff] bg-[#eff6ff] p-5">
+                    <div className="rounded-[1.75rem] border border-[#DCEFE2] bg-[#eff6ff] p-5">
                       <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#1d4ed8]">Repos</div>
                       <div className="mt-3 text-3xl font-black text-[#0f172a]">{githubAnalytics.repoCount}</div>
                     </div>
@@ -3277,7 +3277,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                     <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#334155]">Top languages</div>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {githubAnalytics.topLanguages.map(lang => (
-                        <span key={lang} className="rounded-full bg-[#e0e7ff] px-3 py-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#4338ca]">{lang}</span>
+                        <span key={lang} className="rounded-full bg-[#DCEFE2] px-3 py-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#166B3A]">{lang}</span>
                       ))}
                     </div>
                   </div>
@@ -3292,7 +3292,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
           animate={{ opacity: 1, y: 0 }}
           className="space-y-6"
         >
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#6366f1] via-[#8b5cf6] to-[#ec4899] p-8 text-white shadow-[0_28px_80px_rgba(139,92,246,0.22)]">
+          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#1F8A4C] via-[#1F8A4C] to-[#166B3A] p-8 text-white shadow-[0_28px_80px_rgba(31, 138, 76,0.22)]">
             <div className="absolute inset-x-0 top-0 h-24 bg-white/10 blur-3xl" />
             <div className="absolute -right-10 top-12 h-28 w-28 rounded-full bg-white/10 blur-2xl" />
             <div className="absolute left-8 top-16 h-24 w-24 rounded-full bg-[#f9a8d4]/25 blur-2xl" />
@@ -3325,16 +3325,16 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
               <motion.div
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="rounded-[2rem] border border-[#c7d2fe] bg-gradient-to-r from-[#eef2ff] to-[#e0e7ff] p-5"
+                className="rounded-[2rem] border border-[#DCEFE2] bg-gradient-to-r from-[#F4F1EA] to-[#DCEFE2] p-5"
               >
-                <div className="text-sm font-black uppercase tracking-[0.18em] text-[#4338ca]">Profile score</div>
+                <div className="text-sm font-black uppercase tracking-[0.18em] text-[#166B3A]">Profile score</div>
                 <div className="mt-3 text-5xl font-black text-[#1f2937]">{profileCompletion}%</div>
                 <p className="mt-3 text-sm text-[#475569]">Complete more sections to raise your score.</p>
               </motion.div>
               <motion.div
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="rounded-[2rem] border border-[#c7d2fe] bg-gradient-to-r from-[#fdf2f8] via-[#fce7f3] to-[#fef2f2] p-5"
+                className="rounded-[2rem] border border-[#DCEFE2] bg-gradient-to-r from-[#fdf2f8] via-[#fce7f3] to-[#fef2f2] p-5"
               >
                 <div className="text-sm font-black uppercase tracking-[0.18em] text-[#be185d]">Your nickname</div>
                 <div className="mt-3 text-2xl font-black text-[#1f2937]">{formData.oneStrongWord || 'Choose a keyword'}</div>
@@ -3371,7 +3371,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                 <button
                   onClick={() => { downloadProfileTemplate(); }}
                   disabled={!publicProfileUrl || isGeneratingTemplate}
-                  className="flex-1 rounded-2xl bg-[#7C3AED] px-4 py-3 text-xs font-black text-white transition-all duration-300 ease-out hover:bg-[#6D28D9] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex-1 rounded-2xl bg-[#1F8A4C] px-4 py-3 text-xs font-black text-white transition-all duration-300 ease-out hover:bg-[#166B3A] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Download Profile
                 </button>
@@ -3456,7 +3456,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
               <h3 className="text-xl font-black uppercase tracking-tight text-gray-900">Achievement Badges</h3>
               <p className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mt-1">Profile milestones and visibility</p>
             </div>
-            <Award className="w-5 h-5 text-[#7C3AED]" />
+            <Award className="w-5 h-5 text-[#1F8A4C]" />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {achievementBadges.map((badge, index) => (
@@ -3467,26 +3467,26 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                 viewport={{ once: false, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: index * 0.07, ease: 'easeOut' }}
                 whileHover={{ scale: 1.01 }}
-                className="rounded-3xl border border-gray-100 bg-[#FAFAFA] p-4 hover:border-[#7C3AED]/20 transition-all duration-300"
+                className="rounded-3xl border border-gray-100 bg-[#FAFAFA] p-4 hover:border-[#1F8A4C]/20 transition-all duration-300"
               >
                 <div className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">{badge.label}</div>
                 <div className="mt-2 text-sm font-bold text-gray-900">{badge.value}</div>
               </motion.div>
             ))}
           </div>
-          <div className="mt-6 rounded-3xl border border-[#7C3AED]/10 bg-[#F5F3FF]/70 p-5">
-            <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#7C3AED]">Shareable Public Profile</div>
+          <div className="mt-6 rounded-3xl border border-[#1F8A4C]/10 bg-[#F4F1EA]/70 p-5">
+            <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1F8A4C]">Shareable Public Profile</div>
             <div className="mt-3 text-sm text-gray-700 leading-6">Generate a public URL, copy it instantly, or share it through your device's native share sheet.</div>
                   <div className="mt-3 break-all rounded-2xl border border-white/80 bg-white/80 px-4 py-3 text-[10px] font-medium text-gray-700 shadow-sm">{publicProfileUrl || 'Save your profile to generate a public link.'}</div>
             <div className="mt-4 flex flex-col sm:flex-row gap-3">
-              <button onClick={() => copyProfileLink('profilePanel')} disabled={!publicProfileUrl} className="flex-1 rounded-2xl bg-white px-4 py-3 text-xs font-black uppercase tracking-[0.2em] text-gray-900 border border-gray-200 hover:border-[#7C3AED]/30 transition-all disabled:opacity-50">Copy Profile Link</button>
-              <button onClick={shareProfile} disabled={!publicProfileUrl} className="flex-1 rounded-2xl bg-[#7C3AED] px-4 py-3 text-xs font-black uppercase tracking-[0.2em] text-white shadow-lg shadow-[#7C3AED]/20 hover:bg-[#6D28D9] transition-all disabled:opacity-50">Share Profile</button>
+              <button onClick={() => copyProfileLink('profilePanel')} disabled={!publicProfileUrl} className="flex-1 rounded-2xl bg-white px-4 py-3 text-xs font-black uppercase tracking-[0.2em] text-gray-900 border border-gray-200 hover:border-[#1F8A4C]/30 transition-all disabled:opacity-50">Copy Profile Link</button>
+              <button onClick={shareProfile} disabled={!publicProfileUrl} className="flex-1 rounded-2xl bg-[#1F8A4C] px-4 py-3 text-xs font-black uppercase tracking-[0.2em] text-white shadow-lg shadow-[#1F8A4C]/20 hover:bg-[#166B3A] transition-all disabled:opacity-50">Share Profile</button>
             </div>
             {copyFeedback?.target === 'profilePanel' && (
               <div className={`mt-3 text-[10px] font-bold ${copyFeedback.type === 'success' ? 'text-emerald-600' : 'text-red-500'}`}>{copyFeedback.message}</div>
             )}
                   {publicProfileUrl && (
-                    <a href={publicProfileUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-[10px] font-black uppercase tracking-[0.2em] text-[#7C3AED] hover:text-[#6D28D9]">Open public profile</a>
+                    <a href={publicProfileUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-[10px] font-black uppercase tracking-[0.2em] text-[#1F8A4C] hover:text-[#166B3A]">Open public profile</a>
                   )}
           </div>
         </motion.div>
@@ -3500,7 +3500,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
           <motion.div 
             whileHover={{ y: -5 }}
             onClick={() => navigate('/job-prep/resume-builder')}
-            className="bg-[#7C3AED] rounded-[2.5rem] p-8 text-white flex flex-col gap-6 shadow-2xl shadow-purple-900/20 relative overflow-hidden group cursor-pointer"
+            className="bg-[#1F8A4C] rounded-[2.5rem] p-8 text-white flex flex-col gap-6 shadow-2xl shadow-purple-900/20 relative overflow-hidden group cursor-pointer"
           >
             <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-125 transition-transform duration-700">
                <FileText className="w-24 h-24" />
@@ -3526,21 +3526,21 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`w-full flex items-center justify-between px-10 py-5 transition-all relative group ${activeTab === tab.id ? 'text-[#7C3AED] bg-[#F5F3FF]/50' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'}`}
+                className={`w-full flex items-center justify-between px-10 py-5 transition-all relative group ${activeTab === tab.id ? 'text-[#1F8A4C] bg-[#F4F1EA]/50' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'}`}
               >
                 <div className="flex items-center gap-5">
-                  <tab.icon className={`w-5 h-5 ${activeTab === tab.id ? 'text-[#7C3AED]' : 'text-gray-400 group-hover:text-gray-600'}`} />
+                  <tab.icon className={`w-5 h-5 ${activeTab === tab.id ? 'text-[#1F8A4C]' : 'text-gray-400 group-hover:text-gray-600'}`} />
                   <span className="text-[11px] font-black uppercase tracking-widest">{tab.label}</span>
                 </div>
                 {tab.required && (
-                  <span className={`text-[8px] font-black uppercase tracking-[0.15em] px-2 py-1 rounded-lg ${activeTab === tab.id ? 'bg-[#7C3AED]/10 text-[#7C3AED]' : 'bg-red-50 text-red-400'}`}>
+                  <span className={`text-[8px] font-black uppercase tracking-[0.15em] px-2 py-1 rounded-lg ${activeTab === tab.id ? 'bg-[#1F8A4C]/10 text-[#1F8A4C]' : 'bg-red-50 text-red-400'}`}>
                     Required
                   </span>
                 )}
                 {activeTab === tab.id && (
                   <motion.div 
                     layoutId="tabHighlightSide"
-                    className="absolute right-0 top-0 bottom-0 w-1 bg-[#7C3AED]"
+                    className="absolute right-0 top-0 bottom-0 w-1 bg-[#1F8A4C]"
                   />
                 )}
               </button>
@@ -3556,8 +3556,8 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         </div>
       </div>
 
-      <div ref={shareTemplateRef} aria-hidden="true" className="fixed -left-[99999px] top-0 w-[1080px] overflow-hidden rounded-[48px] bg-[#F5F3FF] p-8 pointer-events-none">
-        <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-[#111827] via-[#5B21B6] to-[#8B5CF6] p-10 text-white shadow-2xl">
+      <div ref={shareTemplateRef} aria-hidden="true" className="fixed -left-[99999px] top-0 w-[1080px] overflow-hidden rounded-[48px] bg-[#F4F1EA] p-8 pointer-events-none">
+        <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-[#111827] via-[#166B3A] to-[#1F8A4C] p-10 text-white shadow-2xl">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.22),transparent_42%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.16),transparent_30%)]" />
           <div className="relative flex items-start justify-between gap-8">
             <div className="max-w-[640px]">
@@ -3570,7 +3570,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
             </div>
 
             <div className="flex w-[260px] flex-col items-center rounded-[32px] border border-white/15 bg-white/10 p-6 text-center backdrop-blur-md">
-              <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-[28px] bg-white/90 text-3xl font-black text-[#5B21B6] shadow-xl">
+              <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-[28px] bg-white/90 text-3xl font-black text-[#166B3A] shadow-xl">
                 {formData.profilePhoto ? (
                   <AvatarImage src={formData.profilePhoto} alt="Profile" className="h-full w-full object-cover" />
                 ) : (
@@ -3598,7 +3598,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
           <div className="relative mt-10 grid gap-4 md:grid-cols-[1.15fr_0.85fr]">
             <div className="rounded-[32px] border border-white/15 bg-white p-6 text-gray-900 shadow-2xl">
-              <div className="text-[10px] font-black uppercase tracking-[0.3em] text-[#7C3AED]">About this profile</div>
+              <div className="text-[10px] font-black uppercase tracking-[0.3em] text-[#1F8A4C]">About this profile</div>
               <p className="mt-4 text-lg leading-8 text-gray-700">{profileShareCaption}</p>
             </div>
             <div className="rounded-[32px] border border-white/15 bg-black/10 p-6 text-white backdrop-blur-sm">

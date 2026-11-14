@@ -120,7 +120,7 @@ const ReportsPage: React.FC<ReportsPageProps> = ({ institutionId }) => {
                     <div className="relative" ref={filterRef}>
                         <button 
                             onClick={() => setIsFilterOpen(!isFilterOpen)}
-                            className={`flex items-center gap-3 px-6 py-3 border rounded-xl font-bold text-sm transition-all ${isFilterOpen ? 'bg-purple-50 border-[#6C3BFF] text-[#6C3BFF]' : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'}`}
+                            className={`flex items-center gap-3 px-6 py-3 border rounded-xl font-bold text-sm transition-all ${isFilterOpen ? 'bg-purple-50 border-[#1F8A4C] text-[#1F8A4C]' : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'}`}
                         >
                             <ListFilter size={18} />
                             {activeFilter}
@@ -146,7 +146,7 @@ const ReportsPage: React.FC<ReportsPageProps> = ({ institutionId }) => {
                                                     setActiveFilter(opt);
                                                     setIsFilterOpen(false);
                                                 }}
-                                                className={`w-full text-left px-5 py-3 rounded-xl text-sm font-bold transition-colors flex items-center gap-3 ${activeFilter === opt ? 'bg-purple-50 text-[#6C3BFF]' : 'text-slate-600 hover:bg-slate-50'}`}
+                                                className={`w-full text-left px-5 py-3 rounded-xl text-sm font-bold transition-colors flex items-center gap-3 ${activeFilter === opt ? 'bg-purple-50 text-[#1F8A4C]' : 'text-slate-600 hover:bg-slate-50'}`}
                                             >
                                                 {opt === 'All Departments' ? <Building2 size={16} /> : <Briefcase size={16} />}
                                                 {opt}

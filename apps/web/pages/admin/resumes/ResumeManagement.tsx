@@ -44,7 +44,7 @@ const ResumeManagement: React.FC = () => {
             {/* Header section with Stats */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
-                    <h1 className="text-3xl font-black text-[#14102b] tracking-tight uppercase italics">Resume Registry</h1>
+                    <h1 className="text-3xl font-black text-[#121212] tracking-tight uppercase italics">Resume Registry</h1>
                     <p className="text-slate-600 text-sm mt-1">Management and scoring of candidate professional profiles.</p>
                 </div>
                 <div className="flex gap-4">
@@ -53,7 +53,7 @@ const ResumeManagement: React.FC = () => {
                             <FileSearch size={20} />
                         </div>
                         <div>
-                            <div className="text-xl font-bold text-[#14102b] tabular-nums tracking-tighter">{resumes.length}</div>
+                            <div className="text-xl font-bold text-[#121212] tabular-nums tracking-tighter">{resumes.length}</div>
                             <div className="text-[10px] text-amber-700 uppercase tracking-widest font-black">Submissions</div>
                         </div>
                     </div>
@@ -69,27 +69,27 @@ const ResumeManagement: React.FC = () => {
                         placeholder="Search resumes by candidate name..." 
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-white border border-[#e8e3f5] rounded-2xl py-3.5 pl-12 pr-4 text-[#14102b] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all font-bold tracking-tight"
+                        className="w-full bg-white border border-[#ECE7DC] rounded-2xl py-3.5 pl-12 pr-4 text-[#121212] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all font-bold tracking-tight"
                     />
                 </div>
-                <button className="bg-white border border-[#e8e3f5] text-slate-600 px-6 py-3.5 rounded-2xl font-bold text-sm flex items-center gap-2 hover:text-[#14102b] transition-all shadow-sm active:scale-95">
+                <button className="bg-white border border-[#ECE7DC] text-slate-600 px-6 py-3.5 rounded-2xl font-bold text-sm flex items-center gap-2 hover:text-[#121212] transition-all shadow-sm active:scale-95">
                     <Download size={18} /> Batch Process
                 </button>
             </div>
 
             {/* Content Table */}
-            <div className="bg-white shadow-sm border border-[#e8e3f5] rounded-[2.5rem] overflow-hidden backdrop-blur-md">
+            <div className="bg-white shadow-sm border border-[#ECE7DC] rounded-[2.5rem] overflow-hidden backdrop-blur-md">
                 <div className="overflow-x-auto overflow-y-hidden">
                     <table className="w-full text-left">
                         <thead>
-                            <tr className="border-b border-[#e8e3f5] bg-white">
+                            <tr className="border-b border-[#ECE7DC] bg-white">
                                 <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest">Candidate Profile</th>
                                 <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest">Processing Status</th>
                                 <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest text-center">ATS Score</th>
                                 <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest text-right">Review Action</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#e8e3f5]">
+                        <tbody className="divide-y divide-[#ECE7DC]">
                             <AnimatePresence mode='popLayout'>
                                 {loading ? (
                                     <tr>
@@ -115,11 +115,11 @@ const ResumeManagement: React.FC = () => {
                                         >
                                             <td className="px-8 py-6">
                                                 <div className="flex items-center gap-4">
-                                                    <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-amber-500 border border-[#e8e3f5] shadow-sm group-hover:scale-105 transition-all">
+                                                    <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-amber-500 border border-[#ECE7DC] shadow-sm group-hover:scale-105 transition-all">
                                                         <FileText size={18} />
                                                     </div>
                                                     <div>
-                                                        <div className="text-sm font-black text-[#14102b] group-hover:text-amber-400 transition-colors tracking-tight uppercase font-poppins">
+                                                        <div className="text-sm font-black text-[#121212] group-hover:text-amber-400 transition-colors tracking-tight uppercase font-poppins">
                                                             {resume.name}
                                                         </div>
                                                         <div className="text-[10px] text-slate-500 font-black uppercase tracking-[0.1em]">Internal ID: {resume.id}</div>
@@ -148,12 +148,12 @@ const ResumeManagement: React.FC = () => {
                                                             className={`h-full ${resume.score > 80 ? 'bg-green-500' : resume.score > 60 ? 'bg-amber-500' : 'bg-red-500'}`}
                                                         />
                                                     </div>
-                                                    <span className="text-xs font-black text-[#14102b]">{resume.score}</span>
+                                                    <span className="text-xs font-black text-[#121212]">{resume.score}</span>
                                                 </div>
                                             </td>
                                             <td className="px-8 py-6 text-right">
                                                 <div className="flex items-center justify-end gap-2">
-                                                    <button className="p-2 text-slate-500 hover:text-[#14102b] hover:bg-slate-100 rounded-xl transition-all shadow-md active:scale-90">
+                                                    <button className="p-2 text-slate-500 hover:text-[#121212] hover:bg-slate-100 rounded-xl transition-all shadow-md active:scale-90">
                                                         <FileSearch size={16} />
                                                     </button>
                                                     <button className="p-2 text-slate-500 hover:text-blue-500 hover:bg-blue-500/10 rounded-xl transition-all shadow-md active:scale-90">

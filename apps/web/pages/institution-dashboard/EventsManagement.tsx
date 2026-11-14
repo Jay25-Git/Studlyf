@@ -221,7 +221,7 @@ const EventsManagement: React.FC<EventsManagementProps> = ({ institutionId, onVi
                             key={tab}
                             onClick={() => { setTypeTab(tab); setSearchQuery(''); }}
                             className={`px-6 py-2 rounded-full text-xs font-bold transition-all ${
-                                typeTab === tab ? 'bg-[#6C3BFF] text-white shadow-lg shadow-[#6C3BFF]/20' : 'bg-white text-slate-500 border border-slate-200 hover:border-slate-300'
+                                typeTab === tab ? 'bg-[#1F8A4C] text-white shadow-lg shadow-[#1F8A4C]/20' : 'bg-white text-slate-500 border border-slate-200 hover:border-slate-300'
                             }`}
                         >
                             {tab}
@@ -364,7 +364,7 @@ const EventsManagement: React.FC<EventsManagementProps> = ({ institutionId, onVi
                                                             e.stopPropagation();
                                                             onViewEvent(event.id, event.status, 'package');
                                                         }}
-                                                        className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-white hover:text-[#6C3BFF] hover:border-purple-200 transition-all shadow-sm"
+                                                        className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-white hover:text-[#1F8A4C] hover:border-purple-200 transition-all shadow-sm"
                                                         title="Open Event Package"
                                                     >
                                                         <Lightbulb size={14} />

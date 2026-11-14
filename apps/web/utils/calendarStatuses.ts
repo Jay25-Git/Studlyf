@@ -57,21 +57,21 @@ export const CALENDAR_STATUSES: CalendarStatus[] = [
   {
     id: 'offer_extended',
     label: 'Offer Extended',
-    color: '#8B5CF6',
+    color: '#1F8A4C',
     icon: 'calendar-plus',
     description: 'Offer deadline extended'
   },
   {
     id: 'onboarding',
     label: 'Onboarding',
-    color: '#6366F1',
+    color: '#1F8A4C',
     icon: 'users',
     description: 'New member onboarding'
   },
   {
     id: 'project_submission',
     label: 'Project Submission',
-    color: '#8B5CF6',
+    color: '#1F8A4C',
     icon: 'upload',
     description: 'Project submitted for review'
   },

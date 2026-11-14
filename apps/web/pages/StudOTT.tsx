@@ -19,7 +19,7 @@ const HighlightText = ({ text, highlight }: { text: string, highlight: string })
     <>
       {parts.map((part, i) => 
         regex.test(part) ? (
-          <span key={i} className="bg-[#6C2BFF]/40 text-[#A88CFF] rounded px-0.5">{part}</span>
+          <span key={i} className="bg-[#1F8A4C]/40 text-[#7FD3A0] rounded px-0.5">{part}</span>
         ) : (
           <span key={i}>{part}</span>
         )
@@ -175,7 +175,7 @@ const VideoCard = ({ vid, onPlay, isHistory, onVideoError, highlight = '' }: { v
   return (
     <div 
       onClick={() => vid.url && onPlay(vid, title, author)}
-      className="w-full aspect-video relative rounded-lg overflow-hidden cursor-pointer group shadow-sm hover:shadow-[0_8px_25px_rgba(108,43,255,0.4)] border border-[#e8e3f5] hover:border-[#6C2BFF]/50 transition-all duration-300 hover:-translate-y-1 hover:scale-105 bg-[#141414]"
+      className="w-full aspect-video relative rounded-lg overflow-hidden cursor-pointer group shadow-sm hover:shadow-[0_8px_25px_rgba(31, 138, 76,0.4)] border border-[#ECE7DC] hover:border-[#1F8A4C]/50 transition-all duration-300 hover:-translate-y-1 hover:scale-105 bg-[#141414]"
     >
       {vid.url ? (
         <img 
@@ -188,19 +188,19 @@ const VideoCard = ({ vid, onPlay, isHistory, onVideoError, highlight = '' }: { v
           alt={title || 'Video Thumbnail'} 
         />
       ) : (
-        <div className="w-full h-full bg-gradient-to-br from-[#1a1a2e] to-[#0A0A0F] flex items-center justify-center opacity-80 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105">
+        <div className="w-full h-full bg-gradient-to-br from-[#121212] to-[#0A0A0F] flex items-center justify-center opacity-80 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105">
            <Play className="w-8 h-8 text-white/10" />
         </div>
       )}
       
       {/* Shadow Gradients */}
       <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/20 to-transparent opacity-100 group-hover:opacity-90 transition-opacity" />
-      <div className="absolute inset-0 bg-[#6C2BFF]/20 mix-blend-screen opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="absolute inset-0 bg-[#1F8A4C]/20 mix-blend-screen opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       
       {/* Top Tag or Resume CTA */}
       {isHistory ? (
         <div className="absolute top-2 left-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 -translate-y-1 group-hover:translate-y-0 z-10">
-          <span className="px-2 py-1 bg-[#6C2BFF]/90 backdrop-blur-md text-white text-[9px] font-black uppercase tracking-wider rounded-md border border-white/20 shadow-[0_4px_15px_rgba(108,43,255,0.5)] flex items-center gap-1">
+          <span className="px-2 py-1 bg-[#1F8A4C]/90 backdrop-blur-md text-white text-[9px] font-black uppercase tracking-wider rounded-md border border-white/20 shadow-[0_4px_15px_rgba(31, 138, 76,0.5)] flex items-center gap-1">
             <Play className="w-2.5 h-2.5 fill-white" /> Resume Watching
           </span>
         </div>
@@ -212,7 +212,7 @@ const VideoCard = ({ vid, onPlay, isHistory, onVideoError, highlight = '' }: { v
 
       {/* Play Icon - Small */}
       <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 scale-90 group-hover:scale-100 z-10">
-        <div className="w-10 h-10 bg-white/10 backdrop-blur-xl rounded-full border border-white/30 flex items-center justify-center shadow-[0_0_20px_rgba(108,43,255,0.5)] group-hover:bg-white/20 transition-colors">
+        <div className="w-10 h-10 bg-white/10 backdrop-blur-xl rounded-full border border-white/30 flex items-center justify-center shadow-[0_0_20px_rgba(31, 138, 76,0.5)] group-hover:bg-white/20 transition-colors">
           <Play className="w-4 h-4 text-white fill-white ml-0.5" />
         </div>
       </div>
@@ -222,7 +222,7 @@ const VideoCard = ({ vid, onPlay, isHistory, onVideoError, highlight = '' }: { v
         {isLoading ? (
           <div className="h-3 w-3/4 bg-white/10 rounded mb-1 animate-pulse" />
         ) : (
-          <h3 className="text-white font-semibold text-xs sm:text-sm leading-tight mb-0.5 group-hover:text-[#A88CFF] transition-colors line-clamp-1">
+          <h3 className="text-white font-semibold text-xs sm:text-sm leading-tight mb-0.5 group-hover:text-[#7FD3A0] transition-colors line-clamp-1">
             <HighlightText text={title || 'Coming Soon'} highlight={highlight} />
           </h3>
         )}
@@ -282,7 +282,7 @@ const ShortCard = ({ vid, onPlay, onVideoError, highlight = '' }: { vid: VideoIt
   return (
     <div 
       onClick={() => vid.url && onPlay(vid, title, author)}
-      className="w-full aspect-[9/16] relative rounded-2xl overflow-hidden cursor-pointer group shadow-sm hover:shadow-[0_8px_30px_rgba(236,72,153,0.4)] border border-[#e8e3f5] hover:border-[#EC4899]/50 transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] bg-[#141414]"
+      className="w-full aspect-[9/16] relative rounded-2xl overflow-hidden cursor-pointer group shadow-sm hover:shadow-[0_8px_30px_rgba(22, 107, 58,0.4)] border border-[#ECE7DC] hover:border-[#166B3A]/50 transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] bg-[#141414]"
     >
       {vid.url ? (
         <img 
@@ -302,11 +302,11 @@ const ShortCard = ({ vid, onPlay, onVideoError, highlight = '' }: { vid: VideoIt
       
       {/* Shadow Gradients */}
       <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/40 to-transparent opacity-100 group-hover:opacity-90 transition-opacity" />
-      <div className="absolute inset-0 bg-[#EC4899]/20 mix-blend-screen opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="absolute inset-0 bg-[#166B3A]/20 mix-blend-screen opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       
       {/* Top Tag Shorts Icon */}
       <div className="absolute top-3 right-3 flex gap-2 z-10">
-        <span className="p-1.5 bg-[#EC4899]/90 backdrop-blur-md text-white rounded-full border border-white/20 shadow-[0_4px_15px_rgba(236,72,153,0.5)]">
+        <span className="p-1.5 bg-[#166B3A]/90 backdrop-blur-md text-white rounded-full border border-white/20 shadow-[0_4px_15px_rgba(22, 107, 58,0.5)]">
           <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24"><path d="M10 14.65v-5.3L15 12l-5 2.65zm7.77-4.27c-.42-.18-.68-.32-.68-.32l1.61-.74c2.25-1.04 3.23-3.7 2.2-5.94-1.04-2.25-3.7-3.23-5.94-2.2l-9.84 4.54c-1.84.85-2.73 2.92-2.12 4.86.37 1.15 1.19 2.05 2.25 2.54.42.18.68.32.68.32l-1.61.74c-2.25 1.04-3.23 3.7-2.2 5.94 1.04 2.25 3.7 3.23 5.94 2.2l9.84-4.54c1.84-.85 2.73-2.92 2.12-4.86-.37-1.15-1.19-2.05-2.25-2.54z"/></svg>
         </span>
       </div>
@@ -316,7 +316,7 @@ const ShortCard = ({ vid, onPlay, onVideoError, highlight = '' }: { vid: VideoIt
         {isLoading ? (
           <div className="h-4 w-3/4 bg-white/10 rounded mb-2 animate-pulse" />
         ) : (
-          <h3 className="text-white font-bold text-sm sm:text-base leading-tight mb-1 group-hover:text-[#F472B6] transition-colors line-clamp-2 drop-shadow-md">
+          <h3 className="text-white font-bold text-sm sm:text-base leading-tight mb-1 group-hover:text-[#166B3A] transition-colors line-clamp-2 drop-shadow-md">
             <HighlightText text={title || 'Coming Soon'} highlight={highlight} />
           </h3>
         )}
@@ -566,7 +566,7 @@ const StudOTT: React.FC = () => {
   }, []);
 
   return (
-    <div className="flex h-screen bg-[#fbfaff] text-[#14102b] font-sans selection:bg-[#6C2BFF]/20 relative overflow-hidden">
+    <div className="flex h-screen bg-[#F4F1EA] text-[#121212] font-sans selection:bg-[#1F8A4C]/20 relative overflow-hidden">
       {(showIntro || activeVideoUrl) && (
         <style>{`
           button[aria-label="Open guide"] {
@@ -622,8 +622,8 @@ const StudOTT: React.FC = () => {
       </AnimatePresence>
 
       <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-[#6C2BFF]/[0.06] rounded-full blur-[150px]" />
-        <div className="absolute bottom-[20%] right-[-10%] w-[800px] h-[800px] bg-[#EC4899]/[0.05] rounded-full blur-[150px]" />
+        <div className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-[#1F8A4C]/[0.06] rounded-full blur-[150px]" />
+        <div className="absolute bottom-[20%] right-[-10%] w-[800px] h-[800px] bg-[#166B3A]/[0.05] rounded-full blur-[150px]" />
       </div>
 
       <AnimatePresence>
@@ -649,7 +649,7 @@ const StudOTT: React.FC = () => {
             >
                 <div className="absolute inset-0 flex items-center justify-center z-0">
                   <div className="text-white/60 text-center">
-                    <div className="w-12 h-12 border-4 border-[#6C2BFF]/30 border-t-[#6C2BFF] rounded-full animate-spin mx-auto mb-4" />
+                    <div className="w-12 h-12 border-4 border-[#1F8A4C]/30 border-t-[#1F8A4C] rounded-full animate-spin mx-auto mb-4" />
                     <p>Loading video...</p>
                   </div>
                 </div>
@@ -670,9 +670,9 @@ const StudOTT: React.FC = () => {
         )}
       </AnimatePresence>
 
-      <aside className="hidden md:flex flex-col w-20 xl:w-64 h-full border-r border-[#e8e3f5] bg-white/80 backdrop-blur-3xl z-40 pt-[104px] pb-8 shrink-0 transition-all duration-500">
+      <aside className="hidden md:flex flex-col w-20 xl:w-64 h-full border-r border-[#ECE7DC] bg-white/80 backdrop-blur-3xl z-40 pt-[104px] pb-8 shrink-0 transition-all duration-500">
         <div className="px-6 mb-12 flex justify-center xl:justify-start cursor-pointer" onClick={() => navigate('/')}>
-          <img src="/images/studott.jpg" alt="STUDOTT" className="h-8 xl:h-9 w-auto object-contain drop-shadow-[0_0_15px_rgba(108,43,255,0.2)] rounded-sm" />
+          <img src="/images/studott.jpg" alt="STUDOTT" className="h-8 xl:h-9 w-auto object-contain drop-shadow-[0_0_15px_rgba(31, 138, 76,0.2)] rounded-sm" />
         </div>
         
         <nav className="flex-1 flex flex-col gap-2 px-3">
@@ -682,12 +682,12 @@ const StudOTT: React.FC = () => {
               <button 
                 key={item.id}
                 onClick={() => setActiveMenu(item.id)}
-                className={`flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-300 group relative ${isActive ? 'bg-[#6C2BFF]/10 text-[#6C2BFF]' : 'text-slate-500 hover:bg-[#f6f3ff] hover:text-[#14102b]'}`}
+                className={`flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-300 group relative ${isActive ? 'bg-[#1F8A4C]/10 text-[#1F8A4C]' : 'text-slate-500 hover:bg-[#F4F1EA] hover:text-[#121212]'}`}
               >
-                <item.icon className={`w-5 h-5 shrink-0 transition-colors ${isActive ? 'text-[#6C2BFF]' : 'group-hover:text-[#6C2BFF]'}`} />
-                <span className={`hidden xl:block text-sm font-bold tracking-wide transition-colors ${isActive ? 'text-[#6C2BFF]' : 'text-slate-600 group-hover:text-[#14102b]'}`}>{item.label}</span>
+                <item.icon className={`w-5 h-5 shrink-0 transition-colors ${isActive ? 'text-[#1F8A4C]' : 'group-hover:text-[#1F8A4C]'}`} />
+                <span className={`hidden xl:block text-sm font-bold tracking-wide transition-colors ${isActive ? 'text-[#1F8A4C]' : 'text-slate-600 group-hover:text-[#121212]'}`}>{item.label}</span>
                 {isActive && (
-                  <motion.div layoutId="activeNavIndicator" className="absolute left-0 w-1 h-6 bg-[#6C2BFF] rounded-r-full shadow-[0_0_10px_#6C2BFF]" />
+                  <motion.div layoutId="activeNavIndicator" className="absolute left-0 w-1 h-6 bg-[#1F8A4C] rounded-r-full shadow-[0_0_10px_#1F8A4C]" />
                 )}
               </button>
             )
@@ -697,11 +697,11 @@ const StudOTT: React.FC = () => {
 
       <main className="flex-1 w-full relative z-10 overflow-y-auto h-full custom-scrollbar pt-[88px] sm:pt-[104px] pb-16">
         
-        <div className="md:hidden flex items-center justify-between px-3 sm:px-6 py-4 sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-[#e8e3f5]">
-          <img src="/images/studott.jpg" alt="STUDOTT" className="h-6 w-auto object-contain drop-shadow-[0_0_10px_rgba(108,43,255,0.2)] rounded-sm" />
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#6C2BFF] to-[#EC4899] p-[1.5px]">
+        <div className="md:hidden flex items-center justify-between px-3 sm:px-6 py-4 sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-[#ECE7DC]">
+          <img src="/images/studott.jpg" alt="STUDOTT" className="h-6 w-auto object-contain drop-shadow-[0_0_10px_rgba(31, 138, 76,0.2)] rounded-sm" />
+          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#1F8A4C] to-[#166B3A] p-[1.5px]">
             <div className="w-full h-full bg-white rounded-full flex items-center justify-center">
-              <User className="w-4 h-4 text-[#6C2BFF]" />
+              <User className="w-4 h-4 text-[#1F8A4C]" />
             </div>
           </div>
         </div>
@@ -712,11 +712,11 @@ const StudOTT: React.FC = () => {
               <div className="relative max-w-2xl mx-auto">
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <Search className="h-5 w-5 text-slate-500 group-focus-within:text-[#6C2BFF] transition-colors" />
+                    <Search className="h-5 w-5 text-slate-500 group-focus-within:text-[#1F8A4C] transition-colors" />
                   </div>
                   <input
                     type="text"
-                    className="block w-full pl-11 pr-10 py-3.5 bg-white border border-[#e8e3f5] rounded-2xl text-[#14102b] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6C2BFF]/50 focus:border-[#6C2BFF]/50 backdrop-blur-xl transition-all shadow-[0_4px_20px_rgba(20,16,43,0.06)]"
+                    className="block w-full pl-11 pr-10 py-3.5 bg-white border border-[#ECE7DC] rounded-2xl text-[#121212] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1F8A4C]/50 focus:border-[#1F8A4C]/50 backdrop-blur-xl transition-all shadow-[0_4px_20px_rgba(18, 18, 18,0.06)]"
                     placeholder="Search by title, mentor, category, or topic..."
                     value={searchQuery}
                     onChange={(e) => {
@@ -734,7 +734,7 @@ const StudOTT: React.FC = () => {
                       }}
                       className="absolute inset-y-0 right-0 pr-4 flex items-center"
                     >
-                      <X className="h-5 w-5 text-slate-400 hover:text-[#14102b] transition-colors" />
+                      <X className="h-5 w-5 text-slate-400 hover:text-[#121212] transition-colors" />
                     </button>
                   )}
                 </div>
@@ -745,7 +745,7 @@ const StudOTT: React.FC = () => {
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
-                      className="absolute w-full mt-2 bg-white backdrop-blur-2xl border border-[#e8e3f5] rounded-xl shadow-2xl overflow-hidden z-[100]"
+                      className="absolute w-full mt-2 bg-white backdrop-blur-2xl border border-[#ECE7DC] rounded-xl shadow-2xl overflow-hidden z-[100]"
                     >
                       {suggestions.map((vid, idx) => (
                         <div
@@ -755,11 +755,11 @@ const StudOTT: React.FC = () => {
                             setDebouncedSearchQuery(vid.title || '');
                             setShowSuggestions(false);
                           }}
-                          className="px-4 py-3 hover:bg-[#f6f3ff] cursor-pointer flex items-center gap-3 transition-colors border-b border-[#f0ecfa] last:border-0"
+                          className="px-4 py-3 hover:bg-[#F4F1EA] cursor-pointer flex items-center gap-3 transition-colors border-b border-[#ECE7DC] last:border-0"
                         >
                           <Search className="w-4 h-4 text-slate-400" />
                           <div className="flex-1 min-w-0">
-                            <span className="text-[#14102b] font-medium text-sm truncate w-full group-hover:text-[#6C2BFF] transition-colors">
+                            <span className="text-[#121212] font-medium text-sm truncate w-full group-hover:text-[#1F8A4C] transition-colors">
                               <HighlightText text={vid.title || 'Untitled'} highlight={searchQuery} />
                             </span>
                             {(vid.category || vid.subtitle) && (
@@ -777,8 +777,8 @@ const StudOTT: React.FC = () => {
             {/* Search Results */}
             {debouncedSearchQuery.trim() !== '' && (
               <div className="relative z-20 pt-8 pb-12 px-3 sm:px-6 lg:px-12">
-                <h2 className="text-2xl font-bold text-[#14102b] tracking-tight flex items-center gap-2 mb-6">
-                  <Search className="w-6 h-6 text-[#6C2BFF]" />
+                <h2 className="text-2xl font-bold text-[#121212] tracking-tight flex items-center gap-2 mb-6">
+                  <Search className="w-6 h-6 text-[#1F8A4C]" />
                   Search Results for "{debouncedSearchQuery}"
                 </h2>
                 {searchResults.length > 0 ? (
@@ -796,15 +796,15 @@ const StudOTT: React.FC = () => {
                     ))}
                   </div>
                 ) : (
-                  <div className="w-full bg-white border border-[#e8e3f5] shadow-sm rounded-2xl p-12 flex flex-col items-center justify-center text-center">
-                    <div className="w-20 h-20 bg-[#f6f3ff] rounded-full flex items-center justify-center mb-6">
-                      <Search className="w-10 h-10 text-[#6C2BFF]/40" />
+                  <div className="w-full bg-white border border-[#ECE7DC] shadow-sm rounded-2xl p-12 flex flex-col items-center justify-center text-center">
+                    <div className="w-20 h-20 bg-[#F4F1EA] rounded-full flex items-center justify-center mb-6">
+                      <Search className="w-10 h-10 text-[#1F8A4C]/40" />
                     </div>
-                    <h3 className="text-2xl font-bold text-[#14102b] mb-3">No matching content found</h3>
+                    <h3 className="text-2xl font-bold text-[#121212] mb-3">No matching content found</h3>
                     <p className="text-slate-500 max-w-md mx-auto mb-8">We couldn't find anything matching "{debouncedSearchQuery}". Try adjusting your search or check out our popular topics.</p>
                     <div className="flex gap-4">
-                      <button onClick={() => setSearchQuery('AI')} className="px-6 py-2 bg-[#6C2BFF]/10 text-[#6C2BFF] hover:bg-[#6C2BFF] hover:text-white rounded-full text-sm font-semibold transition-all border border-[#6C2BFF]/30">Explore AI</button>
-                      <button onClick={() => setSearchQuery('Startup')} className="px-6 py-2 bg-white hover:bg-[#f6f3ff] text-[#14102b] rounded-full text-sm font-semibold transition-all border border-[#e8e3f5]">Startup Tips</button>
+                      <button onClick={() => setSearchQuery('AI')} className="px-6 py-2 bg-[#1F8A4C]/10 text-[#1F8A4C] hover:bg-[#1F8A4C] hover:text-white rounded-full text-sm font-semibold transition-all border border-[#1F8A4C]/30">Explore AI</button>
+                      <button onClick={() => setSearchQuery('Startup')} className="px-6 py-2 bg-white hover:bg-[#F4F1EA] text-[#121212] rounded-full text-sm font-semibold transition-all border border-[#ECE7DC]">Startup Tips</button>
                     </div>
                   </div>
                 )}
@@ -820,37 +820,37 @@ const StudOTT: React.FC = () => {
                 className="w-full lg:w-[45%] xl:w-[40%] relative z-10 flex flex-col items-start"
               >
                 <div className="flex flex-wrap items-center gap-3 mb-6">
-                  <span className="px-3 py-1.5 bg-gradient-to-r from-[#6C2BFF] to-[#8B5CF6] text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-md shadow-[0_0_20px_rgba(108,43,255,0.4)]">
+                  <span className="px-3 py-1.5 bg-gradient-to-r from-[#1F8A4C] to-[#1F8A4C] text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-md shadow-[0_0_20px_rgba(31, 138, 76,0.4)]">
                     Featured Session
                   </span>
                 </div>
                 
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-[#14102b] leading-[1.05] tracking-tight mb-6">
+                <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-[#121212] leading-[1.05] tracking-tight mb-6">
                   {heroVideo.title}
                 </h1>
                 
-                <p className="text-sm sm:text-lg text-[#5b5675] mb-8 max-w-lg leading-relaxed font-medium">
+                <p className="text-sm sm:text-lg text-[#5E5B55] mb-8 max-w-lg leading-relaxed font-medium">
                   {heroVideo.subtitle}
                 </p>
                 
                 <div className="flex flex-wrap items-center gap-3 mb-10">
                   {heroVideo.tags?.map(tag => (
-                    <span key={tag} className="px-3 py-1.5 bg-white border border-[#e8e3f5] text-slate-600 text-[11px] uppercase tracking-wider font-bold rounded-lg">{tag}</span>
+                    <span key={tag} className="px-3 py-1.5 bg-white border border-[#ECE7DC] text-slate-600 text-[11px] uppercase tracking-wider font-bold rounded-lg">{tag}</span>
                   ))}
-                  <span className="px-3 py-1.5 bg-[#f6f3ff] border border-[#6C2BFF]/30 text-[#6C2BFF] text-[11px] uppercase tracking-wider font-bold rounded-lg">{heroVideo.duration}</span>
+                  <span className="px-3 py-1.5 bg-[#F4F1EA] border border-[#1F8A4C]/30 text-[#1F8A4C] text-[11px] uppercase tracking-wider font-bold rounded-lg">{heroVideo.duration}</span>
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
                   <button 
                     onClick={() => handleVideoOpen(heroVideo, heroVideo.title || '', heroVideo.subtitle || '')}
-                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-10 py-4 bg-[#6C2BFF] text-white rounded-xl font-black hover:bg-[#5a1ee6] transition-all hover:scale-105 active:scale-95 shadow-[0_8px_24px_rgba(108,43,255,0.3)]"
+                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-10 py-4 bg-[#1F8A4C] text-white rounded-xl font-black hover:bg-[#5a1ee6] transition-all hover:scale-105 active:scale-95 shadow-[0_8px_24px_rgba(31, 138, 76,0.3)]"
                   >
                     <Play className="w-5 h-5 fill-white" />
                     <span className="tracking-widest text-sm uppercase">Watch Now</span>
                   </button>
                   <button 
                     onClick={() => handleToggleWatchlist(heroVideo)}
-                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 bg-white backdrop-blur-md text-[#14102b] rounded-xl font-bold hover:bg-[#f6f3ff] transition-all border border-[#e8e3f5] hover:border-[#6C2BFF]/50 hover:scale-105 active:scale-95 group"
+                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 bg-white backdrop-blur-md text-[#121212] rounded-xl font-bold hover:bg-[#F4F1EA] transition-all border border-[#ECE7DC] hover:border-[#1F8A4C]/50 hover:scale-105 active:scale-95 group"
                   >
                     {savedVideos.some(v => v.url === heroVideo.url) ? (
                       <>
@@ -859,8 +859,8 @@ const StudOTT: React.FC = () => {
                       </>
                     ) : (
                       <>
-                        <Plus className="w-5 h-5 text-slate-500 group-hover:text-[#6C2BFF] transition-colors" />
-                        <span className="tracking-widest text-sm uppercase text-slate-700 group-hover:text-[#6C2BFF] transition-colors">Save List</span>
+                        <Plus className="w-5 h-5 text-slate-500 group-hover:text-[#1F8A4C] transition-colors" />
+                        <span className="tracking-widest text-sm uppercase text-slate-700 group-hover:text-[#1F8A4C] transition-colors">Save List</span>
                       </>
                     )}
                   </button>
@@ -875,7 +875,7 @@ const StudOTT: React.FC = () => {
               >
                 <div className="perspective-1000 w-full h-full">
                   <div 
-                    className="relative w-full aspect-video sm:aspect-[16/10] lg:aspect-[16/9] rounded-[2rem] overflow-hidden shadow-[0_20px_60px_rgba(108,43,255,0.18)] border border-[#e8e3f5] group cursor-pointer transform-gpu hover:rotate-y-[-2deg] hover:rotate-x-[2deg] transition-all duration-700 bg-[#0A0A0F]" 
+                    className="relative w-full aspect-video sm:aspect-[16/10] lg:aspect-[16/9] rounded-[2rem] overflow-hidden shadow-[0_20px_60px_rgba(31, 138, 76,0.18)] border border-[#ECE7DC] group cursor-pointer transform-gpu hover:rotate-y-[-2deg] hover:rotate-x-[2deg] transition-all duration-700 bg-[#0A0A0F]" 
                     onClick={() => handleVideoOpen(heroVideo, heroVideo.title || '', heroVideo.subtitle || '')}
                   >
                     <img 
@@ -888,9 +888,9 @@ const StudOTT: React.FC = () => {
                       alt="Hero" 
                     />
                     
-                    <div className="absolute inset-0 bg-gradient-to-tr from-[#05050A] via-[#05050A]/20 to-transparent mix-blend-overlay" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#05050A] via-transparent to-transparent opacity-80" />
-                    <div className="absolute inset-0 bg-[#6C2BFF]/20 mix-blend-screen opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                    <div className="absolute inset-0 bg-gradient-to-tr from-[#121212] via-[#121212]/20 to-transparent mix-blend-overlay" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-transparent opacity-80" />
+                    <div className="absolute inset-0 bg-[#1F8A4C]/20 mix-blend-screen opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                     
                     {/* Premiere Badge */}
                     <div className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10 shadow-xl">
@@ -900,7 +900,7 @@ const StudOTT: React.FC = () => {
 
                     {/* Central Play Button */}
                     <div className="absolute inset-0 flex items-center justify-center scale-90 group-hover:scale-100 transition-transform duration-500 ease-out">
-                      <div className="w-16 h-16 sm:w-24 sm:h-24 bg-white/10 backdrop-blur-xl rounded-full flex items-center justify-center border border-white/30 shadow-[0_0_50px_rgba(108,43,255,0.5)] group-hover:bg-white/20 group-hover:border-white/50 transition-all duration-300">
+                      <div className="w-16 h-16 sm:w-24 sm:h-24 bg-white/10 backdrop-blur-xl rounded-full flex items-center justify-center border border-white/30 shadow-[0_0_50px_rgba(31, 138, 76,0.5)] group-hover:bg-white/20 group-hover:border-white/50 transition-all duration-300">
                         <Play className="w-6 h-6 sm:w-10 sm:h-10 text-white fill-white ml-1 sm:ml-2 drop-shadow-lg" />
                       </div>
                     </div>
@@ -922,8 +922,8 @@ const StudOTT: React.FC = () => {
                   className="w-full relative group/row"
                 >
                   <div className="flex items-center justify-between mb-4 lg:mb-5">
-                    <h2 className="text-xl md:text-2xl font-bold text-[#14102b] tracking-tight flex items-center gap-2 group-hover/row:text-[#EC4899] transition-colors">
-                      <svg className="w-6 h-6 md:w-7 md:h-7 fill-[#EC4899]" viewBox="0 0 24 24"><path d="M10 14.65v-5.3L15 12l-5 2.65zm7.77-4.27c-.42-.18-.68-.32-.68-.32l1.61-.74c2.25-1.04 3.23-3.7 2.2-5.94-1.04-2.25-3.7-3.23-5.94-2.2l-9.84 4.54c-1.84.85-2.73 2.92-2.12 4.86.37 1.15 1.19 2.05 2.25 2.54.42.18.68.32.68.32l-1.61.74c-2.25 1.04-3.23 3.7-2.2 5.94 1.04 2.25 3.7 3.23 5.94 2.2l9.84-4.54c1.84-.85 2.73-2.92 2.12-4.86-.37-1.15-1.19-2.05-2.25-2.54z"/></svg>
+                    <h2 className="text-xl md:text-2xl font-bold text-[#121212] tracking-tight flex items-center gap-2 group-hover/row:text-[#166B3A] transition-colors">
+                      <svg className="w-6 h-6 md:w-7 md:h-7 fill-[#166B3A]" viewBox="0 0 24 24"><path d="M10 14.65v-5.3L15 12l-5 2.65zm7.77-4.27c-.42-.18-.68-.32-.68-.32l1.61-.74c2.25-1.04 3.23-3.7 2.2-5.94-1.04-2.25-3.7-3.23-5.94-2.2l-9.84 4.54c-1.84.85-2.73 2.92-2.12 4.86.37 1.15 1.19 2.05 2.25 2.54.42.18.68.32.68.32l-1.61.74c-2.25 1.04-3.23 3.7-2.2 5.94 1.04 2.25 3.7 3.23 5.94 2.2l9.84-4.54c1.84-.85 2.73-2.92 2.12-4.86-.37-1.15-1.19-2.05-2.25-2.54z"/></svg>
                       Bite-Sized Learning
                     </h2>
                   </div>
@@ -932,8 +932,8 @@ const StudOTT: React.FC = () => {
                       onClick={() => scrollRow('shorts', 'left')}
                       className="absolute left-0 sm:-left-2 top-[45%] -translate-y-[50%] z-30 opacity-0 group-hover/scroll:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none group-hover/scroll:pointer-events-auto"
                     >
-                      <div className="w-10 h-24 sm:w-12 sm:h-32 bg-white/95 backdrop-blur-md rounded-xl flex items-center justify-center border border-[#EC4899]/30 hover:bg-[#EC4899]/10 hover:scale-105 transition-all shadow-lg">
-                        <ChevronRight className="w-8 h-8 text-[#EC4899] rotate-180 opacity-90 hover:opacity-100" />
+                      <div className="w-10 h-24 sm:w-12 sm:h-32 bg-white/95 backdrop-blur-md rounded-xl flex items-center justify-center border border-[#166B3A]/30 hover:bg-[#166B3A]/10 hover:scale-105 transition-all shadow-lg">
+                        <ChevronRight className="w-8 h-8 text-[#166B3A] rotate-180 opacity-90 hover:opacity-100" />
                       </div>
                     </button>
 
@@ -952,8 +952,8 @@ const StudOTT: React.FC = () => {
                       onClick={() => scrollRow('shorts', 'right')}
                       className="absolute right-0 sm:right-2 top-[45%] -translate-y-[50%] z-30 opacity-0 group-hover/scroll:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none group-hover/scroll:pointer-events-auto"
                     >
-                      <div className="w-10 h-24 sm:w-12 sm:h-32 bg-white/95 backdrop-blur-md rounded-xl flex items-center justify-center border border-[#EC4899]/30 hover:bg-[#EC4899]/10 hover:scale-105 transition-all shadow-lg">
-                        <ChevronRight className="w-8 h-8 text-[#EC4899] opacity-90 hover:opacity-100" />
+                      <div className="w-10 h-24 sm:w-12 sm:h-32 bg-white/95 backdrop-blur-md rounded-xl flex items-center justify-center border border-[#166B3A]/30 hover:bg-[#166B3A]/10 hover:scale-105 transition-all shadow-lg">
+                        <ChevronRight className="w-8 h-8 text-[#166B3A] opacity-90 hover:opacity-100" />
                       </div>
                     </button>
                   </div>
@@ -975,10 +975,10 @@ const StudOTT: React.FC = () => {
                   <div className="flex items-center justify-between mb-4 lg:mb-5">
                     <h2 
                       onClick={() => setActiveMenu(key)}
-                      className="text-xl md:text-2xl font-bold text-[#14102b] tracking-tight flex items-center gap-2 cursor-pointer group-hover/row:text-[#6C2BFF] transition-colors"
+                      className="text-xl md:text-2xl font-bold text-[#121212] tracking-tight flex items-center gap-2 cursor-pointer group-hover/row:text-[#1F8A4C] transition-colors"
                     >
                       {row.title}
-                      <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-[#6C2BFF] opacity-0 -ml-2 group-hover/row:opacity-100 group-hover/row:translate-x-1 transition-all duration-300" />
+                      <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-[#1F8A4C] opacity-0 -ml-2 group-hover/row:opacity-100 group-hover/row:translate-x-1 transition-all duration-300" />
                     </h2>
                   </div>
                   <div className="relative group/scroll">
@@ -986,8 +986,8 @@ const StudOTT: React.FC = () => {
                       onClick={() => scrollRow(key, 'left')}
                       className="absolute left-0 sm:-left-2 top-[40%] -translate-y-[50%] z-30 opacity-0 group-hover/scroll:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none group-hover/scroll:pointer-events-auto"
                     >
-                      <div className="w-10 h-24 sm:w-12 sm:h-32 bg-white/95 backdrop-blur-md rounded-xl flex items-center justify-center border border-[#e8e3f5] hover:bg-[#f6f3ff] hover:scale-105 transition-all shadow-lg">
-                        <ChevronRight className="w-8 h-8 text-[#14102b] rotate-180 opacity-70 hover:opacity-100" />
+                      <div className="w-10 h-24 sm:w-12 sm:h-32 bg-white/95 backdrop-blur-md rounded-xl flex items-center justify-center border border-[#ECE7DC] hover:bg-[#F4F1EA] hover:scale-105 transition-all shadow-lg">
+                        <ChevronRight className="w-8 h-8 text-[#121212] rotate-180 opacity-70 hover:opacity-100" />
                       </div>
                     </button>
 
@@ -1018,8 +1018,8 @@ const StudOTT: React.FC = () => {
                       onClick={() => scrollRow(key, 'right')}
                       className="absolute right-0 sm:right-2 top-[40%] -translate-y-[50%] z-30 opacity-0 group-hover/scroll:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none group-hover/scroll:pointer-events-auto"
                     >
-                      <div className="w-10 h-24 sm:w-12 sm:h-32 bg-white/95 backdrop-blur-md rounded-xl flex items-center justify-center border border-[#e8e3f5] hover:bg-[#f6f3ff] hover:scale-105 transition-all shadow-lg">
-                        <ChevronRight className="w-8 h-8 text-[#14102b] opacity-70 hover:opacity-100" />
+                      <div className="w-10 h-24 sm:w-12 sm:h-32 bg-white/95 backdrop-blur-md rounded-xl flex items-center justify-center border border-[#ECE7DC] hover:bg-[#F4F1EA] hover:scale-105 transition-all shadow-lg">
+                        <ChevronRight className="w-8 h-8 text-[#121212] opacity-70 hover:opacity-100" />
                       </div>
                     </button>
                   </div>
@@ -1036,8 +1036,8 @@ const StudOTT: React.FC = () => {
                   className="w-full relative group/row mb-16"
                 >
                   <div className="flex items-center justify-between mb-4 lg:mb-5">
-                    <h2 className="text-xl md:text-2xl font-bold text-[#14102b] tracking-tight flex items-center gap-2 group-hover/row:text-[#6C2BFF] transition-colors">
-                      <Plus className="w-5 h-5 md:w-6 md:h-6 text-[#6C2BFF]" />
+                    <h2 className="text-xl md:text-2xl font-bold text-[#121212] tracking-tight flex items-center gap-2 group-hover/row:text-[#1F8A4C] transition-colors">
+                      <Plus className="w-5 h-5 md:w-6 md:h-6 text-[#1F8A4C]" />
                       My Saved List
                     </h2>
                   </div>
@@ -1067,8 +1067,8 @@ const StudOTT: React.FC = () => {
                   className="w-full relative group/row"
                 >
                   <div className="flex items-center justify-between mb-4 lg:mb-5">
-                    <h2 className="text-xl md:text-2xl font-bold text-[#14102b] tracking-tight flex items-center gap-2 group-hover/row:text-[#6C2BFF] transition-colors">
-                      <History className="w-5 h-5 md:w-6 md:h-6 text-[#6C2BFF]" />
+                    <h2 className="text-xl md:text-2xl font-bold text-[#121212] tracking-tight flex items-center gap-2 group-hover/row:text-[#1F8A4C] transition-colors">
+                      <History className="w-5 h-5 md:w-6 md:h-6 text-[#1F8A4C]" />
                       Continue Watching
                     </h2>
                   </div>
@@ -1077,8 +1077,8 @@ const StudOTT: React.FC = () => {
                       onClick={() => scrollRow('continue-watching', 'left')}
                       className="absolute left-0 sm:-left-2 top-[40%] -translate-y-[50%] z-30 opacity-0 group-hover/scroll:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none group-hover/scroll:pointer-events-auto"
                     >
-                      <div className="w-10 h-24 sm:w-12 sm:h-32 bg-white/95 backdrop-blur-md rounded-xl flex items-center justify-center border border-[#e8e3f5] hover:bg-[#f6f3ff] hover:scale-105 transition-all shadow-lg">
-                        <ChevronRight className="w-8 h-8 text-[#14102b] rotate-180 opacity-70 hover:opacity-100" />
+                      <div className="w-10 h-24 sm:w-12 sm:h-32 bg-white/95 backdrop-blur-md rounded-xl flex items-center justify-center border border-[#ECE7DC] hover:bg-[#F4F1EA] hover:scale-105 transition-all shadow-lg">
+                        <ChevronRight className="w-8 h-8 text-[#121212] rotate-180 opacity-70 hover:opacity-100" />
                       </div>
                     </button>
 
@@ -1097,8 +1097,8 @@ const StudOTT: React.FC = () => {
                       onClick={() => scrollRow('continue-watching', 'right')}
                       className="absolute right-0 sm:right-2 top-[40%] -translate-y-[50%] z-30 opacity-0 group-hover/scroll:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none group-hover/scroll:pointer-events-auto"
                     >
-                      <div className="w-10 h-24 sm:w-12 sm:h-32 bg-white/95 backdrop-blur-md rounded-xl flex items-center justify-center border border-[#e8e3f5] hover:bg-[#f6f3ff] hover:scale-105 transition-all shadow-lg">
-                        <ChevronRight className="w-8 h-8 text-[#14102b] opacity-70 hover:opacity-100" />
+                      <div className="w-10 h-24 sm:w-12 sm:h-32 bg-white/95 backdrop-blur-md rounded-xl flex items-center justify-center border border-[#ECE7DC] hover:bg-[#F4F1EA] hover:scale-105 transition-all shadow-lg">
+                        <ChevronRight className="w-8 h-8 text-[#121212] opacity-70 hover:opacity-100" />
                       </div>
                     </button>
                   </div>
@@ -1109,7 +1109,7 @@ const StudOTT: React.FC = () => {
                     <History className="w-5 h-5 md:w-6 md:h-6 text-slate-400" />
                     <h2 className="text-xl md:text-2xl font-bold text-slate-400 tracking-tight">Continue Watching</h2>
                   </div>
-                  <div className="w-full bg-white border border-[#e8e3f5] shadow-sm rounded-2xl p-6 sm:p-8 flex items-center justify-center text-center">
+                  <div className="w-full bg-white border border-[#ECE7DC] shadow-sm rounded-2xl p-6 sm:p-8 flex items-center justify-center text-center">
                     <p className="text-slate-500 font-medium">Start exploring content to build your watch history.</p>
                   </div>
                 </div>
@@ -1124,7 +1124,7 @@ const StudOTT: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               className="mb-10 lg:mb-14"
             >
-              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-[#14102b] tracking-tight mb-4 flex items-center gap-4">
+              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-[#121212] tracking-tight mb-4 flex items-center gap-4">
                 {activeMenu === 'history' ? 'History' : categories[activeMenu]?.title}
               </h1>
               <p className="text-slate-500 text-lg max-w-2xl font-medium">
@@ -1147,9 +1147,9 @@ const StudOTT: React.FC = () => {
                     </motion.div>
                   ))
                 ) : (
-                  <div className="col-span-full w-full bg-white border border-[#e8e3f5] shadow-sm rounded-2xl p-12 flex flex-col items-center justify-center text-center">
+                  <div className="col-span-full w-full bg-white border border-[#ECE7DC] shadow-sm rounded-2xl p-12 flex flex-col items-center justify-center text-center">
                     <History className="w-12 h-12 text-slate-400 mb-4" />
-                    <h3 className="text-xl font-bold text-[#14102b] mb-2">No Watch History</h3>
+                    <h3 className="text-xl font-bold text-[#121212] mb-2">No Watch History</h3>
                     <p className="text-slate-500">Start exploring content to build your watch history.</p>
                   </div>
                 )}

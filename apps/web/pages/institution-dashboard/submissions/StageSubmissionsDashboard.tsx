@@ -90,7 +90,7 @@ const StageSubmissionsDashboard: React.FC<StageSubmissionsDashboardProps> = ({ e
         }
     };
 
-    if (loading) return <div className="p-20 text-center"><Loader2 className="animate-spin mx-auto text-[#6C3BFF]" size={32} /></div>;
+    if (loading) return <div className="p-20 text-center"><Loader2 className="animate-spin mx-auto text-[#1F8A4C]" size={32} /></div>;
     if (error) return <div className="p-20 text-center text-rose-500 font-bold">Error: {error}</div>;
 
     const totalPages = Math.ceil(filteredAndPaginated.total / itemsPerPage);
@@ -112,7 +112,7 @@ const StageSubmissionsDashboard: React.FC<StageSubmissionsDashboardProps> = ({ e
                             <button 
                                 onClick={() => handleNotify(false)}
                                 disabled={notifying}
-                                className="px-4 py-2 bg-[#6C3BFF] text-white rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-[#5a32d9] transition-colors"
+                                className="px-4 py-2 bg-[#1F8A4C] text-white rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-[#5a32d9] transition-colors"
                             >
                                 {notifying ? <Loader2 className="animate-spin" size={16} /> : <CheckCircle size={16} />}
                                 Notify Shortlisted ({selectedIds.size})
@@ -126,7 +126,7 @@ const StageSubmissionsDashboard: React.FC<StageSubmissionsDashboardProps> = ({ e
                             placeholder="Search participants..."
                             value={searchTerm}
                             onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
-                            className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-[#6C3BFF] outline-none"
+                            className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-[#1F8A4C] outline-none"
                         />
                     </div>
                 </div>

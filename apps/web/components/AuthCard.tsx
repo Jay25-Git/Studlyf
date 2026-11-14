@@ -28,18 +28,17 @@ const AuthCard: React.FC<AuthCardProps> = ({
             className={[
                 'relative rounded-3xl w-full overflow-visible',
                 maxWidth,
-                transparent
-                    ? 'bg-transparent border-none shadow-none p-0'
-                    : 'shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-gray-100 p-6 sm:p-8 lg:p-10 backdrop-blur-sm bg-white/95',
+                // The surrounding layout draws the receipt card, so the form itself stays flat
+                transparent ? 'bg-transparent' : 'bg-transparent',
                 className,
             ].join(' ')}
         >
-            <div className="mb-8 text-center">
-                <h1 className="text-2xl lg:text-3xl font-bold text-[#14102b] tracking-tight">
+            <div className="mb-8">
+                <h1 className="text-[2.6rem] leading-none text-[#121212]">
                     {title}
                 </h1>
                 {subtitle && (
-                    <p className="text-gray-500 text-sm mt-1">{subtitle}</p>
+                    <p className="text-[#5E5B55] text-[15px] mt-2">{subtitle}</p>
                 )}
             </div>
             {children}

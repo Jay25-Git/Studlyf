@@ -113,17 +113,17 @@ export default function MyCourseProjects() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#fbfaff] text-[#14102b] pt-24 flex items-center justify-center">
+      <div className="min-h-screen bg-[#F4F1EA] text-[#121212] pt-24 flex items-center justify-center">
         <Loader2 className="animate-spin text-purple-600" size={32} />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#fbfaff] text-[#14102b] pt-24">
+    <div className="min-h-screen bg-[#F4F1EA] text-[#121212] pt-24">
       <div className="max-w-5xl mx-auto px-4 py-6">
         <div className="flex items-center gap-4 mb-8">
-          <button onClick={() => navigate(-1)} className="p-2 bg-white hover:bg-[#f0ecfa] rounded-lg transition-colors">
+          <button onClick={() => navigate(-1)} className="p-2 bg-white hover:bg-[#ECE7DC] rounded-lg transition-colors">
             <ArrowLeft size={20} />
           </button>
           <div className="flex-1">
@@ -136,7 +136,7 @@ export default function MyCourseProjects() {
         </div>
 
         {submissions.length === 0 ? (
-          <div className="text-center py-20 bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)]">
+          <div className="text-center py-20 bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)]">
             <p className="text-slate-600 text-lg mb-2">No projects submitted yet</p>
             <p className="text-slate-500 text-sm mb-6">Submit your course project to get evaluated by mentors.</p>
             <Link to={`/courses/${courseId}/submit-project`} className="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-700 rounded-lg font-medium transition-colors">
@@ -151,10 +151,10 @@ export default function MyCourseProjects() {
                 <button
                   key={sub.id}
                   onClick={() => setSelectedId(selectedId === sub.id ? null : sub.id)}
-                  className={`w-full text-left bg-white border rounded-xl p-4 transition-all hover:border-purple-500/30 ${selectedId === sub.id ? 'border-purple-500/50 bg-purple-500/5' : 'border-[#e8e3f5]'}`}
+                  className={`w-full text-left bg-white border rounded-xl p-4 transition-all hover:border-purple-500/30 ${selectedId === sub.id ? 'border-purple-500/50 bg-purple-500/5' : 'border-[#ECE7DC]'}`}
                 >
                   <div className="flex items-start justify-between mb-2">
-                    <h3 className="font-semibold text-[#14102b] text-sm line-clamp-1">{sub.title}</h3>
+                    <h3 className="font-semibold text-[#121212] text-sm line-clamp-1">{sub.title}</h3>
                     <StatusBadge status={sub.status} />
                   </div>
                   <p className="text-xs text-slate-500 line-clamp-2 mb-2">{sub.description}</p>
@@ -171,16 +171,16 @@ export default function MyCourseProjects() {
             {/* Detail View */}
             {selected && (
               <div className="flex-1 min-w-0">
-                <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] p-6">
+                <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] p-6">
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <h2 className="text-xl font-bold text-[#14102b]">{selected.title}</h2>
+                      <h2 className="text-xl font-bold text-[#121212]">{selected.title}</h2>
                       <div className="flex items-center gap-3 mt-2">
                         <StatusBadge status={selected.status} />
                         <span className="text-xs text-slate-500">Submitted {timeAgo(selected.created_at)}</span>
                       </div>
                     </div>
-                    <button onClick={() => setSelectedId(null)} className="md:hidden text-slate-500 hover:text-[#14102b]">✕</button>
+                    <button onClick={() => setSelectedId(null)} className="md:hidden text-slate-500 hover:text-[#121212]">✕</button>
                   </div>
 
                   <p className="text-slate-700 text-sm leading-relaxed whitespace-pre-wrap mb-4">{selected.description}</p>
@@ -194,25 +194,25 @@ export default function MyCourseProjects() {
                   )}
 
                   <div className="flex flex-wrap gap-2 mb-6">
-                    <a href={selected.deployed_link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#f0ecfa] border border-[#e8e3f5] rounded-lg text-xs font-medium text-slate-700 transition-colors">
+                    <a href={selected.deployed_link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#ECE7DC] border border-[#ECE7DC] rounded-lg text-xs font-medium text-slate-700 transition-colors">
                       <ExternalLink size={14} /> Live Demo
                     </a>
                     {selected.github_link && (
-                      <a href={selected.github_link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#f0ecfa] border border-[#e8e3f5] rounded-lg text-xs font-medium text-slate-700 transition-colors">
+                      <a href={selected.github_link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#ECE7DC] border border-[#ECE7DC] rounded-lg text-xs font-medium text-slate-700 transition-colors">
                         <Github size={14} /> GitHub
                       </a>
                     )}
                     {selected.video_url && (
-                      <a href={selected.video_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#f0ecfa] border border-[#e8e3f5] rounded-lg text-xs font-medium text-slate-700 transition-colors">
+                      <a href={selected.video_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#ECE7DC] border border-[#ECE7DC] rounded-lg text-xs font-medium text-slate-700 transition-colors">
                         <Video size={14} /> Video
                       </a>
                     )}
                   </div>
 
                   {selected.evaluation ? (
-                    <div className="bg-white border border-purple-500/20 rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] p-5">
+                    <div className="bg-white border border-purple-500/20 rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] p-5">
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="font-semibold text-[#14102b] flex items-center gap-2">
+                        <h3 className="font-semibold text-[#121212] flex items-center gap-2">
                           <Star size={16} className="text-yellow-600" /> Evaluation Result
                         </h3>
                         <div className="text-2xl font-bold text-purple-600">{selected.evaluation.total_score}</div>
@@ -230,7 +230,7 @@ export default function MyCourseProjects() {
                         ))}
                       </div>
 
-                      <div className="space-y-3 pt-3 border-t border-[#e8e3f5]">
+                      <div className="space-y-3 pt-3 border-t border-[#ECE7DC]">
                         <div>
                           <p className="text-xs font-medium text-slate-500 mb-1">Feedback</p>
                           <p className="text-sm text-slate-700 whitespace-pre-wrap">{selected.evaluation.feedback}</p>
@@ -251,7 +251,7 @@ export default function MyCourseProjects() {
                       </div>
                     </div>
                   ) : (
-                    <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] p-5 text-center">
+                    <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] p-5 text-center">
                       <Clock className="mx-auto mb-2 text-slate-400" size={24} />
                       <p className="text-slate-600 text-sm">Awaiting evaluation</p>
                       <p className="text-slate-400 text-xs mt-1">A mentor or admin will review your project soon.</p>

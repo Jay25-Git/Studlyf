@@ -15,10 +15,10 @@ const StudHub: React.FC = () => {
       cta: "Explore AI Tools",
       route: "/ai-tools",
       icon: BrainCircuit,
-      color: "text-[#6C2BFF]",
-      bg: "bg-[#6C2BFF]/10",
-      border: "hover:border-[#6C2BFF]/30",
-      shadow: "hover:shadow-[0_15px_30px_rgba(108,43,255,0.15)]"
+      color: "text-[#1F8A4C]",
+      bg: "bg-[#1F8A4C]/10",
+      border: "hover:border-[#1F8A4C]/30",
+      shadow: "hover:shadow-[0_15px_30px_rgba(31, 138, 76,0.15)]"
     },
     {
       title: "Student Schemes",
@@ -37,10 +37,10 @@ const StudHub: React.FC = () => {
       cta: "Explore Discounts",
       route: "/student-discounts",
       icon: Gift,
-      color: "text-[#EC4899]",
-      bg: "bg-[#EC4899]/10",
-      border: "hover:border-[#EC4899]/30",
-      shadow: "hover:shadow-[0_15px_30px_rgba(236,72,153,0.15)]"
+      color: "text-[#166B3A]",
+      bg: "bg-[#166B3A]/10",
+      border: "hover:border-[#166B3A]/30",
+      shadow: "hover:shadow-[0_15px_30px_rgba(22, 107, 58,0.15)]"
     },
     {
       title: "Career Roadmaps",
@@ -67,7 +67,7 @@ const StudHub: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC] text-gray-800 pt-28 font-sans selection:bg-[#6C2BFF]/20 flex flex-col">
+    <div className="min-h-screen bg-[#F8F9FC] text-gray-800 pt-28 font-sans selection:bg-[#1F8A4C]/20 flex flex-col">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 pb-24 flex-grow w-full">
 
         {/* HERO SECTION (Two-column layout) */}
@@ -75,12 +75,12 @@ const StudHub: React.FC = () => {
 
           {/* LEFT SIDE: Typography */}
           <div className="flex-1 relative">
-            <div className="absolute -top-20 -left-20 w-[400px] h-[400px] bg-gradient-to-r from-[#6C2BFF]/10 to-[#EC4899]/10 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute -top-20 -left-20 w-[400px] h-[400px] bg-gradient-to-r from-[#1F8A4C]/10 to-[#166B3A]/10 rounded-full blur-[100px] pointer-events-none" />
 
             <div className="relative z-10">
               <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[5rem] font-black mb-6 tracking-tight text-[#1A1A1A] leading-[1.05]">
                 Everything You Need.<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C2BFF] to-[#EC4899]">All In One Place.</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">All In One Place.</span>
               </h1>
 
               <p className="text-xl text-gray-500 font-medium mb-10 max-w-xl leading-relaxed">
@@ -91,14 +91,14 @@ const StudHub: React.FC = () => {
               {/* STUDLYF-themed mini stats */}
               <div className="flex flex-wrap items-center gap-3 sm:gap-6">
                 <div className="flex items-center gap-3 bg-white px-4 py-2 rounded-xl border border-gray-100 shadow-sm">
-                  <div className="w-8 h-8 rounded-full bg-[#6C2BFF]/10 flex items-center justify-center shrink-0">
-                    <Users className="w-4 h-4 text-[#6C2BFF]" />
+                  <div className="w-8 h-8 rounded-full bg-[#1F8A4C]/10 flex items-center justify-center shrink-0">
+                    <Users className="w-4 h-4 text-[#1F8A4C]" />
                   </div>
                   <span className="text-sm font-bold text-gray-700">5K+ Students Growing</span>
                 </div>
                 <div className="flex items-center gap-3 bg-white px-4 py-2 rounded-xl border border-gray-100 shadow-sm">
-                  <div className="w-8 h-8 rounded-full bg-[#EC4899]/10 flex items-center justify-center shrink-0">
-                    <CheckCircle className="w-4 h-4 text-[#EC4899]" />
+                  <div className="w-8 h-8 rounded-full bg-[#166B3A]/10 flex items-center justify-center shrink-0">
+                    <CheckCircle className="w-4 h-4 text-[#166B3A]" />
                   </div>
                   <span className="text-sm font-bold text-gray-700">10+ Student Resources</span>
                 </div>
@@ -125,7 +125,7 @@ const StudHub: React.FC = () => {
             </div>
 
             {/* Decoration */}
-            <div className="absolute -bottom-8 -right-8 w-full h-full bg-gradient-to-br from-[#6C2BFF]/15 to-[#EC4899]/15 rounded-[3rem] -z-10 blur-2xl" />
+            <div className="absolute -bottom-8 -right-8 w-full h-full bg-gradient-to-br from-[#1F8A4C]/15 to-[#166B3A]/15 rounded-[3rem] -z-10 blur-2xl" />
           </div>
         </div>
 
@@ -147,7 +147,7 @@ const StudHub: React.FC = () => {
                 <res.icon className={`w-7 h-7 ${res.color}`} />
               </div>
 
-              <h3 className="text-xl font-black text-[#1A1A1A] mb-3 group-hover:text-[#6C2BFF] transition-colors">{res.title}</h3>
+              <h3 className="text-xl font-black text-[#1A1A1A] mb-3 group-hover:text-[#1F8A4C] transition-colors">{res.title}</h3>
               <p className="text-sm text-gray-500 font-medium mb-10 flex-grow leading-relaxed">{res.description}</p>
 
               <div className={`text-sm font-black flex items-center gap-2 mt-auto ${res.color}`}>
@@ -167,7 +167,7 @@ const StudHub: React.FC = () => {
           />
           <div className="absolute bottom-10 left-10 z-20 hidden md:block">
             <div className="inline-flex items-center gap-3 bg-white/90 backdrop-blur-md px-5 py-3 rounded-full text-xs font-black uppercase tracking-widest text-[#1A1A1A] shadow-xl border border-white/50">
-              <BrainCircuit className="w-5 h-5 text-[#6C2BFF]" /> The STUDLYF Ecosystem
+              <BrainCircuit className="w-5 h-5 text-[#1F8A4C]" /> The STUDLYF Ecosystem
             </div>
           </div>
         </div>
@@ -180,12 +180,12 @@ const StudHub: React.FC = () => {
           </div>
           <div className="hidden md:block w-px h-16 bg-gray-100" />
           <div className="flex-1 text-center min-w-[150px]">
-            <h4 className="text-3xl sm:text-4xl font-black text-[#6C2BFF] mb-2 tracking-tight">30+</h4>
+            <h4 className="text-3xl sm:text-4xl font-black text-[#1F8A4C] mb-2 tracking-tight">30+</h4>
             <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Resources</p>
           </div>
           <div className="hidden md:block w-px h-16 bg-gray-100" />
           <div className="flex-1 text-center min-w-[150px]">
-            <h4 className="text-3xl sm:text-4xl font-black text-[#EC4899] mb-2 tracking-tight">20+</h4>
+            <h4 className="text-3xl sm:text-4xl font-black text-[#166B3A] mb-2 tracking-tight">20+</h4>
             <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Schemes</p>
           </div>
           <div className="hidden md:block w-px h-16 bg-gray-100" />

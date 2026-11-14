@@ -130,22 +130,22 @@ export default function SubmitCourseProject() {
     }
   };
 
-  const inputClass = 'w-full bg-white border border-[#e8e3f5] rounded-lg px-4 py-3 text-sm text-[#14102b] placeholder-slate-400 focus:outline-none focus:border-purple-500 transition-colors';
+  const inputClass = 'w-full bg-white border border-[#ECE7DC] rounded-lg px-4 py-3 text-sm text-[#121212] placeholder-slate-400 focus:outline-none focus:border-purple-500 transition-colors';
   const labelClass = 'block text-sm font-medium text-slate-700 mb-1.5';
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#fbfaff] text-[#14102b] pt-24 flex items-center justify-center">
+      <div className="min-h-screen bg-[#F4F1EA] text-[#121212] pt-24 flex items-center justify-center">
         <Loader2 className="animate-spin text-purple-600" size={32} />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#fbfaff] text-[#14102b] pt-24">
+    <div className="min-h-screen bg-[#F4F1EA] text-[#121212] pt-24">
       <div className="max-w-4xl mx-auto px-4 py-6">
         <div className="flex items-center gap-4 mb-8">
-          <button onClick={() => navigate(-1)} className="p-2 bg-white hover:bg-[#f0ecfa] rounded-lg transition-colors">
+          <button onClick={() => navigate(-1)} className="p-2 bg-white hover:bg-[#ECE7DC] rounded-lg transition-colors">
             <ArrowLeft size={20} />
           </button>
           <div>
@@ -219,7 +219,7 @@ export default function SubmitCourseProject() {
                 {submitting ? <Loader2 size={18} className="animate-spin" /> : null}
                 {submitting ? 'Submitting...' : 'Submit Project'}
               </button>
-              <Link to={`/courses/${courseId}/my-projects`} className="px-6 py-3 bg-white hover:bg-[#f0ecfa] border border-[#e8e3f5] rounded-lg font-medium text-slate-600 transition-colors">
+              <Link to={`/courses/${courseId}/my-projects`} className="px-6 py-3 bg-white hover:bg-[#ECE7DC] border border-[#ECE7DC] rounded-lg font-medium text-slate-600 transition-colors">
                 View My Projects
               </Link>
             </div>
@@ -227,8 +227,8 @@ export default function SubmitCourseProject() {
 
           {rubric.length > 0 && (
             <div className="hidden lg:block w-72 flex-shrink-0">
-              <div className="sticky top-24 bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] p-5">
-                <h3 className="font-semibold text-[#14102b] mb-3 flex items-center gap-2">
+              <div className="sticky top-24 bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] p-5">
+                <h3 className="font-semibold text-[#121212] mb-3 flex items-center gap-2">
                   <span className="text-purple-600">📋</span> Evaluation Rubric
                 </h3>
                 <p className="text-xs text-slate-500 mb-4">Projects will be evaluated on these criteria:</p>
@@ -243,7 +243,7 @@ export default function SubmitCourseProject() {
                     </div>
                   ))}
                 </div>
-                <div className="mt-4 pt-3 border-t border-[#e8e3f5] text-right">
+                <div className="mt-4 pt-3 border-t border-[#ECE7DC] text-right">
                   <span className="text-sm font-semibold text-slate-600">Total: </span>
                   <span className="text-lg font-bold text-purple-600">{rubric.reduce((s, r) => s + r.max_score, 0)}</span>
                 </div>

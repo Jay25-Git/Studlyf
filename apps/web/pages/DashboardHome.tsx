@@ -172,8 +172,8 @@ const DashboardHome: React.FC = () => {
       desc: 'Trust is built through verification. Studlyf validates skills, certifications, and professional experience using intelligent document parsing and contextual analysis.',
       image: '/images/impact/mainpagrimages/image copy.png',
       video: '/videos/verification.mp4',
-      gradient: 'linear-gradient(135deg, #7C3AED 0%, #4C1D95 100%)',
-      accent: '#8B5CF6',
+      gradient: 'linear-gradient(135deg, #1F8A4C 0%, #166B3A 100%)',
+      accent: '#1F8A4C',
       icon: '✅',
     },
     'Blueprint': {
@@ -199,8 +199,8 @@ const DashboardHome: React.FC = () => {
       headline: 'Data-Backed Decision Making',
       desc: 'Every recommendation is explainable and data-backed. Matching scores, learning suggestions, and hiring insights are supported by transparent reasoning.',
       image: '/images/impact/mainpagrimages/image copy 3.png',
-      gradient: 'linear-gradient(135deg, #4F46E5 0%, #1E1B4B 100%)',
-      accent: '#6366F1',
+      gradient: 'linear-gradient(135deg, #166B3A 0%, #121212 100%)',
+      accent: '#1F8A4C',
       icon: '🔬',
     }
   };
@@ -209,7 +209,7 @@ const DashboardHome: React.FC = () => {
     { text: 'YOUR', className: 'text-black' },
     { text: 'GROWTH', className: 'text-black' },
     { text: 'STARTS', className: 'text-black' },
-    { text: 'HERE', className: 'text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B]' },
+    { text: 'HERE', className: 'text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]' },
   ];
 
 
@@ -341,14 +341,14 @@ const DashboardHome: React.FC = () => {
                   className="text-lg sm:text-2xl font-black uppercase tracking-[0.2em] mb-4"
                 >
                   <span className="text-black">Welcome ! </span>
-                  <span className="text-[#7C3AED]">{user?.full_name || 'User'}</span>
+                  <span className="text-[#1F8A4C]">{user?.full_name || 'User'}</span>
                 </motion.div>
                 <div className="scale-75 sm:scale-100 origin-center">
                   <TypewriterEffectSmooth words={typewriterWords} />
                 </div>
                 <p className="text-[9px] sm:text-[14px] font-bold text-black uppercase tracking-[0.3em] max-w-2xl text-center leading-relaxed px-4">
                   Studlyf -- Building the student ecosystem <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B]">FOR AMBITIOUS STUDENTS</span>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">FOR AMBITIOUS STUDENTS</span>
                 </p>
               </div>
 
@@ -401,12 +401,12 @@ const DashboardHome: React.FC = () => {
             <div className="max-w-[1700px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16 items-center">
               {/* LEFT SIDE TYPOGRAPHY */}
               <div className="flex flex-col text-center lg:text-left">
-                <span className="text-[#7C3AED] font-bold uppercase tracking-[0.5em] text-[10px] mb-4 block">Protocols for mastery</span>
+                <span className="text-[#1F8A4C] font-bold uppercase tracking-[0.5em] text-[10px] mb-4 block">Protocols for mastery</span>
                 <h1 className="text-4xl sm:text-6xl font-extrabold leading-[0.9] mb-8 sm:mb-12 text-black uppercase tracking-tighter">
                   COURSES <br />
                   FOR <br />
                   EVERY <br />
-                  <span className="italic font-light text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B] lowercase leading-tight block mt-2">ambition</span>
+                  <span className="italic font-light text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] lowercase leading-tight block mt-2">ambition</span>
                 </h1>
                 {courses.length === 0 && (
                   <p className="text-gray-400 font-bold uppercase tracking-[0.3em] text-[10px]">Courses to be launched soon!</p>
@@ -436,7 +436,7 @@ const DashboardHome: React.FC = () => {
                     {/* Bottom portion: Info panel */}
                     <div className="flex-1 bg-white p-5 flex flex-col justify-between">
                       <div className="flex flex-col">
-                        <p className="text-[9px] font-black uppercase tracking-[0.2em] text-[#7C3AED] mb-1.5 truncate">
+                        <p className="text-[9px] font-black uppercase tracking-[0.2em] text-[#1F8A4C] mb-1.5 truncate">
                           SCHOOL OF {course.school || course.role_tag || 'ENGINEERING'}
                         </p>
                         <h3 className="text-sm sm:text-base font-extrabold text-[#111827] leading-snug line-clamp-2">
@@ -447,7 +447,7 @@ const DashboardHome: React.FC = () => {
                         <span className="text-[8px] font-black uppercase tracking-[0.15em] text-gray-400">
                           ELITE TRACK
                         </span>
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#1a1a2e] flex items-center justify-center group-hover:bg-[#7C3AED] transition-colors duration-300">
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#121212] flex items-center justify-center group-hover:bg-[#1F8A4C] transition-colors duration-300">
                           <ChevronRight size={18} className="text-white" />
                         </div>
                       </div>
@@ -464,7 +464,7 @@ const DashboardHome: React.FC = () => {
                   onClick={() => scrollCarousel('left')}
                   className="w-12 h-12 sm:w-16 sm:h-16 rounded-full border border-gray-100 bg-white flex items-center justify-center cursor-pointer shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] hover:bg-gray-50 transition-all hover:scale-110 active:scale-95 group/nav"
                 >
-                  <ChevronLeft size={24} className="text-gray-400 group-hover/nav:text-[#7C3AED] transition-colors" />
+                  <ChevronLeft size={24} className="text-gray-400 group-hover/nav:text-[#1F8A4C] transition-colors" />
                 </button>
 
                  <div className="flex items-center gap-3 sm:gap-4">
@@ -484,7 +484,7 @@ const DashboardHome: React.FC = () => {
                         }}
                         className={`h-2 sm:h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                           isActive 
-                            ? 'w-8 sm:w-10 bg-[#7C3AED] shadow-sm shadow-[#7C3AED]/30' 
+                            ? 'w-8 sm:w-10 bg-[#1F8A4C] shadow-sm shadow-[#1F8A4C]/30' 
                             : 'w-2 sm:w-2.5 bg-gray-200 hover:bg-gray-300'
                         }`}
                       />
@@ -496,7 +496,7 @@ const DashboardHome: React.FC = () => {
                   onClick={() => scrollCarousel('right')}
                   className="w-12 h-12 sm:w-16 sm:h-16 rounded-full border border-gray-100 bg-white flex items-center justify-center cursor-pointer shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] hover:bg-gray-50 transition-all hover:scale-110 active:scale-95 group/nav"
                 >
-                  <ChevronRight size={24} className="text-gray-400 group-hover/nav:text-[#7C3AED] transition-colors" />
+                  <ChevronRight size={24} className="text-gray-400 group-hover/nav:text-[#1F8A4C] transition-colors" />
                 </button>
               </div>
             </div>
@@ -547,7 +547,7 @@ const DashboardHome: React.FC = () => {
             {myEvents.length > 0 && (
               <section className="mb-16">
                   <div className="bg-white border border-purple-100 rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-8 shadow-sm relative overflow-hidden">
-                    <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#7C3AED] to-[#A78BFA]" />
+                    <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0]" />
                     <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 sm:gap-6">
                     <div>
                       <p className="text-[10px] font-black uppercase tracking-[0.25em] text-slate-400">Your activities</p>
@@ -647,17 +647,17 @@ const DashboardHome: React.FC = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             style={{ clipPath: window.innerWidth > 640 ? 'polygon(0% 0%, 55% 0%, 62% 10%, 100% 10%, 100% 100%, 0% 100%)' : 'none' }}
-            className="bg-gradient-to-br from-[#F5F3FF] via-[#EDE9FE] to-[#F3E8FF] rounded-[1.5rem] sm:rounded-[3rem] py-8 sm:py-24 px-4 sm:px-12 lg:px-24 flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12 lg:gap-16 relative overflow-hidden border border-[#7C3AED]/10 shadow-sm"
+            className="bg-gradient-to-br from-[#F4F1EA] via-[#DCEFE2] to-[#DCEFE2] rounded-[1.5rem] sm:rounded-[3rem] py-8 sm:py-24 px-4 sm:px-12 lg:px-24 flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12 lg:gap-16 relative overflow-hidden border border-[#1F8A4C]/10 shadow-sm"
           >
-            <div className="absolute top-0 right-0 w-1/2 h-full bg-[#7C3AED]/[0.02] rotate-12 translate-x-1/4 pointer-events-none" />
-            <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-[#7C3AED]/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-10 right-10 w-6 h-6 bg-[#7C3AED]/10 rotate-45 rounded-sm border border-[#7C3AED]/20 blur-[1px]" />
+            <div className="absolute top-0 right-0 w-1/2 h-full bg-[#1F8A4C]/[0.02] rotate-12 translate-x-1/4 pointer-events-none" />
+            <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-[#1F8A4C]/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute bottom-10 right-10 w-6 h-6 bg-[#1F8A4C]/10 rotate-45 rounded-sm border border-[#1F8A4C]/20 blur-[1px]" />
 
             <div className="flex flex-col lg:flex-row items-center justify-between w-full relative z-10 gap-10 lg:gap-16">
               <div className="flex flex-col gap-4 sm:gap-6 lg:w-1/2 text-center lg:text-left">
                 <span className="text-[10px] font-black text-black/40 uppercase tracking-[0.4em]">Career Synergy</span>
                 <h2 className="text-2xl sm:text-4xl lg:text-6xl font-black text-black tracking-tighter leading-tight">
-                  Streamline Your Career <br /> in <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B]">AI Era</span>.
+                  Streamline Your Career <br /> in <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">AI Era</span>.
                 </h2>
               </div>
               <div className="lg:w-1/2 flex flex-col items-center lg:items-end justify-center gap-0 pt-4 lg:pt-8">

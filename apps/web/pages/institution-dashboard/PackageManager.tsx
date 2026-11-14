@@ -114,7 +114,7 @@ const PackageManager: React.FC<PackageManagerProps> = ({ institutionId }) => {
                 <textarea value={form.description} onChange={e => handleChange('description', e.target.value)} placeholder="Short description" className="w-full p-3 border rounded-lg" />
             </div>
             <div className="flex gap-3 mb-6">
-                <button onClick={handleSave} className="px-6 py-3 bg-[#6C3BFF] text-white rounded-xl font-bold">{editingId ? 'Save' : 'Create'}</button>
+                <button onClick={handleSave} className="px-6 py-3 bg-[#1F8A4C] text-white rounded-xl font-bold">{editingId ? 'Save' : 'Create'}</button>
                 {editingId && <button onClick={() => { setEditingId(null); setForm({ title: '', url: '', description: '', cta_label: '' }); }} className="px-6 py-3 bg-slate-100 rounded-xl font-bold">Cancel</button>}
             </div>
 

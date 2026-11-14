@@ -921,9 +921,9 @@ export default function MockInterview() {
     // camera start/stop effect removed
 
     const ROUND_META = [
-        { label: 'Technical Round', icon: <Code2 className="w-5 h-5" />, color: '#7C3AED', hint: 'DSA, Architecture, and Logic. Type your answers.' },
+        { label: 'Technical Round', icon: <Code2 className="w-5 h-5" />, color: '#1F8A4C', hint: 'DSA, Architecture, and Logic. Type your answers.' },
         { label: 'Behavioral Round', icon: <User className="w-5 h-5" />, color: '#1D74F2', hint: 'Situational scenarios and culture fit. Type your answers.' },
-        { label: 'HR Round', icon: <Mic className="w-5 h-5" />, color: '#EC4899', hint: 'Type your HR answers clearly and honestly.' },
+        { label: 'HR Round', icon: <Mic className="w-5 h-5" />, color: '#166B3A', hint: 'Type your HR answers clearly and honestly.' },
     ];
 
     const SpeakingAvatar = ({ isHR }: { isHR: boolean }) => {
@@ -960,11 +960,11 @@ export default function MockInterview() {
                         </>
                     )}
 
-                    <div className={`absolute inset-0 ${isHR ? 'bg-cyan-400' : 'bg-[#7C3AED]'} rounded-full blur-[80px] opacity-15 animate-[glowPulse_3s_infinite]`} />
+                    <div className={`absolute inset-0 ${isHR ? 'bg-cyan-400' : 'bg-[#1F8A4C]'} rounded-full blur-[80px] opacity-15 animate-[glowPulse_3s_infinite]`} />
                     {isThinking && (
                         <div className="absolute inset-0 flex items-center justify-center">
-                            <div className={`w-40 h-40 border-4 ${isHR ? 'border-cyan-400/20' : 'border-[#7C3AED]/20'} rounded-full animate-ping`} />
-                            <div className={`absolute w-44 h-44 border-2 ${isHR ? 'border-cyan-400/10' : 'border-[#7C3AED]/10'} rounded-full animate-pulse`} />
+                            <div className={`w-40 h-40 border-4 ${isHR ? 'border-cyan-400/20' : 'border-[#1F8A4C]/20'} rounded-full animate-ping`} />
+                            <div className={`absolute w-44 h-44 border-2 ${isHR ? 'border-cyan-400/10' : 'border-[#1F8A4C]/10'} rounded-full animate-pulse`} />
                         </div>
                     )}
                     
@@ -1041,7 +1041,7 @@ export default function MockInterview() {
                     justify-content: center;
                     gap: 8px;
                     padding: 20px 48px;
-                    background: #7C3AED;
+                    background: #1F8A4C;
                     color: #fff;
                     font-weight: 900;
                     font-size: 12px;
@@ -1052,7 +1052,7 @@ export default function MockInterview() {
                     cursor: pointer;
                     overflow: hidden;
                     transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
-                    box-shadow: 0 4px 20px rgba(124,58,237,0.4), 0 1px 0 rgba(255,255,255,0.12) inset;
+                    box-shadow: 0 4px 20px rgba(31, 138, 76,0.4), 0 1px 0 rgba(255,255,255,0.12) inset;
                 }
                 .sp-btn::before {
                     content: '';
@@ -1075,7 +1075,7 @@ export default function MockInterview() {
                 }
                 .sp-btn:not(:disabled):hover {
                     transform: translateY(-3px) scale(1.02);
-                    box-shadow: 0 0 0 5px rgba(139,92,246,0.18), 0 0 32px 12px rgba(139,92,246,0.45), 0 16px 40px rgba(109,40,217,0.5);
+                    box-shadow: 0 0 0 5px rgba(31, 138, 76,0.18), 0 0 32px 12px rgba(31, 138, 76,0.45), 0 16px 40px rgba(22, 107, 58,0.5);
                 }
                 .sp-btn:not(:disabled):active { transform: scale(0.97); }
                 .sp-btn:disabled {
@@ -1089,9 +1089,9 @@ export default function MockInterview() {
                     filter: blur(7px);
                     z-index: 1;
                 }
-                .sp-orb1 { width:28px; height:28px; background:radial-gradient(circle,rgba(196,168,255,0.95),transparent 70%); top:-4px; left:18px; animation:sp-orb1 3.2s ease-in-out infinite; }
+                .sp-orb1 { width:28px; height:28px; background:radial-gradient(circle,rgba(127, 211, 160,0.95),transparent 70%); top:-4px; left:18px; animation:sp-orb1 3.2s ease-in-out infinite; }
                 .sp-orb2 { width:22px; height:22px; background:radial-gradient(circle,rgba(255,255,255,0.8),transparent 70%);  bottom:-2px; right:48px; animation:sp-orb2 4s ease-in-out infinite; }
-                .sp-orb3 { width:18px; height:18px; background:radial-gradient(circle,rgba(167,139,250,0.9),transparent 70%); top:4px; right:18px;  animation:sp-orb3 2.6s ease-in-out infinite; }
+                .sp-orb3 { width:18px; height:18px; background:radial-gradient(circle,rgba(127, 211, 160,0.9),transparent 70%); top:4px; right:18px;  animation:sp-orb3 2.6s ease-in-out infinite; }
                 .sp-label { position:relative; z-index:5; display:flex; align-items:center; gap:8px; justify-content:center; }
             `}</style>
             <AnimatePresence mode="wait">
@@ -1099,9 +1099,9 @@ export default function MockInterview() {
                     <motion.div key="intro" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -20 }} className="max-w-7xl mx-auto px-3 sm:px-6 pt-8 sm:pt-12">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-20 items-center">
                             <div>
-                                <span className="text-[#7C3AED] font-bold uppercase tracking-[0.5em] text-[10px] mb-6 block">Interview Readiness</span>
+                                <span className="text-[#1F8A4C] font-bold uppercase tracking-[0.5em] text-[10px] mb-6 block">Interview Readiness</span>
                                 <h1 className="text-3xl sm:text-5xl md:text-7xl font-black text-[#111827] mb-6 sm:mb-8 leading-[0.9] tracking-tighter uppercase">
-                                    Mock <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B] inline-block">INTERVIEW.</span>
+                                    Mock <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block">INTERVIEW.</span>
                                 </h1>
                                 <p className="text-xl text-[#475569] mb-12 leading-relaxed max-w-lg font-medium">
                                     Simulate realistic interviews with AI, voice, and video practice. Build confidence for technical, behavioral, and HR rounds before the real call.
@@ -1132,18 +1132,18 @@ export default function MockInterview() {
                                 </div>
 
                                 <div className="mt-10 flex items-center gap-3 text-xs font-black uppercase tracking-[0.3em] text-gray-400">
-                                    <ChevronRight className="w-4 h-4 text-[#7C3AED]" /> Scroll to explore what you can practice
+                                    <ChevronRight className="w-4 h-4 text-[#1F8A4C]" /> Scroll to explore what you can practice
                                 </div>
                                 
                             </div>
                             <div className="hidden lg:block relative h-[520px] w-full max-w-[520px] ml-auto">
-                                <div className="absolute inset-0 bg-[#7C3AED]/5 rounded-[4rem] border-8 border-gray-50 overflow-hidden shadow-2xl">
+                                <div className="absolute inset-0 bg-[#1F8A4C]/5 rounded-[4rem] border-8 border-gray-50 overflow-hidden shadow-2xl">
                                     <img src="https://www.awdiz.in/newsite/images/mockinterview.webp" className="w-full h-full object-cover grayscale opacity-40 mix-blend-multiply" alt="Mock Interview Visualization" />
                                     <div className="absolute bottom-12 left-12 right-12 bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-white/20">
                                         <div className="flex gap-2 mb-4">
-                                            <div className="w-2 h-2 rounded-full bg-[#7C3AED]" />
-                                            <div className="w-2 h-2 rounded-full bg-[#7C3AED]/30" />
-                                            <div className="w-2 h-2 rounded-full bg-[#7C3AED]/30" />
+                                            <div className="w-2 h-2 rounded-full bg-[#1F8A4C]" />
+                                            <div className="w-2 h-2 rounded-full bg-[#1F8A4C]/30" />
+                                            <div className="w-2 h-2 rounded-full bg-[#1F8A4C]/30" />
                                         </div>
                                         <p className="text-sm font-bold text-[#111827] leading-relaxed">"Practice is the hardest part of learning, and training is the essence of transformation."</p>
                                     </div>
@@ -1153,7 +1153,7 @@ export default function MockInterview() {
 
                         <div className="mt-16 sm:mt-24 space-y-8 sm:space-y-10">
                             <div className="max-w-3xl">
-                                <span className="text-[#7C3AED] font-black uppercase tracking-[0.35em] text-[10px]">Why students use it</span>
+                                <span className="text-[#1F8A4C] font-black uppercase tracking-[0.35em] text-[10px]">Why students use it</span>
                                 <h2 className="text-xl sm:text-3xl md:text-5xl font-black text-[#111827] mt-4 leading-tight">A realistic rehearsal before the real interview.</h2>
                                 <p className="mt-4 text-lg text-[#475569] leading-relaxed">
                                     The page is designed like a guided experience. Users can see the value first, then start practicing only after curiosity is built through examples, feedback, and a clear interview flow.
@@ -1179,7 +1179,7 @@ export default function MockInterview() {
                                             <img src={item.img} alt={item.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
                                         </div>
                                         <div className="p-6">
-                                            <div className="text-[10px] font-black uppercase tracking-[0.35em] text-[#7C3AED] mb-3">Feature {index + 1}</div>
+                                            <div className="text-[10px] font-black uppercase tracking-[0.35em] text-[#1F8A4C] mb-3">Feature {index + 1}</div>
                                             <h3 className="text-xl font-black text-[#111827] mb-3">{item.title}</h3>
                                             <p className="text-sm leading-6 text-[#475569]">{item.desc}</p>
                                         </div>
@@ -1193,12 +1193,12 @@ export default function MockInterview() {
                                     { title: 'What you can try', bullets: ['Text answers', 'Voice answers', 'Video mode', 'Domain-based scenarios'] },
                                     { title: 'What happens next', bullets: ['Pick your profile', 'Answer questions one by one', 'Review score and strengths', 'Revisit your history later'] },
                                 ].map(panel => (
-                                    <div key={panel.title} className="rounded-[2rem] border border-gray-100 bg-gradient-to-br from-white to-[#FAF5FF] p-6 shadow-sm">
+                                    <div key={panel.title} className="rounded-[2rem] border border-gray-100 bg-gradient-to-br from-white to-[#F4F1EA] p-6 shadow-sm">
                                         <h3 className="text-lg font-black text-[#111827] mb-4">{panel.title}</h3>
                                         <ul className="space-y-3 text-sm text-[#475569]">
                                             {panel.bullets.map(item => (
                                                 <li key={item} className="flex items-start gap-3">
-                                                    <span className="mt-1.5 h-2 w-2 rounded-full bg-[#7C3AED]" />
+                                                    <span className="mt-1.5 h-2 w-2 rounded-full bg-[#1F8A4C]" />
                                                     <span>{item}</span>
                                                 </li>
                                             ))}
@@ -1212,11 +1212,11 @@ export default function MockInterview() {
 
                 {step === 'API_KEY' && (
                     <motion.div key="api-key" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="max-w-md mx-auto px-3 sm:px-6 pt-12 sm:pt-16 relative">
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[250px] bg-gradient-to-b from-[#7C3AED]/10 to-transparent blur-[100px] pointer-events-none -z-10" />
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[250px] bg-gradient-to-b from-[#1F8A4C]/10 to-transparent blur-[100px] pointer-events-none -z-10" />
                         <div className="bg-white border border-gray-100 rounded-[2.5rem] p-6 sm:p-8 shadow-2xl space-y-6">
                             <div className="text-center">
                                 <h2 className="text-3xl font-black mb-2 uppercase tracking-tighter italic">
-                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B] inline-block pb-1">
+                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block pb-1">
                                         API AUTH.
                                     </span>
                                 </h2>
@@ -1300,7 +1300,7 @@ export default function MockInterview() {
                                             gap: 16px;
                                             width: 100%;
                                             padding: 20px 0;
-                                            background: #7C3AED;
+                                            background: #1F8A4C;
                                             color: #fff;
                                             font-weight: 900;
                                             font-size: 11px;
@@ -1311,7 +1311,7 @@ export default function MockInterview() {
                                             cursor: pointer;
                                             overflow: hidden;
                                             transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
-                                            box-shadow: 0 4px 20px rgba(124,58,237,0.4), 0 1px 0 rgba(255,255,255,0.12) inset;
+                                            box-shadow: 0 4px 20px rgba(31, 138, 76,0.4), 0 1px 0 rgba(255,255,255,0.12) inset;
                                         }
                                         .auth-btn:disabled {
                                             opacity: 0.5;
@@ -1338,7 +1338,7 @@ export default function MockInterview() {
                                         }
                                         .auth-btn:not(:disabled):hover {
                                             transform: translateY(-3px) scale(1.02);
-                                            box-shadow: 0 0 0 5px rgba(139,92,246,0.18), 0 0 32px 12px rgba(139,92,246,0.45), 0 16px 40px rgba(109,40,217,0.5);
+                                            box-shadow: 0 0 0 5px rgba(31, 138, 76,0.18), 0 0 32px 12px rgba(31, 138, 76,0.45), 0 16px 40px rgba(22, 107, 58,0.5);
                                         }
                                         .auth-btn:not(:disabled):active { transform: scale(0.97); }
                                         .auth-orb {
@@ -1348,9 +1348,9 @@ export default function MockInterview() {
                                             filter: blur(7px);
                                             z-index: 1;
                                         }
-                                        .auth-orb1 { width:28px; height:28px; background:radial-gradient(circle,rgba(196,168,255,0.95),transparent 70%); top:-4px; left:18px; animation:auth-orb1 3.2s ease-in-out infinite; }
+                                        .auth-orb1 { width:28px; height:28px; background:radial-gradient(circle,rgba(127, 211, 160,0.95),transparent 70%); top:-4px; left:18px; animation:auth-orb1 3.2s ease-in-out infinite; }
                                         .auth-orb2 { width:22px; height:22px; background:radial-gradient(circle,rgba(255,255,255,0.8),transparent 70%);  bottom:-2px; right:48px; animation:auth-orb2 4s ease-in-out infinite; }
-                                        .auth-orb3 { width:18px; height:18px; background:radial-gradient(circle,rgba(167,139,250,0.9),transparent 70%); top:4px; right:18px;  animation:auth-orb3 2.6s ease-in-out infinite; }
+                                        .auth-orb3 { width:18px; height:18px; background:radial-gradient(circle,rgba(127, 211, 160,0.9),transparent 70%); top:4px; right:18px;  animation:auth-orb3 2.6s ease-in-out infinite; }
                                         .auth-label { position:relative; z-index:5; display:flex; align-items:center; gap:16px; }
                                     `}</style>
                                     <button 
@@ -1410,11 +1410,11 @@ export default function MockInterview() {
 
                 {step === 'SETUP' && (
                     <motion.div key="setup" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="max-w-md mx-auto px-3 sm:px-6 pt-12 sm:pt-16 relative">
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[250px] bg-gradient-to-b from-[#7C3AED]/10 to-transparent blur-[100px] pointer-events-none -z-10" />
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[250px] bg-gradient-to-b from-[#1F8A4C]/10 to-transparent blur-[100px] pointer-events-none -z-10" />
                         <div className="bg-white border border-gray-100 rounded-[2.5rem] p-6 sm:p-8 shadow-2xl space-y-6">
                             <div className="text-center">
                                 <h2 className="text-3xl font-black mb-2 uppercase tracking-tighter italic">
-                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B] inline-block pb-1">
+                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block pb-1">
                                         Session Config.
                                     </span>
                                 </h2>
@@ -1474,7 +1474,7 @@ export default function MockInterview() {
                                                 const lvls = ['FRESHER', '1-2 YRS', '2-3 YRS', '3+ YRS'];
                                                 setSetup({ ...setup, experience: lvls[parseInt(e.target.value)] });
                                             }}
-                                            className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#7C3AED] hover:accent-[#6C4DFF] focus:outline-none transition-all"
+                                            className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#1F8A4C] hover:accent-[#1F8A4C] focus:outline-none transition-all"
                                         />
                                         <div className="flex justify-between mt-4 px-1">
                                             {['FRESHER', '1-2 YRS', '2-3 YRS', '3+ YRS'].map((lvl, i) => (
@@ -1498,7 +1498,7 @@ export default function MockInterview() {
                                     {!setup.company.trim() && (
                                         <p className="mt-3 text-center text-xs font-semibold text-gray-500">
                                             Add a target company first.{' '}
-                                            <button type="button" onClick={() => setStep('API_KEY')} className="text-[#7C3AED] underline underline-offset-2">Go back</button>
+                                            <button type="button" onClick={() => setStep('API_KEY')} className="text-[#1F8A4C] underline underline-offset-2">Go back</button>
                                         </p>
                                     )}
                                 </div>
@@ -1551,8 +1551,8 @@ export default function MockInterview() {
                         <div className="flex items-center gap-4 mb-12">
                             {ROUND_META.map((m, i) => (
                                 <div key={i} className="flex-1 flex flex-col gap-2">
-                                    <div className={`h-1.5 rounded-full transition-all duration-700 ${i <= roundIndex ? 'bg-[#7C3AED]' : 'bg-gray-100'}`} />
-                                    <span className={`text-[9px] font-black uppercase tracking-widest ${i === roundIndex ? 'text-[#7C3AED]' : 'text-gray-400'}`}>{m.label}</span>
+                                    <div className={`h-1.5 rounded-full transition-all duration-700 ${i <= roundIndex ? 'bg-[#1F8A4C]' : 'bg-gray-100'}`} />
+                                    <span className={`text-[9px] font-black uppercase tracking-widest ${i === roundIndex ? 'text-[#1F8A4C]' : 'text-gray-400'}`}>{m.label}</span>
                                 </div>
                             ))}
                         </div>
@@ -1576,7 +1576,7 @@ export default function MockInterview() {
 
                                     <div className="flex-1 flex flex-col h-full overflow-hidden">
                                         <div className="p-8 border-b border-gray-50 flex items-center justify-between shrink-0">
-                                            <div className="flex items-center gap-3"><MessageSquare className="w-5 h-5 text-[#7C3AED]" /><h4 className="font-bold text-[#111827] text-sm uppercase tracking-tight">{ROUND_META[roundIndex].label}</h4></div>
+                                            <div className="flex items-center gap-3"><MessageSquare className="w-5 h-5 text-[#1F8A4C]" /><h4 className="font-bold text-[#111827] text-sm uppercase tracking-tight">{ROUND_META[roundIndex].label}</h4></div>
                                             <div className="flex items-center gap-3">
                                                 <button onClick={walkOut} className="text-[10px] font-bold text-red-500 bg-red-50 hover:bg-red-100 px-3 py-1 rounded-full uppercase tracking-widest transition-colors">Walk Out</button>
                                                 <span className="text-[10px] font-bold text-gray-400 bg-gray-100 px-3 py-1 rounded-full uppercase italic">{ROUND_META[roundIndex].hint}</span>
@@ -1585,10 +1585,10 @@ export default function MockInterview() {
                                         <div className="flex-grow p-8 space-y-6 overflow-y-auto">
                                             {messages.map((m, i) => (
                                                 <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                                                    <div className={`max-w-[75%] px-6 py-4 rounded-[1.5rem] text-[13px] font-medium leading-relaxed ${m.role === 'interviewer' ? 'bg-[#F9FAFB] text-[#111827] rounded-tl-none border border-gray-100' : 'bg-[#7C3AED] text-white rounded-tr-none shadow-lg shadow-violet-500/10'}`}>{m.content}</div>
+                                                    <div className={`max-w-[75%] px-6 py-4 rounded-[1.5rem] text-[13px] font-medium leading-relaxed ${m.role === 'interviewer' ? 'bg-[#F9FAFB] text-[#111827] rounded-tl-none border border-gray-100' : 'bg-[#1F8A4C] text-white rounded-tr-none shadow-lg shadow-violet-500/10'}`}>{m.content}</div>
                                                 </div>
                                             ))}
-                                            {(isSending || isSpeaking) && <div className="flex items-center gap-2 text-gray-400 italic text-[10px] ml-4"><div className="w-1.5 h-1.5 bg-[#7C3AED] rounded-full animate-bounce" /><span>Alex is thinking...</span></div>}
+                                            {(isSending || isSpeaking) && <div className="flex items-center gap-2 text-gray-400 italic text-[10px] ml-4"><div className="w-1.5 h-1.5 bg-[#1F8A4C] rounded-full animate-bounce" /><span>Alex is thinking...</span></div>}
                                             <div ref={chatEndRef} />
                                         </div>
                                          <div className="p-8 border-t border-gray-50 bg-gray-50/50 flex flex-col gap-4">
@@ -1598,16 +1598,16 @@ export default function MockInterview() {
                                                         initial={{ opacity: 0, y: 10, scale: 0.95 }} 
                                                         animate={{ opacity: 1, y: 0, scale: 1 }} 
                                                         exit={{ opacity: 0, y: 10, scale: 0.95 }} 
-                                                        className="flex flex-wrap gap-2 mb-2 p-3 bg-[#7C3AED]/5 rounded-2xl border border-[#7C3AED]/10 animate-pulse"
+                                                        className="flex flex-wrap gap-2 mb-2 p-3 bg-[#1F8A4C]/5 rounded-2xl border border-[#1F8A4C]/10 animate-pulse"
                                                     >
-                                                        <span className="text-[9px] font-black text-[#7C3AED] uppercase tracking-widest mr-2 flex items-center gap-1">
+                                                        <span className="text-[9px] font-black text-[#1F8A4C] uppercase tracking-widest mr-2 flex items-center gap-1">
                                                             <AlertCircle className="w-3 h-3" /> Quick Actions:
                                                         </span>
                                                         {['skip', 'idont know', 'next question'].map(hint => (
                                                             <button 
                                                                 key={hint} 
                                                                 onClick={() => handleQuickAction(hint)} 
-                                                                className="px-4 py-1.5 bg-white border border-violet-100 rounded-full text-[10px] font-black text-[#7C3AED] uppercase tracking-widest hover:bg-violet-50 transition-all shadow-sm"
+                                                                className="px-4 py-1.5 bg-white border border-violet-100 rounded-full text-[10px] font-black text-[#1F8A4C] uppercase tracking-widest hover:bg-violet-50 transition-all shadow-sm"
                                                             >
                                                                 {hint}
                                                             </button>
@@ -1650,7 +1650,7 @@ export default function MockInterview() {
                                         )}
                                             <div className="flex gap-4 items-center">
                                                 <textarea rows={1} className="flex-1 bg-white border border-gray-100 rounded-2xl px-8 py-4 text-sm font-medium focus:ring-0 resize-none shadow-sm" placeholder="Draft your response..." value={userInput} onChange={e => setUserInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && !e.shiftKey && (e.preventDefault(), handleSendChat())} />
-                                                <button onClick={handleSendChat} disabled={!userInput.trim() || isSending || isSpeaking} className="w-14 h-14 bg-black text-white rounded-2xl flex items-center justify-center hover:bg-[#7C3AED] transition-all"><Send className="w-5 h-5" /></button>
+                                                <button onClick={handleSendChat} disabled={!userInput.trim() || isSending || isSpeaking} className="w-14 h-14 bg-black text-white rounded-2xl flex items-center justify-center hover:bg-[#1F8A4C] transition-all"><Send className="w-5 h-5" /></button>
                                             </div>
                                         </div>
                                     </div>
@@ -1737,7 +1737,7 @@ export default function MockInterview() {
                             <div className="absolute top-0 right-0 w-64 h-64 bg-violet-50 rounded-full blur-[100px] -mr-32 -mt-32 opacity-50" />
 
                             <div className="relative z-10 text-center mb-8 sm:mb-16">
-                                <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#111827] uppercase tracking-tighter italic leading-none mb-4">Outcome <span className="text-[#7C3AED]">Protocol.</span></h2>
+                                <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#111827] uppercase tracking-tighter italic leading-none mb-4">Outcome <span className="text-[#1F8A4C]">Protocol.</span></h2>
                                 <p className="text-gray-400 font-bold uppercase tracking-[0.3em] text-[10px]">Session Analytics & Clinical Verdict</p>
                             </div>
 
@@ -1746,7 +1746,7 @@ export default function MockInterview() {
                                     <div className="relative">
                                         <svg className="w-48 h-48 transform -rotate-90">
                                             <circle cx="96" cy="96" r="88" stroke="currentColor" strokeWidth="12" fill="transparent" className="text-gray-200" />
-                                            <circle cx="96" cy="96" r="88" stroke="currentColor" strokeWidth="12" fill="transparent" strokeDasharray={552} strokeDashoffset={552 - (552 * (report?.overall_score || 0)) / 100} className="text-[#7C3AED] transition-all duration-1000" />
+                                            <circle cx="96" cy="96" r="88" stroke="currentColor" strokeWidth="12" fill="transparent" strokeDasharray={552} strokeDashoffset={552 - (552 * (report?.overall_score || 0)) / 100} className="text-[#1F8A4C] transition-all duration-1000" />
                                         </svg>
                                         <div className="absolute inset-0 flex flex-col items-center justify-center">
                                             <span className="text-3xl sm:text-5xl font-black text-[#111827]">{report?.overall_score}%</span>
@@ -1759,7 +1759,7 @@ export default function MockInterview() {
                                 </div>
 
                                 <div className="lg:col-span-2 space-y-8">
-                                    <h3 className="text-xl font-black text-[#111827] uppercase tracking-tighter italic mb-6 flex items-center gap-3"><TrendingUp className="text-[#7C3AED]" /> Section Performance</h3>
+                                    <h3 className="text-xl font-black text-[#111827] uppercase tracking-tighter italic mb-6 flex items-center gap-3"><TrendingUp className="text-[#1F8A4C]" /> Section Performance</h3>
                                     <div className="grid sm:grid-cols-2 gap-6">
                                         {report?.sections.map((s, i) => (
                                             <div key={i} className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-all">
@@ -1781,7 +1781,7 @@ export default function MockInterview() {
 
                             <div className="space-y-6 sm:space-y-12 mb-10 sm:mb-20">
                                 <h3 className="text-xl sm:text-3xl font-black text-[#111827] uppercase tracking-tighter italic mb-6 sm:mb-10 flex items-center gap-3 sm:gap-4">
-                                    <MessageSquare className="w-8 h-8 text-[#7C3AED]" />
+                                    <MessageSquare className="w-8 h-8 text-[#1F8A4C]" />
                                     Step-by-Step Analysis
                                 </h3>
 
@@ -1795,7 +1795,7 @@ export default function MockInterview() {
                                             <div className="flex gap-6">
                                                 <div className="text-right">
                                                     <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Vocabulary Load</p>
-                                                    <p className="text-lg font-bold text-[#7C3AED] leading-none">{round.total_words} Words</p>
+                                                    <p className="text-lg font-bold text-[#1F8A4C] leading-none">{round.total_words} Words</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -1828,7 +1828,7 @@ export default function MockInterview() {
                                                                     <Sparkles className="w-4 h-4 text-amber-500 fill-amber-500" />
                                                                     <span className="text-[10px] font-black text-amber-600 uppercase tracking-widest">How to Improve</span>
                                                                 </div>
-                                                                <p className="text-[12px] font-bold text-[#7C3AED] leading-relaxed line-clamp-3">"{res.suggestion}"</p>
+                                                                <p className="text-[12px] font-bold text-[#1F8A4C] leading-relaxed line-clamp-3">"{res.suggestion}"</p>
                                                             </div>
 
                                                             {res.concepts_covered && res.concepts_covered.length > 0 && (
@@ -1877,7 +1877,7 @@ export default function MockInterview() {
                                 <button onClick={() => navigate('/dashboard/learner')} className="px-12 py-5 bg-white border border-gray-200 text-black rounded-2xl font-black text-xs uppercase tracking-[0.3em] flex items-center gap-4 hover:bg-gray-50 hover:scale-105 transition-all">
                                     Return to Dashboard <ChevronRight className="w-4 h-4" />
                                 </button>
-                                <button onClick={() => window.location.reload()} className="px-12 py-5 bg-[#7C3AED] text-white rounded-2xl font-black text-xs uppercase tracking-[0.3em] flex items-center gap-4 hover:scale-105 transition-all shadow-xl shadow-violet-900/20">
+                                <button onClick={() => window.location.reload()} className="px-12 py-5 bg-[#1F8A4C] text-white rounded-2xl font-black text-xs uppercase tracking-[0.3em] flex items-center gap-4 hover:scale-105 transition-all shadow-xl shadow-violet-900/20">
                                     Restart Protocol <Zap className="w-4 h-4" />
                                 </button>
                                 <button onClick={() => window.print()} className="px-12 py-5 bg-black text-white rounded-2xl font-black text-xs uppercase tracking-[0.3em] flex items-center gap-4 hover:scale-105 transition-all">

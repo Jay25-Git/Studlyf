@@ -5,7 +5,7 @@ import InteractiveCreature from './InteractiveCreature';
 
 // Card backs step through the logo sweep from left to right
 const learningMethods = [
-    { old: 'Syntax memorization', new: 'Practical problem solving', icon: Puzzle, color: '#6d3ff0' },
+    { old: 'Syntax memorization', new: 'Practical problem solving', icon: Puzzle, color: '#1F8A4C' },
     { old: 'Passive watching', new: 'Active hands-on learning', icon: Hammer, color: '#8a3bd6' },
     { old: 'Theory over practice', new: 'Career-focused paths', icon: Compass, color: '#b336b4' },
     { old: 'One-size-fits-all', new: 'Personalized skill mapping', icon: Target, color: '#d63a8c' },

@@ -45,13 +45,13 @@ const PartnerDashboard: React.FC = () => {
             {loading ? <div className="w-8 h-8 border-4 border-gray-200 border-t-purple-600 rounded-full animate-spin" /> : (
               <div className="grid gap-4 sm:gap-6">
                 {talentPool.map((talent, i) => (
-                  <div key={i} className="bg-white border border-gray-100 rounded-3xl p-4 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between shadow-sm hover:border-[#7C3AED]/30 transition-all group gap-4">
+                  <div key={i} className="bg-white border border-gray-100 rounded-3xl p-4 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between shadow-sm hover:border-[#1F8A4C]/30 transition-all group gap-4">
                     <div className="flex items-center gap-4 sm:gap-6">
-                       <div className="w-12 h-12 rounded-2xl bg-gray-100 flex items-center justify-center font-bold text-[#7C3AED]">
+                       <div className="w-12 h-12 rounded-2xl bg-gray-100 flex items-center justify-center font-bold text-[#1F8A4C]">
                         <img src={talent.avatar} className="w-full h-full rounded-2xl object-cover" alt="" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-bold uppercase tracking-tight group-hover:text-[#7C3AED] transition-colors">{talent.name}</h3>
+                        <h3 className="text-xl font-bold uppercase tracking-tight group-hover:text-[#1F8A4C] transition-colors">{talent.name}</h3>
                         <p className="text-[10px] text-gray-400 uppercase tracking-widest font-bold">{talent.role}</p>
                       </div>
                     </div>
@@ -63,7 +63,7 @@ const PartnerDashboard: React.FC = () => {
                       <div className="text-center">
                         <span className={`px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest ${talent.status === 'Available' ? 'bg-green-50 text-green-600' : 'bg-amber-50 text-amber-600'}`}>{talent.status}</span>
                       </div>
-                      <button className="px-6 py-3 bg-[#F5F3FF] text-[#7C3AED] rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-[#7C3AED] hover:text-white transition-all">View Dossier</button>
+                      <button className="px-6 py-3 bg-[#F4F1EA] text-[#1F8A4C] rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] hover:text-white transition-all">View Dossier</button>
                     </div>
                   </div>
                 ))}
@@ -84,7 +84,7 @@ const PartnerDashboard: React.FC = () => {
                 ].map((stat, i) => (
                   <div key={i} className="bg-white border border-gray-100 rounded-3xl p-6 sm:p-10 text-center shadow-sm">
                     <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">{stat.label}</p>
-                    <p className="text-3xl sm:text-5xl font-black text-[#7C3AED]">{stat.value.toLocaleString()}</p>
+                    <p className="text-3xl sm:text-5xl font-black text-[#1F8A4C]">{stat.value.toLocaleString()}</p>
                   </div>
                 ))}
               </div>
@@ -96,9 +96,9 @@ const PartnerDashboard: React.FC = () => {
           <div className="space-y-8 max-w-xl">
             <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter text-[#111827]">Settings</h2>
             <div className="bg-white border border-gray-100 rounded-3xl p-6 sm:p-10 space-y-8 shadow-sm">
-              <div><label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-2">Company Name</label><input defaultValue={user?.college_name || 'Tech Corp'} className="w-full px-5 py-4 border border-gray-100 rounded-2xl font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/20" /></div>
+              <div><label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-2">Company Name</label><input defaultValue={user?.college_name || 'Tech Corp'} className="w-full px-5 py-4 border border-gray-100 rounded-2xl font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#1F8A4C]/20" /></div>
               <div><label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-2">Email</label><input defaultValue={user?.email || ''} className="w-full px-5 py-4 border border-gray-100 rounded-2xl font-bold text-sm" /></div>
-              <button className="px-10 py-4 bg-[#7C3AED] text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-[#6D28D9] transition-all">Save Changes</button>
+              <button className="px-10 py-4 bg-[#1F8A4C] text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-[#166B3A] transition-all">Save Changes</button>
             </div>
           </div>
         );
@@ -110,7 +110,7 @@ const PartnerDashboard: React.FC = () => {
               <p className="text-gray-500 font-medium text-lg">Welcome back, {user?.full_name || user?.email}</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-8">
-              {[{ label: 'Talent Pool', value: talentPool.length || 0, color: '#7C3AED' },
+              {[{ label: 'Talent Pool', value: talentPool.length || 0, color: '#1F8A4C' },
                 { label: 'Available Now', value: talentPool.filter((t: any) => t.status === 'Available').length || 0, color: '#059669' },
                 { label: 'Interviews', value: talentPool.filter((t: any) => t.status === 'Interviewing').length || 0, color: '#F59E0B' }
               ].map((stat, i) => (
@@ -133,7 +133,7 @@ const PartnerDashboard: React.FC = () => {
         <div className="flex gap-2">
           {sidebarItems.map(item => (
             <button key={item.id} onClick={() => setActiveView(item.id as any)}
-              className={`px-3 py-2 rounded-xl text-xs font-bold transition-all ${activeView === item.id ? 'bg-[#F5F3FF] text-[#7C3AED]' : 'text-gray-400 hover:text-gray-900'}`}
+              className={`px-3 py-2 rounded-xl text-xs font-bold transition-all ${activeView === item.id ? 'bg-[#F4F1EA] text-[#1F8A4C]' : 'text-gray-400 hover:text-gray-900'}`}
             >{item.label}</button>
           ))}
         </div>
@@ -146,7 +146,7 @@ const PartnerDashboard: React.FC = () => {
         <nav className="flex-grow space-y-2">
           {sidebarItems.map(item => (
             <button key={item.id} onClick={() => setActiveView(item.id as any)}
-              className={`w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-sm font-bold transition-all ${activeView === item.id ? 'bg-[#F5F3FF] text-[#7C3AED]' : 'text-gray-400 hover:text-gray-900 hover:bg-gray-50'}`}
+              className={`w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-sm font-bold transition-all ${activeView === item.id ? 'bg-[#F4F1EA] text-[#1F8A4C]' : 'text-gray-400 hover:text-gray-900 hover:bg-gray-50'}`}
             ><span>{item.icon}</span>{item.label}</button>
           ))}
         </nav>

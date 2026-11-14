@@ -9,7 +9,7 @@ const tracks = [
 
 const TrackPreview: React.FC = () => {
   return (
-    <section id="tracks" className="bg-[#7C3AED] py-40 px-6 overflow-hidden relative">
+    <section id="tracks" className="bg-[#1F8A4C] py-40 px-6 overflow-hidden relative">
       <div className="absolute inset-0 bg-grid-tech opacity-10"></div>
 
       <div className="max-w-7xl mx-auto relative z-10">
@@ -49,7 +49,7 @@ const TrackPreview: React.FC = () => {
 
               <div className="flex justify-between items-start mb-20 relative z-10">
                 <span className="font-mono text-3xl text-white/40 font-bold tracking-tighter group-hover:text-white transition-colors">{track.id}</span>
-                <span className="text-[9px] font-mono text-[#7C3AED] bg-white px-4 py-2 curved-edge font-bold tracking-widest shadow-xl">
+                <span className="text-[9px] font-mono text-[#1F8A4C] bg-white px-4 py-2 curved-edge font-bold tracking-widest shadow-xl">
                   {track.standard}
                 </span>
               </div>
@@ -62,7 +62,7 @@ const TrackPreview: React.FC = () => {
               <motion.button
                 whileHover={{ scale: 0.96 }}
                 whileTap={{ scale: 0.92 }}
-                className="mt-12 w-full py-6 bg-white text-[#7C3AED] font-bold curved-edge shadow-2xl text-[10px] tracking-[0.4em] uppercase hover:bg-gray-50 transition-colors relative z-10"
+                className="mt-12 w-full py-6 bg-white text-[#1F8A4C] font-bold curved-edge shadow-2xl text-[10px] tracking-[0.4em] uppercase hover:bg-gray-50 transition-colors relative z-10"
               >
                 Access Standard
               </motion.button>

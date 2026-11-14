@@ -3,17 +3,114 @@
 @import "./ds.css";
 
 @theme {
-  --font-family-sans: 'Poppins', sans-serif;
-  --font-family-serif: 'Poppins', sans-serif;
-  --font-family-display: 'Poppins', sans-serif;
-  --font-family-mono: 'Poppins', sans-serif;
-  --font-family-poppins: 'Poppins', sans-serif;
-  --font-family-syne: 'Poppins', sans-serif;
+  /* STUDLYF "Receipts" theme (docs/design/THEME.md). Legacy purple scales are remapped to proof green,
+     and the cool grey scales to warm paper/ink, so existing Tailwind classes pick up the new look. */
+  --font-sans: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --font-poppins: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --font-syne: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+  --font-family-sans: var(--font-sans);
+  --font-family-display: var(--font-display);
+  --font-family-mono: var(--font-mono);
+  --font-family-poppins: var(--font-poppins);
+  --font-family-syne: var(--font-syne);
+  --color-white: #FFFDF8;
+  --color-black: #121212;
+  --color-purple-50: #EEF7F1;
+  --color-purple-100: #DCEFE2;
+  --color-purple-200: #B7DFC4;
+  --color-purple-300: #8CCBA3;
+  --color-purple-400: #55AE78;
+  --color-purple-500: #2E9A5C;
+  --color-purple-600: #1F8A4C;
+  --color-purple-700: #166B3A;
+  --color-purple-800: #12552F;
+  --color-purple-900: #0E4226;
+  --color-purple-950: #082917;
+  --color-violet-50: #EEF7F1;
+  --color-violet-100: #DCEFE2;
+  --color-violet-200: #B7DFC4;
+  --color-violet-300: #8CCBA3;
+  --color-violet-400: #55AE78;
+  --color-violet-500: #2E9A5C;
+  --color-violet-600: #1F8A4C;
+  --color-violet-700: #166B3A;
+  --color-violet-800: #12552F;
+  --color-violet-900: #0E4226;
+  --color-violet-950: #082917;
+  --color-indigo-50: #EEF7F1;
+  --color-indigo-100: #DCEFE2;
+  --color-indigo-200: #B7DFC4;
+  --color-indigo-300: #8CCBA3;
+  --color-indigo-400: #55AE78;
+  --color-indigo-500: #2E9A5C;
+  --color-indigo-600: #1F8A4C;
+  --color-indigo-700: #166B3A;
+  --color-indigo-800: #12552F;
+  --color-indigo-900: #0E4226;
+  --color-indigo-950: #082917;
+  --color-fuchsia-50: #EEF7F1;
+  --color-fuchsia-100: #DCEFE2;
+  --color-fuchsia-200: #B7DFC4;
+  --color-fuchsia-300: #8CCBA3;
+  --color-fuchsia-400: #55AE78;
+  --color-fuchsia-500: #2E9A5C;
+  --color-fuchsia-600: #1F8A4C;
+  --color-fuchsia-700: #166B3A;
+  --color-fuchsia-800: #12552F;
+  --color-fuchsia-900: #0E4226;
+  --color-fuchsia-950: #082917;
+  --color-gray-50: #FAF8F3;
+  --color-gray-100: #F4F1EA;
+  --color-gray-200: #ECE7DC;
+  --color-gray-300: #DDD6C8;
+  --color-gray-400: #A9A296;
+  --color-gray-500: #7D776C;
+  --color-gray-600: #5E5B55;
+  --color-gray-700: #45423D;
+  --color-gray-800: #2B2926;
+  --color-gray-900: #1C1B19;
+  --color-gray-950: #121212;
+  --color-slate-50: #FAF8F3;
+  --color-slate-100: #F4F1EA;
+  --color-slate-200: #ECE7DC;
+  --color-slate-300: #DDD6C8;
+  --color-slate-400: #A9A296;
+  --color-slate-500: #7D776C;
+  --color-slate-600: #5E5B55;
+  --color-slate-700: #45423D;
+  --color-slate-800: #2B2926;
+  --color-slate-900: #1C1B19;
+  --color-slate-950: #121212;
+  --color-zinc-50: #FAF8F3;
+  --color-zinc-100: #F4F1EA;
+  --color-zinc-200: #ECE7DC;
+  --color-zinc-300: #DDD6C8;
+  --color-zinc-400: #A9A296;
+  --color-zinc-500: #7D776C;
+  --color-zinc-600: #5E5B55;
+  --color-zinc-700: #45423D;
+  --color-zinc-800: #2B2926;
+  --color-zinc-900: #1C1B19;
+  --color-zinc-950: #121212;
+  --color-neutral-50: #FAF8F3;
+  --color-neutral-100: #F4F1EA;
+  --color-neutral-200: #ECE7DC;
+  --color-neutral-300: #DDD6C8;
+  --color-neutral-400: #A9A296;
+  --color-neutral-500: #7D776C;
+  --color-neutral-600: #5E5B55;
+  --color-neutral-700: #45423D;
+  --color-neutral-800: #2B2926;
+  --color-neutral-900: #1C1B19;
+  --color-neutral-950: #121212;
 }
 
 .glass-panel {
   background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(167, 139, 250, 0.35);
+  border: 1px solid rgba(127, 211, 160, 0.35);
   border-radius: 16px;
   backdrop-filter: blur(10px);
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.45);
@@ -21,9 +118,9 @@
 
 .neon-input {
   width: 100%;
-  border: 1px solid rgba(196, 181, 253, 0.45);
-  background: rgba(30, 27, 75, 0.55);
-  color: #f5f3ff;
+  border: 1px solid rgba(127, 211, 160, 0.45);
+  background: rgba(18, 18, 18, 0.55);
+  color: #F4F1EA;
   border-radius: 10px;
   padding: 8px 10px;
   font-size: 13px;
@@ -31,13 +128,13 @@
 }
 
 .neon-input:focus {
-  border-color: rgba(139, 92, 246, 0.95);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
+  border-color: rgba(31, 138, 76, 0.95);
+  box-shadow: 0 0 0 3px rgba(31, 138, 76, 0.22);
 }
 
 .neon-button {
-  border: 1px solid rgba(139, 92, 246, 0.45);
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.95), rgba(76, 29, 149, 0.95));
+  border: 1px solid rgba(31, 138, 76, 0.45);
+  background: linear-gradient(135deg, rgba(31, 138, 76, 0.95), rgba(22, 107, 58, 0.95));
   color: #fff;
   border-radius: 10px;
   padding: 8px 10px;
@@ -49,7 +146,7 @@
 
 .neon-button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+  box-shadow: 0 6px 18px rgba(31, 138, 76, 0.35);
 }
 
 /* ── Global Glow Button (shimmer + floating orbs) ─────────────────── */
@@ -123,7 +220,7 @@
 }
 .glow-orb-1 {
   width: 28px; height: 28px;
-  background: radial-gradient(circle, rgba(196,168,255,0.95), transparent 70%);
+  background: radial-gradient(circle, rgba(127, 211, 160,0.95), transparent 70%);
   top: -4px; left: 18px;
   animation: glow-orb1 3.2s ease-in-out infinite;
 }
@@ -135,19 +232,19 @@
 }
 .glow-orb-3 {
   width: 18px; height: 18px;
-  background: radial-gradient(circle, rgba(167,139,250,0.9), transparent 70%);
+  background: radial-gradient(circle, rgba(127, 211, 160,0.9), transparent 70%);
   top: 4px; right: 20px;
   animation: glow-orb3 2.6s ease-in-out infinite;
 }
 
 /* purple variant (default) */
 .glow-btn-purple {
-  background: linear-gradient(to right, #7C3AED, #6D28D9);
+  background: linear-gradient(to right, #1F8A4C, #166B3A);
   color: #fff;
-  box-shadow: 0 4px 20px rgba(124,58,237,0.35), 0 1px 0 rgba(255,255,255,0.12) inset;
+  box-shadow: 0 4px 20px rgba(31, 138, 76,0.35), 0 1px 0 rgba(255,255,255,0.12) inset;
 }
 .glow-btn-purple:hover {
-  box-shadow: 0 0 0 5px rgba(139,92,246,0.15), 0 0 32px 10px rgba(139,92,246,0.4), 0 12px 30px rgba(109,40,217,0.45);
+  box-shadow: 0 0 0 5px rgba(31, 138, 76,0.15), 0 0 32px 10px rgba(31, 138, 76,0.4), 0 12px 30px rgba(22, 107, 58,0.45);
 }
 
 /* blue variant */
@@ -235,37 +332,39 @@ html {
 
 /* ── Main Styles ─────────────────── */
 :root {
-    --brand-purple: #7C3AED;
+    --brand-purple: #1F8A4C;
     --brand-dark: #111827;
     --brand-soft-purple: #F9FAFB;
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Manrope', sans-serif;
     -webkit-font-smoothing: antialiased;
-    background-color: #FFFFFF;
-    color: #374151;
+    background-color: #F4F1EA;
+    color: #121212;
     overflow-x: hidden;
     width: 100%;
 }
 
 .font-display {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+    font-weight: 400 !important;
+    letter-spacing: .01em;
 }
 
 .font-mono {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
 }
 
 .font-syne {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Manrope', sans-serif;
 }
 
 .bg-grid-tech {
     background-size: 50px 50px;
     background-image:
-        linear-gradient(to right, rgba(124, 58, 237, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(124, 58, 237, 0.04) 1px, transparent 1px);
+        linear-gradient(to right, rgba(31, 138, 76, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 138, 76, 0.04) 1px, transparent 1px);
 }
 
 .grain {
@@ -375,11 +474,11 @@ body {
 }
 .boot-ring::before {
     content: ''; position: absolute; inset: 0; border-radius: 50%;
-    border: 2px solid rgba(124, 58, 237, 0.15);
+    border: 2px solid rgba(31, 138, 76, 0.15);
 }
 .boot-ring::after {
     content: ''; position: absolute; inset: -2px; border-radius: 50%;
-    border: 2px solid transparent; border-top-color: #7C3AED; border-right-color: #c084fc;
+    border: 2px solid transparent; border-top-color: #1F8A4C; border-right-color: #7FD3A0;
     animation: boot-spin 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
 }
 .boot-logo {
@@ -387,13 +486,13 @@ body {
     background: url('/stud.png') center/contain no-repeat;
     animation: boot-pulse 2s ease-in-out infinite;
     background-color: white;
-    box-shadow: 0 0 25px rgba(124, 58, 237, 0.4);
+    box-shadow: 0 0 25px rgba(31, 138, 76, 0.4);
 }
 .boot-text {
     position: absolute; bottom: -45px; white-space: nowrap;
-    font-family: 'Poppins', sans-serif; font-size: 10px;
+    font-family: 'Manrope', sans-serif; font-size: 10px;
     letter-spacing: 0.4em; text-transform: uppercase;
-    color: #a78bfa; animation: boot-pulse 2s ease-in-out infinite;
+    color: #7FD3A0; animation: boot-pulse 2s ease-in-out infinite;
 }
 
 .scrollbar-none::-webkit-scrollbar { display: none; }
@@ -433,3 +532,38 @@ html, body, #root {
         -webkit-overflow-scrolling: touch;
     }
 }
+
+/* ── "Receipts" skin for legacy pages (docs/design/THEME.md) ─────────────────────────────
+   Wrap a legacy page in .rcpt to give its plain inputs, buttons and headings the new look
+   without rewriting the component. */
+.rcpt { font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif; color: #121212; }
+.rcpt h1, .rcpt .rcpt-display {
+  font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif; font-weight: 400;
+  text-transform: uppercase; letter-spacing: .005em; line-height: .98;
+}
+.rcpt input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+.rcpt select, .rcpt textarea {
+  background: #FFFDF8 !important; border: 1.5px solid #121212 !important; border-radius: 12px !important;
+  color: #121212 !important; font-weight: 500; box-shadow: none !important;
+}
+.rcpt input::placeholder, .rcpt textarea::placeholder { color: #8A857B !important; }
+.rcpt input:focus, .rcpt select:focus, .rcpt textarea:focus {
+  outline: 2.5px solid #1F8A4C !important; outline-offset: 2px; border-color: #121212 !important;
+}
+.rcpt label { font-weight: 600; color: #121212; }
+.rcpt button[type=submit] {
+  border-radius: 999px !important; background: #1F8A4C !important; color: #FFFDF8 !important;
+  border: 1.5px solid #121212 !important; font-weight: 700; transition: transform .15s ease;
+}
+.rcpt button[type=submit]:hover:not(:disabled) { transform: translateY(-1px); background: #166B3A !important; }
+.rcpt-label {
+  display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5E5B55;
+}
+.rcpt-label::before { content: ""; width: 22px; height: 1.5px; background: currentColor; }
+.rcpt-grid {
+  background:
+    linear-gradient(rgba(18,18,18,.055) 1px, transparent 1px) 0 0/34px 34px,
+    linear-gradient(90deg, rgba(18,18,18,.055) 1px, transparent 1px) 0 0/34px 34px, #F4F1EA;
+}
+.rcpt-card { background: #FFFDF8; border: 1.5px solid #121212; border-radius: 22px; }

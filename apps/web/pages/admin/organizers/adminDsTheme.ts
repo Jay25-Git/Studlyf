@@ -6,19 +6,19 @@ import type React from 'react';
  */
 export const adminDsTheme = {
     '--ds-background': '#ffffff',
-    '--ds-foreground': '#14102b',
+    '--ds-foreground': '#121212',
     '--ds-card': '#ffffff',
-    '--ds-card-foreground': '#14102b',
+    '--ds-card-foreground': '#121212',
     '--ds-muted': '#f4f2fa',
     '--ds-muted-foreground': '#57536b',
     '--ds-subtle-foreground': '#6b6780',
-    '--ds-border': '#e8e3f5',
+    '--ds-border': '#ECE7DC',
     '--ds-input': '#d9d3ea',
-    '--ds-lavender': '#f6f3ff',
+    '--ds-lavender': '#F4F1EA',
     '--ds-lavender-strong': '#ece6ff',
-    '--ds-primary': '#6d3ff0',
+    '--ds-primary': '#1F8A4C',
     '--ds-primary-hover': '#5a2fd6',
-    '--ds-ring': '#6d3ff0',
+    '--ds-ring': '#1F8A4C',
     '--ds-destructive': '#d92d20',
 } as React.CSSProperties;
 

@@ -36,7 +36,7 @@ const StudlyfSteps: React.FC = () => {
             scale: [1, 1.2, 0.8, 1],
           }}
           transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-          className="absolute -left-[10%] top-[10%] w-[500px] h-[500px] bg-[#6C2BFF]/20 rounded-full blur-[120px] mix-blend-multiply"
+          className="absolute -left-[10%] top-[10%] w-[500px] h-[500px] bg-[#1F8A4C]/20 rounded-full blur-[120px] mix-blend-multiply"
         />
         <motion.div
           animate={{
@@ -45,7 +45,7 @@ const StudlyfSteps: React.FC = () => {
             scale: [1, 1.3, 0.9, 1],
           }}
           transition={{ duration: 20, repeat: Infinity, ease: "linear", delay: 2 }}
-          className="absolute -right-[10%] bottom-[10%] w-[600px] h-[600px] bg-[#EC4899]/20 rounded-full blur-[120px] mix-blend-multiply"
+          className="absolute -right-[10%] bottom-[10%] w-[600px] h-[600px] bg-[#166B3A]/20 rounded-full blur-[120px] mix-blend-multiply"
         />
         <motion.div
           animate={{
@@ -82,7 +82,7 @@ const StudlyfSteps: React.FC = () => {
                 <path 
                   d="M 10 0 C 80 150 -50 300 10 500 C 80 750 -50 900 10 1000" 
                   fill="none" 
-                  stroke="#D8B4FE" 
+                  stroke="#7FD3A0" 
                   strokeWidth="3" 
                   strokeDasharray="12 12"
                   className="opacity-50"

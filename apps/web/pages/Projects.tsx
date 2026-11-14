@@ -16,12 +16,12 @@ const Projects: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         <header className="mb-24 flex flex-col md:flex-row justify-between items-end gap-12">
           <div className="max-w-3xl">
-            <h1 className="text-5xl sm:text-8xl font-bold text-[#111827] mb-8 uppercase tracking-tighter leading-[0.85]">Build <br/><span className="text-[#7C3AED]">Interesting Projects.</span></h1>
+            <h1 className="text-5xl sm:text-8xl font-bold text-[#111827] mb-8 uppercase tracking-tighter leading-[0.85]">Build <br/><span className="text-[#1F8A4C]">Interesting Projects.</span></h1>
             <p className="text-xl text-[#475569] font-medium leading-relaxed">Work on systems inspired by engineering giants. Move beyond tutorials into the realm of real-world complexity.</p>
           </div>
           <button 
             onClick={() => navigate('/learn/courses')}
-            className="px-10 py-5 bg-[#7C3AED] text-white font-bold text-[10px] uppercase tracking-[0.3em] rounded-xl shadow-xl shadow-[#7C3AED]/20 hover:scale-105 transition-transform"
+            className="px-10 py-5 bg-[#1F8A4C] text-white font-bold text-[10px] uppercase tracking-[0.3em] rounded-xl shadow-xl shadow-[#1F8A4C]/20 hover:scale-105 transition-transform"
           >
             Explore Tracks
           </button>
@@ -38,16 +38,16 @@ const Projects: React.FC = () => {
             >
               <div className="lg:w-2/5 h-80 lg:h-auto overflow-hidden relative">
                 <WebImage src={ex.image} alt={ex.title} aspectRatio="aspect-square" className="h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-[#7C3AED]/5 group-hover:bg-transparent transition-colors"></div>
+                <div className="absolute inset-0 bg-[#1F8A4C]/5 group-hover:bg-transparent transition-colors"></div>
               </div>
               <div className="p-12 lg:p-20 flex-grow">
                 <div className="flex justify-between items-center mb-8">
-                  <span className="text-[#7C3AED] font-bold text-[10px] uppercase tracking-[0.5em]">{ex.company}</span>
+                  <span className="text-[#1F8A4C] font-bold text-[10px] uppercase tracking-[0.5em]">{ex.company}</span>
                   <div className="flex gap-3">
                     {ex.stack.map(s => <span key={s} className="text-[8px] font-bold bg-white px-3 py-1.5 rounded-full border border-gray-200 tracking-wider">{s}</span>)}
                   </div>
                 </div>
-                <h3 className="text-4xl font-bold text-[#111827] mb-6 group-hover:text-[#7C3AED] transition-colors tracking-tight">{ex.title}</h3>
+                <h3 className="text-4xl font-bold text-[#111827] mb-6 group-hover:text-[#1F8A4C] transition-colors tracking-tight">{ex.title}</h3>
                 <p className="text-[#6B7280] text-lg leading-relaxed mb-12 max-w-xl">{ex.desc}</p>
                 
                 <div className="flex flex-wrap gap-12 mb-12 border-y border-gray-100 py-8">
@@ -65,7 +65,7 @@ const Projects: React.FC = () => {
 
                 <button className="text-[10px] font-bold uppercase tracking-[0.4em] text-[#111827] flex items-center gap-6 group/btn hover:translate-x-2 transition-transform">
                   View Project Blueprint
-                  <span className="w-12 h-[2px] bg-[#7C3AED] group-hover/btn:w-20 transition-all"></span>
+                  <span className="w-12 h-[2px] bg-[#1F8A4C] group-hover/btn:w-20 transition-all"></span>
                 </button>
               </div>
             </motion.div>

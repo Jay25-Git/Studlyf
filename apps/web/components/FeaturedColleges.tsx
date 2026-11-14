@@ -29,7 +29,7 @@ const FeaturedColleges: React.FC = () => {
             viewport={{ once: true }}
             className="text-3xl sm:text-4xl md:text-5xl font-black text-[#111827] uppercase tracking-tighter"
           >
-            OUR INDUSTRY <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B]">PARTNERS</span>
+            OUR INDUSTRY <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">PARTNERS</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}

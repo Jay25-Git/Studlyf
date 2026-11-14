@@ -24,19 +24,19 @@ const BlogCard = ({ post, onClick, index }: { post: BlogArticle; onClick: () => 
     viewport={{ once: true }}
     transition={{ delay: index * 0.15, duration: 0.5 }}
     onClick={onClick}
-    className="group bg-white/50 backdrop-blur-sm rounded-[2rem] p-6 sm:p-8 border border-gray-100 hover:border-[#6C3BFF]/30 hover:shadow-[0_20px_50px_rgba(108,59,255,0.1)] transition-all duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between"
+    className="group bg-white/50 backdrop-blur-sm rounded-[2rem] p-6 sm:p-8 border border-gray-100 hover:border-[#1F8A4C]/30 hover:shadow-[0_20px_50px_rgba(31, 138, 76,0.1)] transition-all duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between"
   >
-    <div className="absolute inset-0 bg-gradient-to-br from-[#6C3BFF]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+    <div className="absolute inset-0 bg-gradient-to-br from-[#1F8A4C]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
     <div>
-      <span className="inline-block px-3 py-1 rounded-full bg-[#6C3BFF]/10 text-[#6C3BFF] text-[9px] font-black uppercase tracking-widest mb-4 border border-[#6C3BFF]/20">{post.category}</span>
-      <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] leading-tight mb-3 group-hover:text-[#6C3BFF] transition-colors">{post.title}</h3>
+      <span className="inline-block px-3 py-1 rounded-full bg-[#1F8A4C]/10 text-[#1F8A4C] text-[9px] font-black uppercase tracking-widest mb-4 border border-[#1F8A4C]/20">{post.category}</span>
+      <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] leading-tight mb-3 group-hover:text-[#1F8A4C] transition-colors">{post.title}</h3>
       <p className="text-sm text-slate-500 font-medium leading-relaxed mb-6 line-clamp-2">{post.excerpt}</p>
     </div>
     <div className="flex items-center justify-between border-t border-gray-100 pt-6">
       <div className="flex items-center gap-2 text-[#94A3B8] text-[10px] font-bold uppercase tracking-widest">
-        <Clock size={14} className="text-[#6C3BFF]" />{post.readTime || '5 min read'}
+        <Clock size={14} className="text-[#1F8A4C]" />{post.readTime || '5 min read'}
       </div>
-      <div className="flex items-center gap-2 text-[#6C3BFF] font-bold text-sm tracking-tight group-hover:gap-4 transition-all">
+      <div className="flex items-center gap-2 text-[#1F8A4C] font-bold text-sm tracking-tight group-hover:gap-4 transition-all">
         Read More <ArrowRight size={16} />
       </div>
     </div>
@@ -52,14 +52,14 @@ const BlogDetail = ({ post, onBack }: { post: BlogArticle; onBack: () => void })
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="min-h-screen bg-white">
       <div className="max-w-4xl mx-auto px-3 sm:px-6 pt-40 pb-20">
-        <button onClick={onBack} className="flex items-center gap-2 text-[#94A3B8] hover:text-[#6C3BFF] font-bold uppercase tracking-widest text-[10px] mb-12 transition-colors group">
+        <button onClick={onBack} className="flex items-center gap-2 text-[#94A3B8] hover:text-[#1F8A4C] font-bold uppercase tracking-widest text-[10px] mb-12 transition-colors group">
           <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" /> Back to Standard
         </button>
-        <span className="inline-block px-4 py-1.5 rounded-full bg-[#6C3BFF]/10 text-[#6C3BFF] text-[10px] font-black uppercase tracking-widest mb-8">{post.category}</span>
+        <span className="inline-block px-4 py-1.5 rounded-full bg-[#1F8A4C]/10 text-[#1F8A4C] text-[10px] font-black uppercase tracking-widest mb-8">{post.category}</span>
         <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0F172A] leading-[1.1] tracking-tight mb-8">{post.title}</h1>
         <div className="flex flex-wrap items-center gap-8 py-8 border-y border-gray-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#6C3BFF]/10 flex items-center justify-center text-[#6C3BFF]"><User size={18} /></div>
+            <div className="w-10 h-10 rounded-full bg-[#1F8A4C]/10 flex items-center justify-center text-[#1F8A4C]"><User size={18} /></div>
             <div className="flex flex-col">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Author</span>
               <span className="text-sm font-bold text-[#0F172A]">{post.author}</span>
@@ -96,7 +96,7 @@ const BlogDetail = ({ post, onBack }: { post: BlogArticle; onBack: () => void })
             if (line.startsWith('### ')) return <h3 key={i} className="text-xl font-bold text-[#0F172A] mt-8 mb-3">{line.slice(4)}</h3>;
             if (line.startsWith('- ')) return <li key={i} className="text-slate-600 ml-6 list-disc">{line.slice(2)}</li>;
             if (line.startsWith('1.') || line.startsWith('2.') || line.startsWith('3.') || line.startsWith('4.')) return <li key={i} className="text-slate-600 ml-6 list-decimal">{line.slice(3)}</li>;
-            if (line.startsWith('**') && line.endsWith('**')) return <p key={i} className="font-bold text-[#6C3BFF]">{line.slice(2, -2)}</p>;
+            if (line.startsWith('**') && line.endsWith('**')) return <p key={i} className="font-bold text-[#1F8A4C]">{line.slice(2, -2)}</p>;
             if (line.trim() === '') return null;
             return <p key={i} className="text-slate-600">{line}</p>;
           })}
@@ -127,7 +127,7 @@ const Blog: React.FC = () => {
   }, [selectedPost]);
 
   return (
-    <div className="relative bg-slate-50/50 min-h-screen font-sans selection:bg-[#6C3BFF]/20 selection:text-[#6C3BFF]">
+    <div className="relative bg-slate-50/50 min-h-screen font-sans selection:bg-[#1F8A4C]/20 selection:text-[#1F8A4C]">
       <Navigation />
       <AnimatePresence mode="wait">
         {!selectedPost ? (
@@ -136,12 +136,12 @@ const Blog: React.FC = () => {
               <div className="max-w-4xl mb-12">
                 <div className="flex flex-col items-start gap-4 mb-4">
                   <motion.span initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}
-                    className="inline-block px-3 py-1 rounded-full bg-[#6C3BFF]/10 text-[#6C3BFF] text-[10px] font-bold uppercase tracking-widest border border-[#6C3BFF]/20"
+                    className="inline-block px-3 py-1 rounded-full bg-[#1F8A4C]/10 text-[#1F8A4C] text-[10px] font-bold uppercase tracking-widest border border-[#1F8A4C]/20"
                   >Studlyf Library</motion.span>
                   <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
                     className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#0F172A] leading-tight tracking-tight uppercase"
                   >
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B] inline-block">BLOGS</span>
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block">BLOGS</span>
                   </motion.h1>
                 </div>
                 <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
@@ -150,7 +150,7 @@ const Blog: React.FC = () => {
               </div>
 
               {loading ? (
-                <div className="flex justify-center py-20"><div className="w-8 h-8 border-4 border-gray-200 border-t-[#6C3BFF] rounded-full animate-spin" /></div>
+                <div className="flex justify-center py-20"><div className="w-8 h-8 border-4 border-gray-200 border-t-[#1F8A4C] rounded-full animate-spin" /></div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
                   {allPosts.map((post, index) => (

@@ -94,11 +94,11 @@ const JudgeManager: React.FC<JudgeManagerProps> = ({ onSelect, selectedId }) => 
                             onClick={() => onSelect(j)}
                             className={`w-full flex items-center gap-4 p-4 rounded-2xl border transition-all text-left ${
                                 selectedId === j._id
-                                    ? 'bg-[#6C3BFF]/5 border-[#6C3BFF]/30 ring-2 ring-[#6C3BFF]/20'
-                                    : 'bg-white border-slate-100 hover:border-[#6C3BFF]/20 hover:bg-slate-50'
+                                    ? 'bg-[#1F8A4C]/5 border-[#1F8A4C]/30 ring-2 ring-[#1F8A4C]/20'
+                                    : 'bg-white border-slate-100 hover:border-[#1F8A4C]/20 hover:bg-slate-50'
                             }`}
                         >
-                            <div className="w-10 h-10 bg-gradient-to-br from-[#6C3BFF] to-purple-700 rounded-xl flex items-center justify-center text-white font-black text-sm shrink-0">
+                            <div className="w-10 h-10 bg-gradient-to-br from-[#1F8A4C] to-purple-700 rounded-xl flex items-center justify-center text-white font-black text-sm shrink-0">
                                 {j.name.charAt(0).toUpperCase()}
                             </div>
                             <div className="flex-1 min-w-0">
@@ -106,7 +106,7 @@ const JudgeManager: React.FC<JudgeManagerProps> = ({ onSelect, selectedId }) => 
                                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{j.domain}</p>
                             </div>
                             {selectedId === j._id && (
-                                <UserCheck size={16} className="text-[#6C3BFF] shrink-0" />
+                                <UserCheck size={16} className="text-[#1F8A4C] shrink-0" />
                             )}
                         </button>
                     ))
@@ -128,7 +128,7 @@ const JudgeManager: React.FC<JudgeManagerProps> = ({ onSelect, selectedId }) => 
                 </div>
                 <button
                     onClick={() => setShowAdd(v => !v)}
-                    className="flex items-center gap-2 px-6 py-3 bg-slate-900 text-white rounded-[1.5rem] text-[10px] font-black uppercase tracking-widest hover:bg-[#6C3BFF] transition-all shadow-xl shadow-slate-900/10"
+                    className="flex items-center gap-2 px-6 py-3 bg-slate-900 text-white rounded-[1.5rem] text-[10px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] transition-all shadow-xl shadow-slate-900/10"
                 >
                     <Plus size={14} /> Add Judge
                 </button>
@@ -145,7 +145,7 @@ const JudgeManager: React.FC<JudgeManagerProps> = ({ onSelect, selectedId }) => 
                     >
                         <form
                             onSubmit={handleAdd}
-                            className="p-4 sm:p-8 bg-white border-2 border-[#6C3BFF]/20 rounded-[2.5rem] space-y-6 shadow-xl shadow-purple-900/5"
+                            className="p-4 sm:p-8 bg-white border-2 border-[#1F8A4C]/20 rounded-[2.5rem] space-y-6 shadow-xl shadow-purple-900/5"
                         >
                             <p className="text-sm font-black text-slate-900 uppercase tracking-widest">New Judge</p>
 
@@ -166,7 +166,7 @@ const JudgeManager: React.FC<JudgeManagerProps> = ({ onSelect, selectedId }) => 
                                         value={form.name}
                                         onChange={e => setForm(prev => ({ ...prev, name: e.target.value }))}
                                         placeholder="e.g. Sarah Chen"
-                                        className="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold text-slate-900 outline-none focus:ring-4 focus:ring-purple-50 focus:border-[#6C3BFF]/30 transition-all"
+                                        className="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold text-slate-900 outline-none focus:ring-4 focus:ring-purple-50 focus:border-[#1F8A4C]/30 transition-all"
                                         autoFocus
                                     />
                                 </div>
@@ -180,7 +180,7 @@ const JudgeManager: React.FC<JudgeManagerProps> = ({ onSelect, selectedId }) => 
                                         value={form.email}
                                         onChange={e => setForm(prev => ({ ...prev, email: e.target.value }))}
                                         placeholder="judge@university.com"
-                                        className="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold text-slate-900 outline-none focus:ring-4 focus:ring-purple-50 focus:border-[#6C3BFF]/30 transition-all"
+                                        className="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold text-slate-900 outline-none focus:ring-4 focus:ring-purple-50 focus:border-[#1F8A4C]/30 transition-all"
                                     />
                                 </div>
 
@@ -194,7 +194,7 @@ const JudgeManager: React.FC<JudgeManagerProps> = ({ onSelect, selectedId }) => 
                                         onChange={e => setForm(prev => ({ ...prev, domain: e.target.value }))}
                                         list="domain-suggestions"
                                         placeholder="e.g. AI/ML, Fintech, Healthcare"
-                                        className="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold text-slate-900 outline-none focus:ring-4 focus:ring-purple-50 focus:border-[#6C3BFF]/30 transition-all"
+                                        className="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold text-slate-900 outline-none focus:ring-4 focus:ring-purple-50 focus:border-[#1F8A4C]/30 transition-all"
                                     />
                                     <datalist id="domain-suggestions">
                                         {DOMAIN_SUGGESTIONS.map(d => <option key={d} value={d} />)}
@@ -213,7 +213,7 @@ const JudgeManager: React.FC<JudgeManagerProps> = ({ onSelect, selectedId }) => 
                                 <button
                                     type="submit"
                                     disabled={adding}
-                                    className="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-[#6C3BFF] to-purple-700 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:shadow-lg hover:shadow-purple-500/30 transition-all disabled:opacity-50"
+                                    className="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-[#1F8A4C] to-purple-700 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:shadow-lg hover:shadow-purple-500/30 transition-all disabled:opacity-50"
                                 >
                                     {adding ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />}
                                     Add Judge
@@ -227,7 +227,7 @@ const JudgeManager: React.FC<JudgeManagerProps> = ({ onSelect, selectedId }) => 
             {/* Judge List */}
             {loading ? (
                 <div className="py-16 flex flex-col items-center gap-3">
-                    <Loader2 className="w-8 h-8 text-[#6C3BFF] animate-spin" />
+                    <Loader2 className="w-8 h-8 text-[#1F8A4C] animate-spin" />
                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Loading judges...</p>
                 </div>
             ) : judges.length === 0 ? (
@@ -248,15 +248,15 @@ const JudgeManager: React.FC<JudgeManagerProps> = ({ onSelect, selectedId }) => 
                         >
                             {/* Avatar */}
                             <div className="flex items-center gap-4 mb-6">
-                                <div className="w-14 h-14 bg-gradient-to-br from-[#6C3BFF] to-purple-700 rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-lg shadow-purple-500/20">
+                                <div className="w-14 h-14 bg-gradient-to-br from-[#1F8A4C] to-purple-700 rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-lg shadow-purple-500/20">
                                     {j.name.charAt(0).toUpperCase()}
                                 </div>
                                 <div>
                                     <p className="font-black text-slate-900 text-base">{j.name}</p>
                                     {j.email && <p className="text-[10px] font-bold text-slate-400 mt-0.5">{j.email}</p>}
                                     <div className="flex items-center gap-1.5 mt-1">
-                                        <Briefcase size={10} className="text-[#6C3BFF]" />
-                                        <span className="text-[10px] font-black text-[#6C3BFF] uppercase tracking-widest">{j.domain}</span>
+                                        <Briefcase size={10} className="text-[#1F8A4C]" />
+                                        <span className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-widest">{j.domain}</span>
                                     </div>
                                 </div>
                             </div>

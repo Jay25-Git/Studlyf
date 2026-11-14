@@ -1035,14 +1035,14 @@ const AchievementRulesManager: React.FC<{ institutionId: string; onClose: () => 
           <div className="flex items-center gap-4">
             <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Event</label>
             <select value={selectedEventId} onChange={(e) => setSelectedEventId(e.target.value)}
-              className="px-5 py-3 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none min-w-[240px]">
+              className="px-5 py-3 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none min-w-[240px]">
               {events.length === 0 && <option value="">No events available</option>}
               {events.map((ev: any) => (
                 <option key={ev._id || ev.event_id} value={ev._id || ev.event_id}>{ev.title || ev.name || ev.event_name}</option>
               ))}
             </select>
           </div>
-          <button onClick={handleAddRule} className="flex items-center gap-2 px-6 py-3 bg-[#6C3BFF] text-white text-xs font-semibold uppercase tracking-wider rounded-xl hover:bg-[#5A2EE5] transition-all shadow-lg shadow-purple-100">
+          <button onClick={handleAddRule} className="flex items-center gap-2 px-6 py-3 bg-[#1F8A4C] text-white text-xs font-semibold uppercase tracking-wider rounded-xl hover:bg-[#166B3A] transition-all shadow-lg shadow-purple-100">
             <Plus size={16} /> Add Rule
           </button>
         </div>
@@ -1069,7 +1069,7 @@ const AchievementRulesManager: React.FC<{ institutionId: string; onClose: () => 
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Rule Name</label>
                 <input type="text" value={formData.rule_name} onChange={(e) => setFormData(f => ({ ...f, rule_name: e.target.value }))}
-                  placeholder="e.g., Winner" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                  placeholder="e.g., Winner" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Certificate Type</label>
@@ -1081,7 +1081,7 @@ const AchievementRulesManager: React.FC<{ institutionId: string; onClose: () => 
                     rule_config: ct?.defaultConfig || getDefaultConfig(ct?.defaultRuleType || 'custom'),
                   }));
                 }}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none">
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none">
                   {certificateTypes.map(ct => <option key={ct.value} value={ct.value}>{ct.label}</option>)}
                 </select>
               </div>
@@ -1095,7 +1095,7 @@ const AchievementRulesManager: React.FC<{ institutionId: string; onClose: () => 
                       ? { ...getDefaultConfig(newType) } : {},
                   }));
                 }}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none">
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none">
                   <option value="top_n">Top N</option>
                   <option value="rank_range">Rank Range</option>
                   <option value="rank">Exact Rank</option>
@@ -1110,7 +1110,7 @@ const AchievementRulesManager: React.FC<{ institutionId: string; onClose: () => 
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</label>
                 <select value={formData.status} onChange={(e) => setFormData(f => ({ ...f, status: e.target.value }))}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none">
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none">
                   <option value="active">Active</option><option value="draft">Draft</option><option value="archived">Archived</option>
                 </select>
               </div>
@@ -1120,7 +1120,7 @@ const AchievementRulesManager: React.FC<{ institutionId: string; onClose: () => 
                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Number of Top Positions</label>
                 <input type="number" min={1} defaultValue={formData.rule_config.top_n ?? 1} key={editingRule?.rule_id || 'new-topn'}
                   onBlur={(e) => { const v = parseInt(e.target.value); if (!isNaN(v) && v >= 1) setFormData(f => ({ ...f, rule_config: { ...f.rule_config, top_n: v } })); }}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
               </div>
             )}
             {formData.rule_type === 'rank_range' && (
@@ -1128,12 +1128,12 @@ const AchievementRulesManager: React.FC<{ institutionId: string; onClose: () => 
                 <div className="space-y-2">
                   <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Rank Start</label>
                   <input type="number" min={1} value={formData.rule_config.rank_start ?? ''} onChange={(e) => setFormData(f => ({ ...f, rule_config: { ...f.rule_config, rank_start: parseInt(e.target.value) || 1 } }))}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Rank End</label>
                   <input type="number" min={1} value={formData.rule_config.rank_end ?? ''} onChange={(e) => setFormData(f => ({ ...f, rule_config: { ...f.rule_config, rank_end: parseInt(e.target.value) || 1 } }))}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
                 </div>
               </div>
             )}
@@ -1141,28 +1141,28 @@ const AchievementRulesManager: React.FC<{ institutionId: string; onClose: () => 
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Exact Rank</label>
                 <input type="number" min={1} value={formData.rule_config.rank ?? ''} onChange={(e) => setFormData(f => ({ ...f, rule_config: { ...f.rule_config, rank: parseInt(e.target.value) || 1 } }))}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
               </div>
             )}
             {formData.rule_type === 'score_threshold' && (
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Minimum Score</label>
                 <input type="number" min={0} value={formData.rule_config.minimum_score ?? ''} onChange={(e) => setFormData(f => ({ ...f, rule_config: { ...f.rule_config, minimum_score: parseInt(e.target.value) || 0 } }))}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
               </div>
             )}
             {formData.rule_type === 'submission_completed' && (
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Required Stage</label>
                 <input type="text" value={formData.rule_config.required_stage ?? ''} onChange={(e) => setFormData(f => ({ ...f, rule_config: { ...f.rule_config, required_stage: e.target.value } }))}
-                  placeholder="e.g., final" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                  placeholder="e.g., final" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
               </div>
             )}
             {formData.rule_type === 'stage_completed' && (
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Stage ID</label>
                 <input type="text" value={formData.rule_config.stage_id ?? ''} onChange={(e) => setFormData(f => ({ ...f, rule_config: { ...f.rule_config, stage_id: e.target.value } }))}
-                  placeholder="Stage identifier" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                  placeholder="Stage identifier" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
               </div>
             )}
             {formData.rule_type === 'custom' && (
@@ -1174,19 +1174,19 @@ const AchievementRulesManager: React.FC<{ institutionId: string; onClose: () => 
                     try { setFormData(f => ({ ...f, rule_config: JSON.parse(val) })); }
                     catch { setFormData(f => ({ ...f, rule_config: val as any })); }
                   }}
-                  rows={4} placeholder='{"key": "value"}' className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 font-mono focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                  rows={4} placeholder='{"key": "value"}' className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 font-mono focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
               </div>
             )}
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Description (optional)</label>
               <textarea value={formData.rule_description} onChange={(e) => setFormData(f => ({ ...f, rule_description: e.target.value }))} rows={2}
-                placeholder="Internal notes about this rule..." className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                placeholder="Internal notes about this rule..." className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
             </div>
             <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
               <button onClick={() => { setShowForm(false); setEditingRule(null); }}
                 className="px-6 py-3 bg-white border border-slate-200 text-slate-600 text-sm font-semibold rounded-xl hover:bg-slate-50 transition-all">Cancel</button>
               <button onClick={handleSaveRule} disabled={saving}
-                className="flex items-center gap-2 px-8 py-3 bg-[#6C3BFF] text-white text-sm font-semibold rounded-xl hover:bg-[#5A2EE5] transition-all shadow-lg shadow-purple-100 disabled:opacity-50">
+                className="flex items-center gap-2 px-8 py-3 bg-[#1F8A4C] text-white text-sm font-semibold rounded-xl hover:bg-[#166B3A] transition-all shadow-lg shadow-purple-100 disabled:opacity-50">
                 {saving ? <Loader2 className="animate-spin" size={16} /> : <Save size={16} />}
                 {editingRule ? 'Update Rule' : 'Create Rule'}
               </button>
@@ -1196,7 +1196,7 @@ const AchievementRulesManager: React.FC<{ institutionId: string; onClose: () => 
 
         <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
           {loading ? (
-            <div className="flex justify-center py-16"><Loader2 className="animate-spin text-[#6C3BFF]" size={32} /></div>
+            <div className="flex justify-center py-16"><Loader2 className="animate-spin text-[#1F8A4C]" size={32} /></div>
           ) : events.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-slate-400">
               <Award size={48} className="mb-4 opacity-30" />

@@ -68,7 +68,7 @@ function AnimatedNumber({ target, suffix = '' }: { target: number; suffix?: stri
 
 /* ── Particle burst on success ── */
 function ConfettiParticle({ i }: { i: number }) {
-  const colors = ['#7c3aed', '#8b5cf6', '#a78bfa', '#6d28d9', '#c4b5fd', '#4ade80'];
+  const colors = ['#1F8A4C', '#1F8A4C', '#7FD3A0', '#166B3A', '#7FD3A0', '#4ade80'];
   const angle = (i / 20) * 360;
   const distance = 80 + Math.random() * 120;
   const x = Math.cos((angle * Math.PI) / 180) * distance;
@@ -329,7 +329,7 @@ const PortfolioBuilder: React.FC = () => {
         <Orb className="absolute -bottom-40 -right-40 w-[480px] h-[480px] rounded-full bg-blue-50/80 blur-3xl" />
         <div
           className="absolute inset-0 opacity-[0.015]"
-          style={{ backgroundImage: `radial-gradient(circle at 1px 1px, #6d28d9 1px, transparent 0)`, backgroundSize: '40px 40px' }}
+          style={{ backgroundImage: `radial-gradient(circle at 1px 1px, #166B3A 1px, transparent 0)`, backgroundSize: '40px 40px' }}
         />
       </div>
 
@@ -390,7 +390,7 @@ const PortfolioBuilder: React.FC = () => {
 
                     <motion.div variants={fadeUp} custom={3} className="flex flex-wrap gap-3 mb-14">
                       <motion.button
-                        whileHover={{ y: -2, boxShadow: '0 12px 36px rgba(124,58,237,0.4)' }}
+                        whileHover={{ y: -2, boxShadow: '0 12px 36px rgba(31, 138, 76,0.4)' }}
                         whileTap={{ scale: 0.97 }}
                         onClick={() => { setInputMethod('upload'); setStep(2); }}
                         className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-colors duration-200"
@@ -573,7 +573,7 @@ const PortfolioBuilder: React.FC = () => {
                         key={idx}
                         variants={scaleIn}
                         custom={idx}
-                        whileHover={{ y: -6, boxShadow: '0 16px 40px rgba(109,40,217,0.1)' }}
+                        whileHover={{ y: -6, boxShadow: '0 16px 40px rgba(22, 107, 58,0.1)' }}
                         transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                         className="relative p-6 rounded-2xl bg-gray-50 border border-gray-200/80 hover:border-purple-200 hover:bg-purple-50/30 transition-colors duration-300 group"
                       >
@@ -649,7 +649,7 @@ const PortfolioBuilder: React.FC = () => {
                 <FadeSection>
                   <motion.div
                     className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-purple-600 via-violet-600 to-purple-700 p-14 text-center"
-                    style={{ boxShadow: '0 30px 80px rgba(109,40,217,0.25), 0 8px 24px rgba(109,40,217,0.15)' }}
+                    style={{ boxShadow: '0 30px 80px rgba(22, 107, 58,0.25), 0 8px 24px rgba(22, 107, 58,0.15)' }}
                     whileHover={{ scale: 1.01 }}
                     transition={{ type: 'spring', stiffness: 200, damping: 20 }}
                   >
@@ -741,7 +741,7 @@ const PortfolioBuilder: React.FC = () => {
                       </div>
                       <label className="block w-full cursor-pointer">
                         <motion.div
-                          whileHover={{ borderColor: '#a855f7', backgroundColor: 'rgba(168,85,247,0.03)' }}
+                          whileHover={{ borderColor: '#1F8A4C', backgroundColor: 'rgba(31, 138, 76,0.03)' }}
                           whileTap={{ scale: 0.99 }}
                           className={`border-2 border-dashed rounded-xl p-8 text-center transition-all duration-200 ${file ? 'border-purple-300 bg-purple-50/50' : 'border-gray-200 bg-gray-50/50'}`}
                         >
@@ -1008,7 +1008,7 @@ const PortfolioBuilder: React.FC = () => {
 
                     <motion.div
                       className="bg-purple-50 rounded-2xl border border-purple-100 p-5"
-                      animate={{ borderColor: ['#e9d5ff', '#c4b5fd', '#e9d5ff'] }}
+                      animate={{ borderColor: ['#DCEFE2', '#7FD3A0', '#DCEFE2'] }}
                       transition={{ duration: 4, repeat: Infinity }}
                     >
                       <p className="text-xs font-semibold text-purple-700 mb-2">💡 Pro tip</p>
@@ -1032,7 +1032,7 @@ const PortfolioBuilder: React.FC = () => {
                       ← Back
                     </motion.button>
                     <motion.button
-                      whileHover={{ y: -2, boxShadow: '0 12px 30px rgba(124,58,237,0.35)' }}
+                      whileHover={{ y: -2, boxShadow: '0 12px 30px rgba(31, 138, 76,0.35)' }}
                       whileTap={{ scale: 0.97 }}
                       onClick={() => setStep(3)}
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-colors duration-200"
@@ -1078,7 +1078,7 @@ const PortfolioBuilder: React.FC = () => {
                     transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                     onClick={() => setSelectedTemplate(template.id)}
                     className={`cursor-pointer rounded-2xl overflow-hidden border-2 transition-all duration-200 ${selectedTemplate === template.id
-                        ? 'border-purple-500 shadow-[0_0_0_4px_rgba(124,58,237,0.12)]'
+                        ? 'border-purple-500 shadow-[0_0_0_4px_rgba(31, 138, 76,0.12)]'
                         : 'border-gray-200 shadow-[0_4px_20px_rgba(0,0,0,0.05)]'
                       }`}
                   >
@@ -1160,7 +1160,7 @@ const PortfolioBuilder: React.FC = () => {
                     ))}
                   </div>
                 </div>
-                <div className="rounded-[2rem] border border-purple-200 bg-gradient-to-br from-purple-50 to-white p-6 shadow-[0_8px_30px_rgba(124,58,237,0.08)]">
+                <div className="rounded-[2rem] border border-purple-200 bg-gradient-to-br from-purple-50 to-white p-6 shadow-[0_8px_30px_rgba(31, 138, 76,0.08)]">
                   <div className="text-[10px] font-black uppercase tracking-[0.25em] text-purple-600 mb-4">More features</div>
                   <div className="grid grid-cols-2 gap-3">
                     {['Share link', 'Portfolio preview', 'Template swap', 'Resume upload', 'Project gallery', 'Social proof'].map((item) => (
@@ -1180,7 +1180,7 @@ const PortfolioBuilder: React.FC = () => {
                       ← Back
                     </motion.button>
                     <motion.button
-                      whileHover={(!isGenerating && selectedTemplate) ? { y: -2, boxShadow: '0 12px 30px rgba(124,58,237,0.35)' } : {}}
+                      whileHover={(!isGenerating && selectedTemplate) ? { y: -2, boxShadow: '0 12px 30px rgba(31, 138, 76,0.35)' } : {}}
                       whileTap={(!isGenerating && selectedTemplate) ? { scale: 0.97 } : {}}
                       onClick={generatePortfolio}
                       disabled={isGenerating || !selectedTemplate}
@@ -1273,7 +1273,7 @@ const PortfolioBuilder: React.FC = () => {
                         <span className="text-sm font-medium text-purple-600 truncate">{generatedUrl}</span>
                       </div>
                       <motion.a
-                        whileHover={{ y: -1, boxShadow: '0 6px 20px rgba(124,58,237,0.3)' }}
+                        whileHover={{ y: -1, boxShadow: '0 6px 20px rgba(31, 138, 76,0.3)' }}
                         whileTap={{ scale: 0.96 }}
                         href={generatedUrl}
                         target="_blank"
@@ -1289,7 +1289,7 @@ const PortfolioBuilder: React.FC = () => {
 
                 <motion.div variants={fadeUp} custom={4} className="flex flex-col sm:flex-row gap-3 justify-center">
                   <motion.a
-                    whileHover={{ y: -2, boxShadow: '0 12px 30px rgba(124,58,237,0.35)' }}
+                    whileHover={{ y: -2, boxShadow: '0 12px 30px rgba(31, 138, 76,0.35)' }}
                     whileTap={{ scale: 0.97 }}
                     href={generatedUrl || '#'}
                     target="_blank"
@@ -1351,7 +1351,7 @@ const PortfolioBuilder: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <motion.button
-                    whileHover={{ scale: 1.04, boxShadow: '0 6px 20px rgba(124,58,237,0.25)' }}
+                    whileHover={{ scale: 1.04, boxShadow: '0 6px 20px rgba(31, 138, 76,0.25)' }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => { setSelectedTemplate(previewTemplate.id); setPreviewTemplate(null); }}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors duration-200"

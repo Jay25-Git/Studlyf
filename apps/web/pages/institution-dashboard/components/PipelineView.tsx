@@ -276,7 +276,7 @@ const PipelineView: React.FC<PipelineViewProps> = ({ eventId, stages }) => {
                         disabled={selectedIds.size === 0 || advancing}
                         className={`flex items-center gap-2 px-6 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all ${
                             selectedIds.size > 0 && !advancing
-                                ? 'bg-[#6C3BFF] text-white hover:scale-[1.02] shadow-lg shadow-purple-200'
+                                ? 'bg-[#1F8A4C] text-white hover:scale-[1.02] shadow-lg shadow-purple-200'
                                 : 'bg-slate-100 text-slate-400 cursor-not-allowed'
                         }`}
                     >

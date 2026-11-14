@@ -33,7 +33,7 @@ const Differentiation: React.FC = () => {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-xl"
           >
-            <h2 className="text-sm font-bold text-[#7C3AED] uppercase tracking-[0.4em] mb-4">Market Distinction</h2>
+            <h2 className="text-sm font-bold text-[#1F8A4C] uppercase tracking-[0.4em] mb-4">Market Distinction</h2>
             <h3 className="font-poppins text-5xl text-[#0F172A] italic">A standard built for those who ship.</h3>
           </motion.div>
         </div>
@@ -51,7 +51,7 @@ const Differentiation: React.FC = () => {
               <div className="rounded-2xl overflow-hidden mb-10 shadow-lg group-hover:shadow-2xl transition-all duration-500">
                 <WebImage src={item.src} alt={item.title} aspectRatio="aspect-video" />
               </div>
-              <h4 className="text-2xl font-bold text-[#0F172A] mb-4 tracking-tight group-hover:text-[#7C3AED] transition-colors">{item.title}</h4>
+              <h4 className="text-2xl font-bold text-[#0F172A] mb-4 tracking-tight group-hover:text-[#1F8A4C] transition-colors">{item.title}</h4>
               <p className="text-[#475569] leading-relaxed opacity-90">{item.content}</p>
             </motion.div>
           ))}

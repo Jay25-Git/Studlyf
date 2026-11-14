@@ -268,7 +268,7 @@ const EmailTemplatesManager: React.FC<{ eventId: string; institutionId: string }
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-3">
-            <Mail size={24} className="text-[#6C3BFF]" />
+            <Mail size={24} className="text-[#1F8A4C]" />
             Email Templates
           </h3>
           <p className="text-slate-500 text-sm font-bold mt-1">
@@ -314,7 +314,7 @@ const EmailTemplatesManager: React.FC<{ eventId: string; institutionId: string }
               onClick={() => { setSelectedType(tt.type); setEditing(null); setError(null); }}
               className={`text-left p-5 rounded-2xl border-2 transition-all ${
                 isSelected
-                  ? 'border-[#6C3BFF] bg-purple-50 shadow-lg shadow-purple-100'
+                  ? 'border-[#1F8A4C] bg-purple-50 shadow-lg shadow-purple-100'
                   : isActive
                     ? 'border-emerald-200 bg-emerald-50/50'
                     : 'border-slate-100 bg-white hover:border-slate-200 hover:shadow-md'
@@ -348,7 +348,7 @@ const EmailTemplatesManager: React.FC<{ eventId: string; institutionId: string }
                 Subject: <span className="font-bold">{activeTemplate.subject}</span>
               </p>
             </div>
-            <button onClick={startEditing} className="px-5 py-3 bg-[#6C3BFF] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#5a2ee6] transition-all">
+            <button onClick={startEditing} className="px-5 py-3 bg-[#1F8A4C] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#5a2ee6] transition-all">
               Customize
             </button>
           </div>
@@ -362,7 +362,7 @@ const EmailTemplatesManager: React.FC<{ eventId: string; institutionId: string }
               <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">No active template</span>
               <p className="text-sm text-slate-600 mt-0.5">The default system template will be used until you activate a custom one.</p>
             </div>
-            <button onClick={startEditing} className="px-5 py-3 bg-[#6C3BFF] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#5a2ee6] transition-all flex items-center gap-2">
+            <button onClick={startEditing} className="px-5 py-3 bg-[#1F8A4C] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#5a2ee6] transition-all flex items-center gap-2">
               <Plus size={14} /> Create Custom
             </button>
           </div>
@@ -442,7 +442,7 @@ const EmailTemplatesManager: React.FC<{ eventId: string; institutionId: string }
               <button
                 onClick={() => setShowPreview(!showPreview)}
                 className={`px-5 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2 ${
-                  showPreview ? 'bg-[#6C3BFF] text-white' : 'bg-slate-100 text-slate-600'
+                  showPreview ? 'bg-[#1F8A4C] text-white' : 'bg-slate-100 text-slate-600'
                 }`}
               >
                 {showPreview ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -457,7 +457,7 @@ const EmailTemplatesManager: React.FC<{ eventId: string; institutionId: string }
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="px-8 py-3 bg-[#6C3BFF] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#5a2ee6] transition-all flex items-center gap-2 disabled:opacity-50"
+                className="px-8 py-3 bg-[#1F8A4C] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#5a2ee6] transition-all flex items-center gap-2 disabled:opacity-50"
               >
                 {saving ? (
                   <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -476,7 +476,7 @@ const EmailTemplatesManager: React.FC<{ eventId: string; institutionId: string }
               value={subject}
               onChange={e => setSubject(e.target.value)}
               placeholder="e.g. Congratulations {team_name}! You've advanced to {stage_name}"
-              className="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-4 focus:ring-purple-50 focus:border-[#6C3BFF] transition-all"
+              className="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-4 focus:ring-purple-50 focus:border-[#1F8A4C] transition-all"
             />
           </div>
 
@@ -504,7 +504,7 @@ const EmailTemplatesManager: React.FC<{ eventId: string; institutionId: string }
               value={bodyHtml}
               onChange={e => setBodyHtml(e.target.value)}
               rows={16}
-              className="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-mono text-slate-900 focus:outline-none focus:ring-4 focus:ring-purple-50 focus:border-[#6C3BFF] transition-all resize-y"
+              className="w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-mono text-slate-900 focus:outline-none focus:ring-4 focus:ring-purple-50 focus:border-[#1F8A4C] transition-all resize-y"
               placeholder="<html><body><!-- Your email HTML here --></body></html>"
             />
           </div>

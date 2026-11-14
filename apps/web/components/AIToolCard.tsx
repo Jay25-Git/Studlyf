@@ -29,11 +29,11 @@ const AIToolCard: React.FC<{ tool: Tool; isBookmarked: boolean; onToggleBookmark
         <motion.div
             whileHover={{ y: -8, scale: 1.02 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="group bg-white border border-gray-100 rounded-[1.5rem] p-6 flex flex-col h-full relative overflow-hidden hover:border-[#7C3AED]/20 hover:shadow-[0_20px_40px_rgba(124,58,237,0.08)] transition-all"
+            className="group bg-white border border-gray-100 rounded-[1.5rem] p-6 flex flex-col h-full relative overflow-hidden hover:border-[#1F8A4C]/20 hover:shadow-[0_20px_40px_rgba(31, 138, 76,0.08)] transition-all"
         >
             {/* Category Badge & Share */}
             <div className="flex justify-between items-start mb-6">
-                <div className="w-14 h-14 rounded-2xl bg-[#F9FAFB] border border-gray-100 p-2 flex items-center justify-center overflow-hidden group-hover:border-[#7C3AED]/20 transition-colors">
+                <div className="w-14 h-14 rounded-2xl bg-[#F9FAFB] border border-gray-100 p-2 flex items-center justify-center overflow-hidden group-hover:border-[#1F8A4C]/20 transition-colors">
                     <img
                         src={tool.logo}
                         alt={tool.name}
@@ -55,19 +55,19 @@ const AIToolCard: React.FC<{ tool: Tool; isBookmarked: boolean; onToggleBookmark
                     </button>
                     <button
                         onClick={handleShare}
-                        className="p-1.5 bg-[#F9FAFB] hover:bg-gray-100 text-gray-400 hover:text-[#7C3AED] rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
+                        className="p-1.5 bg-[#F9FAFB] hover:bg-gray-100 text-gray-400 hover:text-[#1F8A4C] rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
                         title="Share Tool"
                     >
                         {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Share2 className="w-3.5 h-3.5" />}
                     </button>
-                    <span className="px-3 py-1 bg-[#F5F3FF] text-[#7C3AED] text-[10px] uppercase font-black tracking-widest rounded-full border border-[#7C3AED]/10">
+                    <span className="px-3 py-1 bg-[#F4F1EA] text-[#1F8A4C] text-[10px] uppercase font-black tracking-widest rounded-full border border-[#1F8A4C]/10">
                         {tool.category}
                     </span>
                 </div>
             </div>
 
             <div className="flex-grow">
-                <h3 className="text-xl font-bold text-[#111827] mb-2 group-hover:text-[#7C3AED] transition-colors tracking-tight">
+                <h3 className="text-xl font-bold text-[#111827] mb-2 group-hover:text-[#1F8A4C] transition-colors tracking-tight">
                     {tool.name}
                 </h3>
                 <p className="text-sm text-[#6B7280] leading-relaxed line-clamp-3 mb-6 font-medium">
@@ -102,7 +102,7 @@ const AIToolCard: React.FC<{ tool: Tool; isBookmarked: boolean; onToggleBookmark
                     gap: 8px;
                     width: 100%;
                     padding: 12px 0;
-                    background: #7C3AED;
+                    background: #1F8A4C;
                     color: #fff;
                     font-weight: 800;
                     font-size: 12px;
@@ -113,7 +113,7 @@ const AIToolCard: React.FC<{ tool: Tool; isBookmarked: boolean; onToggleBookmark
                     cursor: pointer;
                     overflow: hidden;
                     transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
-                    box-shadow: 0 4px 20px rgba(124,58,237,0.4), 0 1px 0 rgba(255,255,255,0.12) inset;
+                    box-shadow: 0 4px 20px rgba(31, 138, 76,0.4), 0 1px 0 rgba(255,255,255,0.12) inset;
                     text-decoration: none;
                 }
                 .tc-btn::before {
@@ -137,7 +137,7 @@ const AIToolCard: React.FC<{ tool: Tool; isBookmarked: boolean; onToggleBookmark
                 }
                 .tc-btn:hover {
                     transform: translateY(-2px) scale(1.02);
-                    box-shadow: 0 0 0 5px rgba(139,92,246,0.18), 0 0 32px 12px rgba(139,92,246,0.45), 0 16px 40px rgba(109,40,217,0.5);
+                    box-shadow: 0 0 0 5px rgba(31, 138, 76,0.18), 0 0 32px 12px rgba(31, 138, 76,0.45), 0 16px 40px rgba(22, 107, 58,0.5);
                 }
                 .tc-btn:active { transform: scale(0.97); }
                 .tc-orb {
@@ -147,9 +147,9 @@ const AIToolCard: React.FC<{ tool: Tool; isBookmarked: boolean; onToggleBookmark
                     filter: blur(7px);
                     z-index: 1;
                 }
-                .tc-orb1 { width:28px; height:28px; background:radial-gradient(circle,rgba(196,168,255,0.95),transparent 70%); top:-4px; left:18px; animation:tc-orb1 3.2s ease-in-out infinite; }
+                .tc-orb1 { width:28px; height:28px; background:radial-gradient(circle,rgba(127, 211, 160,0.95),transparent 70%); top:-4px; left:18px; animation:tc-orb1 3.2s ease-in-out infinite; }
                 .tc-orb2 { width:22px; height:22px; background:radial-gradient(circle,rgba(255,255,255,0.8),transparent 70%);  bottom:-2px; right:48px; animation:tc-orb2 4s ease-in-out infinite; }
-                .tc-orb3 { width:18px; height:18px; background:radial-gradient(circle,rgba(167,139,250,0.9),transparent 70%); top:4px; right:18px;  animation:tc-orb3 2.6s ease-in-out infinite; }
+                .tc-orb3 { width:18px; height:18px; background:radial-gradient(circle,rgba(127, 211, 160,0.9),transparent 70%); top:4px; right:18px;  animation:tc-orb3 2.6s ease-in-out infinite; }
                 .tc-label { position:relative; z-index:5; display:flex; align-items:center; gap:8px; }
             `}</style>
             <a

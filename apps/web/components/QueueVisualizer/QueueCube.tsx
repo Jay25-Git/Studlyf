@@ -26,7 +26,7 @@ export function QueueCube({ element, targetX, isFront, isRear }: QueueCubeProps)
     groupRef.current.scale.setScalar(nextScale);
   });
 
-  const baseColor = element.highlighted ? '#facc15' : isFront ? '#22d3ee' : isRear ? '#818cf8' : '#7c3aed';
+  const baseColor = element.highlighted ? '#facc15' : isFront ? '#22d3ee' : isRear ? '#7FD3A0' : '#1F8A4C';
 
   return (
     <group ref={groupRef} position={[targetX, 1.2, 0]}>
@@ -34,9 +34,9 @@ export function QueueCube({ element, targetX, isFront, isRear }: QueueCubeProps)
         <meshStandardMaterial color={baseColor} emissive={baseColor} emissiveIntensity={0.35} metalness={0.3} roughness={0.4} transparent opacity={0.9} />
       </RoundedBox>
       <Text position={[0, 0, 0.52]} fontSize={0.4} color="white" anchorX="center" anchorY="middle">{element.value.toString()}</Text>
-      <Text position={[0, -0.8, 0]} fontSize={0.18} color="#a78bfa" anchorX="center" anchorY="middle">[{element.index}]</Text>
+      <Text position={[0, -0.8, 0]} fontSize={0.18} color="#7FD3A0" anchorX="center" anchorY="middle">[{element.index}]</Text>
       {isFront && <Text position={[0, 0.75, 0]} fontSize={0.16} color="#22d3ee" anchorX="center" anchorY="middle">FRONT</Text>}
-      {isRear && <Text position={[0, 0.75, 0]} fontSize={0.16} color="#818cf8" anchorX="center" anchorY="middle">REAR</Text>}
+      {isRear && <Text position={[0, 0.75, 0]} fontSize={0.16} color="#7FD3A0" anchorX="center" anchorY="middle">REAR</Text>}
     </group>
   );
 }

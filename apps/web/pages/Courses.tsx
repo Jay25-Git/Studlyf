@@ -72,8 +72,8 @@ const CourseCard = ({
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500" />
 
         <div className="absolute top-6 left-6 flex gap-2">
-          <span className="bg-white/90 backdrop-blur-md text-[#7C3AED] text-[8px] font-black px-4 py-2 uppercase tracking-widest rounded-full shadow-lg">{displayDuration}</span>
-          <span className="bg-[#7C3AED] text-white text-[8px] font-black px-4 py-2 uppercase tracking-widest rounded-full shadow-lg">{difficulty}</span>
+          <span className="bg-white/90 backdrop-blur-md text-[#1F8A4C] text-[8px] font-black px-4 py-2 uppercase tracking-widest rounded-full shadow-lg">{displayDuration}</span>
+          <span className="bg-[#1F8A4C] text-white text-[8px] font-black px-4 py-2 uppercase tracking-widest rounded-full shadow-lg">{difficulty}</span>
           {is_bestseller && (
             <span className="bg-yellow-500 text-white text-[8px] font-black px-4 py-2 uppercase tracking-widest rounded-full shadow-lg">Bestseller</span>
           )}
@@ -88,13 +88,13 @@ const CourseCard = ({
 
         <div className="absolute bottom-6 left-10 right-10">
           <h3 className="text-2xl font-black text-white mb-2 font-sans leading-tight uppercase tracking-tighter">{title}</h3>
-          <div className="h-1 w-12 bg-[#7C3AED] rounded-full group-hover:w-full transition-all duration-500" />
+          <div className="h-1 w-12 bg-[#1F8A4C] rounded-full group-hover:w-full transition-all duration-500" />
         </div>
       </div>
 
       <div className="p-10 flex-grow flex flex-col">
         <div className="flex items-center justify-between mb-4">
-          <span className="text-[9px] font-black text-[#7C3AED] uppercase tracking-[0.3em]">{role_tag}</span>
+          <span className="text-[9px] font-black text-[#1F8A4C] uppercase tracking-[0.3em]">{role_tag}</span>
           {rating && (
             <div className="flex items-center gap-1">
               <div className="flex gap-0.5">
@@ -115,7 +115,7 @@ const CourseCard = ({
 
         <div className="flex flex-wrap gap-2 mb-10">
           {displaySkills.map((s: string) => (
-            <span key={s} className="text-[9px] font-bold uppercase tracking-widest text-[#6B7280] bg-[#F9FAFB] px-4 py-2 rounded-xl border border-gray-100 group-hover:bg-[#F5F3FF] group-hover:border-[#7C3AED]/10 transition-colors">{s}</span>
+            <span key={s} className="text-[9px] font-bold uppercase tracking-widest text-[#6B7280] bg-[#F9FAFB] px-4 py-2 rounded-xl border border-gray-100 group-hover:bg-[#F4F1EA] group-hover:border-[#1F8A4C]/10 transition-colors">{s}</span>
           ))}
         </div>
 
@@ -124,7 +124,7 @@ const CourseCard = ({
             {price && price > 0 ? (
               <div className="text-2xl font-black text-[#111827]">₹{Number(price).toLocaleString('en-IN')}</div>
             ) : (
-              <div className="text-lg font-black text-[#7C3AED]">FREE</div>
+              <div className="text-lg font-black text-[#1F8A4C]">FREE</div>
             )}
           </div>
 
@@ -264,8 +264,8 @@ const Courses: React.FC = () => {
   if (loading) return (
     <div className="min-h-screen bg-white px-6 py-32 flex items-start justify-center">
       <div className="w-full max-w-5xl rounded-[2.5rem] border border-gray-100 bg-white shadow-sm p-8 sm:p-10">
-        <div className="flex items-center gap-3 mb-6 text-[#7C3AED] font-black text-[10px] uppercase tracking-[0.3em]">
-          <div className="w-4 h-4 rounded-full border-2 border-[#7C3AED]/20 border-t-[#7C3AED] animate-spin" />
+        <div className="flex items-center gap-3 mb-6 text-[#1F8A4C] font-black text-[10px] uppercase tracking-[0.3em]">
+          <div className="w-4 h-4 rounded-full border-2 border-[#1F8A4C]/20 border-t-[#1F8A4C] animate-spin" />
           Loading courses
         </div>
         <div className="h-10 w-80 max-w-full rounded-full bg-gray-100 animate-pulse mb-4" />
@@ -281,16 +281,16 @@ const Courses: React.FC = () => {
   return (
     <div className="pt-40 pb-32 px-6 bg-white min-h-screen relative overflow-hidden">
       <div className="absolute inset-0 bg-grid-tech opacity-[0.03] pointer-events-none" />
-      <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-[#7C3AED]/5 to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-[#1F8A4C]/5 to-transparent pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         <header className="mb-12 sm:mb-24 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="inline-block bg-[#F5F3FF] border border-[#7C3AED]/10 px-4 sm:px-6 py-2 rounded-full mb-6 sm:mb-8"
+            className="inline-block bg-[#F4F1EA] border border-[#1F8A4C]/10 px-4 sm:px-6 py-2 rounded-full mb-6 sm:mb-8"
           >
-            <span className="text-[8px] sm:text-[10px] font-black text-[#7C3AED] uppercase tracking-[0.4em]">Proprietary Curriculum</span>
+            <span className="text-[8px] sm:text-[10px] font-black text-[#1F8A4C] uppercase tracking-[0.4em]">Proprietary Curriculum</span>
           </motion.div>
 
           <motion.h1
@@ -298,7 +298,7 @@ const Courses: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl sm:text-6xl md:text-8xl font-black text-[#111827] mb-6 sm:mb-8 tracking-tighter uppercase leading-[0.9]"
           >
-            Engineering <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B] inline-block">READINESS.</span>
+            Engineering <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block">READINESS.</span>
           </motion.h1>
 
           <motion.p
@@ -319,7 +319,7 @@ const Courses: React.FC = () => {
               onClick={() => setActiveCategory(cat)}
               className={`px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl text-[8px] sm:text-[10px] font-black uppercase tracking-[0.2em] transition-all border whitespace-nowrap ${activeCategory === cat
                 ? 'bg-[#111827] text-white border-[#111827] shadow-xl shadow-black/10 scale-105'
-                : 'bg-white text-gray-400 border-gray-100 hover:border-[#7C3AED]/30 hover:text-gray-600'
+                : 'bg-white text-gray-400 border-gray-100 hover:border-[#1F8A4C]/30 hover:text-gray-600'
                 }`}
             >
               {cat}

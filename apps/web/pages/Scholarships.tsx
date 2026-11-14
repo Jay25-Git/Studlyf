@@ -35,9 +35,9 @@ const allScholarships = [
     provider: 'HDFC Bank',
     link: 'https://www.buddy4study.com/page/hdfc-bank-parivartan-ecss-scholarship',
     icon: Landmark,
-    color: 'text-[#6C2BFF]',
-    bg: 'bg-[#6C2BFF]/10',
-    btnHover: 'hover:bg-[#6C2BFF]/20'
+    color: 'text-[#1F8A4C]',
+    bg: 'bg-[#1F8A4C]/10',
+    btnHover: 'hover:bg-[#1F8A4C]/20'
   },
   {
     id: 3,
@@ -49,9 +49,9 @@ const allScholarships = [
     provider: 'Aditya Birla Capital Foundation',
     link: 'https://www.buddy4study.com/page/aditya-birla-capital-scholarship',
     icon: Award,
-    color: 'text-[#EC4899]',
-    bg: 'bg-[#EC4899]/10',
-    btnHover: 'hover:bg-[#EC4899]/20'
+    color: 'text-[#166B3A]',
+    bg: 'bg-[#166B3A]/10',
+    btnHover: 'hover:bg-[#166B3A]/20'
   },
   {
     id: 4,

@@ -35,21 +35,21 @@ export function generatePdfHtml(data: ResumeData, template: string = 'classic') 
   if (template === 'modern') {
     const pHtml = `
             <div style="text-align:center;margin-bottom:30px">
-                <h1 style="font-family:'Poppins',sans-serif;font-size:32pt;font-weight:300;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase;color:#1e293b">
+                <h1 style="font-family:'Manrope',sans-serif;font-size:32pt;font-weight:300;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase;color:#1e293b">
                     ${p.firstName || "FIRST"} <span style="font-weight:600">${p.lastName || "LAST"}</span>
                 </h1>
-                <div style="font-family:'Poppins',sans-serif;font-size:10pt;color:#64748b;letter-spacing:1px;margin-bottom:15px">
+                <div style="font-family:'Manrope',sans-serif;font-size:10pt;color:#64748b;letter-spacing:1px;margin-bottom:15px">
                     ${p.email || ""} ${p.phone ? ` • ${p.phone}` : ""} ${p.address ? ` • ${p.address}` : ""}
                 </div>
                 <div style="border-bottom:1px solid #e2e8f0;width:100%"></div>
             </div>`;
     const sectionHeader = (title: string) => `
             <div style="display:flex;align-items:center;margin:20px 0 12px 0">
-                <h2 style="font-family:'Poppins',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#0f172a;margin-right:15px;white-space:nowrap">${title}</h2>
+                <h2 style="font-family:'Manrope',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#0f172a;margin-right:15px;white-space:nowrap">${title}</h2>
                 <div style="height:1px;background:#f1f5f9;width:100%"></div>
             </div>`;
     const eduHtml = edu.map((e: any) => `
-            <div style="margin-bottom:12px;font-family:'Poppins',sans-serif">
+            <div style="margin-bottom:12px;font-family:'Manrope',sans-serif">
                 <div style="display:flex;justify-content:space-between;align-items:baseline">
                     <span style="font-weight:700;font-size:11pt;color:#1e293b">${e.institution || ""}</span>
                     <span style="font-size:9pt;color:#64748b;font-weight:500">${e.year || ""}</span>
@@ -60,7 +60,7 @@ export function generatePdfHtml(data: ResumeData, template: string = 'classic') 
                 </div>
             </div>`).join("");
     const expHtml = exp.map((ex: any) => `
-            <div style="margin-bottom:18px;font-family:'Poppins',sans-serif">
+            <div style="margin-bottom:18px;font-family:'Manrope',sans-serif">
                 <div style="display:flex;justify-content:space-between;align-items:baseline">
                     <span style="font-weight:700;font-size:11pt;color:#1e293b">${ex.company || ""}</span>
                     <span style="font-size:9pt;color:#64748b;font-weight:500">${ex.range || ""}</span>
@@ -73,8 +73,8 @@ export function generatePdfHtml(data: ResumeData, template: string = 'classic') 
                     ${ex.points.split('\n').filter((pt: string) => pt.trim()).map((pt: string) => `<li style="font-size:9.5pt;color:#334155;margin-bottom:4px;line-height:1.4">${pt}</li>`).join("")}
                 </ul>
             </div>`).join("");
-    return `<!DOCTYPE html><html><head><meta charset="UTF-8"/><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/><style>
-            body { font-family: 'Poppins', sans-serif; line-height: 1.5; color: #1e293b; margin: 0; padding: 45px; }
+    return `<!DOCTYPE html><html><head><meta charset="UTF-8"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet"/><style>
+            body { font-family: 'Manrope', sans-serif; line-height: 1.5; color: #1e293b; margin: 0; padding: 45px; }
             * { box-sizing: border-box; }
             @page { size: A4; margin: 0; }
         </style></head><body>
@@ -127,7 +127,7 @@ export function generatePdfHtml(data: ResumeData, template: string = 'classic') 
             <ul style="padding-left:14pt;margin:0;">${add.honorsAndAwards.map(h => `<li style="font-size:9pt;margin-bottom:2pt">${h}</li>`).join("")}</ul></div>` : "";
 
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"/><style>
-        body { font-family: 'Poppins', sans-serif; line-height: 1.5; color: black; margin: 0; padding: 40px; }
+        body { font-family: 'Manrope', sans-serif; line-height: 1.5; color: black; margin: 0; padding: 40px; }
         * { box-sizing: border-box; }
         @page { size: A4; margin: 0; }
         h1, h2, div, p, span, ul, li { margin: 0; padding: 0; }

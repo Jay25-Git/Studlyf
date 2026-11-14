@@ -277,7 +277,7 @@ const InstitutionNavbar: React.FC<{ refreshKey?: number, onNavigate?: (tab: stri
             <motion.div 
                 initial={{ y: -20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                className="w-full bg-[#6C3BFF] h-16 rounded-[1.5rem] shadow-2xl shadow-purple-200 flex items-center px-6 relative group"
+                className="w-full bg-[#1F8A4C] h-16 rounded-[1.5rem] shadow-2xl shadow-purple-200 flex items-center px-6 relative group"
             >
                 {/* 1. Left (Empty to match old layout) */}
                 <div className="w-12 shrink-0 hidden lg:block" />
@@ -340,7 +340,7 @@ const InstitutionNavbar: React.FC<{ refreshKey?: number, onNavigate?: (tab: stri
                                                         className="w-full flex items-center justify-between p-4 hover:bg-slate-50 rounded-2xl transition-all text-left group"
                                                     >
                                                         <div className="flex items-center gap-4">
-                                                            <div className="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center text-[#6C3BFF]">
+                                                            <div className="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center text-[#1F8A4C]">
                                                                 <Zap size={18} />
                                                             </div>
                                                             <div>
@@ -348,7 +348,7 @@ const InstitutionNavbar: React.FC<{ refreshKey?: number, onNavigate?: (tab: stri
                                                                 <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{result.type}</p>
                                                             </div>
                                                         </div>
-                                                        <ChevronDown className="-rotate-90 text-slate-300 group-hover:text-[#6C3BFF] transition-colors" size={16} />
+                                                        <ChevronDown className="-rotate-90 text-slate-300 group-hover:text-[#1F8A4C] transition-colors" size={16} />
                                                     </button>
                                                 ))}
                                             </div>
@@ -386,7 +386,7 @@ const InstitutionNavbar: React.FC<{ refreshKey?: number, onNavigate?: (tab: stri
                             >
                                 <Bell size={20} className={`${isNotifOpen ? 'fill-white' : ''} transition-all`} />
                                 {notifCount > 0 && (
-                                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 border-2 border-[#6C3BFF] rounded-full flex items-center justify-center text-[9px] font-black text-white animate-pulse">
+                                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 border-2 border-[#1F8A4C] rounded-full flex items-center justify-center text-[9px] font-black text-white animate-pulse">
                                         {notifCount}
                                     </span>
                                 )}
@@ -398,14 +398,14 @@ const InstitutionNavbar: React.FC<{ refreshKey?: number, onNavigate?: (tab: stri
                                         initial={{ opacity: 0, y: 20, scale: 0.9, filter: 'blur(10px)' }}
                                         animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
                                         exit={{ opacity: 0, y: 20, scale: 0.9, filter: 'blur(10px)' }}
-                                        className="absolute right-0 mt-5 w-80 bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_20px_50px_rgba(108,59,255,0.3)] border border-white overflow-hidden z-50"
+                                        className="absolute right-0 mt-5 w-80 bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_20px_50px_rgba(31, 138, 76,0.3)] border border-white overflow-hidden z-50"
                                     >
                                         <div className="p-7 border-b border-slate-50 flex items-center justify-between bg-gradient-to-r from-purple-50/50 to-transparent">
                                             <div>
                                                 <p className="font-black text-slate-900 uppercase tracking-[0.2em] text-[10px]">Command Center</p>
-                                                <p className="text-[10px] text-[#6C3BFF] font-bold mt-0.5">Real-time Activity</p>
+                                                <p className="text-[10px] text-[#1F8A4C] font-bold mt-0.5">Real-time Activity</p>
                                             </div>
-                                            <div className="px-3 py-1.5 bg-[#6C3BFF] text-white rounded-full text-[10px] font-black shadow-lg shadow-purple-200">
+                                            <div className="px-3 py-1.5 bg-[#1F8A4C] text-white rounded-full text-[10px] font-black shadow-lg shadow-purple-200">
                                                 {notifCount} LIVE
                                             </div>
                                         </div>
@@ -422,11 +422,11 @@ const InstitutionNavbar: React.FC<{ refreshKey?: number, onNavigate?: (tab: stri
                                                             className="p-4 hover:bg-purple-50/50 rounded-3xl transition-all cursor-pointer group/item border border-transparent hover:border-purple-100"
                                                         >
                                                             <div className="flex gap-4">
-                                                                <div className="w-11 h-11 bg-white rounded-2xl shadow-sm border border-slate-50 flex items-center justify-center text-slate-400 group-hover/item:bg-[#6C3BFF] group-hover/item:text-white group-hover/item:scale-110 transition-all duration-300">
+                                                                <div className="w-11 h-11 bg-white rounded-2xl shadow-sm border border-slate-50 flex items-center justify-center text-slate-400 group-hover/item:bg-[#1F8A4C] group-hover/item:text-white group-hover/item:scale-110 transition-all duration-300">
                                                                     <Zap size={18} />
                                                                 </div>
                                                                 <div className="flex-1">
-                                                                    <p className="text-sm font-bold text-slate-900 leading-tight group-hover/item:text-[#6C3BFF] transition-colors">
+                                                                    <p className="text-sm font-bold text-slate-900 leading-tight group-hover/item:text-[#1F8A4C] transition-colors">
                                                                         {n.message || 'New system update available'}
                                                                     </p>
                                                                     <div className="flex items-center gap-2 mt-2">
@@ -446,7 +446,7 @@ const InstitutionNavbar: React.FC<{ refreshKey?: number, onNavigate?: (tab: stri
                                                             rotate: [0, 5, -5, 0]
                                                         }}
                                                         transition={{ repeat: Infinity, duration: 4 }}
-                                                        className="w-24 h-24 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-6 text-[#6C3BFF]/20"
+                                                        className="w-24 h-24 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-6 text-[#1F8A4C]/20"
                                                     >
                                                         <Bell size={40} />
                                                     </motion.div>
@@ -459,7 +459,7 @@ const InstitutionNavbar: React.FC<{ refreshKey?: number, onNavigate?: (tab: stri
                                         {notifications.length > 0 && (
                                             <button 
                                                 onClick={handleMarkAllAsRead}
-                                                className="w-full p-5 bg-slate-50 hover:bg-slate-100 text-[10px] font-black text-[#6C3BFF] uppercase tracking-[0.3em] transition-all border-t border-slate-100"
+                                                className="w-full p-5 bg-slate-50 hover:bg-slate-100 text-[10px] font-black text-[#1F8A4C] uppercase tracking-[0.3em] transition-all border-t border-slate-100"
                                             >
                                                 Mark all as read
                                             </button>
@@ -476,7 +476,7 @@ const InstitutionNavbar: React.FC<{ refreshKey?: number, onNavigate?: (tab: stri
                         className="flex items-center gap-2.5 p-1 bg-white/10 border border-white/10 rounded-full hover:bg-white/20 transition-all cursor-pointer group"
                     >
                         {/* Logo replaces the 'N' */}
-                        <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#6C3BFF] font-black shadow-lg overflow-hidden shrink-0 border border-white/20 text-xs">
+                        <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#1F8A4C] font-black shadow-lg overflow-hidden shrink-0 border border-white/20 text-xs">
                              {profile?.logo_url && !imgError ? (
                                 <img
                                     src={resolveMediaUrl(profile.logo_url)}

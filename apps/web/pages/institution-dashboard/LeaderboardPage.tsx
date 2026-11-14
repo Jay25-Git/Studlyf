@@ -516,7 +516,7 @@ export default function LiveResultsDashboard() {
             </button>
             <button 
               onClick={handleIssueCertificates}
-              className="flex items-center px-4 py-2 bg-[#4f46e5] text-white rounded-lg hover:bg-[#4338ca] font-medium text-sm transition-colors shadow-sm"
+              className="flex items-center px-4 py-2 bg-[#166B3A] text-white rounded-lg hover:bg-[#166B3A] font-medium text-sm transition-colors shadow-sm"
             >
               <Award className="w-4 h-4 mr-2" /> Issue Winner Certificates
             </button>
@@ -624,7 +624,7 @@ export default function LiveResultsDashboard() {
                 onClick={() => { setActiveTab(tab.id); setCurrentPage(1); }}
                 className={`py-4 px-4 text-sm font-medium border-b-2 transition-colors ${
                   activeTab === tab.id
-                    ? 'border-[#4f46e5] text-[#4f46e5]'
+                    ? 'border-[#166B3A] text-[#166B3A]'
                     : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
                 }`}
               >
@@ -637,7 +637,7 @@ export default function LiveResultsDashboard() {
           {loading ? (
             <div className="flex items-center justify-center py-24">
               <div className="flex flex-col items-center space-y-3">
-                <div className="w-8 h-8 border-2 border-[#4f46e5] border-t-transparent rounded-full animate-spin" />
+                <div className="w-8 h-8 border-2 border-[#166B3A] border-t-transparent rounded-full animate-spin" />
                 <p className="text-sm text-slate-500 font-medium">Loading leaderboard data...</p>
               </div>
             </div>
@@ -729,12 +729,12 @@ export default function LiveResultsDashboard() {
                               <div className="flex items-center space-x-1 mb-1 flex-wrap">
                                 <button
                                   onClick={() => setSelectedTeam(row)}
-                                  className="font-bold text-slate-900 hover:text-[#4f46e5] transition-colors text-left text-xs leading-tight"
+                                  className="font-bold text-slate-900 hover:text-[#166B3A] transition-colors text-left text-xs leading-tight"
                                 >
                                   {teamInfo.name}
                                 </button>
                                 {teamInfo.isVerified && (
-                                  <span className="px-1 py-0.5 rounded text-[9px] font-semibold bg-indigo-50 text-[#4f46e5]">Verified</span>
+                                  <span className="px-1 py-0.5 rounded text-[9px] font-semibold bg-indigo-50 text-[#166B3A]">Verified</span>
                                 )}
                               </div>
                               {teamInfo.subtitle && (
@@ -860,7 +860,7 @@ export default function LiveResultsDashboard() {
                         onClick={() => setCurrentPage(pageNum)}
                         className={`px-3 py-1.5 rounded text-sm font-medium transition-colors ${
                           currentPage === pageNum
-                            ? 'border border-[#4f46e5] bg-indigo-50 text-[#4f46e5]'
+                            ? 'border border-[#166B3A] bg-indigo-50 text-[#166B3A]'
                             : 'border border-slate-200 text-slate-600 hover:bg-slate-50'
                         }`}
                       >
@@ -920,7 +920,7 @@ export default function LiveResultsDashboard() {
               {/* Header: Rank + Team Info */}
               <div className="flex items-center space-x-4">
                 <div className="w-14 h-14 rounded-full bg-indigo-50 flex items-center justify-center border border-indigo-200">
-                  <Users className="w-6 h-6 text-[#4f46e5]" />
+                  <Users className="w-6 h-6 text-[#166B3A]" />
                 </div>
                 <div>
                   <h4 className="font-bold text-lg text-slate-900">{teamInfo.name}</h4>
@@ -1028,7 +1028,7 @@ export default function LiveResultsDashboard() {
             <div className="px-4 sm:px-6 py-4 border-t border-slate-200 bg-slate-50 flex justify-end">
               <button
                 onClick={() => setSelectedTeam(null)}
-                className="px-4 py-2 bg-[#4f46e5] text-white rounded-lg hover:bg-[#4338ca] text-sm font-medium transition-colors"
+                className="px-4 py-2 bg-[#166B3A] text-white rounded-lg hover:bg-[#166B3A] text-sm font-medium transition-colors"
               >
                 Close
               </button>
@@ -1054,7 +1054,7 @@ export default function LiveResultsDashboard() {
             <div className="px-4 sm:px-6 py-4 border-t border-slate-200 bg-slate-50 flex justify-end">
               <button
                 onClick={() => setPreviewRecommendation(null)}
-                className="px-4 py-2 bg-[#4f46e5] text-white rounded-lg hover:bg-[#4338ca] text-sm font-medium transition-colors"
+                className="px-4 py-2 bg-[#166B3A] text-white rounded-lg hover:bg-[#166B3A] text-sm font-medium transition-colors"
               >
                 Close
               </button>

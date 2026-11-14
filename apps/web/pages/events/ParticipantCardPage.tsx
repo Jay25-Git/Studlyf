@@ -172,7 +172,7 @@ const ParticipantCardPage: React.FC = () => {
                     <Shield size={48} className="mx-auto text-slate-300" />
                     <h1 className="text-3xl font-black text-slate-900">Participant card unavailable</h1>
                     <p className="text-slate-500 font-medium">Please register for the event first, then open your participant card again.</p>
-                    <button onClick={() => navigate(`/events/${eventId}/package`)} className="px-6 py-3 rounded-full bg-[#6C3BFF] text-white font-bold">Back to Portal</button>
+                    <button onClick={() => navigate(`/events/${eventId}/package`)} className="px-6 py-3 rounded-full bg-[#1F8A4C] text-white font-bold">Back to Portal</button>
                 </div>
             </div>
         );
@@ -187,7 +187,7 @@ const ParticipantCardPage: React.FC = () => {
                             <ArrowLeft size={20} />
                         </button>
                         <div>
-                            <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#6C3BFF]">Participant Card</p>
+                            <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#1F8A4C]">Participant Card</p>
                             <h1 className="text-3xl font-black tracking-tight">{card.eventName}</h1>
                             <p className="text-slate-500 font-medium mt-1">Edit your bullet points and LinkedIn draft for this event.</p>
                         </div>
@@ -197,7 +197,7 @@ const ParticipantCardPage: React.FC = () => {
                             {copied ? <CheckCircle2 size={16} className="text-emerald-500" /> : <Copy size={16} />}
                             {copied ? 'Copied' : 'Copy post'}
                         </button>
-                        <button onClick={save} disabled={saving} className="px-4 py-3 rounded-full bg-[#6C3BFF] text-white font-bold text-sm flex items-center gap-2 disabled:opacity-60">
+                        <button onClick={save} disabled={saving} className="px-4 py-3 rounded-full bg-[#1F8A4C] text-white font-bold text-sm flex items-center gap-2 disabled:opacity-60">
                             {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
                             Save
                         </button>
@@ -232,7 +232,7 @@ const ParticipantCardPage: React.FC = () => {
 
                             <div className="p-6 rounded-[2rem] bg-white border border-slate-200 shadow-sm space-y-3">
                                 <div className="flex items-center gap-2">
-                                    <Linkedin size={18} className="text-[#6C3BFF]" />
+                                    <Linkedin size={18} className="text-[#1F8A4C]" />
                                     <h3 className="text-lg font-black">LinkedIn post draft</h3>
                                 </div>
                                 <textarea value={linkedinPost} onChange={e => setLinkedinPost(e.target.value)} rows={10} className="w-full p-4 rounded-2xl border border-slate-200 bg-slate-50 outline-none font-mono text-sm leading-relaxed" placeholder="Generate or paste your LinkedIn post..." />
@@ -242,7 +242,7 @@ const ParticipantCardPage: React.FC = () => {
 
                 <section className="p-6 rounded-[2rem] bg-white border border-slate-200 shadow-sm space-y-4">
                     <div className="flex items-center justify-between">
-                        <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#6C3BFF]">Poster preview</p>
+                        <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#1F8A4C]">Poster preview</p>
                         <button onClick={downloadPoster} disabled={downloading} className="px-4 py-3 rounded-full bg-slate-900 text-white font-bold text-sm flex items-center gap-2 disabled:opacity-60">
                             {downloading ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
                             {downloading ? 'Rendering…' : 'Download Poster'}
@@ -251,7 +251,7 @@ const ParticipantCardPage: React.FC = () => {
                     <div ref={posterRef} className="rounded-2xl overflow-hidden border border-slate-200 p-4 space-y-3 text-center mx-auto max-w-sm"
                          style={{
                              background: cardConfig?.posterStyle?.background || '#fdfae7',
-                             fontFamily: 'Poppins, sans-serif',
+                             fontFamily: 'Manrope, sans-serif',
                          }}>
                         <div className="text-[10px] font-black uppercase tracking-widest"
                              style={{ color: cardConfig?.posterStyle?.accentColor || '#ea580c' }}>
@@ -303,7 +303,7 @@ const ParticipantCardPage: React.FC = () => {
                 </section>
 
                 <section className="p-6 rounded-[2rem] bg-white border border-slate-200 shadow-sm">
-                    <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#6C3BFF] mb-3">Event metadata</p>
+                    <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#1F8A4C] mb-3">Event metadata</p>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
                         <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100"><span className="block text-slate-400 text-[10px] uppercase tracking-[0.25em]">Dates</span><strong>{formatEventDates(card.eventDates)}</strong></div>
                         <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100"><span className="block text-slate-400 text-[10px] uppercase tracking-[0.25em]">Venue</span><strong>{card.eventVenue || 'TBA'}</strong></div>

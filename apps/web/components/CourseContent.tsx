@@ -26,7 +26,7 @@ const CourseContent: React.FC<Props> = ({ activeStage, activeContentDb, isCurren
             components={{
               h1: ({ children }) => <h1 className="text-3xl font-extrabold text-gray-900 mb-6">{children}</h1>,
               h2: ({ children }) => <h2 className="text-2xl font-bold text-gray-800 border-b pb-2 mb-4 mt-8">{children}</h2>,
-              h3: ({ children }) => <h3 className="text-xl font-bold text-[#7C3AED] mb-4 mt-6">{children}</h3>,
+              h3: ({ children }) => <h3 className="text-xl font-bold text-[#1F8A4C] mb-4 mt-6">{children}</h3>,
               p: ({ children }) => <p className="text-base text-gray-600 leading-relaxed mb-4">{children}</p>,
               ul: ({ children }) => <ul className="list-disc pl-6 mb-6 space-y-2">{children}</ul>,
               li: ({ children }) => <li className="text-base text-gray-700 font-medium">{children}</li>,
@@ -52,10 +52,10 @@ const CourseContent: React.FC<Props> = ({ activeStage, activeContentDb, isCurren
             components={{
               h1: ({ children }) => <h1 className="text-3xl font-extrabold text-gray-900 mb-6">{children}</h1>,
               h2: ({ children }) => <h2 className="text-2xl font-bold text-gray-800 border-b pb-2 mb-4 mt-8">{children}</h2>,
-              h3: ({ children }) => <h3 className="text-xl font-bold text-[#7C3AED] mb-4 mt-6">{children}</h3>,
+              h3: ({ children }) => <h3 className="text-xl font-bold text-[#1F8A4C] mb-4 mt-6">{children}</h3>,
               p: ({ children }) => <p className="text-base text-gray-600 leading-relaxed mb-4">{children}</p>,
               blockquote: ({ children }) => (
-                <blockquote className="border-l-4 border-[#7C3AED] bg-purple-50 p-4 my-6 italic text-gray-700 rounded-r-xl">
+                <blockquote className="border-l-4 border-[#1F8A4C] bg-purple-50 p-4 my-6 italic text-gray-700 rounded-r-xl">
                   {children}
                 </blockquote>
               ),
@@ -69,7 +69,7 @@ const CourseContent: React.FC<Props> = ({ activeStage, activeContentDb, isCurren
                     {String(children).replace(/\n$/, '')}
                   </SyntaxHighlighter>
                 ) : (
-                  <code className="bg-gray-100 text-[#7C3AED] px-1.5 py-0.5 rounded text-sm font-mono" {...props}>
+                  <code className="bg-gray-100 text-[#1F8A4C] px-1.5 py-0.5 rounded text-sm font-mono" {...props}>
                     {children}
                   </code>
                 );

@@ -120,7 +120,7 @@ const PublishedResults: React.FC = () => {
                                 <div className="mt-1 text-[13px] text-ds-muted-foreground">Events appear here once their results are published.</div>
                             </td></tr>
                         ) : items.map((e) => (
-                            <tr key={e.id} className="border-b border-ds-border last:border-0 hover:bg-[#f6f3ff]">
+                            <tr key={e.id} className="border-b border-ds-border last:border-0 hover:bg-[#F4F1EA]">
                                 <td className="px-5 py-3.5 font-medium">{e.title}</td>
                                 <td className="px-3 py-3.5 text-ds-muted-foreground">{e.institution_name || '—'}</td>
                                 <td className="px-3 py-3.5 text-ds-muted-foreground tabular-nums">{formatDate(e.published_at, true)}</td>

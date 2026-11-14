@@ -24,7 +24,7 @@ export function AnimatedCube({ element, targetX }: AnimatedCubeProps) {
     groupRef.current.scale.setScalar(nextScale);
   });
 
-  const baseColor = element.highlighted ? '#facc15' : '#7c3aed';
+  const baseColor = element.highlighted ? '#facc15' : '#1F8A4C';
 
   return (
     <group ref={groupRef} position={[targetX, 1.5, 0]}>
@@ -32,7 +32,7 @@ export function AnimatedCube({ element, targetX }: AnimatedCubeProps) {
         <meshStandardMaterial color={baseColor} emissive={baseColor} emissiveIntensity={0.35} metalness={0.3} roughness={0.4} transparent opacity={0.9} />
       </RoundedBox>
       <Text position={[0, 0, 0.52]} fontSize={0.4} color="white" anchorX="center" anchorY="middle">{element.value.toString()}</Text>
-      <Text position={[0, -0.85, 0]} fontSize={0.2} color="#a78bfa" anchorX="center" anchorY="middle">[{element.index}]</Text>
+      <Text position={[0, -0.85, 0]} fontSize={0.2} color="#7FD3A0" anchorX="center" anchorY="middle">[{element.index}]</Text>
     </group>
   );
 }

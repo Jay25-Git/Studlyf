@@ -45,7 +45,7 @@ const AuditLogs: React.FC = () => {
             {/* Header section with Stats */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-6">
                 <div>
-                    <h1 className="text-xl sm:text-3xl font-black text-[#14102b] tracking-tight uppercase">System Audit Logs</h1>
+                    <h1 className="text-xl sm:text-3xl font-black text-[#121212] tracking-tight uppercase">System Audit Logs</h1>
                     <p className="text-slate-600 text-sm mt-1">Immutable trace of institutional administrative actions and system modifications.</p>
                 </div>
                 <div className="flex flex-wrap gap-4">
@@ -54,7 +54,7 @@ const AuditLogs: React.FC = () => {
                             <History size={20} />
                         </div>
                         <div>
-                            <div className="text-xl font-bold text-[#14102b] tabular-nums">{logs.length}</div>
+                            <div className="text-xl font-bold text-[#121212] tabular-nums">{logs.length}</div>
                             <div className="text-[10px] text-blue-700 uppercase tracking-widest font-black">Captured Logs</div>
                         </div>
                     </div>
@@ -70,20 +70,20 @@ const AuditLogs: React.FC = () => {
                         placeholder="Search system actions or user emails..." 
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-white border border-[#e8e3f5] rounded-2xl py-3.5 pl-12 pr-4 text-[#14102b] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all font-mono text-sm tracking-tight"
+                        className="w-full bg-white border border-[#ECE7DC] rounded-2xl py-3.5 pl-12 pr-4 text-[#121212] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all font-mono text-sm tracking-tight"
                     />
                 </div>
-                <button className="bg-white border border-[#e8e3f5] text-slate-500 px-6 py-3.5 rounded-2xl font-bold text-sm flex items-center gap-2 hover:text-[#14102b] transition-all shadow-sm active:scale-95">
+                <button className="bg-white border border-[#ECE7DC] text-slate-500 px-6 py-3.5 rounded-2xl font-bold text-sm flex items-center gap-2 hover:text-[#121212] transition-all shadow-sm active:scale-95">
                     <Filter size={18} /> Filter Logs
                 </button>
             </div>
 
             {/* Content Table */}
-            <div className="bg-white shadow-sm border border-[#e8e3f5] rounded-[2.5rem] overflow-hidden backdrop-blur-sm border-t-2 border-t-blue-500/20">
+            <div className="bg-white shadow-sm border border-[#ECE7DC] rounded-[2.5rem] overflow-hidden backdrop-blur-sm border-t-2 border-t-blue-500/20">
                 <div className="overflow-x-auto overflow-y-hidden">
                     <table className="w-full text-left">
                         <thead>
-                            <tr className="border-b border-[#e8e3f5] bg-white">
+                            <tr className="border-b border-[#ECE7DC] bg-white">
                                 <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest">Entry ID</th>
                                 <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest">System Action</th>
                                 <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest">Authentication Level</th>
@@ -91,7 +91,7 @@ const AuditLogs: React.FC = () => {
                                 <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest text-right">Audit Metadata</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#e8e3f5]">
+                        <tbody className="divide-y divide-[#ECE7DC]">
                             <AnimatePresence mode='popLayout'>
                                 {loading ? (
                                     <tr>
@@ -122,7 +122,7 @@ const AuditLogs: React.FC = () => {
                                                 </div>
                                             </td>
                                             <td className="px-8 py-5">
-                                                <div className="text-sm font-bold text-[#14102b] group-hover:text-blue-700 transition-colors uppercase tracking-tight">
+                                                <div className="text-sm font-bold text-[#121212] group-hover:text-blue-700 transition-colors uppercase tracking-tight">
                                                     {log.action}
                                                 </div>
                                             </td>
@@ -139,7 +139,7 @@ const AuditLogs: React.FC = () => {
                                                 </div>
                                             </td>
                                             <td className="px-8 py-5 text-right">
-                                                <button className="p-2 text-slate-500 hover:text-[#14102b] hover:bg-slate-100 rounded-xl transition-all shadow-md">
+                                                <button className="p-2 text-slate-500 hover:text-[#121212] hover:bg-slate-100 rounded-xl transition-all shadow-md">
                                                     <Database size={15} />
                                                 </button>
                                             </td>

@@ -70,7 +70,7 @@ const MentorManagement: React.FC = () => {
             {/* Header section with Stats */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-6">
                 <div>
-                    <h1 className="text-xl sm:text-3xl font-black text-[#14102b] tracking-tight uppercase">Mentor Network</h1>
+                    <h1 className="text-xl sm:text-3xl font-black text-[#121212] tracking-tight uppercase">Mentor Network</h1>
                     <p className="text-slate-600 text-sm mt-1">Manage institutional mentors and their student assignment protocols.</p>
                 </div>
                 <div className="flex items-center gap-4">
@@ -81,12 +81,12 @@ const MentorManagement: React.FC = () => {
                         <UserCheck size={18} />
                         Register Mentor
                     </button>
-                    <div className="bg-white shadow-sm border border-[#e8e3f5] p-4 rounded-2xl flex items-center gap-4">
+                    <div className="bg-white shadow-sm border border-[#ECE7DC] p-4 rounded-2xl flex items-center gap-4">
                         <div className="w-10 h-10 bg-purple-500/10 rounded-xl flex items-center justify-center text-purple-600">
                             <UserCheck size={20} />
                         </div>
                         <div>
-                            <div className="text-xl font-bold text-[#14102b]">{mentors.length}</div>
+                            <div className="text-xl font-bold text-[#121212]">{mentors.length}</div>
                             <div className="text-[10px] text-slate-500 uppercase tracking-widest font-black">Active Mentors</div>
                         </div>
                     </div>
@@ -100,21 +100,21 @@ const MentorManagement: React.FC = () => {
                         <motion.div 
                             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                             onClick={() => setIsAddModalOpen(false)}
-                            className="absolute inset-0 bg-[#14102b]/40 backdrop-blur-sm"
+                            className="absolute inset-0 bg-[#121212]/40 backdrop-blur-sm"
                         />
                         <motion.div 
                             initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-                            className="relative w-full max-w-lg bg-white border border-[#e8e3f5] rounded-3xl p-4 sm:p-8 overflow-hidden shadow-2xl"
+                            className="relative w-full max-w-lg bg-white border border-[#ECE7DC] rounded-3xl p-4 sm:p-8 overflow-hidden shadow-2xl"
                         >
                             <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 blur-3xl -mr-16 -mt-16" />
                             
-                            <h2 className="text-2xl font-black text-[#14102b] mb-6 uppercase tracking-tight">Onboard New Mentor</h2>
+                            <h2 className="text-2xl font-black text-[#121212] mb-6 uppercase tracking-tight">Onboard New Mentor</h2>
                             
                             <div className="space-y-4">
                                 <div className="space-y-2">
                                     <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest pl-1">Full Name</label>
                                     <input 
-                                        className="w-full bg-white border border-[#e8e3f5] rounded-xl px-4 py-3 text-[#14102b] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                                        className="w-full bg-white border border-[#ECE7DC] rounded-xl px-4 py-3 text-[#121212] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
                                         placeholder="e.g. Dr. Sarah Chen"
                                         value={newMentor.name}
                                         onChange={(e) => setNewMentor({...newMentor, name: e.target.value})}
@@ -123,7 +123,7 @@ const MentorManagement: React.FC = () => {
                                 <div className="space-y-2">
                                     <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest pl-1">Expertise Area</label>
                                     <input 
-                                        className="w-full bg-white border border-[#e8e3f5] rounded-xl px-4 py-3 text-[#14102b] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                                        className="w-full bg-white border border-[#ECE7DC] rounded-xl px-4 py-3 text-[#121212] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
                                         placeholder="e.g. Machine Learning, Web Dev"
                                         value={newMentor.expertise}
                                         onChange={(e) => setNewMentor({...newMentor, expertise: e.target.value})}
@@ -134,7 +134,7 @@ const MentorManagement: React.FC = () => {
                                         <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest pl-1">Load (Students)</label>
                                         <input 
                                             type="number"
-                                            className="w-full bg-white border border-[#e8e3f5] rounded-xl px-4 py-3 text-[#14102b] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                                            className="w-full bg-white border border-[#ECE7DC] rounded-xl px-4 py-3 text-[#121212] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
                                             value={newMentor.students}
                                             onChange={(e) => setNewMentor({...newMentor, students: parseInt(e.target.value) || 0})}
                                         />
@@ -142,7 +142,7 @@ const MentorManagement: React.FC = () => {
                                     <div className="space-y-2">
                                         <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest pl-1">Status</label>
                                         <select 
-                                            className="w-full bg-white border border-[#e8e3f5] rounded-xl px-4 py-3 text-[#14102b] focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                                            className="w-full bg-white border border-[#ECE7DC] rounded-xl px-4 py-3 text-[#121212] focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
                                             value={newMentor.status}
                                             onChange={(e) => setNewMentor({...newMentor, status: e.target.value})}
                                         >
@@ -156,7 +156,7 @@ const MentorManagement: React.FC = () => {
                             <div className="flex gap-4 mt-8">
                                 <button 
                                     onClick={() => setIsAddModalOpen(false)}
-                                    className="flex-grow py-4 bg-white hover:bg-[#f6f3ff] text-slate-600 font-bold rounded-2xl transition-all"
+                                    className="flex-grow py-4 bg-white hover:bg-[#F4F1EA] text-slate-600 font-bold rounded-2xl transition-all"
                                 >
                                     Cancel
                                 </button>
@@ -181,20 +181,20 @@ const MentorManagement: React.FC = () => {
                         placeholder="Search mentors by name or expertise..." 
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-white border border-[#e8e3f5] rounded-2xl py-3.5 pl-12 pr-4 text-[#14102b] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
+                        className="w-full bg-white border border-[#ECE7DC] rounded-2xl py-3.5 pl-12 pr-4 text-[#121212] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
                     />
                 </div>
-                <button className="bg-white border border-[#e8e3f5] text-slate-600 px-6 py-3.5 rounded-2xl font-bold text-sm flex items-center gap-2 hover:text-[#14102b] transition-all">
+                <button className="bg-white border border-[#ECE7DC] text-slate-600 px-6 py-3.5 rounded-2xl font-bold text-sm flex items-center gap-2 hover:text-[#121212] transition-all">
                     <Filter size={18} /> Filters
                 </button>
             </div>
 
             {/* Content Table */}
-            <div className="bg-white shadow-sm border border-[#e8e3f5] rounded-3xl overflow-hidden backdrop-blur-sm">
+            <div className="bg-white shadow-sm border border-[#ECE7DC] rounded-3xl overflow-hidden backdrop-blur-sm">
                 <div className="overflow-x-auto overflow-y-hidden">
                     <table className="w-full text-left">
                         <thead>
-                            <tr className="border-b border-[#e8e3f5] bg-white">
+                            <tr className="border-b border-[#ECE7DC] bg-white">
                                 <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest">Mentor Profile</th>
                                 <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest">Expertise Area</th>
                                 <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest text-center">Assigned Load</th>
@@ -202,7 +202,7 @@ const MentorManagement: React.FC = () => {
                                 <th className="px-8 py-5 text-[10px] font-black text-slate-500 uppercase tracking-widest text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#e8e3f5]">
+                        <tbody className="divide-y divide-[#ECE7DC]">
                             <AnimatePresence mode='popLayout'>
                                 {loading ? (
                                     <tr>
@@ -224,15 +224,15 @@ const MentorManagement: React.FC = () => {
                                             initial={{ opacity: 0, y: 10 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             transition={{ delay: idx * 0.05 }}
-                                            className="group hover:bg-[#f6f3ff] transition-colors"
+                                            className="group hover:bg-[#F4F1EA] transition-colors"
                                         >
                                             <td className="px-8 py-5">
                                                 <div className="flex items-center gap-4">
-                                                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500/20 to-blue-500/20 border border-[#e8e3f5] flex items-center justify-center text-purple-600 font-bold overflow-hidden shadow-inner">
+                                                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500/20 to-blue-500/20 border border-[#ECE7DC] flex items-center justify-center text-purple-600 font-bold overflow-hidden shadow-inner">
                                                         {mentor.name.split(' ').map(n => n[0]).join('')}
                                                     </div>
                                                     <div>
-                                                        <div className="text-sm font-bold text-[#14102b] group-hover:text-purple-700 transition-colors flex items-center gap-1.5">
+                                                        <div className="text-sm font-bold text-[#121212] group-hover:text-purple-700 transition-colors flex items-center gap-1.5">
                                                             {mentor.name}
                                                             {mentor.status === 'Available' && <CheckCircle2 className="text-green-500 w-3.5 h-3.5" />}
                                                         </div>
@@ -241,13 +241,13 @@ const MentorManagement: React.FC = () => {
                                                 </div>
                                             </td>
                                             <td className="px-8 py-5">
-                                                <span className="px-3 py-1 bg-slate-100 border border-[#e8e3f5] rounded-lg text-xs font-bold text-slate-700">
+                                                <span className="px-3 py-1 bg-slate-100 border border-[#ECE7DC] rounded-lg text-xs font-bold text-slate-700">
                                                     {mentor.expertise}
                                                 </span>
                                             </td>
                                             <td className="px-8 py-5 text-center">
                                                 <div className="inline-flex flex-col items-center">
-                                                    <span className="text-sm font-black text-[#14102b]">{mentor.students}</span>
+                                                    <span className="text-sm font-black text-[#121212]">{mentor.students}</span>
                                                     <span className="text-[9px] text-slate-500 uppercase font-black">Active Learners</span>
                                                 </div>
                                             </td>
@@ -263,7 +263,7 @@ const MentorManagement: React.FC = () => {
                                             </td>
                                             <td className="px-8 py-5 text-right">
                                                 <div className="flex items-center justify-end gap-2">
-                                                    <button className="p-2 text-slate-500 hover:text-[#14102b] hover:bg-[#f6f3ff] rounded-lg transition-all">
+                                                    <button className="p-2 text-slate-500 hover:text-[#121212] hover:bg-[#F4F1EA] rounded-lg transition-all">
                                                         <Mail size={16} />
                                                     </button>
                                                     <button className="p-2 text-slate-500 hover:text-purple-700 hover:bg-purple-500/10 rounded-lg transition-all">

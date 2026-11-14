@@ -10,10 +10,10 @@ const DEFAULT_PATHS = [
     { name: "Cloud Solutions Architect", group: "Cloud", color: "#0EA5E9", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300&h=300&fit=crop", desc: "Design secure, scalable cloud architectures." },
     { name: "Mobile App Developer", group: "App", color: "#3B82F6", image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=300&h=300&fit=crop", desc: "Build native and hybrid mobile experiences." },
     { name: "Cyber Security Lead", group: "Security", color: "#EF4444", image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=300&h=300&fit=crop", desc: "Protect systems and data from digital threats." },
-    { name: "AI Research Scientist", group: "AI", color: "#6366F1", image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&h=300&fit=crop", desc: "Advance the future with machine learning." },
+    { name: "AI Research Scientist", group: "AI", color: "#1F8A4C", image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&h=300&fit=crop", desc: "Advance the future with machine learning." },
     { name: "Data Science Manager", group: "Maths", color: "#10B981", image: "https://images.unsplash.com/photo-1551288049-bbda38a10ad1?w=300&h=300&fit=crop", desc: "Extract insights and drive data decisions." },
     { name: "Product Development", group: "Business", color: "#F59E0B", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=300&h=300&fit=crop", desc: "Turn ideas into scalable, impactful products." },
-    { name: "UX Design Architect", group: "Design", color: "#EC4899", image: "https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?w=300&h=300&fit=crop", desc: "Design meaningful experiences users love." },
+    { name: "UX Design Architect", group: "Design", color: "#166B3A", image: "https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?w=300&h=300&fit=crop", desc: "Design meaningful experiences users love." },
     { name: "Full Stack Engineer", group: "Dev", color: "#F97316", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=300&h=300&fit=crop", desc: "Build end-to-end web applications." },
     { name: "Robotics Lead Eng", group: "Robotics", color: "#06B6D4", image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=300&h=300&fit=crop", desc: "Build intelligent robots for the real world." },
     { name: "Blockchain Strategist", group: "Web3", color: "#F43F5E", image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=300&h=300&fit=crop", desc: "Design secure, transparent ledger solutions." },
@@ -148,8 +148,8 @@ const CareerNetwork: React.FC<{ paths: any[]; onPathClick: (p: any) => void; isG
             <div className="absolute inset-0 opacity-[0.2]" style={{ backgroundImage: 'radial-gradient(#d1d5db 1px, transparent 0)', backgroundSize: '32px 32px' }} />
 
             {isGenerating && (
-                <div className="absolute top-10 z-[100] flex items-center gap-2 px-5 py-2 bg-white/90 backdrop-blur-md rounded-full shadow-lg border border-purple-100 text-[#7C3AED] font-black text-[10px] uppercase tracking-widest">
-                    <div className="w-4 h-4 border-2 border-[#7C3AED] border-t-transparent rounded-full animate-spin" />
+                <div className="absolute top-10 z-[100] flex items-center gap-2 px-5 py-2 bg-white/90 backdrop-blur-md rounded-full shadow-lg border border-purple-100 text-[#1F8A4C] font-black text-[10px] uppercase tracking-widest">
+                    <div className="w-4 h-4 border-2 border-[#1F8A4C] border-t-transparent rounded-full animate-spin" />
                     <span>Synchronizing Network...</span>
                 </div>
             )}
@@ -163,7 +163,7 @@ const CareerNetwork: React.FC<{ paths: any[]; onPathClick: (p: any) => void; isG
                         cy={dimensions.centerY}
                         r={dimensions.innerRadius}
                         fill="none"
-                        stroke="#D8B4FE"
+                        stroke="#7FD3A0"
                         strokeWidth="1.5"
                         strokeDasharray="4 4"
                         className="opacity-40"
@@ -175,7 +175,7 @@ const CareerNetwork: React.FC<{ paths: any[]; onPathClick: (p: any) => void; isG
                         cy={dimensions.centerY}
                         r={dimensions.outerRadius}
                         fill="none"
-                        stroke="#D8B4FE"
+                        stroke="#7FD3A0"
                         strokeWidth="1.5"
                         strokeDasharray="4 4"
                         className="opacity-40"
@@ -195,7 +195,7 @@ const CareerNetwork: React.FC<{ paths: any[]; onPathClick: (p: any) => void; isG
                                     cy={anchor.cy}
                                     r="4"
                                     fill="white"
-                                    stroke="#A855F7"
+                                    stroke="#1F8A4C"
                                     strokeWidth="2"
                                 />
                                 {/* Connecting line to card */}
@@ -204,11 +204,11 @@ const CareerNetwork: React.FC<{ paths: any[]; onPathClick: (p: any) => void; isG
                                     y1={anchor.cy}
                                     x2={card.cx}
                                     y2={card.cy}
-                                    stroke={hoveredPathId === p.id ? "#8B5CF6" : "#C4B5FD"}
+                                    stroke={hoveredPathId === p.id ? "#1F8A4C" : "#7FD3A0"}
                                     strokeWidth={hoveredPathId === p.id ? "2.5" : "1.5"}
                                     initial={false}
                                     animate={{
-                                        stroke: hoveredPathId === p.id ? "#8B5CF6" : "#C4B5FD",
+                                        stroke: hoveredPathId === p.id ? "#1F8A4C" : "#7FD3A0",
                                         strokeWidth: hoveredPathId === p.id ? 2.5 : 1.5,
                                         opacity: hoveredPathId === p.id ? 1 : 0.4
                                     }}
@@ -241,7 +241,7 @@ const CareerNetwork: React.FC<{ paths: any[]; onPathClick: (p: any) => void; isG
                                 }}
                                 onClick={() => onPathClick(p)}
                             >
-                                <div className="w-full h-full bg-white/95 backdrop-blur-md rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100 p-2.5 flex items-center gap-3 hover:shadow-[0_12px_30px_rgba(168,85,247,0.08)] hover:border-purple-200 transition-all duration-500 group-active:scale-95">
+                                <div className="w-full h-full bg-white/95 backdrop-blur-md rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100 p-2.5 flex items-center gap-3 hover:shadow-[0_12px_30px_rgba(31, 138, 76,0.08)] hover:border-purple-200 transition-all duration-500 group-active:scale-95">
                                     <div
                                         className="w-9 h-9 rounded-lg overflow-hidden shrink-0 border border-gray-50 shadow-sm flex items-center justify-center bg-gray-50"
                                         style={{ backgroundColor: `${p.color}10` }}
@@ -276,7 +276,7 @@ const CareerNetwork: React.FC<{ paths: any[]; onPathClick: (p: any) => void; isG
                                         onMouseLeave={() => setHoveredPathId(null)}
                                     >
                                         <div className="flex flex-col gap-2">
-                                            <span className="self-start px-3 py-1 bg-purple-50 text-[#7C3AED] rounded-full text-[9px] font-extrabold uppercase tracking-wider">
+                                            <span className="self-start px-3 py-1 bg-purple-50 text-[#1F8A4C] rounded-full text-[9px] font-extrabold uppercase tracking-wider">
                                                 {p.group || "Career"} result
                                             </span>
                                             <h3 className="text-xl font-bold text-slate-800 tracking-tight mt-1 leading-snug">
@@ -297,7 +297,7 @@ const CareerNetwork: React.FC<{ paths: any[]; onPathClick: (p: any) => void; isG
                                                 e.stopPropagation();
                                                 onPathClick(p);
                                             }}
-                                            className="w-full py-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold rounded-2xl text-center text-xs tracking-wide shadow-md active:scale-95 transition-all select-none"
+                                            className="w-full py-3 bg-[#1F8A4C] hover:bg-[#166B3A] text-white font-bold rounded-2xl text-center text-xs tracking-wide shadow-md active:scale-95 transition-all select-none"
                                         >
                                             Learn more
                                         </button>
@@ -356,7 +356,7 @@ const RoadmapDetailModal: React.FC<{ month: any; onClose: () => void }> = ({ mon
                 className="bg-white w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[2.5rem] shadow-[0_32px_120px_rgba(0,0,0,0.15)] relative"
             >
                 {/* MODAL HEADER STRIP */}
-                <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#7C3AED] via-purple-500 to-[#6D28D9]" />
+                <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#1F8A4C] via-purple-500 to-[#166B3A]" />
 
                 <div className="p-8 sm:p-14">
                     <button onClick={onClose} className="absolute top-10 right-10 p-3 bg-slate-50 hover:bg-slate-100 rounded-2xl transition-all border border-slate-100 shadow-sm active:scale-95 text-slate-400 hover:text-slate-600 cursor-pointer">
@@ -366,7 +366,7 @@ const RoadmapDetailModal: React.FC<{ month: any; onClose: () => void }> = ({ mon
                     <div className="space-y-12">
                         <div className="space-y-6">
                             <div className="flex items-center gap-3">
-                                <span className="inline-flex items-center justify-center w-12 h-12 bg-[#7C3AED] rounded-2xl text-white font-black text-xl shadow-lg ring-4 ring-purple-50">
+                                <span className="inline-flex items-center justify-center w-12 h-12 bg-[#1F8A4C] rounded-2xl text-white font-black text-xl shadow-lg ring-4 ring-purple-50">
                                     {month.month}
                                 </span>
                                 <div>
@@ -383,7 +383,7 @@ const RoadmapDetailModal: React.FC<{ month: any; onClose: () => void }> = ({ mon
                                     <div className="grid gap-4">
                                         {(month.tasks || []).map((task: string, i: number) => (
                                             <div key={i} className="group p-5 bg-slate-50 rounded-2xl border border-slate-100/50 flex items-start gap-4 hover:bg-white hover:border-purple-200 hover:shadow-xl transition-all">
-                                                <div className="w-1.5 h-6 rounded-full bg-[#7C3AED]/20 group-hover:bg-[#7C3AED] transition-colors" />
+                                                <div className="w-1.5 h-6 rounded-full bg-[#1F8A4C]/20 group-hover:bg-[#1F8A4C] transition-colors" />
                                                 <div>
                                                     <p className="font-bold text-[14px] text-slate-700 leading-tight mb-2 uppercase">{task}</p>
                                                     <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest">Requirement {i + 1}</span>
@@ -429,10 +429,10 @@ const RoadmapDetailModal: React.FC<{ month: any; onClose: () => void }> = ({ mon
                                         <p className="text-slate-500 text-sm leading-relaxed font-medium relative z-10">Deliver a production-ready implementation focused on architectural scalability and real-world performance for Phase {month.month}.</p>
                                         <div className="space-y-3 pt-2 relative z-10">
                                             <div className="flex items-center gap-3 text-[11px] font-black text-slate-900 border-b border-slate-50 pb-3">
-                                                <div className="w-2 h-2 rounded-full bg-[#7C3AED] shadow-[0_0_8px_rgba(124,58,237,0.5)]" /> SCALABLE MODULES
+                                                <div className="w-2 h-2 rounded-full bg-[#1F8A4C] shadow-[0_0_8px_rgba(31, 138, 76,0.5)]" /> SCALABLE MODULES
                                             </div>
                                             <div className="flex items-center gap-3 text-[11px] font-black text-slate-900">
-                                                <div className="w-2 h-2 rounded-full bg-[#7C3AED] shadow-[0_0_8px_rgba(124,58,237,0.5)]" /> QUALITY ASSURANCE
+                                                <div className="w-2 h-2 rounded-full bg-[#1F8A4C] shadow-[0_0_8px_rgba(31, 138, 76,0.5)]" /> QUALITY ASSURANCE
                                             </div>
                                         </div>
                                     </div>
@@ -441,7 +441,7 @@ const RoadmapDetailModal: React.FC<{ month: any; onClose: () => void }> = ({ mon
                                 <div className="p-8 bg-purple-50 rounded-3xl border border-purple-100/50 space-y-6">
                                     <div className="flex items-center gap-3">
                                         <div className="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center">
-                                            <div className="w-0 h-0 border-t-[6px] border-t-transparent border-b-[6px] border-b-transparent border-l-[10px] border-l-[#7C3AED] ml-1" />
+                                            <div className="w-0 h-0 border-t-[6px] border-t-transparent border-b-[6px] border-b-transparent border-l-[10px] border-l-[#1F8A4C] ml-1" />
                                         </div>
                                         <div>
                                             <h4 className="font-black text-[12px] text-purple-900 uppercase tracking-tight">Curated Module</h4>
@@ -449,7 +449,7 @@ const RoadmapDetailModal: React.FC<{ month: any; onClose: () => void }> = ({ mon
                                         </div>
                                     </div>
                                     <p className="text-purple-900/60 text-[13px] font-medium leading-relaxed">Directly align your phase with the StudLyf Accelerator curriculum for this specialization.</p>
-                                    <button className="w-full py-4 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-2xl font-black text-[11px] uppercase tracking-[0.2em] transition-all shadow-lg active:scale-95 cursor-pointer">Enroll in Protocol →</button>
+                                    <button className="w-full py-4 bg-[#1F8A4C] hover:bg-[#166B3A] text-white rounded-2xl font-black text-[11px] uppercase tracking-[0.2em] transition-all shadow-lg active:scale-95 cursor-pointer">Enroll in Protocol →</button>
                                 </div>
                             </div>
                         </div>
@@ -471,22 +471,22 @@ const RoadmapCard: React.FC<{ month: any; idx: number; isLast: boolean; onDetail
         >
             {/* Architectural Vertical Connector */}
             {!isLast && (
-                <div className="absolute left-[15px] sm:left-[60px] top-12 bottom-0 w-[1px] bg-slate-200 transition-colors duration-500 group-hover/card:bg-[#7C3AED]" />
+                <div className="absolute left-[15px] sm:left-[60px] top-12 bottom-0 w-[1px] bg-slate-200 transition-colors duration-500 group-hover/card:bg-[#1F8A4C]" />
             )}
 
             {/* Engineering Node */}
-            <div className="absolute left-[10px] sm:left-[55px] top-10 w-[12px] h-[12px] rounded-full bg-white border-2 border-slate-300 z-10 shadow-[0_0_0_4px_white] transition-all duration-500 group-hover/card:border-[#7C3AED] group-hover/card:shadow-[0_0_0_4px_white,0_0_15px_rgba(124,58,237,0.4)]" />
+            <div className="absolute left-[10px] sm:left-[55px] top-10 w-[12px] h-[12px] rounded-full bg-white border-2 border-slate-300 z-10 shadow-[0_0_0_4px_white] transition-all duration-500 group-hover/card:border-[#1F8A4C] group-hover/card:shadow-[0_0_0_4px_white,0_0_15px_rgba(31, 138, 76,0.4)]" />
 
             {/* Technical Month Indicator */}
             <div className="absolute left-0 sm:left-0 top-9 w-24 hidden sm:flex flex-col items-end pr-8 transition-all duration-500">
-                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1 transition-colors group-hover/card:text-[#7C3AED]">Phase</span>
-                <span className="text-2xl font-bold text-slate-800 tabular-nums leading-none transition-colors group-hover/card:text-[#7C3AED]">{month.month.toString().padStart(2, '0')}</span>
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1 transition-colors group-hover/card:text-[#1F8A4C]">Phase</span>
+                <span className="text-2xl font-bold text-slate-800 tabular-nums leading-none transition-colors group-hover/card:text-[#1F8A4C]">{month.month.toString().padStart(2, '0')}</span>
             </div>
 
             {/* Professional Content Card */}
             <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-10 hover:shadow-[0_20px_50px_rgba(0,0,0,0.06)] hover:border-purple-200/50 transition-all duration-500 relative overflow-hidden group/card">
                 {/* Dynamic Line Effect on Hover (Contrast Color) */}
-                <div className="absolute left-0 top-0 bottom-0 w-0 bg-[#7C3AED] transition-all duration-500 group-hover/card:w-1.5 shadow-[2px_0_15px_rgba(124,58,237,0.4)] z-20" />
+                <div className="absolute left-0 top-0 bottom-0 w-0 bg-[#1F8A4C] transition-all duration-500 group-hover/card:w-1.5 shadow-[2px_0_15px_rgba(31, 138, 76,0.4)] z-20" />
 
                 {/* Architectural Grid Background (Subtle) */}
                 <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
@@ -494,15 +494,15 @@ const RoadmapCard: React.FC<{ month: any; idx: number; isLast: boolean; onDetail
                 <div className="flex flex-col xl:flex-row justify-between items-start gap-8 relative z-10">
                     <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-4 mb-4">
-                            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-tight group-hover/card:text-[#7C3AED] transition-colors duration-300">{month.title}</h3>
-                            <span className="shrink-0 px-2.5 py-1 bg-purple-50 text-[#7C3AED] text-[10px] font-black rounded-lg uppercase tracking-widest border border-purple-100/50">Validated</span>
+                            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-tight group-hover/card:text-[#1F8A4C] transition-colors duration-300">{month.title}</h3>
+                            <span className="shrink-0 px-2.5 py-1 bg-purple-50 text-[#1F8A4C] text-[10px] font-black rounded-lg uppercase tracking-widest border border-purple-100/50">Validated</span>
                         </div>
                         <p className="text-slate-500 text-[13px] font-medium leading-relaxed max-w-2xl">{month.details || month.tasks?.[0] || "Synthesizing specialized technical curriculum and operational milestones."}</p>
                     </div>
 
                     <button
                         onClick={() => onDetails(month)}
-                        className="shrink-0 group/btn px-6 py-3 bg-slate-900 text-white rounded-xl hover:bg-[#7C3AED] transition-all flex items-center gap-3 shadow-lg shadow-slate-200 active:scale-95 cursor-pointer"
+                        className="shrink-0 group/btn px-6 py-3 bg-slate-900 text-white rounded-xl hover:bg-[#1F8A4C] transition-all flex items-center gap-3 shadow-lg shadow-slate-200 active:scale-95 cursor-pointer"
                     >
                         <span className="text-[11px] font-black uppercase tracking-widest">Analysis Specs</span>
                         <span className="text-sm transition-transform group-hover/btn:translate-x-1">→</span>
@@ -518,7 +518,7 @@ const RoadmapCard: React.FC<{ month: any; idx: number; isLast: boolean; onDetail
                         </div>
                         <div className="flex flex-wrap gap-2">
                             {(Array.isArray(month.stack) ? month.stack : (month.stack || '').split(',')).map((s: any, i: number) => (
-                                <span key={i} className="px-3 py-1.5 bg-white border border-slate-200 text-slate-700 text-[11px] font-bold rounded-lg shadow-sm hover:border-purple-400 hover:text-[#7C3AED] transition-all cursor-default">
+                                <span key={i} className="px-3 py-1.5 bg-white border border-slate-200 text-slate-700 text-[11px] font-bold rounded-lg shadow-sm hover:border-purple-400 hover:text-[#1F8A4C] transition-all cursor-default">
                                     {s.toString().trim()}
                                 </span>
                             ))}
@@ -532,7 +532,7 @@ const RoadmapCard: React.FC<{ month: any; idx: number; isLast: boolean; onDetail
                         </div>
                         <div className="flex flex-wrap gap-2">
                             {(Array.isArray(month.concepts) ? month.concepts : (month.concepts || '').split(',')).map((c: any, i: number) => (
-                                <span key={i} className="px-3 py-1.5 bg-white border border-slate-200 text-slate-700 text-[11px] font-bold rounded-lg shadow-sm hover:border-purple-400 hover:text-[#7C3AED] transition-all cursor-default">
+                                <span key={i} className="px-3 py-1.5 bg-white border border-slate-200 text-slate-700 text-[11px] font-bold rounded-lg shadow-sm hover:border-purple-400 hover:text-[#1F8A4C] transition-all cursor-default">
                                     {c.toString().trim()}
                                 </span>
                             ))}
@@ -564,8 +564,8 @@ const RoadmapSection: React.FC<{
             {/* Section Heading with Technical Specs */}
             <div className="mb-20">
                 <div className="flex items-center gap-3 mb-6">
-                    <div className="w-10 h-[1px] bg-[#7C3AED]" />
-                    <span className="text-[10px] font-black text-[#7C3AED] uppercase tracking-[0.3em]">Operational Protocol 741</span>
+                    <div className="w-10 h-[1px] bg-[#1F8A4C]" />
+                    <span className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-[0.3em]">Operational Protocol 741</span>
                 </div>
                 <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-10">
                     <div className="max-w-3xl">
@@ -593,7 +593,7 @@ const RoadmapSection: React.FC<{
                     <div className="py-40 flex flex-col items-center justify-center bg-white border border-slate-200/80 rounded-[2rem] border-dashed">
                         <div className="relative w-16 h-16 mb-8">
                             <div className="absolute inset-0 border-4 border-purple-50 rounded-full" />
-                            <div className="absolute inset-0 border-4 border-[#7C3AED] border-t-transparent rounded-full animate-spin" />
+                            <div className="absolute inset-0 border-4 border-[#1F8A4C] border-t-transparent rounded-full animate-spin" />
                         </div>
                         <h3 className="text-xl font-bold text-slate-900 uppercase tracking-tight">Compiling System Architecture</h3>
                         <p className="text-sm text-slate-500 mt-2 font-medium">Synchronizing with industry standard technical vectors...</p>
@@ -614,7 +614,7 @@ const RoadmapSection: React.FC<{
                     <div className="py-40 flex flex-col items-center justify-center bg-white border border-slate-200/80 rounded-[2rem] border-dashed">
                         <div className="relative w-16 h-16 mb-8">
                             <div className="absolute inset-0 border-4 border-purple-50 rounded-full" />
-                            <div className="absolute inset-0 border-4 border-[#7C3AED] border-t-transparent rounded-full animate-spin" />
+                            <div className="absolute inset-0 border-4 border-[#1F8A4C] border-t-transparent rounded-full animate-spin" />
                         </div>
                         <h3 className="text-xl font-bold text-slate-900 uppercase tracking-tight">Compiling System Architecture</h3>
                         <p className="text-sm text-slate-500 mt-2 font-medium">Synchronizing with industry standard technical vectors...</p>
@@ -641,7 +641,7 @@ const RoadmapSection: React.FC<{
                         <button className="px-5 py-2.5 bg-white border border-slate-200 text-slate-700 text-xs font-bold rounded-2xl hover:bg-slate-50 transition-colors shadow-sm uppercase tracking-wider cursor-pointer">
                             Export System PDF
                         </button>
-                        <button onClick={() => navigate('/courses')} className="px-5 py-2.5 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-bold rounded-2xl transition-colors shadow-sm uppercase tracking-wider flex items-center gap-2 cursor-pointer">
+                        <button onClick={() => navigate('/courses')} className="px-5 py-2.5 bg-[#1F8A4C] hover:bg-[#166B3A] text-white text-xs font-bold rounded-2xl transition-colors shadow-sm uppercase tracking-wider flex items-center gap-2 cursor-pointer">
                             View Course Catalog <span className="font-bold">→</span>
                         </button>
                     </div>
@@ -1438,13 +1438,13 @@ const CareerOnboarding: React.FC = () => {
             className="w-full max-w-2xl bg-white/90 backdrop-blur-xl rounded-[2.5rem] p-6 sm:p-8 md:p-12 border border-slate-100/80 shadow-[0_24px_80px_rgba(0,0,0,0.04)] relative overflow-hidden flex flex-col gap-6 sm:gap-8"
                 >
                     {/* Subtle gradient background glow */}
-                    <div className="absolute top-0 right-0 w-48 h-48 bg-[#7C3AED]/5 rounded-full blur-3xl pointer-events-none" />
+                    <div className="absolute top-0 right-0 w-48 h-48 bg-[#1F8A4C]/5 rounded-full blur-3xl pointer-events-none" />
 
                     {/* --- Logo Header --- */}
                         <div className="flex justify-center select-none mb-2">
                             <div className="flex items-center gap-1">
                                 <span className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-800 tracking-wider uppercase">CAREER</span>
-                                <span className="text-3xl sm:text-4xl md:text-5xl font-black text-[#7C3AED] tracking-wider uppercase">DREAMER</span>
+                                <span className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1F8A4C] tracking-wider uppercase">DREAMER</span>
                         </div>
                     </div>
 
@@ -1514,8 +1514,8 @@ const CareerOnboarding: React.FC = () => {
                                     }
                                 }}
                                 placeholder="Type your role here…"
-                                className="w-full text-3xl sm:text-4xl font-light text-slate-900 border-b-2 border-gray-200 focus:border-[#7C3AED] outline-none pb-3 pt-1 bg-transparent transition-all placeholder:text-slate-200"
-                                style={{ caretColor: '#7C3AED' }}
+                                className="w-full text-3xl sm:text-4xl font-light text-slate-900 border-b-2 border-gray-200 focus:border-[#1F8A4C] outline-none pb-3 pt-1 bg-transparent transition-all placeholder:text-slate-200"
+                                style={{ caretColor: '#1F8A4C' }}
                             />
                         </div>
 
@@ -1542,7 +1542,7 @@ const CareerOnboarding: React.FC = () => {
                         }}
                         disabled={!isValid}
                         className={`w-full sm:w-fit px-12 py-4 rounded-2xl font-semibold text-base transition-all select-none ${isValid
-                                ? "bg-[#7C3AED] text-white hover:bg-[#6D28D9] shadow-lg shadow-purple-100 active:scale-95 cursor-pointer"
+                                ? "bg-[#1F8A4C] text-white hover:bg-[#166B3A] shadow-lg shadow-purple-100 active:scale-95 cursor-pointer"
                                 : "bg-purple-100 text-purple-300 text-white cursor-not-allowed"
                             }`}
                     >
@@ -1590,8 +1590,8 @@ const CareerOnboarding: React.FC = () => {
                                     setStep(22);
                                 }
                             }}
-                            className={`w-full text-3xl sm:text-4xl font-light border-b-2 outline-none pb-3 pt-1 bg-transparent transition-all placeholder:text-slate-300 ${isOrganizationValid ? 'text-slate-900 border-gray-200 focus:border-[#7C3AED]' : 'text-red-500 border-red-400 focus:border-red-500'}`}
-                            style={{ caretColor: isOrganizationValid ? '#7C3AED' : '#ef4444' }}
+                            className={`w-full text-3xl sm:text-4xl font-light border-b-2 outline-none pb-3 pt-1 bg-transparent transition-all placeholder:text-slate-300 ${isOrganizationValid ? 'text-slate-900 border-gray-200 focus:border-[#1F8A4C]' : 'text-red-500 border-red-400 focus:border-red-500'}`}
+                            style={{ caretColor: isOrganizationValid ? '#1F8A4C' : '#ef4444' }}
                         />
                         <datalist id="organizations">
                             {predefinedOrgs.map(org => (
@@ -1617,14 +1617,14 @@ const CareerOnboarding: React.FC = () => {
                     <div className="flex gap-4">
                         <button
                             onClick={() => setStep(1)}
-                            className="px-8 py-3 rounded-2xl font-semibold text-base transition-all select-none border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-[#7C3AED] active:scale-95 cursor-pointer bg-white"
+                            className="px-8 py-3 rounded-2xl font-semibold text-base transition-all select-none border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-[#1F8A4C] active:scale-95 cursor-pointer bg-white"
                         >
                             Back
                         </button>
                         <button
                             onClick={() => setStep(22)}
                             disabled={!isOrganizationValid}
-                            className={`px-8 py-3 rounded-2xl font-semibold text-base transition-all select-none ${isOrganizationValid ? 'bg-[#7C3AED] text-white hover:bg-[#6D28D9] shadow-lg shadow-purple-100 active:scale-95 cursor-pointer' : 'bg-purple-100 text-purple-300 cursor-not-allowed'}`}
+                            className={`px-8 py-3 rounded-2xl font-semibold text-base transition-all select-none ${isOrganizationValid ? 'bg-[#1F8A4C] text-white hover:bg-[#166B3A] shadow-lg shadow-purple-100 active:scale-95 cursor-pointer' : 'bg-purple-100 text-purple-300 cursor-not-allowed'}`}
                         >
                             Next
                         </button>
@@ -1689,7 +1689,7 @@ const CareerOnboarding: React.FC = () => {
                                 type="checkbox"
                                 checked={isAllSelected}
                                 onChange={toggleSelectAllTasks}
-                                className="w-3.5 h-3.5 rounded border-gray-300 text-[#7C3AED] focus:ring-blue-500 cursor-pointer"
+                                className="w-3.5 h-3.5 rounded border-gray-300 text-[#1F8A4C] focus:ring-blue-500 cursor-pointer"
                             />
                             <span>Select all</span>
                         </button>
@@ -1731,13 +1731,13 @@ const CareerOnboarding: React.FC = () => {
                         <div className="flex gap-4">
                             <button
                                 onClick={() => setStep(1)}
-                                className="px-8 py-3 rounded-2xl font-semibold text-base transition-all select-none border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-[#7C3AED] active:scale-95 cursor-pointer bg-white"
+                                className="px-8 py-3 rounded-2xl font-semibold text-base transition-all select-none border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-[#1F8A4C] active:scale-95 cursor-pointer bg-white"
                             >
                                 Back
                             </button>
                             <button
                                 onClick={() => setStep(23)}
-                                className="px-8 py-3 rounded-2xl font-semibold text-base transition-all select-none bg-[#7C3AED] text-white hover:bg-[#6D28D9] shadow-lg shadow-purple-100 active:scale-95 cursor-pointer"
+                                className="px-8 py-3 rounded-2xl font-semibold text-base transition-all select-none bg-[#1F8A4C] text-white hover:bg-[#166B3A] shadow-lg shadow-purple-100 active:scale-95 cursor-pointer"
                             >
                                 Next
                             </button>
@@ -1836,7 +1836,7 @@ const CareerOnboarding: React.FC = () => {
                             }}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all active:scale-95"
                         >
-                            <span className="font-semibold text-[#7C3AED]">↻</span> Re-generate
+                            <span className="font-semibold text-[#1F8A4C]">↻</span> Re-generate
                         </button>
                         <button
                             onClick={toggleSelectAllSkills}
@@ -1846,7 +1846,7 @@ const CareerOnboarding: React.FC = () => {
                                 type="checkbox"
                                 checked={isAllSelected}
                                 onChange={toggleSelectAllSkills}
-                                className="w-3.5 h-3.5 rounded border-gray-300 text-[#7C3AED] focus:ring-[#7C3AED] cursor-pointer"
+                                className="w-3.5 h-3.5 rounded border-gray-300 text-[#1F8A4C] focus:ring-[#1F8A4C] cursor-pointer"
                             />
                             <span>Select all</span>
                         </button>
@@ -1873,8 +1873,8 @@ const CareerOnboarding: React.FC = () => {
                                             }));
                                         }}
                                         className={`px-4 py-2 rounded-full text-sm font-medium border transition-all select-none ${isSelected
-                                                ? 'bg-[#7C3AED] text-white border-[#7C3AED] shadow-md shadow-purple-200'
-                                                : 'bg-white text-slate-600 border-slate-200 hover:border-[#7C3AED]/50 hover:text-[#7C3AED]'
+                                                ? 'bg-[#1F8A4C] text-white border-[#1F8A4C] shadow-md shadow-purple-200'
+                                                : 'bg-white text-slate-600 border-slate-200 hover:border-[#1F8A4C]/50 hover:text-[#1F8A4C]'
                                             }`}
                                     >
                                         {isSelected && <span className="mr-1">✓</span>}
@@ -1890,7 +1890,7 @@ const CareerOnboarding: React.FC = () => {
                                                 exit={{ opacity: 0, y: 6, scale: 0.94 }}
                                                 transition={{ duration: 0.18 }}
                                                 className="absolute bottom-full left-0 mb-2 z-[200] w-56 rounded-2xl p-4 shadow-2xl pointer-events-none text-left"
-                                                style={{ background: '#7C3AED' }}
+                                                style={{ background: '#1F8A4C' }}
                                             >
                                                 <p className="text-white font-bold text-sm mb-1.5">{skill.name}</p>
                                                 <p className="text-white/80 text-xs leading-relaxed">{skill.desc}</p>
@@ -1902,7 +1902,7 @@ const CareerOnboarding: React.FC = () => {
                                                     style={{
                                                         borderLeft: '6px solid transparent',
                                                         borderRight: '6px solid transparent',
-                                                        borderTop: '6px solid #7C3AED',
+                                                        borderTop: '6px solid #1F8A4C',
                                                     }}
                                                 />
                                             </motion.div>
@@ -1915,7 +1915,7 @@ const CareerOnboarding: React.FC = () => {
                         {/* More skills button */}
                         <button
                             onClick={addCustomSkill}
-                            className="px-4 py-2 rounded-full text-sm font-semibold border border-dashed border-[#7C3AED]/40 text-[#7C3AED] bg-[#7C3AED]/5 hover:bg-[#7C3AED]/10 hover:border-[#7C3AED]/80 transition-all select-none flex items-center gap-1"
+                            className="px-4 py-2 rounded-full text-sm font-semibold border border-dashed border-[#1F8A4C]/40 text-[#1F8A4C] bg-[#1F8A4C]/5 hover:bg-[#1F8A4C]/10 hover:border-[#1F8A4C]/80 transition-all select-none flex items-center gap-1"
                         >
                             More skills... <span className="font-bold">+</span>
                         </button>
@@ -1930,7 +1930,7 @@ const CareerOnboarding: React.FC = () => {
                         <div className="flex gap-4">
                             <button
                                 onClick={() => setStep(22)}
-                                className="px-8 py-3 rounded-2xl font-semibold text-base transition-all select-none border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-[#7C3AED] active:scale-95 cursor-pointer bg-white"
+                                className="px-8 py-3 rounded-2xl font-semibold text-base transition-all select-none border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-[#1F8A4C] active:scale-95 cursor-pointer bg-white"
                             >
                                 Back
                             </button>
@@ -1938,7 +1938,7 @@ const CareerOnboarding: React.FC = () => {
                                 onClick={() => setStep(26)}
                                 disabled={!isSkillValid}
                                 className={`px-8 py-3 rounded-2xl font-semibold text-base transition-all flex items-center gap-2 ${isSkillValid
-                                        ? 'bg-[#7C3AED] text-white hover:bg-[#6D28D9] shadow-lg shadow-purple-100 active:scale-95 cursor-pointer'
+                                        ? 'bg-[#1F8A4C] text-white hover:bg-[#166B3A] shadow-lg shadow-purple-100 active:scale-95 cursor-pointer'
                                         : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                                     }`}
                             >
@@ -1973,7 +1973,7 @@ const CareerOnboarding: React.FC = () => {
                             <span className="text-sm text-slate-400 font-medium">To start, share a current or previous role:</span>
                         </div>
                         <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-[#7C3AED] font-bold text-sm shrink-0">U</div>
+                            <div className="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-[#1F8A4C] font-bold text-sm shrink-0">U</div>
                             <div className="inline-flex items-center px-5 py-2.5 bg-purple-50 border border-purple-100 rounded-2xl rounded-tl-sm shadow-sm">
                                 <span className="text-slate-800 font-semibold text-base">{formData.role}</span>
                             </div>
@@ -1998,7 +1998,7 @@ const CareerOnboarding: React.FC = () => {
                         </div>
                         <h1 className="text-2xl sm:text-3xl font-bold text-slate-800 leading-snug">
                             What's your field of study
-                            <span className="text-[#7C3AED]"> or background?</span>
+                            <span className="text-[#1F8A4C]"> or background?</span>
                         </h1>
                         <p className="text-slate-400 text-sm">Type below or pick a subject area to get started.</p>
                     </motion.div>
@@ -2017,8 +2017,8 @@ const CareerOnboarding: React.FC = () => {
                             value={formData.subject}
                             onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                             onKeyDown={(e) => e.key === 'Enter' && isStep2Valid && setStep(25)}
-                            className="w-full text-3xl sm:text-4xl font-light text-slate-900 border-b-2 border-gray-200 focus:border-[#7C3AED] outline-none pb-3 pt-1 bg-transparent placeholder:text-slate-200 transition-all"
-                            style={{ caretColor: '#7C3AED' }}
+                            className="w-full text-3xl sm:text-4xl font-light text-slate-900 border-b-2 border-gray-200 focus:border-[#1F8A4C] outline-none pb-3 pt-1 bg-transparent placeholder:text-slate-200 transition-all"
+                            style={{ caretColor: '#1F8A4C' }}
                         />
                     </motion.div>
 
@@ -2041,8 +2041,8 @@ const CareerOnboarding: React.FC = () => {
                                         transition={{ delay: 0.45 + idx * 0.04 }}
                                         onClick={() => setFormData({ ...formData, subject: area.label })}
                                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border transition-all ${isActive
-                                                ? 'bg-[#7C3AED] text-white border-[#7C3AED] shadow-lg shadow-purple-200'
-                                                : 'bg-white text-slate-600 border-slate-200 hover:border-[#7C3AED] hover:text-[#7C3AED] hover:shadow-sm'
+                                                ? 'bg-[#1F8A4C] text-white border-[#1F8A4C] shadow-lg shadow-purple-200'
+                                                : 'bg-white text-slate-600 border-slate-200 hover:border-[#1F8A4C] hover:text-[#1F8A4C] hover:shadow-sm'
                                             }`}
                                     >
                                         <span>{area.label}</span>
@@ -2059,7 +2059,7 @@ const CareerOnboarding: React.FC = () => {
                         onClick={() => setStep(25)}
                         disabled={!isStep2Valid}
                         className={`w-full sm:w-fit px-12 py-4 rounded-2xl font-semibold text-base transition-all flex items-center justify-center gap-3 ${isStep2Valid
-                                ? 'bg-[#7C3AED] text-white hover:bg-purple-700 active:scale-95 cursor-pointer shadow-lg shadow-purple-200/50'
+                                ? 'bg-[#1F8A4C] text-white hover:bg-purple-700 active:scale-95 cursor-pointer shadow-lg shadow-purple-200/50'
                                 : 'bg-gray-200 text-gray-400 cursor-not-allowed shadow-none'
                             }`}
                     >
@@ -2121,7 +2121,7 @@ const CareerOnboarding: React.FC = () => {
                             </button>
                         </div>
                         <h1 className="text-2xl sm:text-3xl font-bold text-slate-800">
-                            Select your <span className="text-[#7C3AED]">skills</span>
+                            Select your <span className="text-[#1F8A4C]">skills</span>
                         </h1>
                         <p className="text-slate-400 text-sm">
                             Pick at least <span className="font-semibold text-slate-600">3 skills</span> that apply to you.
@@ -2155,8 +2155,8 @@ const CareerOnboarding: React.FC = () => {
                                             }));
                                         }}
                                         className={`px-4 py-2 rounded-full text-sm font-medium border transition-all select-none ${isSelected
-                                                ? 'bg-[#7C3AED] text-white border-[#7C3AED] shadow-md shadow-purple-200'
-                                                : 'bg-white text-slate-600 border-slate-200 hover:border-[#7C3AED]/50 hover:text-[#7C3AED]'
+                                                ? 'bg-[#1F8A4C] text-white border-[#1F8A4C] shadow-md shadow-purple-200'
+                                                : 'bg-white text-slate-600 border-slate-200 hover:border-[#1F8A4C]/50 hover:text-[#1F8A4C]'
                                             }`}
                                     >
                                         {isSelected && <span className="mr-1">✓</span>}
@@ -2172,7 +2172,7 @@ const CareerOnboarding: React.FC = () => {
                                                 exit={{ opacity: 0, y: 6, scale: 0.94 }}
                                                 transition={{ duration: 0.18 }}
                                                 className="absolute bottom-full left-0 mb-2 z-50 w-56 rounded-2xl p-4 shadow-2xl pointer-events-none"
-                                                style={{ background: '#7C3AED' }}
+                                                style={{ background: '#1F8A4C' }}
                                             >
                                                 <p className="text-white font-bold text-sm mb-1.5">{skill.name}</p>
                                                 <p className="text-white/80 text-xs leading-relaxed">{skill.desc}</p>
@@ -2187,7 +2187,7 @@ const CareerOnboarding: React.FC = () => {
                                                     style={{
                                                         borderLeft: '6px solid transparent',
                                                         borderRight: '6px solid transparent',
-                                                        borderTop: '6px solid #7C3AED',
+                                                        borderTop: '6px solid #1F8A4C',
                                                     }}
                                                 />
                                             </motion.div>
@@ -2213,7 +2213,7 @@ const CareerOnboarding: React.FC = () => {
                             onClick={() => setStep(26)}
                             disabled={!isSkillValid}
                             className={`px-10 py-4 rounded-2xl font-semibold text-base transition-all flex items-center gap-3 ${isSkillValid
-                                    ? 'bg-[#7C3AED] text-white hover:bg-purple-700 active:scale-95 cursor-pointer shadow-lg shadow-purple-200/50'
+                                    ? 'bg-[#1F8A4C] text-white hover:bg-purple-700 active:scale-95 cursor-pointer shadow-lg shadow-purple-200/50'
                                     : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                                 }`}
                         >
@@ -2252,7 +2252,7 @@ const CareerOnboarding: React.FC = () => {
                 >
                     <div className="space-y-2">
                         <h1 className="text-3xl font-bold text-slate-800 tracking-tight">
-                            A few <span className="text-[#7C3AED]">extra details</span> (Optional)
+                            A few <span className="text-[#1F8A4C]">extra details</span> (Optional)
                         </h1>
                         <p className="text-slate-400 text-sm">
                             These help our hybrid intelligence engine infer transferable skills and compute precise role matches.
@@ -2266,7 +2266,7 @@ const CareerOnboarding: React.FC = () => {
                             placeholder="e.g. Built an e-commerce website with React, Developed an automated web scraper in Python..."
                             value={formData.projects}
                             onChange={(e) => setFormData({ ...formData, projects: e.target.value })}
-                            className="w-full min-h-[80px] p-4 text-sm text-slate-800 border border-slate-200 rounded-2xl focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED] outline-none transition-all resize-none bg-white shadow-sm"
+                            className="w-full min-h-[80px] p-4 text-sm text-slate-800 border border-slate-200 rounded-2xl focus:border-[#1F8A4C] focus:ring-1 focus:ring-[#1F8A4C] outline-none transition-all resize-none bg-white shadow-sm"
                         />
                     </div>
 
@@ -2278,7 +2278,7 @@ const CareerOnboarding: React.FC = () => {
                             placeholder="e.g. Robotics Club coordinator, President of MBA marketing club..."
                             value={formData.clubs}
                             onChange={(e) => setFormData({ ...formData, clubs: e.target.value })}
-                            className="w-full p-4 text-sm text-slate-800 border border-slate-200 rounded-2xl focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED] outline-none transition-all bg-white shadow-sm"
+                            className="w-full p-4 text-sm text-slate-800 border border-slate-200 rounded-2xl focus:border-[#1F8A4C] focus:ring-1 focus:ring-[#1F8A4C] outline-none transition-all bg-white shadow-sm"
                         />
                     </div>
 
@@ -2290,7 +2290,7 @@ const CareerOnboarding: React.FC = () => {
                                 <select
                                     value={formData.ambitions}
                                     onChange={(e) => setFormData({ ...formData, ambitions: e.target.value })}
-                                    className="w-full p-4 text-sm text-slate-800 border border-slate-200 rounded-2xl focus:border-[#7C3AED] outline-none bg-white shadow-sm appearance-none cursor-pointer"
+                                    className="w-full p-4 text-sm text-slate-800 border border-slate-200 rounded-2xl focus:border-[#1F8A4C] outline-none bg-white shadow-sm appearance-none cursor-pointer"
                                 >
                                     <option value="">What kind of work excites you?</option>
                                     {ambitionsOptions.map((opt, i) => (
@@ -2308,7 +2308,7 @@ const CareerOnboarding: React.FC = () => {
                                 <select
                                     value={formData.work_preferences}
                                     onChange={(e) => setFormData({ ...formData, work_preferences: e.target.value })}
-                                    className="w-full p-4 text-sm text-slate-800 border border-slate-200 rounded-2xl focus:border-[#7C3AED] outline-none bg-white shadow-sm appearance-none cursor-pointer"
+                                    className="w-full p-4 text-sm text-slate-800 border border-slate-200 rounded-2xl focus:border-[#1F8A4C] outline-none bg-white shadow-sm appearance-none cursor-pointer"
                                 >
                                     <option value="">Preferred work setup?</option>
                                     {prefOptions.map((opt, i) => (
@@ -2327,13 +2327,13 @@ const CareerOnboarding: React.FC = () => {
                                 const isStudent = formData.role.toLowerCase().includes('student');
                                 setStep(isStudent ? 25 : 23);
                             }}
-                            className="px-8 py-3 rounded-2xl font-semibold text-base transition-all select-none border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-[#7C3AED] active:scale-95 cursor-pointer bg-white"
+                            className="px-8 py-3 rounded-2xl font-semibold text-base transition-all select-none border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-[#1F8A4C] active:scale-95 cursor-pointer bg-white"
                         >
                             Back
                         </button>
                         <button
                             onClick={() => handleAnalyze(formData)}
-                            className="px-10 py-4 rounded-2xl font-semibold text-base bg-[#7C3AED] text-white hover:bg-purple-700 active:scale-95 cursor-pointer shadow-lg shadow-purple-200/50 flex items-center gap-3"
+                            className="px-10 py-4 rounded-2xl font-semibold text-base bg-[#1F8A4C] text-white hover:bg-purple-700 active:scale-95 cursor-pointer shadow-lg shadow-purple-200/50 flex items-center gap-3"
                         >
                             Analyze Career <span className="font-bold">→</span>
                         </button>
@@ -2395,7 +2395,7 @@ const CareerOnboarding: React.FC = () => {
                             {isGeneratingIdentity && (
                                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-white/80 backdrop-blur-md z-30 flex flex-col items-center justify-center gap-4">
                                     <div className="w-8 h-8 border-3 border-purple-100 border-t-blue-600 rounded-full animate-spin" />
-                                    <span className="text-[#7C3AED] font-black uppercase text-[9px] tracking-widest italic">Syncing Profile...</span>
+                                    <span className="text-[#1F8A4C] font-black uppercase text-[9px] tracking-widest italic">Syncing Profile...</span>
                                 </motion.div>
                             )}
                         </AnimatePresence>
@@ -2459,7 +2459,7 @@ const CareerOnboarding: React.FC = () => {
                                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
                                         {transferableSkills.map((inf, i) => (
                                             <div key={i} className="p-6 bg-slate-50/80 border border-slate-100 rounded-[1.5rem] text-left space-y-3 hover:shadow-md transition-all hover:-translate-y-1">
-                                                <div className="flex items-center gap-2 text-[10px] font-black text-[#7C3AED] uppercase tracking-widest">
+                                                <div className="flex items-center gap-2 text-[10px] font-black text-[#1F8A4C] uppercase tracking-widest">
                                                     <span>{inf.source_field}</span>
                                                 </div>
                                                 <p className="text-sm text-slate-700 font-medium italic leading-relaxed">"{inf.context}"</p>
@@ -2482,7 +2482,7 @@ const CareerOnboarding: React.FC = () => {
                             <div className="flex gap-4">
                                 <button onClick={async () => {
                                     await handleAnalyze(formData);
-                                }} className="px-6 py-3.5 bg-white rounded-xl flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-50 transition-all border border-slate-200 shadow-sm active:scale-95 hover:text-[#7C3AED] font-bold text-xs tracking-wide uppercase group" title="Re-generate Identity and Paths">
+                                }} className="px-6 py-3.5 bg-white rounded-xl flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-50 transition-all border border-slate-200 shadow-sm active:scale-95 hover:text-[#1F8A4C] font-bold text-xs tracking-wide uppercase group" title="Re-generate Identity and Paths">
                                     <span className="text-lg group-hover:rotate-180 transition-transform duration-500">↻</span> Re-generate
                                 </button>
                                 <button onClick={() => { navigator.clipboard.writeText(identityStatement); alert('Copied!'); }} className="px-6 py-3.5 bg-white rounded-xl flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-50 transition-all border border-slate-200 shadow-sm active:scale-95 font-bold text-xs tracking-wide uppercase">
@@ -2492,7 +2492,7 @@ const CareerOnboarding: React.FC = () => {
 
                             <button
                                 onClick={() => { setActiveTab('Paths'); setStep(4); }}
-                                className="w-full sm:w-auto px-10 py-4 bg-slate-900 text-white rounded-xl font-black text-[11px] uppercase tracking-widest hover:bg-[#7C3AED] transition-all shadow-xl active:scale-95 flex items-center gap-3 hover:shadow-purple-500/20"
+                                className="w-full sm:w-auto px-10 py-4 bg-slate-900 text-white rounded-xl font-black text-[11px] uppercase tracking-widest hover:bg-[#1F8A4C] transition-all shadow-xl active:scale-95 flex items-center gap-3 hover:shadow-purple-500/20"
                             >
                                 Explore Paths <span className="font-bold text-lg">→</span>
                             </button>
@@ -2509,9 +2509,9 @@ const CareerOnboarding: React.FC = () => {
                     <div className="max-w-6xl mx-auto px-3 sm:px-6">
                         {/* Title & Subtitle */}
                         <div className="text-center mb-12">
-                            <span className="text-xs font-bold text-[#7C3AED] uppercase tracking-[0.25em] mb-3 block">Match Results</span>
+                            <span className="text-xs font-bold text-[#1F8A4C] uppercase tracking-[0.25em] mb-3 block">Match Results</span>
                             <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-none uppercase">
-                                Recommended <span className="bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] bg-clip-text text-transparent">Career Paths</span>
+                                Recommended <span className="bg-gradient-to-r from-[#1F8A4C] to-[#166B3A] bg-clip-text text-transparent">Career Paths</span>
                             </h1>
                             <p className="text-sm text-slate-500 font-medium mt-3 max-w-xl mx-auto">
                                 Sorted by matching score computed from your baseline credentials, explicit skills, and inferred transferable activities.
@@ -2543,7 +2543,7 @@ const CareerOnboarding: React.FC = () => {
                                                 <span className="px-2.5 py-0.5 bg-slate-50 text-slate-500 border border-slate-100 rounded-full text-[9px] font-bold uppercase tracking-wider">
                                                     {path.group || "Tech"}
                                                 </span>
-                                                <h3 className="text-lg font-bold text-slate-800 group-hover:text-[#7C3AED] transition-colors leading-snug tracking-tight">
+                                                <h3 className="text-lg font-bold text-slate-800 group-hover:text-[#1F8A4C] transition-colors leading-snug tracking-tight">
                                                     {path.name}
                                                 </h3>
                                             </div>
@@ -2605,7 +2605,7 @@ const CareerOnboarding: React.FC = () => {
 
                                             <button
                                                 onClick={() => handleLearnMore(path)}
-                                                className="px-4 py-2 bg-slate-900 group-hover:bg-[#7C3AED] text-white rounded-xl text-xs font-bold transition-all duration-300 shadow-sm active:scale-95 flex items-center gap-1.5"
+                                                className="px-4 py-2 bg-slate-900 group-hover:bg-[#1F8A4C] text-white rounded-xl text-xs font-bold transition-all duration-300 shadow-sm active:scale-95 flex items-center gap-1.5"
                                             >
                                                 Learn More <span className="font-bold">→</span>
                                             </button>
@@ -2701,7 +2701,7 @@ const CareerOnboarding: React.FC = () => {
                             </button>
                             <button
                                 onClick={() => window.open("https://www.google.com/search?q=" + encodeURIComponent(`jobs near me ${selectedPath?.name}`), "_blank")}
-                                className="px-5 py-2.5 bg-[#7C3AED] text-white font-bold rounded-xl text-xs shadow-md hover:bg-[#6D28D9] transition-all active:scale-95 cursor-pointer"
+                                className="px-5 py-2.5 bg-[#1F8A4C] text-white font-bold rounded-xl text-xs shadow-md hover:bg-[#166B3A] transition-all active:scale-95 cursor-pointer"
                             >
                                 Find jobs near you
                             </button>
@@ -2713,7 +2713,7 @@ const CareerOnboarding: React.FC = () => {
 
                             {/* Title styled with gorgeous blue/green gradient */}
                             <h1 className="text-4xl sm:text-6xl font-black tracking-tight mb-8">
-                                <span className="bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] bg-clip-text text-transparent capitalize">
+                                <span className="bg-gradient-to-r from-[#1F8A4C] to-[#166B3A] bg-clip-text text-transparent capitalize">
                                     {selectedPath?.name}
                                 </span>
                             </h1>
@@ -2743,7 +2743,7 @@ const CareerOnboarding: React.FC = () => {
                                 onClick={() => {
                                     document.getElementById("sweet-spots-section")?.scrollIntoView({ behavior: "smooth" });
                                 }}
-                                className="mt-16 w-12 h-12 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] flex items-center justify-center text-white shadow-lg active:scale-90 transition-all pointer-events-auto cursor-pointer"
+                                className="mt-16 w-12 h-12 rounded-full bg-[#1F8A4C] hover:bg-[#166B3A] flex items-center justify-center text-white shadow-lg active:scale-90 transition-all pointer-events-auto cursor-pointer"
                                 animate={{ y: [0, 8, 0] }}
                                 transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
                             >
@@ -2782,7 +2782,7 @@ const CareerOnboarding: React.FC = () => {
                                             <button
                                                 key={skill}
                                                 onClick={() => handleInsightClick('skill', skill)}
-                                                className="px-5 py-3.5 bg-slate-50 hover:bg-white border border-slate-100 hover:border-[#7C3AED]/30 rounded-2xl text-left text-sm font-bold text-slate-700 tracking-tight shadow-sm hover:shadow-md active:scale-98 transition-all duration-300 cursor-pointer flex justify-between items-center group w-full"
+                                                className="px-5 py-3.5 bg-slate-50 hover:bg-white border border-slate-100 hover:border-[#1F8A4C]/30 rounded-2xl text-left text-sm font-bold text-slate-700 tracking-tight shadow-sm hover:shadow-md active:scale-98 transition-all duration-300 cursor-pointer flex justify-between items-center group w-full"
                                             >
                                                 <span>{skill}</span>
 
@@ -2920,7 +2920,7 @@ const CareerOnboarding: React.FC = () => {
                                             onClick={() => handleInsightClick('task', task)}
                                             className="p-6 bg-white border-2 border-emerald-500/20 rounded-2xl text-left flex items-start gap-4 hover:border-emerald-500/40 hover:shadow-lg active:scale-[0.99] transition-all duration-300 cursor-pointer group"
                                         >
-                                            <div className="w-8 h-8 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 font-bold text-sm shrink-0 border border-emerald-100 group-hover:bg-[#7C3AED] group-hover:text-white group-hover:border-transparent transition-all">
+                                            <div className="w-8 h-8 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 font-bold text-sm shrink-0 border border-emerald-100 group-hover:bg-[#1F8A4C] group-hover:text-white group-hover:border-transparent transition-all">
                                                 {idx + 1}
                                             </div>
                                             <div className="flex-1 flex justify-between items-start gap-4">
@@ -2954,7 +2954,7 @@ const CareerOnboarding: React.FC = () => {
                                             transition={{ duration: 0.5, delay: rIdx * 0.12 }}
                                             className="p-6 bg-slate-50 border border-slate-200/60 rounded-[1.75rem] flex flex-col gap-3 hover:shadow-md hover:border-blue-200/80 transition-all"
                                         >
-                                            <div className="w-9 h-9 rounded-xl bg-[#7C3AED]/10 flex items-center justify-center shrink-0">
+                                            <div className="w-9 h-9 rounded-xl bg-[#1F8A4C]/10 flex items-center justify-center shrink-0">
                                                 <span className="text-[#1B66EC] font-black text-base">{rIdx + 1}</span>
                                             </div>
                                             <p className="text-slate-700 text-sm font-semibold leading-relaxed">{req}</p>
@@ -2978,7 +2978,7 @@ const CareerOnboarding: React.FC = () => {
                                 <div className="relative">
                                     {isGeneratingRoadmap ? (
                                         <div className="py-20 flex flex-col items-center justify-center bg-white border border-slate-200 rounded-[2.5rem] border-dashed shadow-sm">
-                                            <div className="w-8 h-8 border-4 border-slate-200 border-t-[#7C3AED] rounded-full animate-spin mb-4" />
+                                            <div className="w-8 h-8 border-4 border-slate-200 border-t-[#1F8A4C] rounded-full animate-spin mb-4" />
                                             <p className="text-xs text-slate-400 font-bold tracking-wider uppercase animate-pulse">Compiling Pathway Blueprint...</p>
                                         </div>
                                     ) : roadmapData && roadmapData.length > 0 ? (
@@ -3027,7 +3027,7 @@ const CareerOnboarding: React.FC = () => {
 
                                     {/* Mid level card */}
                                     <div className="bg-slate-50/50 border-2 border-[#1B66EC]/40 rounded-3xl p-6 shadow-md hover:shadow-lg transition-all flex flex-col items-center text-center relative z-10 hover:border-[#1B66EC] bg-white">
-                                        <div className="absolute -top-3 px-3 py-0.5 bg-[#7C3AED] text-white text-[9px] font-black rounded-full uppercase tracking-widest">Typical Mid</div>
+                                        <div className="absolute -top-3 px-3 py-0.5 bg-[#1F8A4C] text-white text-[9px] font-black rounded-full uppercase tracking-widest">Typical Mid</div>
                                         <span className="px-3 py-1 bg-green-50 text-green-600 text-[10px] font-black rounded-full uppercase tracking-wider mb-3 mt-1">Mid-Career</span>
                                         <div className="text-3xl font-black text-slate-800 mb-1">{pathDetails?.salary?.mid || (selectedPath?.salary?.mid) || "$115,000"}</div>
                                         <p className="text-slate-400 text-xs font-semibold">3-5 years experience</p>
@@ -3058,7 +3058,7 @@ const CareerOnboarding: React.FC = () => {
 
                                 {isGeneratingCourses ? (
                                     <div className="flex flex-col items-center justify-center py-16 gap-3">
-                                        <div className="w-8 h-8 border-4 border-slate-200 border-t-[#7C3AED] rounded-full animate-spin" />
+                                        <div className="w-8 h-8 border-4 border-slate-200 border-t-[#1F8A4C] rounded-full animate-spin" />
                                         <p className="text-xs text-slate-400 font-bold tracking-wider uppercase animate-pulse">Retrieving elite learning pathways...</p>
                                     </div>
                                 ) : recommendedCourses.length > 0 ? (
@@ -3103,7 +3103,7 @@ const CareerOnboarding: React.FC = () => {
                                                                 const url = course.url || `https://www.coursera.org/search?query=${encodeURIComponent(course.title)}`;
                                                                 window.open(url, "_blank");
                                                             }}
-                                                            className="w-full py-4 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-full font-bold text-sm transition-all shadow-lg active:scale-[0.98] cursor-pointer"
+                                                            className="w-full py-4 bg-[#1F8A4C] hover:bg-[#166B3A] text-white rounded-full font-bold text-sm transition-all shadow-lg active:scale-[0.98] cursor-pointer"
                                                         >
                                                             Learn more
                                                         </button>
@@ -3137,7 +3137,7 @@ const CareerOnboarding: React.FC = () => {
                                                     key={dotIdx}
                                                     onClick={() => setCarouselIndex(dotIdx)}
                                                     className={`rounded-full transition-all cursor-pointer ${dotIdx === carouselIndex
-                                                            ? "w-5 h-2.5 bg-[#7C3AED]"
+                                                            ? "w-5 h-2.5 bg-[#1F8A4C]"
                                                             : "w-2.5 h-2.5 bg-slate-300 hover:bg-slate-400"
                                                         }`}
                                                 />
@@ -3164,8 +3164,8 @@ const CareerOnboarding: React.FC = () => {
                                         exit={{ x: "100%" }}
                                         transition={{ type: "spring", damping: 35, stiffness: 300 }}
                                         onClick={(e) => e.stopPropagation()}
-                                        className="w-full max-w-md h-full bg-[#7C3AED] text-white shadow-2xl p-8 flex flex-col justify-between overflow-y-auto relative z-[1900]"
-                                        style={{ background: "linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%)" }}
+                                        className="w-full max-w-md h-full bg-[#1F8A4C] text-white shadow-2xl p-8 flex flex-col justify-between overflow-y-auto relative z-[1900]"
+                                        style={{ background: "linear-gradient(135deg, #1F8A4C 0%, #166B3A 100%)" }}
                                     >
                                         <div>
                                             {/* Close Button */}
@@ -3225,7 +3225,7 @@ const CareerOnboarding: React.FC = () => {
 
                                         <button
                                             onClick={() => setSelectedInsightItem(null)}
-                                            className="w-full mt-10 py-4 bg-white text-[#7C3AED] hover:bg-slate-50 active:scale-[0.98] transition-all font-black text-sm uppercase tracking-wider rounded-2xl shadow-xl cursor-pointer"
+                                            className="w-full mt-10 py-4 bg-white text-[#1F8A4C] hover:bg-slate-50 active:scale-[0.98] transition-all font-black text-sm uppercase tracking-wider rounded-2xl shadow-xl cursor-pointer"
                                         >
                                             Got it
                                         </button>

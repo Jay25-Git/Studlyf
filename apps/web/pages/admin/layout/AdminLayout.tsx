@@ -17,7 +17,7 @@ const AdminLayout: React.FC = () => {
     }
 
     return (
-        <div className="flex min-h-screen bg-[#f8f7fc] text-[#14102b] font-sans overflow-hidden">
+        <div className="flex min-h-screen bg-[#f8f7fc] text-[#121212] font-sans overflow-hidden">
             <style>
                 {`
                     .custom-scrollbar::-webkit-scrollbar {
@@ -27,11 +27,11 @@ const AdminLayout: React.FC = () => {
                         background: rgba(255, 255, 255, 0.02);
                     }
                     .custom-scrollbar::-webkit-scrollbar-thumb {
-                        background: rgba(124, 58, 237, 0.3);
+                        background: rgba(31, 138, 76, 0.3);
                         border-radius: 10px;
                     }
                     .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-                        background: rgba(124, 58, 237, 0.6);
+                        background: rgba(31, 138, 76, 0.6);
                     }
                 `}
             </style>
@@ -39,7 +39,7 @@ const AdminLayout: React.FC = () => {
             {/* Mobile Hamburger */}
             <button
                 onClick={() => setIsMobileSidebarOpen(true)}
-                className="fixed top-4 left-4 z-[60] md:hidden p-2 bg-white border border-[#e8e3f5] rounded-xl text-[#14102b] shadow-lg"
+                className="fixed top-4 left-4 z-[60] md:hidden p-2 bg-white border border-[#ECE7DC] rounded-xl text-[#121212] shadow-lg"
             >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="3" y1="12" x2="21" y2="12" />
@@ -51,7 +51,7 @@ const AdminLayout: React.FC = () => {
             {/* Mobile Overlay */}
             {isMobileSidebarOpen && (
                 <div
-                    className="fixed inset-0 bg-[#14102b]/40 backdrop-blur-sm z-[55] md:hidden"
+                    className="fixed inset-0 bg-[#121212]/40 backdrop-blur-sm z-[55] md:hidden"
                     onClick={() => setIsMobileSidebarOpen(false)}
                 />
             )}
@@ -106,7 +106,7 @@ class AdminContentWrapper extends React.Component<{ children: React.ReactNode },
         if (this.state.hasError) {
             return (
                 <div className="flex flex-col items-center justify-center py-20 text-center">
-                    <h2 className="text-xl font-bold text-[#14102b] mb-2">Page crashed</h2>
+                    <h2 className="text-xl font-bold text-[#121212] mb-2">Page crashed</h2>
                     <p className="text-slate-600 text-sm mb-4">This section encountered an error.</p>
                     <button
                         onClick={() => {

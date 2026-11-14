@@ -15,11 +15,11 @@ export function AnimatedBeam({ fromX, toX, y = 1.5 }: AnimatedBeamProps) {
     <group position={[midX, y, 0]}>
       <mesh>
         <boxGeometry args={[length, 0.06, 0.06]} />
-        <meshStandardMaterial color="#a78bfa" emissive="#7c3aed" emissiveIntensity={0.5} />
+        <meshStandardMaterial color="#7FD3A0" emissive="#1F8A4C" emissiveIntensity={0.5} />
       </mesh>
       <mesh position={[length / 2 + 0.08, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
         <coneGeometry args={[0.12, 0.22, 8]} />
-        <meshStandardMaterial color="#c4b5fd" emissive="#7c3aed" emissiveIntensity={0.5} />
+        <meshStandardMaterial color="#7FD3A0" emissive="#1F8A4C" emissiveIntensity={0.5} />
       </mesh>
     </group>
   );

@@ -21,7 +21,7 @@ const AIReality: React.FC = () => {
   ];
 
   return (
-    <section className="relative py-20 sm:py-32 px-6 overflow-hidden bg-[#F5F3FF]">
+    <section className="relative py-20 sm:py-32 px-6 overflow-hidden bg-[#F4F1EA]">
       {/* Section Background Image */}
       <div className="absolute inset-0 z-0">
         <img
@@ -29,7 +29,7 @@ const AIReality: React.FC = () => {
           className="w-full h-full object-cover opacity-[0.03] grayscale"
           alt="Technical Background"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#F5F3FF] via-transparent to-[#F5F3FF]"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#F4F1EA] via-transparent to-[#F4F1EA]"></div>
       </div>
 
       <div className="max-w-6xl mx-auto relative z-10">
@@ -40,7 +40,7 @@ const AIReality: React.FC = () => {
             viewport={{ once: true }}
             className="font-poppins text-4xl sm:text-6xl italic text-[#0F172A] leading-none mb-4"
           >
-            The Era of <br className="hidden sm:block" /><span className="not-italic font-sans font-black tracking-tighter uppercase text-[#7C3AED]">Human Authority.</span>
+            The Era of <br className="hidden sm:block" /><span className="not-italic font-sans font-black tracking-tighter uppercase text-[#1F8A4C]">Human Authority.</span>
           </motion.h2>
         </div>
 
@@ -52,7 +52,7 @@ const AIReality: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease: [0.19, 1, 0.22, 1] }}
-            className="bg-[#7C3AED] w-full lg:w-[360px] xl:w-[400px] aspect-square rounded-[2.5rem] p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden flex flex-col border border-white/10"
+            className="bg-[#1F8A4C] w-full lg:w-[360px] xl:w-[400px] aspect-square rounded-[2.5rem] p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden flex flex-col border border-white/10"
           >
             <div className="mb-6 text-center">
               <span className="text-[10px] font-black uppercase tracking-[0.5em] text-white/40">Before</span>
@@ -81,7 +81,7 @@ const AIReality: React.FC = () => {
             transition={{ duration: 1.2, delay: 0.2 }}
             className="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20"
           >
-            <div className="w-36 h-36 xl:w-44 xl:h-44 rounded-[2.5rem] border-[8px] border-white shadow-3xl overflow-hidden bg-white rotate-6 hover:rotate-0 transition-transform duration-700 group ring-1 ring-[#7C3AED]/10">
+            <div className="w-36 h-36 xl:w-44 xl:h-44 rounded-[2.5rem] border-[8px] border-white shadow-3xl overflow-hidden bg-white rotate-6 hover:rotate-0 transition-transform duration-700 group ring-1 ring-[#1F8A4C]/10">
               <WebImage
                 src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=600"
                 alt="Verification Anchor"
@@ -97,20 +97,20 @@ const AIReality: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease: [0.19, 1, 0.22, 1] }}
-            className="bg-[#0F172A] w-full lg:w-[360px] xl:w-[400px] aspect-square rounded-[2.5rem] p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden flex flex-col border border-[#7C3AED]/20"
+            className="bg-[#0F172A] w-full lg:w-[360px] xl:w-[400px] aspect-square rounded-[2.5rem] p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden flex flex-col border border-[#1F8A4C]/20"
           >
             <div className="mb-6 text-center">
-              <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#7C3AED]">After</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#1F8A4C]">After</span>
             </div>
             <div className="flex flex-col gap-2 w-full flex-grow justify-center">
               {afterItems.map((item, i) => (
                 <motion.div
                   key={i}
-                  whileHover={{ x: -8, backgroundColor: "rgba(124, 58, 237, 0.15)" }}
-                  className="w-full flex items-center justify-between px-5 py-3.5 bg-white/5 border border-white/5 rounded-xl group transition-all cursor-default hover:border-[#7C3AED]/40"
+                  whileHover={{ x: -8, backgroundColor: "rgba(31, 138, 76, 0.15)" }}
+                  className="w-full flex items-center justify-between px-5 py-3.5 bg-white/5 border border-white/5 rounded-xl group transition-all cursor-default hover:border-[#1F8A4C]/40"
                 >
                   <span className="text-xs font-bold tracking-tight text-white/90 group-hover:text-white transition-colors">{item}</span>
-                  <div className="w-5 h-5 rounded-full border border-[#7C3AED]/30 flex items-center justify-center text-[#7C3AED] group-hover:bg-[#7C3AED] group-hover:text-white transition-all">
+                  <div className="w-5 h-5 rounded-full border border-[#1F8A4C]/30 flex items-center justify-center text-[#1F8A4C] group-hover:bg-[#1F8A4C] group-hover:text-white transition-all">
                     <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="4" d="M5 13l4 4L19 7" /></svg>
                   </div>
                 </motion.div>

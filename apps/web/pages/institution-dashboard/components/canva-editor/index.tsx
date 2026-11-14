@@ -73,7 +73,7 @@ export const CanvaEditor: React.FC<CanvaEditorProps> = ({ data, onChange, onSave
           <div className="h-4 w-px bg-slate-200" />
           <h2 className="text-sm font-black text-slate-900 uppercase tracking-widest">StudLyf Design Studio</h2>
         </div>
-        <button onClick={handleSaveInternal} className="px-5 py-2 bg-[#6C3BFF] text-white rounded-lg text-xs font-black uppercase tracking-widest hover:bg-[#5B2EE0] shadow-lg shadow-[#6C3BFF]/20 hover:-translate-y-0.5 transition-all">
+        <button onClick={handleSaveInternal} className="px-5 py-2 bg-[#1F8A4C] text-white rounded-lg text-xs font-black uppercase tracking-widest hover:bg-[#5B2EE0] shadow-lg shadow-[#1F8A4C]/20 hover:-translate-y-0.5 transition-all">
           Save Template
         </button>
       </div>
@@ -119,7 +119,7 @@ export const CanvaEditor: React.FC<CanvaEditorProps> = ({ data, onChange, onSave
           <div className="h-1/2 flex flex-col shrink-0">
             <div className="p-3 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
               <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Properties</span>
-              {activeObjects.length > 0 && <span className="text-[9px] font-bold bg-[#6C3BFF]/10 text-[#6C3BFF] px-2 py-0.5 rounded">{activeObjects.length} Selected</span>}
+              {activeObjects.length > 0 && <span className="text-[9px] font-bold bg-[#1F8A4C]/10 text-[#1F8A4C] px-2 py-0.5 rounded">{activeObjects.length} Selected</span>}
             </div>
             <div className="flex-1 overflow-y-auto">
               <PropertiesPanel 

@@ -831,7 +831,7 @@ const CoursePlayer: React.FC = () => {
                     components={{
                       h1: ({ children }) => <h1 className="text-3xl font-extrabold text-gray-900 mb-6">{children}</h1>,
                       h2: ({ children }) => <h2 className="text-2xl font-bold text-gray-800 border-b pb-2 mb-4 mt-8">{children}</h2>,
-                      h3: ({ children }) => <h3 className="text-xl font-bold text-[#7C3AED] mb-4 mt-6">{children}</h3>,
+                      h3: ({ children }) => <h3 className="text-xl font-bold text-[#1F8A4C] mb-4 mt-6">{children}</h3>,
                       p: ({ children }) => <p className="text-base text-gray-600 leading-relaxed mb-4">{children}</p>,
                       ul: ({ children }) => <ul className="list-disc pl-6 mb-6 space-y-2">{children}</ul>,
                       li: ({ children }) => <li className="text-base text-gray-700 font-medium">{children}</li>
@@ -877,10 +877,10 @@ const CoursePlayer: React.FC = () => {
                     components={{
                       h1: ({ children }) => <h1 className="text-3xl font-extrabold text-gray-900 mb-6">{children}</h1>,
                       h2: ({ children }) => <h2 className="text-2xl font-bold text-gray-800 border-b pb-2 mb-4 mt-8">{children}</h2>,
-                      h3: ({ children }) => <h3 className="text-xl font-bold text-[#7C3AED] mb-4 mt-6">{children}</h3>,
+                      h3: ({ children }) => <h3 className="text-xl font-bold text-[#1F8A4C] mb-4 mt-6">{children}</h3>,
                       p: ({ children }) => <p className="text-base text-gray-600 leading-relaxed mb-4">{children}</p>,
                       blockquote: ({ children }) => (
-                        <blockquote className="border-l-4 border-[#7C3AED] bg-purple-50 p-4 my-6 italic text-gray-700 rounded-r-xl">
+                        <blockquote className="border-l-4 border-[#1F8A4C] bg-purple-50 p-4 my-6 italic text-gray-700 rounded-r-xl">
                           {children}
                         </blockquote>
                       ),
@@ -898,7 +898,7 @@ const CoursePlayer: React.FC = () => {
                             {String(children).replace(/\n$/, '')}
                           </SyntaxHighlighter>
                         ) : (
-                          <code className="bg-gray-100 text-[#7C3AED] px-1.5 py-0.5 rounded text-sm font-mono" {...props}>
+                          <code className="bg-gray-100 text-[#1F8A4C] px-1.5 py-0.5 rounded text-sm font-mono" {...props}>
                             {children}
                           </code>
                         );
@@ -1038,7 +1038,7 @@ const CoursePlayer: React.FC = () => {
                 <motion.div key="graded" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                   <div className="cp-quiz-container">
                     <div className="cp-quiz-header">
-                      <div style={{ display: 'inline-flex', padding: 8, background: '#f5f3ff', borderRadius: 12, color: '#7C3AED', marginBottom: 12 }}>
+                      <div style={{ display: 'inline-flex', padding: 8, background: '#F4F1EA', borderRadius: 12, color: '#1F8A4C', marginBottom: 12 }}>
                         <ShieldAlert size={24} />
                       </div>
                       <h2>Graded Assignment: Module Test</h2>
@@ -1114,7 +1114,7 @@ const CoursePlayer: React.FC = () => {
                               className="cp-bottom-nav-btn next"
                               onClick={handleQuizSubmit}
                               disabled={quizAnswers.some(a => !a?.length)}
-                              style={{ background: '#7C3AED', borderColor: '#7C3AED', color: '#fff', padding: '12px 30px' }}
+                              style={{ background: '#1F8A4C', borderColor: '#1F8A4C', color: '#fff', padding: '12px 30px' }}
                             >
                               Submit Graded Quiz 🚀
                             </button>
@@ -1173,7 +1173,7 @@ const CoursePlayer: React.FC = () => {
                                   );
                                 })}
 
-                                {quizResult.passed && <div className="cp-quiz-explanation" style={{ marginTop: 10, fontSize: 13, background: '#faf5ff', border: 'none', color: '#6b21a8' }}>{q.explanation}</div>}
+                                {quizResult.passed && <div className="cp-quiz-explanation" style={{ marginTop: 10, fontSize: 13, background: '#F4F1EA', border: 'none', color: '#166B3A' }}>{q.explanation}</div>}
                               </div>
                             );
                           })}
@@ -1197,7 +1197,7 @@ const CoursePlayer: React.FC = () => {
                                 setQuizAnswers(activeContentDb.graded.map(() => []));
                                 setCurrentQuizQ(0);
                               }}
-                              style={{ background: '#7C3AED', borderColor: '#7C3AED', color: '#fff', padding: '14px 32px' }}
+                              style={{ background: '#1F8A4C', borderColor: '#1F8A4C', color: '#fff', padding: '14px 32px' }}
                             >
                               Retry Graded Quiz
                             </button>
@@ -1214,15 +1214,15 @@ const CoursePlayer: React.FC = () => {
                 <motion.div key="capstone" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                   <div className="cp-text-lesson">
                     <div style={{ textAlign: 'center', marginBottom: 40 }}>
-                      <div style={{ width: 80, height: 80, borderRadius: '50%', background: '#f5f3ff', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
-                        <Code size={40} style={{ color: '#7C3AED' }} />
+                      <div style={{ width: 80, height: 80, borderRadius: '50%', background: '#F4F1EA', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
+                        <Code size={40} style={{ color: '#1F8A4C' }} />
                       </div>
                       <h1 style={{ margin: 0, fontSize: '32px', fontWeight: 800 }}>Final Mini Project Challenge</h1>
                       <p style={{ fontSize: 16, color: '#6b7280', marginTop: 8 }}>Apply your accumulated knowledge to a practical codebase challenge</p>
                     </div>
 
-                    <div className="cp-note-block" style={{ background: '#f5f3ff', borderColor: '#7C3AED', padding: '24px', borderRadius: '16px' }}>
-                      <h3 style={{ margin: '0 0 12px 0', color: '#7C3AED', fontWeight: 800 }}>The Project Challenge Statement</h3>
+                    <div className="cp-note-block" style={{ background: '#F4F1EA', borderColor: '#1F8A4C', padding: '24px', borderRadius: '16px' }}>
+                      <h3 style={{ margin: '0 0 12px 0', color: '#1F8A4C', fontWeight: 800 }}>The Project Challenge Statement</h3>
                       <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: '#374151' }}>
                         {courseData?.capstone_problem || 
                           "Build and deploy a full-stack AI model pipeline orchestrator. Integrate classical symbolic logic validators to ensure the generated model parameters conform to strict security guidelines. Store output weights and configuration logs inside a secure databases tier, and build a beautiful, premium visual user interface showing validation scores."
@@ -1341,7 +1341,7 @@ const CoursePlayer: React.FC = () => {
                         Phenomenal accomplishment! You have successfully completed all written lessons, cleared all practice checkpoints, passed the module exams, and submitted your Final Mini Project repository.
                       </p>
                       
-                      <div style={{ marginTop: 28, padding: '18px 24px', background: '#f5f3ff', borderRadius: 14, border: '1.5px solid #7C3AED', color: '#7C3AED', fontWeight: 700, display: 'inline-block' }}>
+                      <div style={{ marginTop: 28, padding: '18px 24px', background: '#F4F1EA', borderRadius: 14, border: '1.5px solid #1F8A4C', color: '#1F8A4C', fontWeight: 700, display: 'inline-block' }}>
                         🛡️ Your GitHub Repository is under admin review. Once validated, your Official Certificate will be emailed to you!
                       </div>
                     </div>
@@ -1355,11 +1355,11 @@ const CoursePlayer: React.FC = () => {
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                           <span>Submitted Project:</span>
-                          <a href={githubLink} target="_blank" rel="noreferrer" style={{ color: '#7C3AED', fontWeight: 700, textDecoration: 'underline' }}>{githubLink || 'github.com/repository'}</a>
+                          <a href={githubLink} target="_blank" rel="noreferrer" style={{ color: '#1F8A4C', fontWeight: 700, textDecoration: 'underline' }}>{githubLink || 'github.com/repository'}</a>
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                           <span>Deployed URL:</span>
-                          <a href={deployedLink} target="_blank" rel="noreferrer" style={{ color: '#7C3AED', fontWeight: 700, textDecoration: 'underline' }}>{deployedLink || 'N/A'}</a>
+                          <a href={deployedLink} target="_blank" rel="noreferrer" style={{ color: '#1F8A4C', fontWeight: 700, textDecoration: 'underline' }}>{deployedLink || 'N/A'}</a>
                         </div>
                       </div>
                     </div>
@@ -1442,7 +1442,7 @@ const CoursePlayer: React.FC = () => {
                 <div className="cp-transcript-block">
                   {DUMMY_TRANSCRIPT.map((seg, i) => (
                     <div key={i} style={{ marginBottom: 16, fontSize: '13px', lineHeight: '1.4' }}>
-                      <span className="cp-transcript-timestamp" style={{ background: '#f5f3ff', color: '#7C3AED', padding: '2px 6px', borderRadius: '4px', marginRight: '8px', fontWeight: 600 }}>{seg.time}</span>
+                      <span className="cp-transcript-timestamp" style={{ background: '#F4F1EA', color: '#1F8A4C', padding: '2px 6px', borderRadius: '4px', marginRight: '8px', fontWeight: 600 }}>{seg.time}</span>
                       {seg.text}
                     </div>
                   ))}
@@ -1501,8 +1501,8 @@ const CoursePlayer: React.FC = () => {
               style={{ padding: '48px 32px', textAlign: 'center', borderRadius: 24, boxShadow: '0 25px 50px rgba(0,0,0,0.15)' }}
             >
               <div style={{ position: 'relative', width: 100, height: 100, margin: '0 auto 24px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <div style={{ position: 'absolute', inset: 0, background: '#F5F3FF', borderRadius: '50%', transform: 'scale(1.2)' }} />
-                <Award size={64} style={{ color: '#7C3AED', position: 'relative', zIndex: 2, margin: '18px auto' }} />
+                <div style={{ position: 'absolute', inset: 0, background: '#F4F1EA', borderRadius: '50%', transform: 'scale(1.2)' }} />
+                <Award size={64} style={{ color: '#1F8A4C', position: 'relative', zIndex: 2, margin: '18px auto' }} />
                 <div style={{ position: 'absolute', bottom: -5, right: -5, background: '#10b981', color: '#fff', padding: '4px 10px', borderRadius: 20, fontSize: 10, fontWeight: 800 }}>MODULE COMPLETED</div>
               </div>
               <h3 style={{ fontSize: 24, fontWeight: 800, color: '#111', margin: '0 0 8px' }}>

@@ -161,7 +161,7 @@ const QuizDesignerModal: React.FC<QuizDesignerModalProps> = ({ isOpen, onClose, 
                     {/* Header */}
                     <div className="p-10 border-b border-slate-50 flex items-center justify-between bg-slate-50/30">
                         <div className="flex items-center gap-6">
-                            <div className="w-14 h-14 bg-[#6C3BFF] text-white rounded-[1.5rem] flex items-center justify-center shadow-lg shadow-purple-200">
+                            <div className="w-14 h-14 bg-[#1F8A4C] text-white rounded-[1.5rem] flex items-center justify-center shadow-lg shadow-purple-200">
                                 <HelpCircle size={28} />
                             </div>
                             <div>
@@ -181,7 +181,7 @@ const QuizDesignerModal: React.FC<QuizDesignerModalProps> = ({ isOpen, onClose, 
                                     value={title}
                                     onChange={(e) => setTitle(e.target.value)}
                                     placeholder="e.g. Technical MCQ Phase 1"
-                                    className="w-full px-8 py-5 bg-slate-50 border border-slate-50 rounded-[1.8rem] font-bold text-slate-900 outline-none focus:bg-white focus:ring-4 focus:ring-[#6C3BFF]/5 transition-all"
+                                    className="w-full px-8 py-5 bg-slate-50 border border-slate-50 rounded-[1.8rem] font-bold text-slate-900 outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 transition-all"
                                 />
                             </div>
                             <div className="space-y-3">
@@ -195,7 +195,7 @@ const QuizDesignerModal: React.FC<QuizDesignerModalProps> = ({ isOpen, onClose, 
                                             const val = e.target.value;
                                             setDuration(val === '' ? '' : parseInt(val) || 0);
                                         }}
-                                        className="w-full pl-14 pr-8 py-5 bg-slate-50 border border-slate-50 rounded-[1.8rem] font-bold text-slate-900 outline-none focus:bg-white focus:ring-4 focus:ring-[#6C3BFF]/5 transition-all"
+                                        className="w-full pl-14 pr-8 py-5 bg-slate-50 border border-slate-50 rounded-[1.8rem] font-bold text-slate-900 outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 transition-all"
                                     />
                                 </div>
                             </div>
@@ -207,7 +207,7 @@ const QuizDesignerModal: React.FC<QuizDesignerModalProps> = ({ isOpen, onClose, 
                                 <h3 className="text-xl font-black text-slate-900">Question Protocol ({questions.length})</h3>
                                 <button 
                                     onClick={addQuestion}
-                                    className="px-6 py-3 bg-slate-900 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-[#6C3BFF] transition-all flex items-center gap-3 shadow-lg shadow-black/10"
+                                    className="px-6 py-3 bg-slate-900 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-[#1F8A4C] transition-all flex items-center gap-3 shadow-lg shadow-black/10"
                                 >
                                     <Plus size={16} /> Add Question
                                 </button>
@@ -220,7 +220,7 @@ const QuizDesignerModal: React.FC<QuizDesignerModalProps> = ({ isOpen, onClose, 
                                         key={q.id}
                                         className="p-10 bg-white border border-slate-100 rounded-[3rem] shadow-sm relative group"
                                     >
-                                        <div className="absolute -left-4 top-10 w-10 h-10 bg-[#6C3BFF] text-white rounded-xl flex items-center justify-center font-black text-sm shadow-lg shadow-purple-200">
+                                        <div className="absolute -left-4 top-10 w-10 h-10 bg-[#1F8A4C] text-white rounded-xl flex items-center justify-center font-black text-sm shadow-lg shadow-purple-200">
                                             {idx + 1}
                                         </div>
                                         
@@ -232,7 +232,7 @@ const QuizDesignerModal: React.FC<QuizDesignerModalProps> = ({ isOpen, onClose, 
                                                         value={q.text}
                                                         onChange={(e) => updateQuestion(q.id, 'text', e.target.value)}
                                                         placeholder="Enter the question here..."
-                                                        className="w-full px-8 py-5 bg-slate-50 border border-slate-50 rounded-[1.8rem] font-bold text-slate-900 outline-none focus:bg-white focus:ring-4 focus:ring-[#6C3BFF]/5 transition-all resize-none"
+                                                        className="w-full px-8 py-5 bg-slate-50 border border-slate-50 rounded-[1.8rem] font-bold text-slate-900 outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 transition-all resize-none"
                                                         rows={2}
                                                     />
                                                 </div>
@@ -254,7 +254,7 @@ const QuizDesignerModal: React.FC<QuizDesignerModalProps> = ({ isOpen, onClose, 
                                                         min={1}
                                                         value={q.marks}
                                                         onChange={(e) => updateQuestion(q.id, 'marks', Math.max(1, parseInt(e.target.value) || 1))}
-                                                        className="w-full px-6 py-5 bg-slate-50 border border-slate-50 rounded-[1.8rem] font-bold text-slate-900 outline-none focus:bg-white focus:ring-4 focus:ring-[#6C3BFF]/5 transition-all text-center"
+                                                        className="w-full px-6 py-5 bg-slate-50 border border-slate-50 rounded-[1.8rem] font-bold text-slate-900 outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 transition-all text-center"
                                                     />
                                                 </div>
                                             </div>
@@ -268,7 +268,7 @@ const QuizDesignerModal: React.FC<QuizDesignerModalProps> = ({ isOpen, onClose, 
                                                         min={1}
                                                         value={q.marks ?? 1}
                                                         onChange={(e) => updateQuestion(q.id, 'marks', e.target.value)}
-                                                        className="w-full px-8 py-4 bg-white border border-slate-200 rounded-2xl font-bold text-slate-900 outline-none focus:ring-4 focus:ring-[#6C3BFF]/5 transition-all"
+                                                        className="w-full px-8 py-4 bg-white border border-slate-200 rounded-2xl font-bold text-slate-900 outline-none focus:ring-4 focus:ring-[#1F8A4C]/5 transition-all"
                                                     />
                                                 </div>
                                                 <div className="space-y-3">
@@ -279,7 +279,7 @@ const QuizDesignerModal: React.FC<QuizDesignerModalProps> = ({ isOpen, onClose, 
                                                         step={0.25}
                                                         value={q.negativeMarks ?? 0}
                                                         onChange={(e) => updateQuestion(q.id, 'negativeMarks', e.target.value)}
-                                                        className="w-full px-8 py-4 bg-white border border-slate-200 rounded-2xl font-bold text-slate-900 outline-none focus:ring-4 focus:ring-[#6C3BFF]/5 transition-all"
+                                                        className="w-full px-8 py-4 bg-white border border-slate-200 rounded-2xl font-bold text-slate-900 outline-none focus:ring-4 focus:ring-[#1F8A4C]/5 transition-all"
                                                     />
                                                 </div>
                                                 <div className="space-y-3">
@@ -351,7 +351,7 @@ const QuizDesignerModal: React.FC<QuizDesignerModalProps> = ({ isOpen, onClose, 
                                                                 value={q.starterCode || ''}
                                                                 onChange={(e) => updateQuestion(q.id, 'starterCode', e.target.value)}
                                                                 placeholder="Provide a starter function/template for candidates…"
-                                                                className="w-full px-8 py-5 bg-slate-50 border border-slate-50 rounded-[1.8rem] font-mono text-xs text-slate-800 outline-none focus:bg-white focus:ring-4 focus:ring-[#6C3BFF]/5 transition-all resize-none"
+                                                                className="w-full px-8 py-5 bg-slate-50 border border-slate-50 rounded-[1.8rem] font-mono text-xs text-slate-800 outline-none focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/5 transition-all resize-none"
                                                                 rows={4}
                                                             />
                                                         </div>
@@ -412,7 +412,7 @@ const QuizDesignerModal: React.FC<QuizDesignerModalProps> = ({ isOpen, onClose, 
                         <button 
                             onClick={() => onSave({ title, questions: questions.map(normalizeQuestion), duration: Number(duration) || 30 })}
                             disabled={loading}
-                            className="px-12 py-5 bg-slate-900 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-[#6C3BFF] transition-all shadow-2xl shadow-black/10 flex items-center gap-3 disabled:opacity-50"
+                            className="px-12 py-5 bg-slate-900 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-[#1F8A4C] transition-all shadow-2xl shadow-black/10 flex items-center gap-3 disabled:opacity-50"
                         >
                             {loading ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div> : <Save size={18} />}
                             {loading ? 'Vaulting...' : 'Sync to Database'}

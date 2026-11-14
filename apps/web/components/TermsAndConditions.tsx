@@ -84,7 +84,7 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
         {/* ── Ambient orbs ── */}
         <div
           className="pointer-events-none absolute -top-32 -right-32 w-96 h-96 rounded-full opacity-40"
-          style={{ background: "radial-gradient(circle, #a78bfa 0%, transparent 70%)", filter: "blur(60px)" }}
+          style={{ background: "radial-gradient(circle, #7FD3A0 0%, transparent 70%)", filter: "blur(60px)" }}
         />
         <div
           className="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full opacity-30"
@@ -92,7 +92,7 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
         />
         <div
           className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-10"
-          style={{ background: "radial-gradient(circle, #818cf8 0%, transparent 65%)", filter: "blur(80px)" }}
+          style={{ background: "radial-gradient(circle, #7FD3A0 0%, transparent 65%)", filter: "blur(80px)" }}
         />
 
         {/* ── Close button ── */}
@@ -112,7 +112,7 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
         <div className="relative z-10 flex flex-col justify-start lg:justify-between w-full lg:w-[52%] px-5 sm:px-10 py-6 sm:py-10 overflow-y-auto custom-scrollbar"
           style={{
             scrollbarWidth: "thin",
-            scrollbarColor: "#c4b5fd #f5f3ff",
+            scrollbarColor: "#7FD3A0 #F4F1EA",
           }}
         >
           {/* Back button */}
@@ -134,9 +134,9 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
             transition={{ delay: 0.15 }}
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide mb-4 sm:mb-5 w-fit"
             style={{
-              background: "linear-gradient(90deg, #ede9fe, #dbeafe)",
-              color: "#5b21b6",
-              border: "1px solid #c4b5fd",
+              background: "linear-gradient(90deg, #DCEFE2, #dbeafe)",
+              color: "#166B3A",
+              border: "1px solid #7FD3A0",
             }}
           >
             <ShieldCheck size={13} />
@@ -152,12 +152,12 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
           >
             <h1
               className="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight text-gray-900"
-              style={{ fontFamily: "'Poppins', sans-serif" }}
+              style={{ fontFamily: "'Manrope', sans-serif" }}
             >
               Terms &<br />
               <span
                 className="bg-clip-text text-transparent"
-                style={{ backgroundImage: "linear-gradient(135deg, #7c3aed, #3b82f6, #06b6d4)" }}
+                style={{ backgroundImage: "linear-gradient(135deg, #1F8A4C, #3b82f6, #06b6d4)" }}
               >
                 Conditions
               </span>
@@ -192,7 +192,7 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
                   transition={{ delay: 0.3 + i * 0.07 }}
                   onClick={() => setActiveSection(isOpen ? null : section.id)}
                   className="cursor-pointer rounded-2xl border bg-white/70 backdrop-blur-sm overflow-hidden group transition-all duration-200 hover:shadow-md hover:border-purple-200"
-                  style={{ border: isOpen ? "1px solid #c4b5fd" : "1px solid #e9e7f5" }}
+                  style={{ border: isOpen ? "1px solid #7FD3A0" : "1px solid #e9e7f5" }}
                 >
                   <div className="flex items-center gap-3 sm:gap-3.5 p-3.5 sm:p-4">
                     <div className={`p-2 sm:p-2.5 rounded-xl ${section.bg} ${section.iconColor} flex-shrink-0`}>
@@ -274,9 +274,9 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
               className="w-full sm:w-auto px-7 py-3 rounded-2xl text-sm font-semibold text-white shadow-lg transition-all duration-200 text-center flex items-center justify-center"
               style={{
                 background: accepted
-                  ? "linear-gradient(135deg, #7c3aed, #3b82f6)"
+                  ? "linear-gradient(135deg, #1F8A4C, #3b82f6)"
                   : "#d1d5db",
-                boxShadow: accepted ? "0 8px 24px -4px rgba(124,58,237,0.4)" : "none",
+                boxShadow: accepted ? "0 8px 24px -4px rgba(31, 138, 76,0.4)" : "none",
                 cursor: accepted ? "pointer" : "not-allowed",
               }}
             >
@@ -302,7 +302,7 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(145deg, #6d28d9 0%, #4f46e5 35%, #0ea5e9 70%, #06b6d4 100%)",
+                "linear-gradient(145deg, #166B3A 0%, #166B3A 35%, #0ea5e9 70%, #06b6d4 100%)",
             }}
           />
 
@@ -321,7 +321,7 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
             animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
             transition={{ duration: 7, repeat: Infinity }}
             className="absolute top-[-60px] right-[-60px] w-72 h-72 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(167,139,250,0.6), transparent 70%)" }}
+            style={{ background: "radial-gradient(circle, rgba(127, 211, 160,0.6), transparent 70%)" }}
           />
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.45, 0.2] }}

@@ -67,7 +67,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange, onPost, mobil
             <div className="px-4 mb-4">
                 <button 
                     onClick={() => { onPost(); onCloseMobile?.(); }}
-                    className="w-full py-2.5 bg-gradient-to-r from-[#6C3BFF] to-[#9F6BFF] text-white rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-purple-200 hover:scale-[1.02] transition-all text-sm"
+                    className="w-full py-2.5 bg-gradient-to-r from-[#1F8A4C] to-[#9F6BFF] text-white rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-purple-200 hover:scale-[1.02] transition-all text-sm"
                 >
                     <Plus size={20} />
                     Post
@@ -83,16 +83,16 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange, onPost, mobil
                         onClick={() => handleNav(item.id)}
                         className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl font-medium transition-all text-left whitespace-nowrap text-xs ${
                             activeTab === item.id 
-                                ? 'bg-purple-50 text-[#6C3BFF] shadow-sm' 
+                                ? 'bg-purple-50 text-[#1F8A4C] shadow-sm' 
                                 : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'
                         }`}
                     >
-                        <item.icon size={18} className={activeTab === item.id ? 'text-[#6C3BFF]' : 'text-gray-400'} />
+                        <item.icon size={18} className={activeTab === item.id ? 'text-[#1F8A4C]' : 'text-gray-400'} />
                         {item.label}
                         {activeTab === item.id && (
                             <motion.div 
                                 layoutId="activePill"
-                                className="ml-auto w-1 h-5 bg-[#6C3BFF] rounded-full"
+                                className="ml-auto w-1 h-5 bg-[#1F8A4C] rounded-full"
                             />
                         )}
                     </motion.button>
@@ -105,7 +105,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange, onPost, mobil
                     <p className="text-[10px] text-gray-600 mb-2">Facing any issues? Our team is here to help.</p>
                     <a 
                         href={`mailto:${import.meta.env.VITE_SUPPORT_EMAIL || 'support@studlyf.com'}`}
-                        className="text-[10px] font-bold text-[#6C3BFF] hover:underline"
+                        className="text-[10px] font-bold text-[#1F8A4C] hover:underline"
                     >
                         Contact Support
                     </a>

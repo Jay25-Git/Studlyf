@@ -9,10 +9,10 @@ const stats = [
     icon: (
       <div className="relative">
         <svg className="w-10 h-10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="24" cy="18" r="8" fill="#7C3AED" fillOpacity="0.2" />
-          <path d="M12 40C12 33.3726 17.3726 28 24 28V28C30.6274 28 36 33.3726 36 40" stroke="#7C3AED" strokeWidth="3" strokeLinecap="round" />
-          <path d="M24 18V8L32 12L24 16" fill="#7C3AED" />
-          <circle cx="24" cy="18" r="6" stroke="#7C3AED" strokeWidth="3" />
+          <circle cx="24" cy="18" r="8" fill="#1F8A4C" fillOpacity="0.2" />
+          <path d="M12 40C12 33.3726 17.3726 28 24 28V28C30.6274 28 36 33.3726 36 40" stroke="#1F8A4C" strokeWidth="3" strokeLinecap="round" />
+          <path d="M24 18V8L32 12L24 16" fill="#1F8A4C" />
+          <circle cx="24" cy="18" r="6" stroke="#1F8A4C" strokeWidth="3" />
         </svg>
         <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full border-2 border-[#1E293B]"></div>
       </div>
@@ -49,8 +49,8 @@ const stats = [
     label: "Training",
     icon: (
       <svg className="w-10 h-10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="6" y="10" width="36" height="24" rx="3" stroke="#7C3AED" strokeWidth="3" />
-        <path d="M12 34H36" stroke="#7C3AED" strokeWidth="3" strokeLinecap="round" />
+        <rect x="6" y="10" width="36" height="24" rx="3" stroke="#1F8A4C" strokeWidth="3" />
+        <path d="M12 34H36" stroke="#1F8A4C" strokeWidth="3" strokeLinecap="round" />
         <path d="M24 16V22" stroke="#EF4444" strokeWidth="3" strokeLinecap="round" />
         <circle cx="24" cy="22" r="2" fill="#EF4444" />
       </svg>
@@ -63,7 +63,7 @@ const StatsSection: React.FC = () => {
   return (
     <section className="relative z-30 py-20 bg-[#0F172A]">
       {/* Background Glows */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#7C3AED]/10 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#1F8A4C]/10 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/5 blur-[120px] rounded-full pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-6 relative">
@@ -88,7 +88,7 @@ const StatsSection: React.FC = () => {
                   hover: { opacity: 1, scale: 1.02 }
                 }}
                 initial={{ opacity: 0, scale: 1 }}
-                className="absolute -inset-[2px] rounded-[2rem] bg-gradient-to-r from-transparent via-[#7C3AED] to-transparent opacity-0 blur-[2px] transition-all duration-500 group-hover:via-white/40 group-hover:opacity-100"
+                className="absolute -inset-[2px] rounded-[2rem] bg-gradient-to-r from-transparent via-[#1F8A4C] to-transparent opacity-0 blur-[2px] transition-all duration-500 group-hover:via-white/40 group-hover:opacity-100"
               />
 
               <div className="relative h-full bg-[#1E293B]/60 backdrop-blur-2xl border border-white/5 rounded-[1.9rem] p-8 flex items-center gap-6 shadow-2xl transition-all duration-500 group-hover:bg-[#1E293B]/40 group-hover:translate-y-[-8px]">
@@ -96,7 +96,7 @@ const StatsSection: React.FC = () => {
                 {/* Icon Container */}
                 <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-500 shadow-inner overflow-hidden">
                   <div className="relative z-10">{stat.icon}</div>
-                  <div className="absolute inset-0 bg-[#7C3AED]/5 group-hover:bg-[#7C3AED]/20 transition-colors" />
+                  <div className="absolute inset-0 bg-[#1F8A4C]/5 group-hover:bg-[#1F8A4C]/20 transition-colors" />
                 </div>
 
                 {/* Text Content */}
@@ -109,13 +109,13 @@ const StatsSection: React.FC = () => {
                   >
                     {stat.value}
                   </motion.span>
-                  <span className="text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-[0.2em] group-hover:text-[#7C3AED] transition-colors duration-300">
+                  <span className="text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-[0.2em] group-hover:text-[#1F8A4C] transition-colors duration-300">
                     {stat.label}
                   </span>
                 </div>
 
                 {/* Internal Decorative Glow */}
-                <div className="absolute bottom-0 right-0 w-24 h-24 bg-[#7C3AED]/5 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute bottom-0 right-0 w-24 h-24 bg-[#1F8A4C]/5 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
             </motion.div>
           ))}

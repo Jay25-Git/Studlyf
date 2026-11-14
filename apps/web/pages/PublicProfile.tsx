@@ -87,7 +87,7 @@ const PublicProfile: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#F4F4F6] px-4 py-8 sm:px-6 lg:px-10 flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-[#7C3AED]/30 border-t-[#7C3AED] rounded-full animate-spin"></div>
+        <div className="w-12 h-12 border-4 border-[#1F8A4C]/30 border-t-[#1F8A4C] rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -102,7 +102,7 @@ const PublicProfile: React.FC = () => {
           <h1 className="text-2xl font-black text-gray-900">Profile unavailable</h1>
           <p className="mt-2 text-sm text-gray-500">{error || 'The profile you requested could not be loaded.'}</p>
           <div className="mt-6 flex justify-center">
-            <Link to="/" className="inline-flex items-center gap-2 rounded-2xl bg-[#7C3AED] px-5 py-3 text-xs font-black uppercase tracking-[0.2em] text-white shadow-lg shadow-[#7C3AED]/20">
+            <Link to="/" className="inline-flex items-center gap-2 rounded-2xl bg-[#1F8A4C] px-5 py-3 text-xs font-black uppercase tracking-[0.2em] text-white shadow-lg shadow-[#1F8A4C]/20">
               <ArrowLeft className="h-4 w-4" /> Back Home
             </Link>
           </div>
@@ -135,21 +135,21 @@ const PublicProfile: React.FC = () => {
       <div className="min-h-screen bg-[#F4F4F6] px-3 py-6 sm:px-4 sm:py-8 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <div className="mb-6 flex items-center justify-between gap-4">
-          <Link to="/" className="inline-flex items-center gap-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-xs font-black uppercase tracking-[0.2em] text-gray-700 shadow-sm transition hover:border-[#7C3AED]/30 hover:text-[#7C3AED]">
+          <Link to="/" className="inline-flex items-center gap-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-xs font-black uppercase tracking-[0.2em] text-gray-700 shadow-sm transition hover:border-[#1F8A4C]/30 hover:text-[#1F8A4C]">
             <ArrowLeft className="h-4 w-4" /> Home
           </Link>
           <div className="flex items-center gap-2 rounded-full bg-white px-3 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 shadow-sm border border-gray-100">
-            <Globe className="h-3 w-3 text-[#7C3AED]" /> Public Profile
+            <Globe className="h-3 w-3 text-[#1F8A4C]" /> Public Profile
           </div>
         </div>
 
         {/* Hero Section */}
         <section className="relative overflow-hidden rounded-[3rem] border border-gray-100 bg-white p-4 sm:p-8 sm:p-10 shadow-[0_20px_60px_rgba(15,23,42,0.06)] w-full mb-8">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#7C3AED]/5 via-transparent to-[#06B6D4]/10 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#1F8A4C]/5 via-transparent to-[#06B6D4]/10 pointer-events-none" />
 
           <div className="relative flex flex-col gap-8 md:flex-row md:items-start md:justify-between w-full">
             <div className="flex items-start gap-5 flex-1 w-full">
-              <div className="flex h-16 w-16 sm:h-24 sm:w-24 shrink-0 items-center justify-center overflow-hidden rounded-[2rem] border border-white bg-gray-50 shadow-xl ring-4 ring-[#7C3AED]/10">
+              <div className="flex h-16 w-16 sm:h-24 sm:w-24 shrink-0 items-center justify-center overflow-hidden rounded-[2rem] border border-white bg-gray-50 shadow-xl ring-4 ring-[#1F8A4C]/10">
                 {profile.profilePhoto ? <AvatarImage src={profile.profilePhoto} alt={name} className="h-full w-full object-cover" /> : <User className="h-10 w-10 text-gray-300" />}
               </div>
               <div className="min-w-0 flex-1">
@@ -161,11 +161,11 @@ const PublicProfile: React.FC = () => {
                     {typeof profile.linkedin === 'string' && profile.linkedin.trim() && <a href={profile.linkedin.startsWith('http') ? profile.linkedin : `https://${profile.linkedin}`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-[#0077b5]/10 hover:bg-[#0077b5]/20 text-[#0077b5] transition"><Linkedin className="w-5 h-5" /></a>}
                     {typeof profile.leetcode === 'string' && profile.leetcode.trim() && <a href={profile.leetcode.startsWith('http') ? profile.leetcode : `https://${profile.leetcode}`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-[#FFA116]/10 hover:bg-[#FFA116]/20 text-[#FFA116] transition"><Code className="w-5 h-5" /></a>}
                     {typeof profile.twitter === 'string' && profile.twitter.trim() && <a href={profile.twitter.startsWith('http') ? profile.twitter : `https://${profile.twitter}`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-[#1DA1F2]/10 hover:bg-[#1DA1F2]/20 text-[#1DA1F2] transition"><Twitter className="w-5 h-5" /></a>}
-                    {typeof profile.portfolio === 'string' && profile.portfolio.trim() && <a href={profile.portfolio.startsWith('http') ? profile.portfolio : `https://${profile.portfolio}`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-[#7C3AED]/10 hover:bg-[#7C3AED]/20 text-[#7C3AED] transition"><Globe className="w-5 h-5" /></a>}
+                    {typeof profile.portfolio === 'string' && profile.portfolio.trim() && <a href={profile.portfolio.startsWith('http') ? profile.portfolio : `https://${profile.portfolio}`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-[#1F8A4C]/10 hover:bg-[#1F8A4C]/20 text-[#1F8A4C] transition"><Globe className="w-5 h-5" /></a>}
                   </div>
                 </div>
 
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#7C3AED]/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-[#7C3AED]">
+                <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#1F8A4C]/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-[#1F8A4C]">
                   <Sparkles className="h-3 w-3" /> {role}
                 </div>
 
@@ -179,10 +179,10 @@ const PublicProfile: React.FC = () => {
             </div>
 
             <div className="flex flex-col gap-3 md:w-64 shrink-0">
-              <button onClick={copyLink} className="w-full flex items-center justify-center gap-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-xs font-black uppercase tracking-[0.2em] text-gray-900 transition hover:border-[#7C3AED]/30">
+              <button onClick={copyLink} className="w-full flex items-center justify-center gap-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-xs font-black uppercase tracking-[0.2em] text-gray-900 transition hover:border-[#1F8A4C]/30">
                 <Copy className="h-4 w-4" /> {copied ? 'Copied' : 'Copy Link'}
               </button>
-              <button onClick={shareProfile} className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#7C3AED] px-4 py-3 text-xs font-black uppercase tracking-[0.2em] text-white shadow-lg shadow-[#7C3AED]/20 transition hover:bg-[#6D28D9]">
+              <button onClick={shareProfile} className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#1F8A4C] px-4 py-3 text-xs font-black uppercase tracking-[0.2em] text-white shadow-lg shadow-[#1F8A4C]/20 transition hover:bg-[#166B3A]">
                 <Share2 className="h-4 w-4" /> Share Profile
               </button>
             </div>
@@ -192,7 +192,7 @@ const PublicProfile: React.FC = () => {
         {/* Describe Yourself Section */}
         <section className="mb-8 rounded-[2rem] border border-gray-100 bg-white p-4 sm:p-8 shadow-sm hover:shadow-md transition-all">
           <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-50">
-            <div className="bg-[#7C3AED]/10 p-2 rounded-xl text-[#7C3AED]">
+            <div className="bg-[#1F8A4C]/10 p-2 rounded-xl text-[#1F8A4C]">
               <User className="w-5 h-5" />
             </div>
             <h3 className="text-sm font-black uppercase tracking-wider text-gray-900">Describe yourself</h3>
@@ -237,7 +237,7 @@ const PublicProfile: React.FC = () => {
             {/* Resume Section */}
             <section className="rounded-[2rem] border border-gray-100 bg-white p-4 sm:p-6 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-center gap-3 mb-5 pb-4 border-b border-gray-50">
-                <div className="bg-[#7C3AED]/10 p-2 rounded-xl text-[#7C3AED]">
+                <div className="bg-[#1F8A4C]/10 p-2 rounded-xl text-[#1F8A4C]">
                   <FileText className="w-5 h-5" />
                 </div>
                 <h3 className="text-sm font-black uppercase tracking-wider text-gray-900">Resume</h3>
@@ -259,7 +259,7 @@ const PublicProfile: React.FC = () => {
                       <a
                         href={resume.filePath ? `${API_BASE_URL}${resume.filePath}` : '#'}
                         download
-                        className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-black uppercase tracking-wider rounded-xl transition shadow-md shadow-[#7C3AED]/20"
+                        className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-[#1F8A4C] hover:bg-[#166B3A] text-white text-xs font-black uppercase tracking-wider rounded-xl transition shadow-md shadow-[#1F8A4C]/20"
                       >
                         <Download className="w-4 h-4" /> Download
                       </a>

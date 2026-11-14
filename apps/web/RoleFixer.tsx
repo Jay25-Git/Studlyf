@@ -69,7 +69,7 @@ const RoleFixer: React.FC = () => {
                 <button
                     onClick={promoteToInstitution}
                     disabled={loading || !user}
-                    className="w-full py-4 bg-[#7C3AED] text-white rounded-2xl font-black uppercase tracking-widest shadow-xl shadow-purple-200 hover:bg-[#6D28D9] transition-all disabled:opacity-50 disabled:grayscale"
+                    className="w-full py-4 bg-[#1F8A4C] text-white rounded-2xl font-black uppercase tracking-widest shadow-xl shadow-purple-200 hover:bg-[#166B3A] transition-all disabled:opacity-50 disabled:grayscale"
                 >
                     {loading ? 'Promoting...' : 'Promote to Institution'}
                 </button>

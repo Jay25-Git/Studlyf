@@ -51,21 +51,21 @@ const AIInsightsPanel: React.FC = () => {
     if (loading) return <div className="p-12 text-center text-slate-500 text-xs font-mono animate-pulse">Scanning Neural Network...</div>;
 
     return (
-        <div className="bg-white border border-[#e8e3f5] shadow-sm rounded-2xl p-6 backdrop-blur-xl relative overflow-hidden group">
+        <div className="bg-white border border-[#ECE7DC] shadow-sm rounded-2xl p-6 backdrop-blur-xl relative overflow-hidden group">
             {/* Ambient Glow */}
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[#7C3AED]/20 blur-3xl -mr-16 -mt-16 group-hover:bg-[#7C3AED]/30 transition-all" />
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[#1F8A4C]/20 blur-3xl -mr-16 -mt-16 group-hover:bg-[#1F8A4C]/30 transition-all" />
 
             <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#7C3AED] to-[#C084FC] flex items-center justify-center shadow-lg shadow-purple-500/20">
-                        <Brain size={20} className="text-[#14102b]" />
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#1F8A4C] to-[#7FD3A0] flex items-center justify-center shadow-lg shadow-purple-500/20">
+                        <Brain size={20} className="text-[#121212]" />
                     </div>
                     <div>
-                        <h3 className="text-lg font-bold text-[#14102b] leading-tight">System Intelligence</h3>
-                        <p className="text-[10px] font-bold text-[#7C3AED] uppercase tracking-widest mt-0.5">Real-time AI Synthesis</p>
+                        <h3 className="text-lg font-bold text-[#121212] leading-tight">System Intelligence</h3>
+                        <p className="text-[10px] font-bold text-[#1F8A4C] uppercase tracking-widest mt-0.5">Real-time AI Synthesis</p>
                     </div>
                 </div>
-                <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded-full border border-[#e8e3f5]">
+                <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded-full border border-[#ECE7DC]">
                     <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
                     <span className="text-[10px] font-bold text-slate-500 uppercase">Analyzing</span>
                 </div>
@@ -78,7 +78,7 @@ const AIInsightsPanel: React.FC = () => {
                         initial={{ opacity: 0, x: -10 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: i * 0.1 }}
-                        className="p-4 rounded-xl bg-white border border-[#e8e3f5] hover:border-[#7C3AED]/30 hover:bg-[#f6f3ff] transition-all"
+                        className="p-4 rounded-xl bg-white border border-[#ECE7DC] hover:border-[#1F8A4C]/30 hover:bg-[#F4F1EA] transition-all"
                     >
                         <div className="flex gap-4">
                             <div className={`flex-shrink-0 mt-1 ${insight.type === 'risk' ? 'text-red-600' :
@@ -90,10 +90,10 @@ const AIInsightsPanel: React.FC = () => {
                                         insight.type === 'warning' ? <AlertTriangle size={18} /> : <TrendingUp size={18} />}
                             </div>
                             <div className="flex-grow">
-                                <div className="text-sm font-bold text-[#14102b] mb-1">{insight.title}</div>
+                                <div className="text-sm font-bold text-[#121212] mb-1">{insight.title}</div>
                                 <p className="text-xs text-slate-500 leading-relaxed mb-3">{insight.description}</p>
                                 {insight.actionLabel && (
-                                    <button className="text-[10px] font-bold text-[#7C3AED] uppercase tracking-widest hover:text-[#9F67FF] transition-colors flex items-center gap-1 group/btn">
+                                    <button className="text-[10px] font-bold text-[#1F8A4C] uppercase tracking-widest hover:text-[#9F67FF] transition-colors flex items-center gap-1 group/btn">
                                         {insight.actionLabel}
                                         <motion.span animate={{ x: [0, 3, 0] }} transition={{ repeat: Infinity, duration: 1 }}>→</motion.span>
                                     </button>
@@ -104,7 +104,7 @@ const AIInsightsPanel: React.FC = () => {
                 ))}
             </div>
 
-            <button className="w-full mt-6 py-2 bg-[#7C3AED]/10 hover:bg-[#7C3AED]/20 border border-[#7C3AED]/20 text-[#7C3AED] rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2">
+            <button className="w-full mt-6 py-2 bg-[#1F8A4C]/10 hover:bg-[#1F8A4C]/20 border border-[#1F8A4C]/20 text-[#1F8A4C] rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2">
                 <Sparkles size={14} /> Full System Audit
             </button>
         </div>

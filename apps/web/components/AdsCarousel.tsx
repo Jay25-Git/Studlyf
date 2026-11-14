@@ -97,7 +97,7 @@ export default function AdsCarousel() {
     const currentItem = items[currentIndex];
 
     return (
-        <section className="relative w-full py-20 bg-white overflow-hidden font-['Poppins']">
+        <section className="relative w-full py-20 bg-white overflow-hidden font-['Manrope']">
             {/* Background Ambience */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-tr from-purple-500/5 to-pink-500/5 rounded-full blur-[100px]" />
@@ -114,7 +114,7 @@ export default function AdsCarousel() {
                             viewport={{ once: true }}
                             className="text-4xl md:text-5xl font-black text-black tracking-tight uppercase"
                         >
-                            Community <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B]">Spotlight</span>
+                            Community <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">Spotlight</span>
                         </motion.h2>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
@@ -168,8 +168,8 @@ export default function AdsCarousel() {
                                         />
                                     )}
                                     {/* Cinematic Gradient Overlays */}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#14102b]/85 via-[#14102b]/35 to-transparent" />
-                                    <div className="absolute inset-0 bg-gradient-to-r from-[#14102b]/60 via-[#14102b]/15 to-transparent" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/85 via-[#121212]/35 to-transparent" />
+                                    <div className="absolute inset-0 bg-gradient-to-r from-[#121212]/60 via-[#121212]/15 to-transparent" />
                                 </div>
 
                                 {/* Content Hierarchy */}

@@ -63,7 +63,7 @@ const PostSelectionModal: React.FC<PostSelectionModalProps> = ({ isOpen, onClose
             title: 'General & Case Competitions',
             desc: 'Identify analytical talent and problem-solvers',
             icon: <Lightbulb size={20} />,
-            color: 'bg-purple-50 text-[#6C3BFF]'
+            color: 'bg-purple-50 text-[#1F8A4C]'
         },
         {
             id: 'quiz',
@@ -125,7 +125,7 @@ const PostSelectionModal: React.FC<PostSelectionModalProps> = ({ isOpen, onClose
                                         <ArrowLeft size={20} />
                                     </button>
                                 )}
-                                <span className="w-1.5 h-6 bg-[#6C3BFF] rounded-full" />
+                                <span className="w-1.5 h-6 bg-[#1F8A4C] rounded-full" />
                                 {view === 'main' ? 'Post' : 'Select Opportunity'}
                             </h2>
                             <button 
@@ -151,7 +151,7 @@ const PostSelectionModal: React.FC<PostSelectionModalProps> = ({ isOpen, onClose
                                         <p className="text-[11px] text-slate-400 font-medium mt-0.5 leading-relaxed">{opt.desc}</p>
                                     </div>
                                     {opt.hasSub && (
-                                        <ChevronRight size={16} className="text-slate-300 group-hover:text-[#6C3BFF] group-hover:translate-x-1 transition-all" />
+                                        <ChevronRight size={16} className="text-slate-300 group-hover:text-[#1F8A4C] group-hover:translate-x-1 transition-all" />
                                     )}
                                 </button>
                             ))}

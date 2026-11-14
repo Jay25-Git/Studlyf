@@ -366,9 +366,9 @@ const SDLProjectDetail: React.FC = () => {
             .tab-btn {
                 position: relative;
                 overflow: hidden;
-                background: #7C3AED;
+                background: #1F8A4C;
                 color: #fff;
-                box-shadow: 0 4px 20px rgba(124,58,237,0.4), 0 1px 0 rgba(255,255,255,0.12) inset;
+                box-shadow: 0 4px 20px rgba(31, 138, 76,0.4), 0 1px 0 rgba(255,255,255,0.12) inset;
             }
             .tab-btn::before {
                 content: '';
@@ -396,9 +396,9 @@ const SDLProjectDetail: React.FC = () => {
                 filter: blur(7px);
                 z-index: 1;
             }
-            .tab-orb1 { width:28px; height:28px; background:radial-gradient(circle,rgba(196,168,255,0.95),transparent 70%); top:-4px; left:18px; animation:tab-orb1 3.2s ease-in-out infinite; }
+            .tab-orb1 { width:28px; height:28px; background:radial-gradient(circle,rgba(127, 211, 160,0.95),transparent 70%); top:-4px; left:18px; animation:tab-orb1 3.2s ease-in-out infinite; }
             .tab-orb2 { width:22px; height:22px; background:radial-gradient(circle,rgba(255,255,255,0.8),transparent 70%);  bottom:-2px; right:48px; animation:tab-orb2 4s ease-in-out infinite; }
-            .tab-orb3 { width:18px; height:18px; background:radial-gradient(circle,rgba(167,139,250,0.9),transparent 70%); top:4px; right:18px;  animation:tab-orb3 2.6s ease-in-out infinite; }
+            .tab-orb3 { width:18px; height:18px; background:radial-gradient(circle,rgba(127, 211, 160,0.9),transparent 70%); top:4px; right:18px;  animation:tab-orb3 2.6s ease-in-out infinite; }
             .tab-label { position:relative; z-index:5; display:flex; align-items:center; gap:8px; justify-content:center; }
         `}</style>
 

@@ -9,32 +9,32 @@
  */
 
 :root {
-  --ds-primary: #6d3ff0;
+  --ds-primary: #1F8A4C;
   --ds-primary-hover: #5a2fd6;
   --ds-primary-foreground: #ffffff;
-  --ds-ink: #14102b;
+  --ds-ink: #121212;
   --ds-ink-soft: #221c40;
   --ds-ink-foreground: #ffffff;
   --ds-coral: #ff6b5b;
 
   --ds-background: #ffffff;
-  --ds-foreground: #14102b;
-  --ds-lavender: #f6f3ff;
+  --ds-foreground: #121212;
+  --ds-lavender: #F4F1EA;
   --ds-lavender-strong: #ece6ff;
   --ds-card: #ffffff;
-  --ds-card-foreground: #14102b;
+  --ds-card-foreground: #121212;
   --ds-muted: #f4f2fa;
   --ds-muted-foreground: #57536b; /* 7.4:1 on white */
   --ds-subtle-foreground: #6b6780; /* 5.4:1 on white */
   --ds-border: #e6e1f2;
   --ds-input: #d9d3ea;
-  --ds-ring: #6d3ff0;
+  --ds-ring: #1F8A4C;
   --ds-destructive: #d92d20;
   --ds-destructive-foreground: #ffffff;
   --ds-success: #12805c;
   --ds-warning: #b54708;
 
-  --ds-gradient: linear-gradient(90deg, #6d3ff0 0%, #b43fd6 55%, #ff6b5b 100%);
+  --ds-gradient: linear-gradient(90deg, #1F8A4C 0%, #b43fd6 55%, #ff6b5b 100%);
 }
 
 @theme inline {
@@ -102,7 +102,7 @@
    In the base layer so any utility (e.g. text-white) on the same element wins. */
 @layer base {
   .studlyf-ds {
-    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
     color: var(--ds-foreground);
     -webkit-font-smoothing: antialiased;
   }

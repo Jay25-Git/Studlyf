@@ -2223,7 +2223,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                 <div className="bg-slate-50 rounded-[1.5rem] border border-slate-100 overflow-hidden">
                                     {loadingTeamDetails ? (
                                         <div className="flex items-center justify-center py-16">
-                                            <Loader2 size={28} className="animate-spin text-[#6C3BFF]" />
+                                            <Loader2 size={28} className="animate-spin text-[#1F8A4C]" />
                                         </div>
                                     ) : (
                                         <div className="overflow-x-auto">
@@ -2449,14 +2449,14 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                         <button
                             type="button"
                             onClick={() => setSubmissionSubTab('projects')}
-                            className={`px-8 py-3 rounded-[1.8rem] text-[10px] font-black uppercase tracking-widest transition-all ${false ? 'bg-white text-[#6C3BFF] shadow-xl' : 'text-slate-500 hover:text-slate-800'}`}
+                            className={`px-8 py-3 rounded-[1.8rem] text-[10px] font-black uppercase tracking-widest transition-all ${false ? 'bg-white text-[#1F8A4C] shadow-xl' : 'text-slate-500 hover:text-slate-800'}`}
                         >
                             Projects & Deliverables
                         </button>
                         <button
                             type="button"
                             onClick={() => setSubmissionSubTab('assessments')}
-                            className={`px-8 py-3 rounded-[1.8rem] text-[10px] font-black uppercase tracking-widest transition-all ${true ? 'bg-white text-[#6C3BFF] shadow-xl' : 'text-slate-500 hover:text-slate-800'}`}
+                            className={`px-8 py-3 rounded-[1.8rem] text-[10px] font-black uppercase tracking-widest transition-all ${true ? 'bg-white text-[#1F8A4C] shadow-xl' : 'text-slate-500 hover:text-slate-800'}`}
                         >
                             Quizzes & Assessments
                         </button>
@@ -2464,7 +2464,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
 
                     {quizStages.length === 0 ? (
                         <div className="text-center py-20 bg-slate-50 border border-dashed border-slate-200 rounded-[3rem] p-10 mx-4">
-                            <div className="w-16 h-16 bg-purple-50 text-[#6C3BFF] rounded-3xl flex items-center justify-center mx-auto mb-4">
+                            <div className="w-16 h-16 bg-purple-50 text-[#1F8A4C] rounded-3xl flex items-center justify-center mx-auto mb-4">
                                 <HelpCircle size={32} />
                             </div>
                             <h4 className="text-lg font-black text-slate-800 uppercase tracking-tight">No Quiz Rounds Configured</h4>
@@ -2521,7 +2521,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                         type="button"
                                         onClick={handleQuizShortlist}
                                         disabled={quizSelectedIds.size === 0 || quizShortlisting}
-                                        className="px-8 py-4 bg-[#6C3BFF] hover:bg-purple-700 disabled:opacity-40 text-white rounded-2xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2 shadow-lg shadow-purple-200"
+                                        className="px-8 py-4 bg-[#1F8A4C] hover:bg-purple-700 disabled:opacity-40 text-white rounded-2xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2 shadow-lg shadow-purple-200"
                                     >
                                         {quizShortlisting && <Loader2 size={14} className="animate-spin" />}
                                         Shortlist ({quizSelectedIds.size})
@@ -2544,7 +2544,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                             <div className="bg-white rounded-[3rem] border border-slate-100 overflow-hidden shadow-2xl shadow-slate-200/20">
                                 {quizResultsLoading ? (
                                     <div className="flex items-center justify-center py-20">
-                                        <Loader2 size={32} className="animate-spin text-[#6C3BFF]" />
+                                        <Loader2 size={32} className="animate-spin text-[#1F8A4C]" />
                                     </div>
                                 ) : quizResultsError ? (
                                     <div className="p-10 text-center text-red-500 font-bold flex items-center justify-center gap-2">
@@ -2586,7 +2586,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                 checked={quizSelectedIds.has(r.user_id)}
                                                                 onChange={() => toggleQuizSelect(r.user_id)}
                                                                 disabled={isShortlisted}
-                                                                className="w-5 h-5 rounded border-2 border-slate-200 text-[#6C3BFF] focus:ring-[#6C3BFF] disabled:opacity-30"
+                                                                className="w-5 h-5 rounded border-2 border-slate-200 text-[#1F8A4C] focus:ring-[#1F8A4C] disabled:opacity-30"
                                                             />
                                                         </td>
                                                         <td className="px-10 py-8">
@@ -2992,7 +2992,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                             type="button"
                                             onClick={handleSaveThresholds}
                                             disabled={savingThresholds}
-                                            className="px-6 py-3.5 bg-gradient-to-r from-[#6C3BFF] to-[#8c5eff] hover:from-[#572ee0] hover:to-[#794be6] text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-lg shadow-purple-900/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 h-[46px]"
+                                            className="px-6 py-3.5 bg-gradient-to-r from-[#1F8A4C] to-[#8c5eff] hover:from-[#572ee0] hover:to-[#794be6] text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-lg shadow-purple-900/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 h-[46px]"
                                         >
                                             {savingThresholds ? (
                                                 <>
@@ -3016,11 +3016,11 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                     <button
                                         key={tab}
                                         onClick={() => setBundleTab(tab)}
-                                        className={`text-[10px] font-black uppercase tracking-[0.2em] pb-5 relative transition-all ${bundleTab === tab ? 'text-[#6C3BFF]' : 'text-slate-400 hover:text-slate-600'}`}
+                                        className={`text-[10px] font-black uppercase tracking-[0.2em] pb-5 relative transition-all ${bundleTab === tab ? 'text-[#1F8A4C]' : 'text-slate-400 hover:text-slate-600'}`}
                                     >
                                         {BUNDLE_TAB_LABEL[tab]} ({tab === 'shortlisted' ? ((bundleData?.summary?.shortlisted || 0) + (bundleData?.summary?.approved || 0)) : (bundleData?.summary?.[tab] || 0)})
                                         {bundleTab === tab && (
-                                            <motion.div layoutId="bundleSubTab" className="absolute bottom-0 left-0 right-0 h-1 bg-[#6C3BFF] rounded-full shadow-[0_2px_10px_rgba(108,59,255,0.4)]" />
+                                            <motion.div layoutId="bundleSubTab" className="absolute bottom-0 left-0 right-0 h-1 bg-[#1F8A4C] rounded-full shadow-[0_2px_10px_rgba(31, 138, 76,0.4)]" />
                                         )}
                                     </button>
                                 ))}
@@ -3115,7 +3115,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                         <button
                                                             type="button"
                                                             onClick={() => handleOpenSubmissionTeam(item)}
-                                                            className="font-black text-slate-900 text-lg tracking-tight text-left hover:text-[#6C3BFF] transition-colors"
+                                                            className="font-black text-slate-900 text-lg tracking-tight text-left hover:text-[#1F8A4C] transition-colors"
                                                         >
                                                             {item.team_name}
                                                         </button>
@@ -3129,7 +3129,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                 <div key={ji} className="relative group/judge">
                                                                     <div className="flex items-center gap-2 cursor-pointer" title={j.email || ''}>
                                                                         <span className={`w-2 h-2 rounded-full ${j.verified ? 'bg-emerald-500' : 'bg-amber-400'}`} />
-                                                                        <span className="text-[11px] font-bold text-slate-700 group-hover/judge:text-[#6C3BFF] transition-colors">
+                                                                        <span className="text-[11px] font-bold text-slate-700 group-hover/judge:text-[#1F8A4C] transition-colors">
                                                                             {j.name || 'Judge'}
                                                                         </span>
                                                                         {j.verified ? (
@@ -3471,7 +3471,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                         </span>
                                     </td>
                                     <td className="px-10 py-6 text-center">
-                                        <span className="w-8 h-8 bg-[#6C3BFF]/10 text-[#6C3BFF] rounded-xl flex items-center justify-center font-black text-sm mx-auto">
+                                        <span className="w-8 h-8 bg-[#1F8A4C]/10 text-[#1F8A4C] rounded-xl flex items-center justify-center font-black text-sm mx-auto">
                                             {team.totalCount}
                                         </span>
                                     </td>
@@ -3583,10 +3583,10 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                 <div className="p-6 sm:p-12 bg-slate-900 rounded-[3.5rem] text-white relative overflow-hidden shadow-2xl border border-white/5 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
                     <div className="relative z-10 space-y-4">
                         <div className="flex flex-wrap items-center gap-3">
-                            <span className="px-4 py-1.5 bg-[#6C3BFF] text-white rounded-full text-[10px] font-black uppercase tracking-[0.2em] shadow-[0_0_20px_rgba(108,59,255,0.4)]">
+                            <span className="px-4 py-1.5 bg-[#1F8A4C] text-white rounded-full text-[10px] font-black uppercase tracking-[0.2em] shadow-[0_0_20px_rgba(31, 138, 76,0.4)]">
                                 Onboarding Panel
                             </span>
-                            <span className="px-4 py-1.5 bg-white/10 backdrop-blur-md text-[#6C3BFF] rounded-full text-[10px] font-black uppercase tracking-[0.2em] border border-[#6C3BFF]/20">
+                            <span className="px-4 py-1.5 bg-white/10 backdrop-blur-md text-[#1F8A4C] rounded-full text-[10px] font-black uppercase tracking-[0.2em] border border-[#1F8A4C]/20">
                                 Active Registrations Engine
                             </span>
                         </div>
@@ -3600,11 +3600,11 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                             onClick={handleExportRegistrationsCsv}
                             className="px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-3 group"
                         >
-                            <Download size={18} className="text-[#6C3BFF] group-hover:scale-110 transition-transform" />
+                            <Download size={18} className="text-[#1F8A4C] group-hover:scale-110 transition-transform" />
                             Export CSV Roster
                         </button>
                     </div>
-                    <div className="absolute -right-20 -top-20 w-80 h-80 bg-[#6C3BFF]/10 rounded-full blur-[100px]"></div>
+                    <div className="absolute -right-20 -top-20 w-80 h-80 bg-[#1F8A4C]/10 rounded-full blur-[100px]"></div>
                 </div>
 
                 {/* 1b. Registration Form Preview */}
@@ -3615,7 +3615,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                 <p className="text-[10px] font-black uppercase tracking-[0.3em] text-purple-500">Admin Preview</p>
                                 <h4 className="text-lg font-black text-slate-900 mt-1">Registration fields in order</h4>
                             </div>
-                            <span className="px-3 py-1.5 rounded-full bg-purple-50 text-[#6C3BFF] border border-purple-100 text-[10px] font-black uppercase tracking-widest">
+                            <span className="px-3 py-1.5 rounded-full bg-purple-50 text-[#1F8A4C] border border-purple-100 text-[10px] font-black uppercase tracking-widest">
                                 {registrationUiFields.length} fields
                             </span>
                         </div>
@@ -3656,7 +3656,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                 {/* 2. Metrics Roster Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6">
                     {[
-                        { label: 'Total Applicants', val: regStats.total, icon: Users, color: 'text-[#6C3BFF]', bg: 'bg-purple-50 border-purple-100/50' },
+                        { label: 'Total Applicants', val: regStats.total, icon: Users, color: 'text-[#1F8A4C]', bg: 'bg-purple-50 border-purple-100/50' },
                         { label: 'Approved', val: regStats.approved, icon: CheckCircle2, color: 'text-emerald-500', bg: 'bg-emerald-50 border-emerald-100/50' },
                         { label: 'Pending Approval', val: regStats.pending, icon: Clock, color: 'text-amber-500', bg: 'bg-amber-50 border-amber-100/50' },
                         { label: 'Waitlisted', val: regStats.waitlisted, icon: Timer, color: 'text-indigo-500', bg: 'bg-indigo-50 border-indigo-100/50' },
@@ -3707,7 +3707,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                         <button
                             onClick={() => handleNotifyApproved(selectedRegistrations.length > 0 ? selectedRegistrations : undefined)}
                             disabled={notifyingApproved || (((regStats as any).pending_notification === 0) && selectedRegistrations.length === 0)}
-                            className="px-5 py-4 bg-purple-50 hover:bg-[#6C3BFF] hover:text-white border border-purple-100 text-[#6C3BFF] rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2 disabled:opacity-40"
+                            className="px-5 py-4 bg-purple-50 hover:bg-[#1F8A4C] hover:text-white border border-purple-100 text-[#1F8A4C] rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2 disabled:opacity-40"
                         >
                             {notifyingApproved ? (
                                 <Loader2 size={14} className="animate-spin" />
@@ -3726,7 +3726,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                 <div className="bg-white rounded-[3.5rem] border border-slate-100 overflow-hidden shadow-2xl shadow-slate-200/20 relative">
                     {regLoading && (
                         <div className="absolute inset-0 bg-white/70 backdrop-blur-sm z-30 flex flex-col items-center justify-center py-20">
-                            <Loader2 className="w-12 h-12 text-[#6C3BFF] animate-spin mb-4" />
+                            <Loader2 className="w-12 h-12 text-[#1F8A4C] animate-spin mb-4" />
                             <p className="text-xs font-black text-slate-500 uppercase tracking-widest animate-pulse">Syncing application data...</p>
                         </div>
                     )}
@@ -3783,8 +3783,8 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                             {team.status === 'PENDING_APPROVAL' ? 'Pending' : team.status}
                                                         </span>
                                                         {team.status === 'APPROVED' && team.members && team.members.length > 0 && team.members.every((m: any) => m.notified_at) && (
-                                                            <span className="px-2 py-0.5 bg-purple-50 text-[#6C3BFF] border border-purple-100/50 rounded text-[8px] font-bold uppercase tracking-wider flex items-center gap-1">
-                                                                <span className="w-1 h-1 rounded-full bg-[#6C3BFF]" />
+                                                            <span className="px-2 py-0.5 bg-purple-50 text-[#1F8A4C] border border-purple-100/50 rounded text-[8px] font-bold uppercase tracking-wider flex items-center gap-1">
+                                                                <span className="w-1 h-1 rounded-full bg-[#1F8A4C]" />
                                                                 Notified
                                                             </span>
                                                         )}
@@ -3824,12 +3824,12 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                             <td className="px-8 py-4 border-l-2 border-purple-200 flex items-center gap-3">
                                                                 <button
                                                                     onClick={() => setExpandedRegId(isExpanded ? null : reg._id)}
-                                                                    className="p-1 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-[#6C3BFF] transition-all"
+                                                                    className="p-1 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-[#1F8A4C] transition-all"
                                                                     title={isExpanded ? "Collapse Details" : "Expand Custom Answers & Profile"}
                                                                 >
                                                                     <ChevronRight
                                                                         size={14}
-                                                                        className={`transform transition-transform duration-300 ${isExpanded ? 'rotate-90 text-[#6C3BFF]' : ''}`}
+                                                                        className={`transform transition-transform duration-300 ${isExpanded ? 'rotate-90 text-[#1F8A4C]' : ''}`}
                                                                     />
                                                                 </button>
                                                                 <span className="text-[9px] font-black text-slate-300"># {idx + 1}</span>
@@ -3843,8 +3843,8 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                 <div className="flex flex-col items-start gap-1">
                                                                     <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Inherits Team Status</span>
                                                                     {reg.notified_at && (
-                                                                        <span className="px-2 py-0.5 bg-purple-50 text-[#6C3BFF] border border-purple-100/50 rounded text-[8px] font-bold uppercase tracking-wider flex items-center gap-1">
-                                                                            <span className="w-1 h-1 rounded-full bg-[#6C3BFF]" />
+                                                                        <span className="px-2 py-0.5 bg-purple-50 text-[#1F8A4C] border border-purple-100/50 rounded text-[8px] font-bold uppercase tracking-wider flex items-center gap-1">
+                                                                            <span className="w-1 h-1 rounded-full bg-[#1F8A4C]" />
                                                                             Notified
                                                                         </span>
                                                                     )}
@@ -3853,7 +3853,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                             <td className="px-8 py-4 text-right">
                                                                 <div className="flex justify-end gap-1.5 items-center">
                                                                     {prof.resume_url && (
-                                                                        <a href={prof.resume_url} target="_blank" rel="noopener noreferrer" className="p-2 bg-white text-slate-400 hover:text-[#6C3BFF] rounded-lg border border-slate-200 transition-all shadow-sm" title="Resume">
+                                                                        <a href={prof.resume_url} target="_blank" rel="noopener noreferrer" className="p-2 bg-white text-slate-400 hover:text-[#1F8A4C] rounded-lg border border-slate-200 transition-all shadow-sm" title="Resume">
                                                                             <FileText size={12} />
                                                                         </a>
                                                                     )}
@@ -3867,7 +3867,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                         {/* Full Global Profile info */}
                                                                         <div className="p-8 bg-white border border-slate-100 rounded-[2.5rem] shadow-sm space-y-6">
                                                                             <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-                                                                                <div className="w-2 h-6 bg-[#6C3BFF] rounded-full"></div>
+                                                                                <div className="w-2 h-6 bg-[#1F8A4C] rounded-full"></div>
                                                                                 <h4 className="text-base font-black text-slate-800 uppercase tracking-wider">Candidate Profile Snapshot</h4>
                                                                             </div>
                                                                             <div className="grid grid-cols-2 gap-6 text-sm">
@@ -3898,7 +3898,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                                         <span className="block text-[9px] font-black text-slate-400 uppercase tracking-wider">Candidate Skills</span>
                                                                                         <div className="flex flex-wrap gap-1.5">
                                                                                             {(Array.isArray(prof.skills) ? prof.skills : String(prof.skills).split(',')).map((s: string, sIdx: number) => (
-                                                                                                <span key={sIdx} className="px-3 py-1 bg-purple-50 text-[#6C3BFF] border border-purple-100/30 rounded-lg text-[10px] font-bold">
+                                                                                                <span key={sIdx} className="px-3 py-1 bg-purple-50 text-[#1F8A4C] border border-purple-100/30 rounded-lg text-[10px] font-bold">
                                                                                                     {String(s).trim()}
                                                                                                 </span>
                                                                                             ))}
@@ -3911,7 +3911,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                         {/* Custom stage questions and answers */}
                                                                         <div className="p-8 bg-white border border-slate-100 rounded-[2.5rem] shadow-sm space-y-6">
                                                                             <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-                                                                                <div className="w-2 h-6 bg-[#6C3BFF] rounded-full"></div>
+                                                                                <div className="w-2 h-6 bg-[#1F8A4C] rounded-full"></div>
                                                                                 <h4 className="text-base font-black text-slate-800 uppercase tracking-wider font-sans">Dynamic Challenge Responses</h4>
                                                                             </div>
                                                                             <div className="space-y-6 max-h-[300px] overflow-y-auto pr-2 no-scrollbar">
@@ -3927,7 +3927,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                                                         href={ans}
                                                                                                         target="_blank"
                                                                                                         rel="noopener noreferrer"
-                                                                                                        className="inline-flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 text-[#6C3BFF] border border-slate-100 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-inner transition-all"
+                                                                                                        className="inline-flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 text-[#1F8A4C] border border-slate-100 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-inner transition-all"
                                                                                                     >
                                                                                                         <Download size={14} /> View File Attachment
                                                                                                     </a>
@@ -3950,7 +3950,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                                                         href={v}
                                                                                                         target="_blank"
                                                                                                         rel="noopener noreferrer"
-                                                                                                        className="inline-flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 text-[#6C3BFF] border border-slate-100 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-inner transition-all"
+                                                                                                        className="inline-flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 text-[#1F8A4C] border border-slate-100 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-inner transition-all"
                                                                                                     >
                                                                                                         <Download size={14} /> View Attachment
                                                                                                     </a>
@@ -3997,7 +3997,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                 type="checkbox"
                                                                 checked={selectedRegistrations.includes(reg._id)}
                                                                 onChange={() => toggleRegistrationSelection(reg._id)}
-                                                                className="rounded border-slate-300 text-[#6C3BFF] focus:ring-[#6C3BFF]"
+                                                                className="rounded border-slate-300 text-[#1F8A4C] focus:ring-[#1F8A4C]"
                                                             />
                                                         </div>
                                                     </td>
@@ -4018,8 +4018,8 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                 {reg.status === 'PENDING_APPROVAL' ? 'Pending' : reg.status}
                                                             </span>
                                                             {reg.status === 'APPROVED' && reg.notified_at && (
-                                                                <span className="px-2 py-0.5 bg-purple-50 text-[#6C3BFF] border border-purple-100/50 rounded text-[8px] font-bold uppercase tracking-wider flex items-center gap-1">
-                                                                    <span className="w-1 h-1 rounded-full bg-[#6C3BFF]" />
+                                                                <span className="px-2 py-0.5 bg-purple-50 text-[#1F8A4C] border border-purple-100/50 rounded text-[8px] font-bold uppercase tracking-wider flex items-center gap-1">
+                                                                    <span className="w-1 h-1 rounded-full bg-[#1F8A4C]" />
                                                                     Notified
                                                                 </span>
                                                             )}
@@ -4028,12 +4028,12 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                     <td className="px-8 py-5 text-right">
                                                         <div className="flex justify-end gap-1.5 items-center">
                                                             {prof.resume_url && (
-                                                                <a href={prof.resume_url} target="_blank" rel="noopener noreferrer" className="p-2 bg-slate-50 text-slate-400 hover:text-[#6C3BFF] rounded-lg border border-slate-100 hover:border-[#6C3BFF]/20 transition-all" title="Resume">
+                                                                <a href={prof.resume_url} target="_blank" rel="noopener noreferrer" className="p-2 bg-slate-50 text-slate-400 hover:text-[#1F8A4C] rounded-lg border border-slate-100 hover:border-[#1F8A4C]/20 transition-all" title="Resume">
                                                                     <FileText size={12} />
                                                                 </a>
                                                             )}
                                                             {prof.linkedin_url && (
-                                                                <a href={prof.linkedin_url} target="_blank" rel="noopener noreferrer" className="p-2 bg-slate-50 text-slate-400 hover:text-[#6C3BFF] rounded-lg border border-slate-100 hover:border-[#6C3BFF]/20 transition-all" title="LinkedIn">
+                                                                <a href={prof.linkedin_url} target="_blank" rel="noopener noreferrer" className="p-2 bg-slate-50 text-slate-400 hover:text-[#1F8A4C] rounded-lg border border-slate-100 hover:border-[#1F8A4C]/20 transition-all" title="LinkedIn">
                                                                     <LinkIcon size={12} />
                                                                 </a>
                                                             )}
@@ -4080,7 +4080,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                 {/* Full Global Profile info */}
                                                                 <div className="p-8 bg-white border border-slate-100 rounded-[2.5rem] shadow-sm space-y-6">
                                                                     <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-                                                                        <div className="w-2 h-6 bg-[#6C3BFF] rounded-full"></div>
+                                                                        <div className="w-2 h-6 bg-[#1F8A4C] rounded-full"></div>
                                                                         <h4 className="text-base font-black text-slate-800 uppercase tracking-wider">Candidate Profile Snapshot</h4>
                                                                     </div>
                                                                     <div className="grid grid-cols-2 gap-6 text-sm">
@@ -4111,7 +4111,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                                 <span className="block text-[9px] font-black text-slate-400 uppercase tracking-wider">Candidate Skills</span>
                                                                                 <div className="flex flex-wrap gap-1.5">
                                                                                     {(Array.isArray(prof.skills) ? prof.skills : String(prof.skills).split(',')).map((s: string, sIdx: number) => (
-                                                                                        <span key={sIdx} className="px-3 py-1 bg-purple-50 text-[#6C3BFF] border border-purple-100/30 rounded-lg text-[10px] font-bold">
+                                                                                        <span key={sIdx} className="px-3 py-1 bg-purple-50 text-[#1F8A4C] border border-purple-100/30 rounded-lg text-[10px] font-bold">
                                                                                             {String(s).trim()}
                                                                                         </span>
                                                                                     ))}
@@ -4124,7 +4124,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                 {/* Custom stage questions and answers */}
                                                                 <div className="p-8 bg-white border border-slate-100 rounded-[2.5rem] shadow-sm space-y-6">
                                                                     <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-                                                                        <div className="w-2 h-6 bg-[#6C3BFF] rounded-full"></div>
+                                                                        <div className="w-2 h-6 bg-[#1F8A4C] rounded-full"></div>
                                                                         <h4 className="text-base font-black text-slate-800 uppercase tracking-wider font-sans">Dynamic Challenge Responses</h4>
                                                                     </div>
                                                                     <div className="space-y-6 max-h-[300px] overflow-y-auto pr-2 no-scrollbar">
@@ -4140,7 +4140,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                                                 href={ans}
                                                                                                 target="_blank"
                                                                                                 rel="noopener noreferrer"
-                                                                                                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 text-[#6C3BFF] border border-slate-100 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-inner transition-all"
+                                                                                                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 text-[#1F8A4C] border border-slate-100 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-inner transition-all"
                                                                                             >
                                                                                                 <Download size={14} /> View File Attachment
                                                                                             </a>
@@ -4163,7 +4163,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                                                 href={v}
                                                                                                 target="_blank"
                                                                                                 rel="noopener noreferrer"
-                                                                                                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 text-[#6C3BFF] border border-slate-100 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-inner transition-all"
+                                                                                                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 text-[#1F8A4C] border border-slate-100 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-inner transition-all"
                                                                                             >
                                                                                                 <Download size={14} /> View Attachment
                                                                                             </a>
@@ -4221,7 +4221,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                 <button
                                     disabled={regPage === regTotalPages || regLoading}
                                     onClick={() => setRegPage(prev => Math.min(regTotalPages, prev + 1))}
-                                    className="px-5 py-2.5 bg-[#6C3BFF] hover:bg-[#5a2ee6] text-white disabled:opacity-40 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-md shadow-purple-500/10"
+                                    className="px-5 py-2.5 bg-[#1F8A4C] hover:bg-[#5a2ee6] text-white disabled:opacity-40 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-md shadow-purple-500/10"
                                 >
                                     Next
                                 </button>
@@ -4260,7 +4260,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                         {/* Metrics Grid */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                             {[
-                                { label: 'Registered Teams', val: hackathonSubmissions.length > 0 ? hackathonSubmissions.length : (teams?.length || 0), icon: Layers, color: 'text-[#6C3BFF]', bg: 'bg-purple-50', tab: 'teams' },
+                                { label: 'Registered Teams', val: hackathonSubmissions.length > 0 ? hackathonSubmissions.length : (teams?.length || 0), icon: Layers, color: 'text-[#1F8A4C]', bg: 'bg-purple-50', tab: 'teams' },
                                 {
                                     label: 'Total Participants', val: hackathonSubmissions.length > 0 ? hackathonSubmissions.reduce((acc: number, sub: any) => {
                                         // Count unique members across all submissions
@@ -4282,7 +4282,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{m.label}</p>
                                     <div className="flex items-center justify-between mt-1">
                                         <p className="text-3xl font-black text-slate-900">{m.val}</p>
-                                        <ChevronRight size={18} className="text-slate-200 group-hover:text-[#6C3BFF] group-hover:translate-x-1 transition-all" />
+                                        <ChevronRight size={18} className="text-slate-200 group-hover:text-[#1F8A4C] group-hover:translate-x-1 transition-all" />
                                     </div>
                                 </button>
                             ))}
@@ -4314,7 +4314,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                     <div className="relative">
                                                         <div className="w-2 h-14 bg-white/10 rounded-full relative overflow-hidden">
                                                             <div
-                                                                className="absolute top-0 left-0 right-0 bg-[#6C3BFF] transition-all duration-1000"
+                                                                className="absolute top-0 left-0 right-0 bg-[#1F8A4C] transition-all duration-1000"
                                                                 style={{ height: calculateProgressHeight(s.start_date, s.end_date) }}
                                                             ></div>
                                                         </div>
@@ -4342,7 +4342,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                         })}
                                     </div>
                                 </div>
-                                <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-[#6C3BFF]/10 rounded-full blur-3xl"></div>
+                                <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-[#1F8A4C]/10 rounded-full blur-3xl"></div>
                             </div>
                             <div className="p-10 bg-white border border-slate-100 rounded-[3rem] flex flex-col items-center justify-center text-center shadow-sm">
                                 <div className="w-20 h-20 bg-emerald-50 text-emerald-500 rounded-[2rem] flex items-center justify-center mb-8 shadow-inner">
@@ -4350,7 +4350,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                 </div>
                                 <h3 className="text-2xl font-black text-slate-900 tracking-tight">Analytics Engine</h3>
                                 <p className="text-slate-500 text-sm mt-3 max-w-xs leading-relaxed font-medium">Real-time demographic and performance reports are now available for download.</p>
-                                <button className="mt-10 px-10 py-4 bg-slate-900 text-white rounded-[1.5rem] font-black text-[10px] uppercase tracking-widest hover:bg-[#6C3BFF] transition-all shadow-xl shadow-black/10">Generate Full Report</button>
+                                <button className="mt-10 px-10 py-4 bg-slate-900 text-white rounded-[1.5rem] font-black text-[10px] uppercase tracking-widest hover:bg-[#1F8A4C] transition-all shadow-xl shadow-black/10">Generate Full Report</button>
                             </div>
                         </div>
                     </div>
@@ -4742,7 +4742,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                     const newCriteria = [...criteria, { name: '', max_points: 10 }];
                                     setCriteria(newCriteria);
                                 }}
-                                className="px-8 py-4 bg-[#6C3BFF] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-purple-900/30 flex items-center gap-3 shrink-0"
+                                className="px-8 py-4 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-purple-900/30 flex items-center gap-3 shrink-0"
                             >
                                 <Plus size={18} /> Add Rubric
                             </button>
@@ -4758,8 +4758,8 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
 
                         <div className="space-y-4">
                             {criteria.map((criterion: any, idx: number) => (
-                                <div key={idx} className="p-4 sm:p-8 bg-white border border-slate-100 rounded-[2.5rem] shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8 group hover:border-[#6C3BFF]/30 transition-all">
-                                    <div className="w-14 h-14 bg-purple-50 text-[#6C3BFF] rounded-[1.2rem] flex items-center justify-center font-black text-lg shadow-inner shrink-0">{idx + 1}</div>
+                                <div key={idx} className="p-4 sm:p-8 bg-white border border-slate-100 rounded-[2.5rem] shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8 group hover:border-[#1F8A4C]/30 transition-all">
+                                    <div className="w-14 h-14 bg-purple-50 text-[#1F8A4C] rounded-[1.2rem] flex items-center justify-center font-black text-lg shadow-inner shrink-0">{idx + 1}</div>
                                     <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div className="space-y-2">
                                             <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Dimension Name</label>
@@ -4805,7 +4805,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                 <button
                                     onClick={handleSaveRubrics}
                                     disabled={saving}
-                                    className="px-10 py-5 bg-[#6C3BFF] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-purple-600/20 disabled:opacity-50"
+                                    className="px-10 py-5 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-purple-600/20 disabled:opacity-50"
                                 >
                                     {saving ? 'Saving...' : 'Save Rubrics'}
                                 </button>
@@ -4830,7 +4830,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                         const updated = [...(prizeDistribution || []), {}];
                                         setPrizeDistribution(updated);
                                     }}
-                                    className="flex items-center gap-2 px-5 py-3 bg-slate-900 text-white rounded-xl text-[11px] font-black uppercase tracking-widest hover:bg-[#6C3BFF] transition-all"
+                                    className="flex items-center gap-2 px-5 py-3 bg-slate-900 text-white rounded-xl text-[11px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] transition-all"
                                 >
                                     <Plus size={14} />
                                     Add Prize
@@ -4877,7 +4877,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                         const updated = [...(prizeDistribution || []), {}];
                                         setPrizeDistribution(updated);
                                     }}
-                                    className="mt-6 flex items-center gap-2 px-6 py-3 bg-slate-900 text-white rounded-xl text-[11px] font-black uppercase tracking-widest hover:bg-[#6C3BFF] transition-all"
+                                    className="mt-6 flex items-center gap-2 px-6 py-3 bg-slate-900 text-white rounded-xl text-[11px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] transition-all"
                                 >
                                     <Plus size={14} />
                                     Add First Prize
@@ -5034,7 +5034,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                         const updated = [...(event?.faqs || []), { question: '', answer: '', category: 'General', order: (event?.faqs || []).length }];
                                         setEvent({ ...event, faqs: updated });
                                     }}
-                                    className="flex items-center gap-2 px-5 py-3 bg-slate-900 text-white rounded-xl text-[11px] font-black uppercase tracking-widest hover:bg-[#6C3BFF] transition-all"
+                                    className="flex items-center gap-2 px-5 py-3 bg-slate-900 text-white rounded-xl text-[11px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] transition-all"
                                 >
                                     <Plus size={14} />
                                     Add FAQ
@@ -5098,7 +5098,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                         const updated = [...(event?.faqs || []), { question: '', answer: '', category: 'General', order: (event?.faqs || []).length }];
                                         setEvent({ ...event, faqs: updated });
                                     }}
-                                    className="mt-6 flex items-center gap-2 px-6 py-3 bg-slate-900 text-white rounded-xl text-[11px] font-black uppercase tracking-widest hover:bg-[#6C3BFF] transition-all"
+                                    className="mt-6 flex items-center gap-2 px-6 py-3 bg-slate-900 text-white rounded-xl text-[11px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] transition-all"
                                 >
                                     <Plus size={14} />
                                     Add First FAQ
@@ -5473,7 +5473,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-8">
                 <div className="flex items-center gap-4 sm:gap-6">
                     {role !== 'judge' && (
-                        <button onClick={onBack} className="p-3 sm:p-4 bg-white border border-slate-100 rounded-3xl text-slate-400 hover:text-[#6C3BFF] hover:shadow-xl transition-all active:scale-95 shrink-0">
+                        <button onClick={onBack} className="p-3 sm:p-4 bg-white border border-slate-100 rounded-3xl text-slate-400 hover:text-[#1F8A4C] hover:shadow-xl transition-all active:scale-95 shrink-0">
                             <ArrowLeft size={28} />
                         </button>
                     )}
@@ -5486,7 +5486,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                 <div className="px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-[9px] font-black uppercase tracking-widest border border-emerald-100">Live Portal</div>
                             )}
                         </div>
-                        <p className="text-slate-500 text-sm font-bold flex items-center gap-6"><span className="flex items-center gap-2 text-[#6C3BFF]"><MapPin size={16} /> Hybrid Environment</span><span className="flex items-center gap-2"><Users size={16} /> {event.participant_count || 0} Authenticated Participants</span></p>
+                        <p className="text-slate-500 text-sm font-bold flex items-center gap-6"><span className="flex items-center gap-2 text-[#1F8A4C]"><MapPin size={16} /> Hybrid Environment</span><span className="flex items-center gap-2"><Users size={16} /> {event.participant_count || 0} Authenticated Participants</span></p>
                     </div>
                 </div>
                 <div className="flex items-center gap-4">
@@ -5494,7 +5494,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                         <button
                             onClick={handleSaveEvent}
                             disabled={saving}
-                            className={`px-10 py-5 ${showSaveSuccess ? 'bg-emerald-500' : hasUnsavedChanges ? 'bg-[#6C3BFF] animate-pulse' : 'bg-slate-900'} text-white rounded-[1.8rem] font-black text-xs uppercase tracking-widest hover:scale-[1.05] active:scale-95 transition-all shadow-2xl shadow-black/10 flex items-center gap-3 relative`}
+                            className={`px-10 py-5 ${showSaveSuccess ? 'bg-emerald-500' : hasUnsavedChanges ? 'bg-[#1F8A4C] animate-pulse' : 'bg-slate-900'} text-white rounded-[1.8rem] font-black text-xs uppercase tracking-widest hover:scale-[1.05] active:scale-95 transition-all shadow-2xl shadow-black/10 flex items-center gap-3 relative`}
                         >
                             {hasUnsavedChanges && !saving && !showSaveSuccess && (
                                 <div className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-[8px] border-2 border-white animate-bounce shadow-lg">!</div>
@@ -5526,7 +5526,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                             <div className="flex items-center gap-3 pr-2">
                                 <button
                                     onClick={() => handleOpenJudgeAssignment('bulk')}
-                                    className="px-8 py-4 bg-[#6C3BFF] hover:bg-[#5a2ee6] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-3 shadow-lg shadow-purple-500/20"
+                                    className="px-8 py-4 bg-[#1F8A4C] hover:bg-[#5a2ee6] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-3 shadow-lg shadow-purple-500/20"
                                 >
                                     <Gavel size={16} />
                                     Assign Judge to Group
@@ -5558,8 +5558,8 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
             {role !== 'judge' && (
                 <div className="flex items-center gap-1.5 bg-slate-100/40 p-2 rounded-[2.5rem] overflow-x-auto no-scrollbar shadow-inner backdrop-blur-md">
                     {tabs.map((tab) => (
-                        <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`flex items-center gap-3 px-8 py-4 rounded-[1.8rem] font-black text-xs uppercase tracking-widest whitespace-nowrap transition-all ${activeTab === tab.id ? 'bg-white text-[#6C3BFF] shadow-2xl shadow-purple-200' : 'text-slate-400 hover:text-slate-600'}`}>
-                            <tab.icon size={20} className={activeTab === tab.id ? 'text-[#6C3BFF]' : 'text-slate-300'} /> {tab.label}
+                        <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`flex items-center gap-3 px-8 py-4 rounded-[1.8rem] font-black text-xs uppercase tracking-widest whitespace-nowrap transition-all ${activeTab === tab.id ? 'bg-white text-[#1F8A4C] shadow-2xl shadow-purple-200' : 'text-slate-400 hover:text-slate-600'}`}>
+                            <tab.icon size={20} className={activeTab === tab.id ? 'text-[#1F8A4C]' : 'text-slate-300'} /> {tab.label}
                         </button>
                     ))}
                 </div>
@@ -5674,7 +5674,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                         href={previewAsset.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center gap-2 px-6 py-3 bg-slate-100 text-slate-600 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#6C3BFF] hover:text-white transition-all"
+                                        className="flex items-center gap-2 px-6 py-3 bg-slate-100 text-slate-600 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#1F8A4C] hover:text-white transition-all"
                                     >
                                         <ExternalLink size={14} /> Open Original
                                     </a>
@@ -5717,7 +5717,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                     ) : previewAsset.filename.toLowerCase().match(/\.(pptx|ppt|docx|doc|xlsx|xls)$/) ? (
                                         <div className="w-full h-full flex flex-col bg-slate-50 relative">
                                             <div className="absolute inset-0 flex items-center justify-center -z-0">
-                                                <div className="w-12 h-12 border-4 border-slate-200 border-t-[#6C3BFF] rounded-full animate-spin"></div>
+                                                <div className="w-12 h-12 border-4 border-slate-200 border-t-[#1F8A4C] rounded-full animate-spin"></div>
                                             </div>
                                             <iframe
                                                 src={`https://docs.google.com/viewer?url=${encodeURIComponent(previewAsset.url)}&embedded=true`}
@@ -5756,7 +5756,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                                 href={previewAsset.url}
                                                                 target="_blank"
                                                                 rel="noopener noreferrer"
-                                                                className="w-full py-4 bg-[#6C3BFF] text-white rounded-2xl text-xs font-black uppercase tracking-widest shadow-xl shadow-purple-500/20"
+                                                                className="w-full py-4 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-widest shadow-xl shadow-purple-500/20"
                                                             >
                                                                 Open File Directly
                                                             </a>
@@ -5856,7 +5856,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                     <p className="text-xs text-slate-400 mt-2 max-w-[200px] mx-auto">Invite professional evaluators to review this submission.</p>
                                     <button
                                         onClick={() => setIsJudgeInviteOpen(true)}
-                                        className="mt-6 px-6 py-3 bg-[#6C3BFF] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:scale-[1.02] transition-all shadow-xl shadow-purple-500/20"
+                                        className="mt-6 px-6 py-3 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:scale-[1.02] transition-all shadow-xl shadow-purple-500/20"
                                     >
                                         Invite New Judge
                                     </button>
@@ -5866,7 +5866,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                         <div className="mt-6 flex gap-3">
                             <button
                                 onClick={() => setIsJudgeInviteOpen(true)}
-                                className="flex-1 py-3 border border-slate-100 text-[#6C3BFF] rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-50 transition-all"
+                                className="flex-1 py-3 border border-slate-100 text-[#1F8A4C] rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-50 transition-all"
                             >
                                 Add Another
                             </button>
@@ -5959,7 +5959,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                 <div className="space-y-3">
                                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-4 flex justify-between">
                                         <span>Message Content</span>
-                                        <span className="text-[#6C3BFF]">Personalization Active</span>
+                                        <span className="text-[#1F8A4C]">Personalization Active</span>
                                     </label>
                                     <textarea
                                         value={bulkNotifyMessage}
@@ -5972,7 +5972,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                             <button
                                                 key={tag}
                                                 onClick={() => setBulkNotifyMessage(prev => prev + ' ' + tag)}
-                                                className="px-3 py-1.5 bg-purple-50 text-[#6C3BFF] rounded-lg text-[10px] font-black tracking-wider border border-purple-100 hover:bg-purple-600 hover:text-white transition-all"
+                                                className="px-3 py-1.5 bg-purple-50 text-[#1F8A4C] rounded-lg text-[10px] font-black tracking-wider border border-purple-100 hover:bg-purple-600 hover:text-white transition-all"
                                             >
                                                 + {tag}
                                             </button>
@@ -5984,7 +5984,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                 <div className="flex items-center gap-3 px-2">
                                     <button
                                         onClick={() => setShowBulkPreview(!showBulkPreview)}
-                                        className={`px-5 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2 ${showBulkPreview ? 'bg-[#6C3BFF] text-white' : 'bg-slate-100 text-slate-600'
+                                        className={`px-5 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2 ${showBulkPreview ? 'bg-[#1F8A4C] text-white' : 'bg-slate-100 text-slate-600'
                                             }`}
                                     >
                                         {showBulkPreview ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -6059,7 +6059,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                             <p className="text-[11px] font-black text-slate-900 uppercase tracking-tight">Professional Dispatch Protocol</p>
                                             <p className="text-[10px] font-bold text-slate-400 leading-relaxed mt-1">
                                                 This message will be wrapped in the selected template automatically.
-                                                The round will be set to: <strong className="text-[#6C3BFF]">{bulkNotifyNextStage}</strong>.
+                                                The round will be set to: <strong className="text-[#1F8A4C]">{bulkNotifyNextStage}</strong>.
                                             </p>
                                         </div>
                                     </div>
@@ -6076,7 +6076,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                 <button
                                     onClick={confirmBulkDispatch}
                                     disabled={notifying}
-                                    className="px-10 py-4 bg-[#6C3BFF] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:scale-105 hover:shadow-2xl hover:shadow-purple-200 transition-all shadow-xl shadow-purple-600/10 flex items-center gap-3"
+                                    className="px-10 py-4 bg-[#1F8A4C] text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:scale-105 hover:shadow-2xl hover:shadow-purple-200 transition-all shadow-xl shadow-purple-600/10 flex items-center gap-3"
                                 >
                                     {notifying ? (
                                         <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>

@@ -170,17 +170,17 @@ export default function SubmitProject() {
   };
 
   const inputClass =
-    'w-full bg-white border border-[#e8e3f5] rounded-lg px-4 py-3 text-sm text-[#14102b] placeholder-slate-400 focus:outline-none focus:border-purple-500 transition-colors';
+    'w-full bg-white border border-[#ECE7DC] rounded-lg px-4 py-3 text-sm text-[#121212] placeholder-slate-400 focus:outline-none focus:border-purple-500 transition-colors';
   const labelClass = 'block text-sm font-medium text-slate-700 mb-1.5';
 
   return (
-    <div className="min-h-screen bg-[#fbfaff] text-[#14102b] pt-24">
+    <div className="min-h-screen bg-[#F4F1EA] text-[#121212] pt-24">
       <div className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
         {/* Header */}
         <div className="flex items-center gap-4 mb-8">
           <button
             onClick={() => navigate('/community')}
-            className="p-2 bg-white hover:bg-[#f0ecfa] rounded-lg transition-colors"
+            className="p-2 bg-white hover:bg-[#ECE7DC] rounded-lg transition-colors"
           >
             <ArrowLeft size={20} />
           </button>
@@ -244,7 +244,7 @@ export default function SubmitProject() {
                     className={`flex-1 px-4 py-3 rounded-lg text-sm font-medium border transition-all ${
                       projectType === pt.value
                         ? 'bg-purple-600/20 border-purple-500/50 text-purple-700'
-                        : 'bg-white border-[#e8e3f5] text-slate-600 hover:bg-[#f0ecfa]'
+                        : 'bg-white border-[#ECE7DC] text-slate-600 hover:bg-[#ECE7DC]'
                     }`}
                   >
                     {pt.label}
@@ -262,7 +262,7 @@ export default function SubmitProject() {
                 className={`${inputClass} appearance-none cursor-pointer`}
               >
                 {CATEGORIES.map((cat) => (
-                  <option key={cat.value} value={cat.value} className="bg-[#fbfaff]">
+                  <option key={cat.value} value={cat.value} className="bg-[#F4F1EA]">
                     {cat.label}
                   </option>
                 ))}
@@ -368,7 +368,7 @@ export default function SubmitProject() {
             <div>
               <label className={labelClass}>Cover Image (max 5MB)</label>
               {coverImage ? (
-                <div className="relative rounded-lg overflow-hidden border border-[#e8e3f5]">
+                <div className="relative rounded-lg overflow-hidden border border-[#ECE7DC]">
                   <img
                     src={coverImage}
                     alt="Cover preview"
@@ -392,7 +392,7 @@ export default function SubmitProject() {
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={handleDrop}
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-[#e8e3f5] hover:border-purple-500/50 rounded-lg p-4 sm:p-8 text-center cursor-pointer transition-colors"
+                  className="border-2 border-dashed border-[#ECE7DC] hover:border-purple-500/50 rounded-lg p-4 sm:p-8 text-center cursor-pointer transition-colors"
                 >
                   <ImageIcon className="mx-auto mb-3 text-slate-400" size={32} />
                   <p className="text-sm text-slate-600">
@@ -432,7 +432,7 @@ export default function SubmitProject() {
               </button>
               <Link
                 to="/community"
-                className="px-6 py-3 bg-white hover:bg-[#f0ecfa] border border-[#e8e3f5] rounded-lg font-medium text-slate-600 transition-colors"
+                className="px-6 py-3 bg-white hover:bg-[#ECE7DC] border border-[#ECE7DC] rounded-lg font-medium text-slate-600 transition-colors"
               >
                 Cancel
               </Link>
@@ -446,7 +446,7 @@ export default function SubmitProject() {
                 <Eye size={16} className="text-slate-500" />
                 <h3 className="text-sm font-medium text-slate-600">Preview</h3>
               </div>
-              <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] overflow-hidden">
+              <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] overflow-hidden">
                 {coverImage ? (
                   <img
                     src={coverImage}
@@ -473,7 +473,7 @@ export default function SubmitProject() {
                     )}
                     <span className="text-xs text-slate-500">{user?.full_name || 'You'}</span>
                   </div>
-                  <h4 className="font-semibold text-[#14102b] text-sm mb-1 line-clamp-2">
+                  <h4 className="font-semibold text-[#121212] text-sm mb-1 line-clamp-2">
                     {title || 'Project Title'}
                   </h4>
                   <p className="text-xs text-slate-500 line-clamp-2 mb-3">

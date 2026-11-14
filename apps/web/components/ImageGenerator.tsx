@@ -16,7 +16,7 @@ const ImageGenerator: React.FC<ImageGeneratorProps> = ({
   className = "", 
   aspectRatio = "16:9", 
   alt,
-  overlayColor = "rgba(124, 58, 237, 0.05)" 
+  overlayColor = "rgba(31, 138, 76, 0.05)" 
 }) => {
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -81,7 +81,7 @@ const ImageGenerator: React.FC<ImageGeneratorProps> = ({
   }, [generate]);
 
   return (
-    <div className={`relative overflow-hidden bg-[#F5F3FF] flex items-center justify-center group ${className}`}>
+    <div className={`relative overflow-hidden bg-[#F4F1EA] flex items-center justify-center group ${className}`}>
       <AnimatePresence mode="wait">
         {loading ? (
           <motion.div
@@ -91,9 +91,9 @@ const ImageGenerator: React.FC<ImageGeneratorProps> = ({
             exit={{ opacity: 0 }}
             className="flex flex-col items-center gap-4 text-center p-8"
           >
-            <div className="w-10 h-10 border-2 border-[#7C3AED] border-t-transparent rounded-full animate-spin" />
+            <div className="w-10 h-10 border-2 border-[#1F8A4C] border-t-transparent rounded-full animate-spin" />
             <div className="space-y-1">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-[#7C3AED] font-bold">Synthesizing Visual</p>
+              <p className="text-[10px] uppercase tracking-[0.3em] text-[#1F8A4C] font-bold">Synthesizing Visual</p>
               <p className="text-[8px] uppercase tracking-widest text-[#6B7280]">Verification protocol active...</p>
             </div>
           </motion.div>
@@ -106,12 +106,12 @@ const ImageGenerator: React.FC<ImageGeneratorProps> = ({
           >
             <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#7C3AED_1px,transparent_1px)] [background-size:16px_16px]" />
             <div className="space-y-2">
-              <p className="text-[#7C3AED] text-[10px] uppercase tracking-[0.2em] font-black">Quota Limit Reached</p>
+              <p className="text-[#1F8A4C] text-[10px] uppercase tracking-[0.2em] font-black">Quota Limit Reached</p>
               <p className="text-[9px] text-gray-500 uppercase tracking-widest max-w-[200px]">Server processing high demand. Visual reference restricted.</p>
             </div>
             <button 
               onClick={() => generate(true)}
-              className="px-4 py-2 bg-white border border-[#7C3AED]/20 text-[#7C3AED] text-[9px] uppercase tracking-[0.2em] font-bold rounded hover:bg-[#7C3AED] hover:text-white transition-all shadow-sm"
+              className="px-4 py-2 bg-white border border-[#1F8A4C]/20 text-[#1F8A4C] text-[9px] uppercase tracking-[0.2em] font-bold rounded hover:bg-[#1F8A4C] hover:text-white transition-all shadow-sm"
             >
               Retry Synthesis
             </button>

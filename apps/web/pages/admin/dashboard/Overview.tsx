@@ -62,16 +62,16 @@ const DashboardOverview: React.FC = () => {
 
     const enrollmentData = stats?.monthlyData || [];
 
-    const funnelColors = ['bg-[#7C3AED]/20', 'bg-[#7C3AED]/40', 'bg-[#7C3AED]/60', 'bg-[#7C3AED]/80', 'bg-[#7C3AED]'];
+    const funnelColors = ['bg-[#1F8A4C]/20', 'bg-[#1F8A4C]/40', 'bg-[#1F8A4C]/60', 'bg-[#1F8A4C]/80', 'bg-[#1F8A4C]'];
     const hiringFunnel = stats?.funnel?.map((item: any, i: number) => ({
         ...item,
-        color: funnelColors[i] || 'bg-[#7C3AED]'
+        color: funnelColors[i] || 'bg-[#1F8A4C]'
     })) || [
-            { label: 'Total Candidates', value: 1200, color: 'bg-[#7C3AED]/20' },
-            { label: 'Ready for Hiring', value: 850, color: 'bg-[#7C3AED]/40' },
-            { label: 'Interviewed', value: 420, color: 'bg-[#7C3AED]/60' },
-            { label: 'Offer Received', value: 180, color: 'bg-[#7C3AED]/80' },
-            { label: 'Hired', value: 145, color: 'bg-[#7C3AED]' },
+            { label: 'Total Candidates', value: 1200, color: 'bg-[#1F8A4C]/20' },
+            { label: 'Ready for Hiring', value: 850, color: 'bg-[#1F8A4C]/40' },
+            { label: 'Interviewed', value: 420, color: 'bg-[#1F8A4C]/60' },
+            { label: 'Offer Received', value: 180, color: 'bg-[#1F8A4C]/80' },
+            { label: 'Hired', value: 145, color: 'bg-[#1F8A4C]' },
         ];
 
     // --- Download Report: exports all visible dashboard data as CSV ---
@@ -133,17 +133,17 @@ const DashboardOverview: React.FC = () => {
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-bold text-[#14102b] tracking-tight">System Overview</h1>
+                    <h1 className="text-3xl font-bold text-[#121212] tracking-tight">System Overview</h1>
                     <p className="text-slate-500 text-sm mt-1">Monitor the entire StudLyf ecosystem in real-time.</p>
                 </div>
                 <div className="flex items-center gap-3">
                     <button
                         onClick={handleDownloadReport}
-                        className="px-4 py-2 bg-white hover:bg-[#f6f3ff] border border-[#e8e3f5] rounded-xl text-xs font-bold text-[#14102b] transition-all flex items-center gap-2 active:scale-95"
+                        className="px-4 py-2 bg-white hover:bg-[#F4F1EA] border border-[#ECE7DC] rounded-xl text-xs font-bold text-[#121212] transition-all flex items-center gap-2 active:scale-95"
                     >
                         <Download size={14} /> Download Report
                     </button>
-                    <button onClick={() => navigate('/admin/courses')} className="px-4 py-2 bg-[#7C3AED] hover:bg-[#6D28D9] rounded-xl text-xs font-bold text-white transition-all shadow-lg shadow-purple-500/20 active:scale-95">
+                    <button onClick={() => navigate('/admin/courses')} className="px-4 py-2 bg-[#1F8A4C] hover:bg-[#166B3A] rounded-xl text-xs font-bold text-white transition-all shadow-lg shadow-purple-500/20 active:scale-95">
                         + Add New Course
                     </button>
                 </div>
@@ -158,7 +158,7 @@ const DashboardOverview: React.FC = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.1 }}
                         onClick={() => navigate(kpi.path)}
-                        className="bg-white shadow-sm border border-[#e8e3f5] p-4 sm:p-6 rounded-2xl hover:bg-[#f6f3ff] transition-all group cursor-pointer active:scale-[0.97]"
+                        className="bg-white shadow-sm border border-[#ECE7DC] p-4 sm:p-6 rounded-2xl hover:bg-[#F4F1EA] transition-all group cursor-pointer active:scale-[0.97]"
                     >
                         <div className="flex items-center justify-between mb-4">
                             <div className={`p-2 rounded-lg bg-white ${kpi.color}`}>
@@ -169,7 +169,7 @@ const DashboardOverview: React.FC = () => {
                                 {kpi.trend} {String(kpi.trend).startsWith('+') ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}
                             </div>
                         </div>
-                        <div className="text-2xl font-bold text-[#14102b] mb-1">{kpi.value}</div>
+                        <div className="text-2xl font-bold text-[#121212] mb-1">{kpi.value}</div>
                         <div className="text-xs text-slate-500 uppercase tracking-widest font-bold">{kpi.title}</div>
                     </motion.div>
                 ))}
@@ -178,13 +178,13 @@ const DashboardOverview: React.FC = () => {
             {/* Main Content Sections */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-8">
                 {/* Enrollment Chart */}
-                <div className="lg:col-span-2 bg-white shadow-sm border border-[#e8e3f5] rounded-2xl p-4 sm:p-8">
+                <div className="lg:col-span-2 bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-4 sm:p-8">
                     <div className="flex items-center justify-between mb-8">
                         <div>
-                            <h3 className="text-lg font-bold text-[#14102b]">Student Enrollment & Growth</h3>
+                            <h3 className="text-lg font-bold text-[#121212]">Student Enrollment & Growth</h3>
                             <p className="text-xs text-slate-500 uppercase tracking-widest mt-1">Last 12 Months</p>
                         </div>
-                        <select className="bg-white border border-[#e8e3f5] rounded-lg text-xs font-bold text-[#14102b] px-3 py-1.5 outline-none">
+                        <select className="bg-white border border-[#ECE7DC] rounded-lg text-xs font-bold text-[#121212] px-3 py-1.5 outline-none">
                             <option>2024 (Current Year)</option>
                         </select>
                     </div>
@@ -195,7 +195,7 @@ const DashboardOverview: React.FC = () => {
                                     <motion.div
                                         initial={{ height: 0 }}
                                         animate={{ height: `${((data.students ?? 0) / Math.max((stats?.totalStudents ?? 1) * 1.2, 10)) * 100}%` }}
-                                        className="w-full bg-gradient-to-t from-[#7C3AED]/20 to-[#7C3AED] rounded-t-lg group-hover:from-[#7C3AED]/40 group-hover:to-[#9F67FF] transition-all relative"
+                                        className="w-full bg-gradient-to-t from-[#1F8A4C]/20 to-[#1F8A4C] rounded-t-lg group-hover:from-[#1F8A4C]/40 group-hover:to-[#9F67FF] transition-all relative"
                                     />
                                     <span className="text-[10px] font-bold text-slate-500 uppercase">{data.month}</span>
                                     <div className="absolute -top-10 left-1/2 -translate-x-1/2 bg-white text-black text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
@@ -220,9 +220,9 @@ const DashboardOverview: React.FC = () => {
             {/* Secondary Metrics */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
                 {/* Hiring Success Funnel */}
-                <div className="lg:col-span-2 bg-white shadow-sm border border-[#e8e3f5] rounded-2xl p-4 sm:p-8">
+                <div className="lg:col-span-2 bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-4 sm:p-8">
                     <div className="flex items-center justify-between mb-8">
-                        <h3 className="text-lg font-bold text-[#14102b]">Hiring Success Funnel</h3>
+                        <h3 className="text-lg font-bold text-[#121212]">Hiring Success Funnel</h3>
                         <div className="p-2 rounded-lg bg-white text-purple-500">
                             <TrendingUp size={20} />
                         </div>
@@ -232,7 +232,7 @@ const DashboardOverview: React.FC = () => {
                             <div key={i} className="space-y-2">
                                 <div className="flex justify-between text-xs font-bold">
                                     <span className="text-slate-500 uppercase tracking-widest">{item.label}</span>
-                                    <span className="text-[#14102b]">{(item.value ?? 0).toLocaleString()}</span>
+                                    <span className="text-[#121212]">{(item.value ?? 0).toLocaleString()}</span>
                                 </div>
                                 <div className="w-full bg-white h-2 rounded-full overflow-hidden">
                                     <motion.div
@@ -248,7 +248,7 @@ const DashboardOverview: React.FC = () => {
                 </div>
 
                 {/* Course Completion Meter */}
-                <div className="bg-white shadow-sm border border-[#e8e3f5] rounded-2xl p-4 sm:p-8 flex flex-col items-center justify-center text-center">
+                <div className="bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-4 sm:p-8 flex flex-col items-center justify-center text-center">
                     <div className="relative w-32 h-32 mb-6">
                         <svg className="w-full h-full -rotate-90">
                             <circle
@@ -268,21 +268,21 @@ const DashboardOverview: React.FC = () => {
                                 animate={{ strokeDashoffset: 364.4 - (364.4 * (parseInt(stats?.courseCompletion || '84') / 100)) }}
                                 transition={{ duration: 2, ease: "easeOut" }}
                                 strokeLinecap="round"
-                                className="text-[#7C3AED]"
+                                className="text-[#1F8A4C]"
                             />
                         </svg>
                         <div className="absolute inset-0 flex items-center justify-center">
-                            <span className="text-3xl font-bold text-[#14102b]">{stats?.courseCompletion || '84%'}</span>
+                            <span className="text-3xl font-bold text-[#121212]">{stats?.courseCompletion || '84%'}</span>
                         </div>
                     </div>
                     <div>
-                        <h4 className="font-bold text-[#14102b] uppercase tracking-widest text-xs">Course Completion</h4>
+                        <h4 className="font-bold text-[#121212] uppercase tracking-widest text-xs">Course Completion</h4>
                         <p className="text-slate-500 text-[10px] mt-2">Average success across all tracks</p>
                     </div>
                 </div>
 
                 {/* Goal Achievement Card */}
-                <div className="bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] rounded-3xl p-4 sm:p-8 text-white flex flex-col justify-between shadow-2xl shadow-purple-500/20 relative overflow-hidden group">
+                <div className="bg-gradient-to-br from-[#1F8A4C] to-[#166B3A] rounded-3xl p-4 sm:p-8 text-white flex flex-col justify-between shadow-2xl shadow-purple-500/20 relative overflow-hidden group">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 blur-3xl -mr-16 -mt-16 group-hover:bg-white/20 transition-all" />
                     <div>
                         <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-6">
@@ -293,7 +293,7 @@ const DashboardOverview: React.FC = () => {
                     </div>
                     <button
                         onClick={() => navigate('/admin/analytics')}
-                        className="w-full mt-8 py-3 bg-white text-[#7C3AED] rounded-2xl text-xs font-bold uppercase tracking-widest hover:bg-gray-100 transition-all shadow-lg active:scale-95"
+                        className="w-full mt-8 py-3 bg-white text-[#1F8A4C] rounded-2xl text-xs font-bold uppercase tracking-widest hover:bg-gray-100 transition-all shadow-lg active:scale-95"
                     >
                         View Details
                     </button>

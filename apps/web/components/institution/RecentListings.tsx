@@ -44,7 +44,7 @@ const RecentListings: React.FC<RecentListingsProps> = ({ institutionId, onViewEv
                                     </div>
                                     <div>
                                         <div className="flex items-center flex-wrap gap-2">
-                                            <p className="text-sm font-bold text-slate-900 group-hover:text-[#6C3BFF] transition-colors line-clamp-1">{event.title}</p>
+                                            <p className="text-sm font-bold text-slate-900 group-hover:text-[#1F8A4C] transition-colors line-clamp-1">{event.title}</p>
                                             {event.status?.toUpperCase() === 'DRAFT' ? (
                                                 <span className="px-2 py-0.5 bg-amber-50 text-amber-600 border border-amber-100 rounded-md text-[9px] font-black uppercase tracking-wider">
                                                     Draft
@@ -58,14 +58,14 @@ const RecentListings: React.FC<RecentListingsProps> = ({ institutionId, onViewEv
                                         <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-0.5">{event.category}</p>
                                     </div>
                                 </div>
-                                <div className="p-2 bg-white rounded-lg text-slate-300 group-hover:text-[#6C3BFF] group-hover:bg-purple-50 transition-all">
+                                <div className="p-2 bg-white rounded-lg text-slate-300 group-hover:text-[#1F8A4C] group-hover:bg-purple-50 transition-all">
                                     <ChevronRight size={16} />
                                 </div>
                             </motion.div>
                         ))}
                         <button 
                             onClick={onViewAll}
-                            className="w-full py-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] hover:text-[#6C3BFF] transition-all"
+                            className="w-full py-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] hover:text-[#1F8A4C] transition-all"
                         >
                             View All Opportunities
                         </button>

@@ -8,8 +8,8 @@
   height: 100vh;
   overflow: hidden;
   background: #f8f9fa;
-  font-family: 'Poppins', sans-serif;
-  color: #1a1a2e;
+  font-family: 'Manrope', sans-serif;
+  color: #121212;
 }
 
 /* ── Left Sidebar ── */
@@ -52,7 +52,7 @@
   margin-bottom: 14px;
   transition: color 0.2s;
 }
-.cp-sidebar-back:hover { color: #7C3AED; }
+.cp-sidebar-back:hover { color: #1F8A4C; }
 
 .cp-sidebar-title-row {
   display: flex;
@@ -84,14 +84,14 @@
 }
 .cp-sidebar-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #7C3AED, #a78bfa);
+  background: linear-gradient(90deg, #1F8A4C, #7FD3A0);
   border-radius: 99px;
   transition: width 0.5s ease;
 }
 .cp-sidebar-progress-text {
   font-size: 12px;
   font-weight: 700;
-  color: #7C3AED;
+  color: #1F8A4C;
   white-space: nowrap;
 }
 
@@ -181,7 +181,7 @@
   padding-left: 48px;
 }
 
-.cp-module-number.active { background: #7C3AED; color: #fff; }
+.cp-module-number.active { background: #1F8A4C; color: #fff; }
 .cp-module-number.completed { background: #10b981; color: #fff; }
 
 .cp-module-info { flex: 1; min-width: 0; }
@@ -219,7 +219,7 @@
 }
 .cp-module-progress-mini-fill {
   height: 100%;
-  background: #7C3AED;
+  background: #1F8A4C;
   border-radius: 99px;
   transition: width 0.4s ease;
 }
@@ -242,7 +242,7 @@
   position: relative;
 }
 .cp-lesson-item:hover { background: #f3f4f6; }
-.cp-lesson-item.active { background: #f5f3ff; }
+.cp-lesson-item.active { background: #F4F1EA; }
 
 .cp-lesson-icon {
   width: 20px;
@@ -250,7 +250,7 @@
   flex-shrink: 0;
   color: #9ca3af;
 }
-.cp-lesson-item.active .cp-lesson-icon { color: #7C3AED; }
+.cp-lesson-item.active .cp-lesson-icon { color: #1F8A4C; }
 .cp-lesson-item.completed .cp-lesson-icon { color: #10b981; }
 
 .cp-lesson-name {
@@ -263,7 +263,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.cp-lesson-item.active .cp-lesson-name { color: #7C3AED; font-weight: 600; }
+.cp-lesson-item.active .cp-lesson-name { color: #1F8A4C; font-weight: 600; }
 
 .cp-lesson-check {
   width: 16px;
@@ -356,11 +356,11 @@
 }
 .cp-topbar-btn:hover { background: #f9fafb; border-color: #d1d5db; }
 .cp-topbar-btn.primary {
-  background: #7C3AED;
+  background: #1F8A4C;
   color: #fff;
-  border-color: #7C3AED;
+  border-color: #1F8A4C;
 }
-.cp-topbar-btn.primary:hover { background: #6d28d9; }
+.cp-topbar-btn.primary:hover { background: #166B3A; }
 .cp-topbar-btn.completed-btn {
   background: #10b981;
   color: #fff;
@@ -443,8 +443,8 @@
   transition: border-color 0.15s, background 0.15s;
 }
 .cp-resource-item:hover {
-  border-color: #7C3AED;
-  background: #faf5ff;
+  border-color: #1F8A4C;
+  background: #F4F1EA;
 }
 
 /* Text Lesson */
@@ -457,13 +457,13 @@
 }
 .cp-text-lesson h1 { font-size: 28px; font-weight: 700; color: #111827; margin: 32px 0 16px; line-height: 1.35; }
 .cp-text-lesson h2 { font-size: 22px; font-weight: 700; color: #111827; margin: 28px 0 12px; padding-bottom: 8px; border-bottom: 1px solid #e8e8ed; }
-.cp-text-lesson h3 { font-size: 18px; font-weight: 700; color: #7C3AED; margin: 24px 0 10px; }
+.cp-text-lesson h3 { font-size: 18px; font-weight: 700; color: #1F8A4C; margin: 24px 0 10px; }
 .cp-text-lesson p { margin-bottom: 16px; font-size: 16px; }
 .cp-text-lesson ul, .cp-text-lesson ol { margin-bottom: 16px; padding-left: 24px; }
 .cp-text-lesson li { margin-bottom: 8px; }
 .cp-text-lesson blockquote {
-  border-left: 4px solid #7C3AED;
-  background: #faf5ff;
+  border-left: 4px solid #1F8A4C;
+  background: #F4F1EA;
   padding: 16px 20px;
   border-radius: 0 8px 8px 0;
   margin: 20px 0;
@@ -481,7 +481,7 @@
 }
 .cp-text-lesson code {
   background: #f3f4f6;
-  color: #7C3AED;
+  color: #1F8A4C;
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 0.9em;
@@ -549,7 +549,7 @@
 .cp-quiz-progress-text {
   font-size: 14px;
   font-weight: 600;
-  color: #7C3AED;
+  color: #1F8A4C;
 }
 .cp-quiz-progress-bar {
   height: 5px;
@@ -560,7 +560,7 @@
 }
 .cp-quiz-progress-fill {
   height: 100%;
-  background: #7C3AED;
+  background: #1F8A4C;
   border-radius: 99px;
   transition: width 0.4s ease;
 }
@@ -592,8 +592,8 @@
   font-size: 15px;
   color: #374151;
 }
-.cp-quiz-option:hover { border-color: #c4b5fd; background: #faf5ff; }
-.cp-quiz-option.selected { border-color: #7C3AED; background: #f5f3ff; color: #111827; font-weight: 600; }
+.cp-quiz-option:hover { border-color: #7FD3A0; background: #F4F1EA; }
+.cp-quiz-option.selected { border-color: #1F8A4C; background: #F4F1EA; color: #111827; font-weight: 600; }
 .cp-quiz-option.correct { border-color: #10b981; background: #ecfdf5; color: #065f46; }
 .cp-quiz-option.incorrect { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
 .cp-quiz-option.show-correct { border-color: #10b981; background: #ecfdf5; }
@@ -610,8 +610,8 @@
   transition: all 0.2s;
 }
 .cp-quiz-option.selected .cp-quiz-radio {
-  border-color: #7C3AED;
-  background: #7C3AED;
+  border-color: #1F8A4C;
+  background: #1F8A4C;
 }
 .cp-quiz-option.correct .cp-quiz-radio { border-color: #10b981; background: #10b981; }
 .cp-quiz-option.incorrect .cp-quiz-radio { border-color: #ef4444; background: #ef4444; }
@@ -641,7 +641,7 @@
 }
 .cp-quiz-submit button {
   padding: 14px 48px;
-  background: #7C3AED;
+  background: #1F8A4C;
   color: #fff;
   border: none;
   border-radius: 10px;
@@ -650,7 +650,7 @@
   cursor: pointer;
   transition: background 0.2s, transform 0.15s;
 }
-.cp-quiz-submit button:hover { background: #6d28d9; transform: translateY(-1px); }
+.cp-quiz-submit button:hover { background: #166B3A; transform: translateY(-1px); }
 .cp-quiz-submit button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
 .cp-quiz-result {
@@ -703,8 +703,8 @@
 }
 .cp-tools-tab:hover { color: #6b7280; }
 .cp-tools-tab.active {
-  color: #7C3AED;
-  border-bottom-color: #7C3AED;
+  color: #1F8A4C;
+  border-bottom-color: #1F8A4C;
 }
 
 .cp-tools-content {
@@ -730,11 +730,11 @@
   outline: none;
   transition: border-color 0.2s;
 }
-.cp-notes-area:focus { border-color: #7C3AED; }
+.cp-notes-area:focus { border-color: #1F8A4C; }
 .cp-notes-save-btn {
   margin-top: 10px;
   padding: 8px 20px;
-  background: #7C3AED;
+  background: #1F8A4C;
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -743,7 +743,7 @@
   cursor: pointer;
   transition: background 0.2s;
 }
-.cp-notes-save-btn:hover { background: #6d28d9; }
+.cp-notes-save-btn:hover { background: #166B3A; }
 
 /* Transcript */
 .cp-transcript-block {
@@ -753,7 +753,7 @@
 }
 .cp-transcript-timestamp {
   display: inline-block;
-  color: #7C3AED;
+  color: #1F8A4C;
   font-weight: 600;
   font-size: 12px;
   margin-right: 8px;
@@ -789,11 +789,11 @@
 .cp-bottom-nav-btn:hover { background: #f9fafb; border-color: #d1d5db; }
 .cp-bottom-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .cp-bottom-nav-btn.next {
-  background: #7C3AED;
+  background: #1F8A4C;
   color: #fff;
-  border-color: #7C3AED;
+  border-color: #1F8A4C;
 }
-.cp-bottom-nav-btn.next:hover { background: #6d28d9; }
+.cp-bottom-nav-btn.next:hover { background: #166B3A; }
 
 .cp-bottom-progress {
   display: flex;
@@ -809,7 +809,7 @@
 }
 .cp-bottom-progress-fill {
   height: 100%;
-  background: #7C3AED;
+  background: #1F8A4C;
   border-radius: 99px;
   transition: width 0.4s;
 }
@@ -881,7 +881,7 @@
   width: 36px;
   height: 36px;
   border: 3px solid #e5e7eb;
-  border-top-color: #7C3AED;
+  border-top-color: #1F8A4C;
   border-radius: 50%;
   animation: cp-spin 0.8s linear infinite;
 }
@@ -917,7 +917,7 @@
 .cp-empty button {
   margin-top: 12px;
   padding: 12px 28px;
-  background: #7C3AED;
+  background: #1F8A4C;
   color: #fff;
   border: none;
   border-radius: 10px;
@@ -959,8 +959,8 @@
   cursor: pointer;
   transition: background 0.2s;
 }
-.cp-modal-primary { background: #7C3AED; color: #fff; }
-.cp-modal-primary:hover { background: #6d28d9; }
+.cp-modal-primary { background: #1F8A4C; color: #fff; }
+.cp-modal-primary:hover { background: #166B3A; }
 .cp-modal-secondary { background: #111827; color: #fff; margin-top: 8px; }
 .cp-modal-secondary:hover { background: #1f2937; }
 
@@ -971,14 +971,14 @@
   gap: 10px;
   width: 100%;
   padding: 14px 18px;
-  border: 1px dashed #c4b5fd;
-  background: #faf5ff;
+  border: 1px dashed #7FD3A0;
+  background: #F4F1EA;
   border-radius: 12px;
   cursor: pointer;
-  color: #7C3AED;
+  color: #1F8A4C;
   font-size: 14px;
   font-weight: 600;
   margin-top: 16px;
   transition: background 0.2s, border-color 0.2s;
 }
-.cp-ask-btn:hover { background: #f3e8ff; border-color: #7C3AED; }
+.cp-ask-btn:hover { background: #DCEFE2; border-color: #1F8A4C; }

@@ -39,10 +39,10 @@ export const renderCard = (ad: AdItem, idx: number) => {
     return (
         <div style={{ width: 400, padding: 24, background: '#1a1a1a', color: 'white', borderRadius: 20, fontFamily: 'sans-serif' }}>
             {ad.media_url && <img src={ad.media_url} style={{ width: '100%', height: 200, objectFit: 'cover', borderRadius: 12, marginBottom: 16 }} alt="Preview" />}
-            <div style={{ fontSize: 12, color: '#a78bfa', fontWeight: 'bold', textTransform: 'uppercase', marginBottom: 8 }}>{ad.eyebrow}</div>
+            <div style={{ fontSize: 12, color: '#7FD3A0', fontWeight: 'bold', textTransform: 'uppercase', marginBottom: 8 }}>{ad.eyebrow}</div>
             <h3 style={{ fontSize: 24, fontWeight: 'bold', margin: '0 0 12px 0' }}>{ad.title}</h3>
             <p style={{ fontSize: 14, color: '#9ca3af', margin: '0 0 20px 0', lineHeight: 1.5 }}>{ad.description}</p>
-            <button style={{ padding: '10px 20px', background: '#6366f1', color: 'white', border: 'none', borderRadius: 8, fontWeight: 'bold', cursor: 'pointer' }}>{ad.cta_text}</button>
+            <button style={{ padding: '10px 20px', background: '#1F8A4C', color: 'white', border: 'none', borderRadius: 8, fontWeight: 'bold', cursor: 'pointer' }}>{ad.cta_text}</button>
         </div>
     );
 };
@@ -93,8 +93,8 @@ function MediaDropper({ preview, mediaType, onFile, onClear }:
             onDrop={e => { e.preventDefault(); setDragging(false); const f = e.dataTransfer.files[0]; if (f) handle(f); }}
             onClick={() => inputRef.current?.click()}
             style={{
-                width: '100%', height: 200, border: `2px dashed ${dragging ? '#6366f1' : '#e5e7eb'}`,
-                borderRadius: 12, background: dragging ? '#f5f3ff' : '#f9fafb',
+                width: '100%', height: 200, border: `2px dashed ${dragging ? '#1F8A4C' : '#e5e7eb'}`,
+                borderRadius: 12, background: dragging ? '#F4F1EA' : '#f9fafb',
                 display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
                 cursor: 'pointer', transition: 'all .2s', overflow: 'hidden', position: 'relative'
             }}>
@@ -251,9 +251,9 @@ function AdForm({ initial, onSave, onCancel, saving }:
                                 <button key={ct.value}
                                     onClick={() => set('card_type', ct.value)}
                                     style={{
-                                        padding: '8px 16px', background: form.card_type === ct.value ? '#6366f1' : '#fff',
+                                        padding: '8px 16px', background: form.card_type === ct.value ? '#1F8A4C' : '#fff',
                                         color: form.card_type === ct.value ? '#fff' : '#111',
-                                        border: `1px solid ${form.card_type === ct.value ? '#6366f1' : '#d1d5db'}`,
+                                        border: `1px solid ${form.card_type === ct.value ? '#1F8A4C' : '#d1d5db'}`,
                                         borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer', transition: 'all .2s'
                                     }}>
                                     {ct.label}
@@ -366,7 +366,7 @@ function AdForm({ initial, onSave, onCancel, saving }:
                 <div style={{ display: 'flex', gap: 12, marginTop: 24 }}>
                     <button onClick={handleSubmit} disabled={!form.title || saving}
                         style={{
-                            flex: 1, padding: '12px 24px', background: '#6366f1', color: '#fff',
+                            flex: 1, padding: '12px 24px', background: '#1F8A4C', color: '#fff',
                             border: 'none', borderRadius: 8, cursor: saving || !form.title ? 'not-allowed' : 'pointer',
                             fontWeight: 600, fontSize: 14, opacity: saving ? .7 : 1
                         }}>
@@ -389,7 +389,7 @@ function AdForm({ initial, onSave, onCancel, saving }:
 function AdRow({ ad, onEdit, onDelete, onToggle, onPreview }:
     { ad: AdItem; onEdit: () => void; onDelete: () => void; onToggle: () => void; onPreview: () => void }) {
     const TYPE_COLORS: Record<string, string> = {
-        video: '#fef3c7', image: '#dbeafe', video_image: '#f3e8ff',
+        video: '#fef3c7', image: '#dbeafe', video_image: '#DCEFE2',
     };
     return (
         <div style={{
@@ -427,8 +427,8 @@ function AdRow({ ad, onEdit, onDelete, onToggle, onPreview }:
             <div style={{ display: 'flex', gap: 6 }}>
                 <button onClick={onPreview} title="Instant Preview"
                     style={{
-                        padding: '5px 8px', background: '#f5f3ff', border: '1px solid #ddd6fe',
-                        borderRadius: 6, cursor: 'pointer', color: '#6366f1'
+                        padding: '5px 8px', background: '#F4F1EA', border: '1px solid #DCEFE2',
+                        borderRadius: 6, cursor: 'pointer', color: '#1F8A4C'
                     }}>
                     <Eye size={13} />
                 </button>
@@ -511,7 +511,7 @@ export default function AdsManagement() {
 
     return (
         <div style={{
-            fontFamily: 'Poppins, sans-serif', minHeight: '100vh',
+            fontFamily: 'Manrope, sans-serif', minHeight: '100vh',
             background: '#f9fafb', color: '#111'
         }}>
 
@@ -541,7 +541,7 @@ export default function AdsManagement() {
                     onClick={() => { setEditing(null); setPanel('create'); }}
                     style={{
                         display: 'flex', alignItems: 'center', gap: 8, padding: '10px 20px',
-                        background: '#6366f1', color: '#fff', border: 'none', borderRadius: 8,
+                        background: '#1F8A4C', color: '#fff', border: 'none', borderRadius: 8,
                         cursor: 'pointer', fontWeight: 600, fontSize: 14
                     }}>
                     <Plus size={16} /> New Advertisement

@@ -620,7 +620,7 @@ const CompanyModulesContent: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-white text-slate-800 font-['Poppins'] selection:bg-purple-600 selection:text-white pt-28 sm:pt-32 pb-12 transition-colors duration-500 relative">
+    <div className="min-h-screen bg-white text-slate-800 font-['Manrope'] selection:bg-purple-600 selection:text-white pt-28 sm:pt-32 pb-12 transition-colors duration-500 relative">
       
       {/* Background Neon Glowing Orbs */}
       <div className="absolute top-10 left-10 w-[400px] h-[400px] bg-purple-100/30 blur-[120px] rounded-full pointer-events-none z-0" />
@@ -1140,7 +1140,7 @@ const CompanyModulesContent: React.FC = () => {
                               )}
 
                               {/* Canvas visualizer viewport */}
-                              <div className="w-full min-h-[280px] sm:min-h-[360px] lg:min-h-[400px] bg-gradient-to-br from-[#1e1b4b] via-[#0C061E] to-black border border-gray-800 rounded-2xl sm:rounded-3xl flex items-center justify-center overflow-hidden relative shadow-[inset_0_0_80px_rgba(0,0,0,0.8)]" style={{ perspective: '1000px' }}>
+                              <div className="w-full min-h-[280px] sm:min-h-[360px] lg:min-h-[400px] bg-gradient-to-br from-[#121212] via-[#0C061E] to-black border border-gray-800 rounded-2xl sm:rounded-3xl flex items-center justify-center overflow-hidden relative shadow-[inset_0_0_80px_rgba(0,0,0,0.8)]" style={{ perspective: '1000px' }}>
 
                                 {/* Unsupported Visualizer Fallback */}
                                 {visualizerState?.unsupported && (
@@ -1167,7 +1167,7 @@ const CompanyModulesContent: React.FC = () => {
                                           if (target) {
                                             const tVal = visualizerState?.steps?.[visStep]?.nodeVals?.[target.id] ?? target.val;
                                             if (tVal !== null && tVal !== '') {
-                                              res.push(<line key={`l-${node.id}`} x1={node.x} y1={node.y} x2={target.x} y2={target.y} stroke="rgba(124,58,237,0.2)" strokeWidth={2} />);
+                                              res.push(<line key={`l-${node.id}`} x1={node.x} y1={node.y} x2={target.x} y2={target.y} stroke="rgba(31, 138, 76,0.2)" strokeWidth={2} />);
                                             }
                                           }
                                         }
@@ -1176,7 +1176,7 @@ const CompanyModulesContent: React.FC = () => {
                                           if (target) {
                                             const tVal = visualizerState?.steps?.[visStep]?.nodeVals?.[target.id] ?? target.val;
                                             if (tVal !== null && tVal !== '') {
-                                              res.push(<line key={`r-${node.id}`} x1={node.x} y1={node.y} x2={target.x} y2={target.y} stroke="rgba(124,58,237,0.2)" strokeWidth={2} />);
+                                              res.push(<line key={`r-${node.id}`} x1={node.x} y1={node.y} x2={target.x} y2={target.y} stroke="rgba(31, 138, 76,0.2)" strokeWidth={2} />);
                                             }
                                           }
                                         }
@@ -1244,7 +1244,7 @@ const CompanyModulesContent: React.FC = () => {
                                             <div key={idx} className="flex flex-col items-center relative group flex-1 max-w-[48px]">
                                               <div className="absolute -top-10 flex flex-col items-center z-30 transition-all duration-300">
                                                 {isLeft && (
-                                                  <span className="bg-purple-600 border border-purple-300 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-[0_0_15px_rgba(168,85,247,0.8)] animate-bounce">
+                                                  <span className="bg-purple-600 border border-purple-300 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-[0_0_15px_rgba(31, 138, 76,0.8)] animate-bounce">
                                                     LEFT
                                                   </span>
                                                 )}
@@ -1276,7 +1276,7 @@ const CompanyModulesContent: React.FC = () => {
                                                 style={{ height: `${barPx}px` }}
                                                 className={`w-full rounded-t-md border-x border-t transition-all duration-300 flex flex-col items-center justify-between py-1 font-black text-xs ${
                                                   isActive
-                                                    ? 'bg-gradient-to-t from-purple-800 to-purple-500 border-purple-300 text-white shadow-[0_0_25px_rgba(168,85,247,0.8)] scale-105 z-20'
+                                                    ? 'bg-gradient-to-t from-purple-800 to-purple-500 border-purple-300 text-white shadow-[0_0_25px_rgba(31, 138, 76,0.8)] scale-105 z-20'
                                                     : 'bg-gradient-to-t from-slate-900 via-slate-800 to-slate-700 border-slate-600 text-slate-200 shadow-md'
                                                 }`}
                                               >
@@ -1322,7 +1322,7 @@ const CompanyModulesContent: React.FC = () => {
                                               isConflict
                                                 ? 'bg-red-500/20 border-red-500 text-red-200 animate-bounce shadow-[0_0_20px_rgba(239,68,68,0.5)] z-20'
                                                 : insideWindow
-                                                ? 'bg-purple-500/20 border-purple-400 text-purple-100 shadow-[0_0_20px_rgba(168,85,247,0.4)] z-10'
+                                                ? 'bg-purple-500/20 border-purple-400 text-purple-100 shadow-[0_0_20px_rgba(31, 138, 76,0.4)] z-10'
                                                 : 'bg-white/5 border-white/10 text-slate-300'
                                             }`}
                                           >
@@ -1478,7 +1478,7 @@ const CompanyModulesContent: React.FC = () => {
                                       <svg className="absolute inset-0 w-full h-full" style={{ overflow: 'visible' }}>
                                       <defs>
                                         <marker id="arrow" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                                          <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(168,85,247,0.8)" />
+                                          <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(31, 138, 76,0.8)" />
                                         </marker>
                                         <marker id="arrow-processed" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                                           <path d="M 0 0 L 10 5 L 0 10 z" fill="rgb(34,197,94)" />
@@ -2238,7 +2238,7 @@ const CompanyModulesContent: React.FC = () => {
                                     cx={80}
                                     cy={80}
                                     r={65}
-                                    stroke="rgb(168,85,247)"
+                                    stroke="rgb(31, 138, 76)"
                                     strokeWidth={10}
                                     fill="transparent"
                                     strokeDasharray={2 * Math.PI * 65}

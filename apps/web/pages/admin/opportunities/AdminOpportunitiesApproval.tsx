@@ -78,15 +78,15 @@ const AdminOpportunitiesApproval = () => {
 
         return (
             <div className="p-4 sm:p-6 lg:p-8 space-y-6">
-                <button onClick={() => setSelectedCategory(null)} className="flex items-center gap-2 text-sm text-slate-500 hover:text-[#14102b] transition-colors">
+                <button onClick={() => setSelectedCategory(null)} className="flex items-center gap-2 text-sm text-slate-500 hover:text-[#121212] transition-colors">
                     <ArrowLeft size={16} /> Back to All Categories
                 </button>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                        {cat && <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${cat.color} flex items-center justify-center shadow-lg`}><cat.icon size={20} className="text-[#14102b]" /></div>}
+                        {cat && <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${cat.color} flex items-center justify-center shadow-lg`}><cat.icon size={20} className="text-[#121212]" /></div>}
                         <div>
-                            <h1 className="text-xl sm:text-2xl font-extrabold text-[#14102b]">{cat?.label || 'Other'}</h1>
+                            <h1 className="text-xl sm:text-2xl font-extrabold text-[#121212]">{cat?.label || 'Other'}</h1>
                             <p className="text-sm text-slate-500">{items.length} total &middot; {pendingInCat} pending</p>
                         </div>
                     </div>
@@ -105,10 +105,10 @@ const AdminOpportunitiesApproval = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
                         {items.map((opp: any) => (
                             <motion.div key={opp._id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-                                className="bg-white shadow-sm border border-[#e8e3f5] rounded-2xl p-4 sm:p-5 hover:bg-[#f6f3ff] transition-all">
+                                className="bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-4 sm:p-5 hover:bg-[#F4F1EA] transition-all">
                                 <div className="flex items-start justify-between mb-3">
                                     <div className="flex-1 min-w-0">
-                                        <h3 className="text-base font-bold text-[#14102b] truncate">{opp.title}</h3>
+                                        <h3 className="text-base font-bold text-[#121212] truncate">{opp.title}</h3>
                                         <p className="text-xs text-slate-500 mt-0.5">{opp.organization || 'Unknown org'}</p>
                                     </div>
                                     <span className={`shrink-0 ml-3 px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase border ${statusColors[opp.status] || statusColors.draft}`}>
@@ -119,12 +119,12 @@ const AdminOpportunitiesApproval = () => {
                                 <p className="text-xs text-slate-500 line-clamp-2 mb-4">{opp.description || 'No description'}</p>
 
                                 <div className="flex flex-wrap gap-1.5 mb-4">
-                                    {opp.location && <span className="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase bg-white text-slate-500 border border-[#e8e3f5]">{opp.location}</span>}
+                                    {opp.location && <span className="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase bg-white text-slate-500 border border-[#ECE7DC]">{opp.location}</span>}
                                     {opp.prize_pool && <span className="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">{opp.prize_pool}</span>}
                                     {opp.participationType && <span className="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase bg-blue-500/10 text-blue-600 border border-blue-500/20">{opp.participationType}</span>}
                                 </div>
 
-                                <div className="pt-3 border-t border-[#e8e3f5] flex items-center justify-between">
+                                <div className="pt-3 border-t border-[#ECE7DC] flex items-center justify-between">
                                     <span className="text-[10px] text-slate-500">
                                         {opp.deadline ? new Date(opp.deadline).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : 'No deadline'}
                                     </span>
@@ -158,7 +158,7 @@ const AdminOpportunitiesApproval = () => {
         <div className="p-4 sm:p-6 lg:p-8 space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-xl sm:text-2xl font-extrabold text-[#14102b]">Opportunities</h1>
+                    <h1 className="text-xl sm:text-2xl font-extrabold text-[#121212]">Opportunities</h1>
                     <p className="text-sm text-slate-500 mt-1">{allOpps.length} total &middot; {totalPending} pending approval</p>
                 </div>
                 {totalPending > 0 && (
@@ -171,7 +171,7 @@ const AdminOpportunitiesApproval = () => {
             {loading ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {[1,2,3].map(i => (
-                        <div key={i} className="h-48 bg-white rounded-2xl border border-[#e8e3f5] animate-pulse" />
+                        <div key={i} className="h-48 bg-white rounded-2xl border border-[#ECE7DC] animate-pulse" />
                     ))}
                 </div>
             ) : (
@@ -184,10 +184,10 @@ const AdminOpportunitiesApproval = () => {
                         return (
                             <motion.div key={cat.key} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: idx * 0.06 }}
                                 onClick={() => setSelectedCategory(cat.key)}
-                                className="relative bg-white shadow-sm border border-[#e8e3f5] rounded-2xl p-6 hover:bg-[#f6f3ff] hover:border-[#d9d0f0] transition-all cursor-pointer group">
+                                className="relative bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-6 hover:bg-[#F4F1EA] hover:border-[#d9d0f0] transition-all cursor-pointer group">
                                 <div className="flex items-start justify-between mb-4">
                                     <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${cat.color} flex items-center justify-center shadow-lg`}>
-                                        <cat.icon size={22} className="text-[#14102b]" />
+                                        <cat.icon size={22} className="text-[#121212]" />
                                     </div>
                                     {pending > 0 && (
                                         <span className="px-2.5 py-1 bg-red-500 text-white text-xs font-bold rounded-full shadow-lg shadow-red-500/30 animate-pulse">
@@ -195,7 +195,7 @@ const AdminOpportunitiesApproval = () => {
                                         </span>
                                     )}
                                 </div>
-                                <h2 className="text-lg font-extrabold text-[#14102b] mb-1 group-hover:text-violet-300 transition-colors">{cat.label}</h2>
+                                <h2 className="text-lg font-extrabold text-[#121212] mb-1 group-hover:text-violet-300 transition-colors">{cat.label}</h2>
                                 <p className="text-xs text-slate-500">{items.length} total &middot; {active} live</p>
                                 <div className="mt-4 flex items-center gap-1 text-xs text-slate-500 group-hover:text-violet-400 transition-colors">
                                     View all <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -207,10 +207,10 @@ const AdminOpportunitiesApproval = () => {
                     {other.length > 0 && (
                         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
                             onClick={() => setSelectedCategory('other')}
-                            className="relative bg-white shadow-sm border border-[#e8e3f5] rounded-2xl p-6 hover:bg-[#f6f3ff] hover:border-[#d9d0f0] transition-all cursor-pointer group">
+                            className="relative bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-6 hover:bg-[#F4F1EA] hover:border-[#d9d0f0] transition-all cursor-pointer group">
                             <div className="flex items-start justify-between mb-4">
                                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-500 to-gray-600 flex items-center justify-center shadow-lg">
-                                    <Zap size={22} className="text-[#14102b]" />
+                                    <Zap size={22} className="text-[#121212]" />
                                 </div>
                                 {other.filter((o: any) => o.status === 'pending_approval').length > 0 && (
                                     <span className="px-2.5 py-1 bg-red-500 text-white text-xs font-bold rounded-full shadow-lg shadow-red-500/30">
@@ -218,7 +218,7 @@ const AdminOpportunitiesApproval = () => {
                                     </span>
                                 )}
                             </div>
-                            <h2 className="text-lg font-extrabold text-[#14102b] mb-1 group-hover:text-violet-300 transition-colors">Other</h2>
+                            <h2 className="text-lg font-extrabold text-[#121212] mb-1 group-hover:text-violet-300 transition-colors">Other</h2>
                             <p className="text-xs text-slate-500">{other.length} total</p>
                             <div className="mt-4 flex items-center gap-1 text-xs text-slate-500 group-hover:text-violet-400 transition-colors">
                                 View all <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />

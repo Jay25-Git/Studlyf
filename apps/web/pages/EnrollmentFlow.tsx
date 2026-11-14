@@ -21,7 +21,7 @@ import { API_BASE_URL } from '../apiConfig';
 
 /* ─────────────────────────── mock data ─────────────────────────── */
 const tracks = {
-    ai: { title: 'Artificial Intelligence', accent: '#7C3AED', icon: '🤖' },
+    ai: { title: 'Artificial Intelligence', accent: '#1F8A4C', icon: '🤖' },
     swe: { title: 'Software Engineering', accent: '#1D74F2', icon: '⚙️' },
     data: { title: 'Data & Analytics', accent: '#059669', icon: '📊' },
     pm: { title: 'Product Management', accent: '#F59E0B', icon: '🚀' },
@@ -287,7 +287,7 @@ const EnrollmentFlow: React.FC = () => {
                 .premium-btn {
                     position: relative;
                     padding: 10px 24px;
-                    background: linear-gradient(to right, #7C3AED, #6D28D9);
+                    background: linear-gradient(to right, #1F8A4C, #166B3A);
                     color: #fff;
                     border: none;
                     border-radius: 16px;
@@ -302,7 +302,7 @@ const EnrollmentFlow: React.FC = () => {
                     justify-content: center;
                     gap: 12px;
                     transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
-                    box-shadow: 0 4px 20px rgba(124,58,237,0.3), 0 1px 0 rgba(255,255,255,0.1) inset;
+                    box-shadow: 0 4px 20px rgba(31, 138, 76,0.3), 0 1px 0 rgba(255,255,255,0.1) inset;
                     white-space: nowrap;
                 }
                 .premium-btn::before {
@@ -326,7 +326,7 @@ const EnrollmentFlow: React.FC = () => {
                 }
                 .premium-btn:hover {
                     transform: translateY(-2px) scale(1.01);
-                    box-shadow: 0 0 0 5px rgba(139,92,246,0.15), 0 0 30px 10px rgba(139,92,246,0.4), 0 12px 30px rgba(109,40,217,0.45);
+                    box-shadow: 0 0 0 5px rgba(31, 138, 76,0.15), 0 0 30px 10px rgba(31, 138, 76,0.4), 0 12px 30px rgba(22, 107, 58,0.45);
                 }
                 .premium-btn:active { transform: scale(0.98); }
                 .premium-btn:disabled { opacity: 0.7; cursor: not-allowed; }
@@ -337,9 +337,9 @@ const EnrollmentFlow: React.FC = () => {
                     filter: blur(7px);
                     z-index: 1;
                 }
-                .premium-orb1 { width:28px; height:28px; background: radial-gradient(circle, rgba(196,168,255,0.95), transparent 70%); top:-4px; left:18px; animation: premium-orb1 3.2s ease-in-out infinite; }
+                .premium-orb1 { width:28px; height:28px; background: radial-gradient(circle, rgba(127, 211, 160,0.95), transparent 70%); top:-4px; left:18px; animation: premium-orb1 3.2s ease-in-out infinite; }
                 .premium-orb2 { width:22px; height:22px; background: radial-gradient(circle, rgba(255,255,255,0.8), transparent 70%);  bottom:-2px; right:52px; animation: premium-orb2 4s ease-in-out infinite; }
-                .premium-orb3 { width:18px; height:18px; background: radial-gradient(circle, rgba(167,139,250,0.9), transparent 70%); top:4px; right:24px; animation: premium-orb3 2.6s ease-in-out infinite; }
+                .premium-orb3 { width:18px; height:18px; background: radial-gradient(circle, rgba(127, 211, 160,0.9), transparent 70%); top:4px; right:24px; animation: premium-orb3 2.6s ease-in-out infinite; }
                 .premium-label { position: relative; z-index: 5; display: flex; align-items: center; gap: 8px; }
             `}</style>
             {/* ── Progress Header ── */}
@@ -417,7 +417,7 @@ const EnrollmentFlow: React.FC = () => {
                             </div>
                             <div className="hidden lg:block relative">
                                 <div className="bg-[#111827] rounded-[3rem] p-12 text-white relative overflow-hidden">
-                                    <h4 className="text-2xl font-black uppercase tracking-tighter mb-6 underline decoration-[#7C3AED] underline-offset-8">Track Outcome</h4>
+                                    <h4 className="text-2xl font-black uppercase tracking-tighter mb-6 underline decoration-[#1F8A4C] underline-offset-8">Track Outcome</h4>
                                     <ul className="space-y-6">
                                         {[
                                             { icon: Sparkles, text: 'Proprietary Verified Certificate' },

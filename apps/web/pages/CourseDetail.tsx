@@ -140,8 +140,8 @@ const CourseDetail: React.FC = () => {
   if (loading || !course) return (
     <div className="min-h-screen bg-white px-6 py-32 flex items-start justify-center">
       <div className="w-full max-w-5xl rounded-[2.5rem] border border-gray-100 bg-white shadow-sm p-8 sm:p-10">
-        <div className="flex items-center gap-3 mb-6 text-[#6C2BFF] font-black text-[10px] uppercase tracking-[0.3em]">
-          <div className="w-4 h-4 rounded-full border-2 border-[#6C2BFF]/20 border-t-[#6C2BFF] animate-spin" />
+        <div className="flex items-center gap-3 mb-6 text-[#1F8A4C] font-black text-[10px] uppercase tracking-[0.3em]">
+          <div className="w-4 h-4 rounded-full border-2 border-[#1F8A4C]/20 border-t-[#1F8A4C] animate-spin" />
           Loading course details
         </div>
         <div className="h-12 w-3/4 rounded-full bg-gray-100 animate-pulse mb-4" />
@@ -153,13 +153,13 @@ const CourseDetail: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-sans pb-24 overflow-x-hidden selection:bg-[#6C2BFF]/20 selection:text-gray-900">
+    <div className="min-h-screen bg-white text-gray-900 font-sans pb-24 overflow-x-hidden selection:bg-[#1F8A4C]/20 selection:text-gray-900">
 
       {/* 1. HERO SECTION (DARK) */}
-      <div className="relative pt-32 pb-20 px-3 sm:px-6 overflow-hidden bg-[#05050A] text-white">
+      <div className="relative pt-32 pb-20 px-3 sm:px-6 overflow-hidden bg-[#121212] text-white">
         {/* Glow Effects */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#6C2BFF]/20 rounded-full blur-[120px] pointer-events-none transform translate-x-1/3 -translate-y-1/3 z-0" />
-        <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-[#EC4899]/10 rounded-full blur-[100px] pointer-events-none transform -translate-x-1/2 -translate-y-1/2 z-0" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#1F8A4C]/20 rounded-full blur-[120px] pointer-events-none transform translate-x-1/3 -translate-y-1/3 z-0" />
+        <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-[#166B3A]/10 rounded-full blur-[100px] pointer-events-none transform -translate-x-1/2 -translate-y-1/2 z-0" />
 
         <div className="max-w-7xl mx-auto relative z-10">
           {/* Back button */}
@@ -171,13 +171,13 @@ const CourseDetail: React.FC = () => {
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-20">
             {/* Left Info */}
             <div className="flex-1">
-              <div className="inline-flex items-center justify-center bg-[#6C2BFF]/20 border border-[#6C2BFF]/30 px-4 py-1.5 rounded-lg mb-6">
+              <div className="inline-flex items-center justify-center bg-[#1F8A4C]/20 border border-[#1F8A4C]/30 px-4 py-1.5 rounded-lg mb-6">
                 <span className="text-sm font-bold text-white">{course.role_tag}</span>
               </div>
 
               <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight mb-6">
                 Generative <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8B5CF6] to-[#D946EF]">AI Course</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">AI Course</span>
               </h1>
 
               <p className="text-lg text-gray-300 mb-8 max-w-2xl leading-relaxed">{course.description}</p>
@@ -185,7 +185,7 @@ const CourseDetail: React.FC = () => {
 
               <div className="flex flex-wrap gap-3 mb-10">
                 {(course.skills || []).map((skill, idx) => (
-                  <span key={idx} className="bg-[#1A0B3B]/50 border border-[#6C2BFF]/20 text-gray-200 text-sm font-medium px-4 py-2 rounded-full">
+                  <span key={idx} className="bg-[#1A0B3B]/50 border border-[#1F8A4C]/20 text-gray-200 text-sm font-medium px-4 py-2 rounded-full">
                     {skill}
                   </span>
                 ))}
@@ -206,45 +206,45 @@ const CourseDetail: React.FC = () => {
                 </div>
 
                 <div className="pr-6 border-r border-white/10">
-                  <div className="text-lg font-bold text-[#A88CFF] mb-0.5">{course.total_hours} 8 hrs</div>
+                  <div className="text-lg font-bold text-[#7FD3A0] mb-0.5">{course.total_hours} 8 hrs</div>
                   <div className="text-xs text-gray-400">Total Duration</div>
                 </div>
 
                 <div>
-                  <div className="text-lg font-bold text-[#D946EF] mb-0.5">{course.difficulty}</div>
+                  <div className="text-lg font-bold text-[#166B3A] mb-0.5">{course.difficulty}</div>
                   <div className="text-xs text-gray-400">Level</div>
                 </div>
               </div>
 
               {/* Feature Pills Box */}
-              <div className="bg-[#1A0B3B]/40 backdrop-blur-md border border-[#6C2BFF]/20 rounded-2xl p-4 sm:p-6 flex flex-wrap gap-4 sm:gap-8 justify-between items-center">
+              <div className="bg-[#1A0B3B]/40 backdrop-blur-md border border-[#1F8A4C]/20 rounded-2xl p-4 sm:p-6 flex flex-wrap gap-4 sm:gap-8 justify-between items-center">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#05050A] border border-[#6C2BFF]/30 flex items-center justify-center">
-                    <Award className="w-5 h-5 text-[#A88CFF]" />
+                  <div className="w-10 h-10 rounded-full bg-[#121212] border border-[#1F8A4C]/30 flex items-center justify-center">
+                    <Award className="w-5 h-5 text-[#7FD3A0]" />
                   </div>
                   <span className="text-sm font-medium text-gray-300 leading-tight">Completion<br />Certificate</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#05050A] border border-[#6C2BFF]/30 flex items-center justify-center">
-                    <Target className="w-5 h-5 text-[#A88CFF]" />
+                  <div className="w-10 h-10 rounded-full bg-[#121212] border border-[#1F8A4C]/30 flex items-center justify-center">
+                    <Target className="w-5 h-5 text-[#7FD3A0]" />
                   </div>
                   <span className="text-sm font-medium text-gray-300 leading-tight">Real World<br />Projects</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#05050A] border border-[#6C2BFF]/30 flex items-center justify-center">
-                    <Briefcase className="w-5 h-5 text-[#A88CFF]" />
+                  <div className="w-10 h-10 rounded-full bg-[#121212] border border-[#1F8A4C]/30 flex items-center justify-center">
+                    <Briefcase className="w-5 h-5 text-[#7FD3A0]" />
                   </div>
                   <span className="text-sm font-medium text-gray-300 leading-tight">Internship<br />Opportunities</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#05050A] border border-[#6C2BFF]/30 flex items-center justify-center">
-                    <Users className="w-5 h-5 text-[#A88CFF]" />
+                  <div className="w-10 h-10 rounded-full bg-[#121212] border border-[#1F8A4C]/30 flex items-center justify-center">
+                    <Users className="w-5 h-5 text-[#7FD3A0]" />
                   </div>
                   <span className="text-sm font-medium text-gray-300 leading-tight">Community<br />Access</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#05050A] border border-[#6C2BFF]/30 flex items-center justify-center">
-                    <InfinityIcon className="w-5 h-5 text-[#A88CFF]" />
+                  <div className="w-10 h-10 rounded-full bg-[#121212] border border-[#1F8A4C]/30 flex items-center justify-center">
+                    <InfinityIcon className="w-5 h-5 text-[#7FD3A0]" />
                   </div>
                   <span className="text-sm font-medium text-gray-300 leading-tight">Lifetime<br />Access</span>
                 </div>
@@ -253,7 +253,7 @@ const CourseDetail: React.FC = () => {
 
             {/* Right Card */}
             <div className="w-full lg:w-[420px] flex-shrink-0">
-              <div className="bg-[#0D081E]/80 backdrop-blur-xl border border-white/10 rounded-[2rem] p-6 sticky top-24 shadow-[0_20px_50px_rgba(108,43,255,0.15)]">
+              <div className="bg-[#0D081E]/80 backdrop-blur-xl border border-white/10 rounded-[2rem] p-6 sticky top-24 shadow-[0_20px_50px_rgba(31, 138, 76,0.15)]">
                 <div className="relative h-56 rounded-2xl overflow-hidden mb-6 group cursor-pointer border border-white/10">
                   <img src={getCourseImageUrl(course.title, course.school || course.role_tag, course.image)} alt={course.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/20 transition-colors">
@@ -280,7 +280,7 @@ const CourseDetail: React.FC = () => {
                 <div className="space-y-3">
                   {userState === 'ENROLLED' ? (
                     <>
-                      <button onClick={handleGoToCourse} className="w-full py-4 bg-gradient-to-r from-[#6C2BFF] to-[#A88CFF] text-white font-black text-sm uppercase tracking-widest rounded-xl hover:shadow-[0_0_30px_rgba(108,43,255,0.4)] transition-all">
+                      <button onClick={handleGoToCourse} className="w-full py-4 bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0] text-white font-black text-sm uppercase tracking-widest rounded-xl hover:shadow-[0_0_30px_rgba(31, 138, 76,0.4)] transition-all">
                         Go to Course
                       </button>
                       <button onClick={() => navigate(`/courses/${course?._id}/submit-project`)} className="w-full py-4 bg-green-500/10 border border-green-500/30 text-green-400 font-bold text-sm uppercase tracking-widest rounded-xl hover:bg-green-500/20 transition-all">
@@ -292,7 +292,7 @@ const CourseDetail: React.FC = () => {
                     </>
                   ) : (
                     <>
-                      <button onClick={handleEnrollNow} className="w-full py-4 bg-gradient-to-r from-[#6C2BFF] to-[#A88CFF] text-white font-black text-sm uppercase tracking-widest rounded-xl hover:shadow-[0_0_30px_rgba(108,43,255,0.4)] transition-all">
+                      <button onClick={handleEnrollNow} className="w-full py-4 bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0] text-white font-black text-sm uppercase tracking-widest rounded-xl hover:shadow-[0_0_30px_rgba(31, 138, 76,0.4)] transition-all">
                         Enroll Now
                       </button>
                       <button className="w-full py-4 bg-white/5 border border-white/10 text-white font-bold text-sm uppercase tracking-widest rounded-xl hover:bg-white/10 transition-all">
@@ -316,7 +316,7 @@ const CourseDetail: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           <div className="mb-12">
             <h2 className="text-xl sm:text-3xl md:text-4xl font-black text-gray-900 mb-3 tracking-tight">
-              What You'll Get With <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C2BFF] to-[#A88CFF]">This Course</span>
+              What You'll Get With <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0]">This Course</span>
             </h2>
             <p className="text-gray-600 text-lg">Everything you need to start, learn, and grow in AI — from basics to real-world applications.</p>
             <img src="/images/prompt_mastery_1779792771105.png" alt="Prompt Mastery" className="my-6 rounded-lg" />
@@ -338,10 +338,10 @@ const CourseDetail: React.FC = () => {
                 <div>
                   <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">Eligibility / Prerequisites</h3>
                   <ul className="space-y-3 text-gray-600">
-                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-[#6C2BFF] rounded-full" /> No prior AI or coding experience required</li>
-                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-[#6C2BFF] rounded-full" /> Basic computer knowledge</li>
-                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-[#6C2BFF] rounded-full" /> Curiosity to learn and build</li>
-                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-[#6C2BFF] rounded-full" /> Consistent internet connection</li>
+                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-[#1F8A4C] rounded-full" /> No prior AI or coding experience required</li>
+                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-[#1F8A4C] rounded-full" /> Basic computer knowledge</li>
+                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-[#1F8A4C] rounded-full" /> Curiosity to learn and build</li>
+                    <li className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-[#1F8A4C] rounded-full" /> Consistent internet connection</li>
                   </ul>
                 </div>
               </div>
@@ -362,7 +362,7 @@ const CourseDetail: React.FC = () => {
                   <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">Skills You'll Learn</h3>
                   <div className="grid grid-cols-2 gap-3 text-gray-600 text-sm font-medium">
                     {['AI & Machine Learning', 'Generative AI & LLMs', 'Prompt Engineering', 'AI Tools & Productivity', 'Image Generation', 'AI Integrations'].map(s => (
-                      <div key={s} className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-[#EC4899] rounded-full" /> {s}</div>
+                      <div key={s} className="flex items-center gap-2"><div className="w-1.5 h-1.5 bg-[#166B3A] rounded-full" /> {s}</div>
                     ))}
                   </div>
                 </div>
@@ -377,7 +377,7 @@ const CourseDetail: React.FC = () => {
             <div className="mt-8 flex justify-center relative z-10">
               <button
                 onClick={() => setIsDetailsExpanded(!isDetailsExpanded)}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-full border border-gray-200 shadow-sm bg-white text-[#6C2BFF] font-bold text-sm hover:bg-gray-50 transition-colors"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-full border border-gray-200 shadow-sm bg-white text-[#1F8A4C] font-bold text-sm hover:bg-gray-50 transition-colors"
               >
                 {isDetailsExpanded ? 'Show Less' : 'Show More'} <ChevronDown className={`w-4 h-4 transition-transform ${isDetailsExpanded ? 'rotate-180' : ''}`} />
               </button>
@@ -391,14 +391,14 @@ const CourseDetail: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           <div className="mb-16 text-center md:text-left">
             <h2 className="text-xl sm:text-3xl md:text-4xl font-black text-gray-900 mb-3 tracking-tight">
-              Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C2BFF] to-[#A88CFF]">Learning Journey</span>
+              Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0]">Learning Journey</span>
             </h2>
             <p className="text-gray-600 text-lg">A step-by-step roadmap from beginner to AI-ready.</p>
           </div>
 
           <div className="flex flex-col md:flex-row gap-3 sm:gap-6 relative">
             {/* Connecting line for desktop */}
-            <div className="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gradient-to-r from-[#6C2BFF]/10 via-[#6C2BFF]/30 to-[#6C2BFF]/10 -translate-y-1/2 z-0 border-t border-dashed border-[#6C2BFF]/40" />
+            <div className="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gradient-to-r from-[#1F8A4C]/10 via-[#1F8A4C]/30 to-[#1F8A4C]/10 -translate-y-1/2 z-0 border-t border-dashed border-[#1F8A4C]/40" />
 
             {[
               { n: 1, t: 'Start Learning Foundations', d: 'Understand fundamentals and concepts.' },
@@ -410,10 +410,10 @@ const CourseDetail: React.FC = () => {
             ].map((step, idx) => (
               <div key={idx} className="flex-1 relative z-10 flex flex-col items-center text-center group mt-8 md:mt-0">
                 <div className="text-[6rem] font-black text-gray-100 absolute -top-14 select-none transition-colors">{step.n}</div>
-                <div className="w-12 h-12 bg-white border-2 border-[#6C2BFF] rounded-full flex items-center justify-center text-xl font-black text-[#6C2BFF] mb-6 shadow-sm shadow-[#6C2BFF]/20 relative z-10">
+                <div className="w-12 h-12 bg-white border-2 border-[#1F8A4C] rounded-full flex items-center justify-center text-xl font-black text-[#1F8A4C] mb-6 shadow-sm shadow-[#1F8A4C]/20 relative z-10">
                   {step.n}
                 </div>
-                <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-5 hover:border-[#6C2BFF]/40 transition-colors h-full w-full max-w-[200px] relative z-10">
+                <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-5 hover:border-[#1F8A4C]/40 transition-colors h-full w-full max-w-[200px] relative z-10">
                   <h4 className="font-bold text-gray-900 text-sm mb-2">{step.t}</h4>
                   <p className="text-xs text-gray-500">{step.d}</p>
                 </div>
@@ -434,7 +434,7 @@ const CourseDetail: React.FC = () => {
               <span>{courseModules.length} Modules • Self-Paced</span>
               <button
                 onClick={() => setIsCurriculumModalOpen(true)}
-                className="text-[#6C2BFF] hover:text-[#5B21D6] font-bold transition-colors"
+                className="text-[#1F8A4C] hover:text-[#5B21D6] font-bold transition-colors"
               >
                 View Full Curriculum →
               </button>
@@ -448,7 +448,7 @@ const CourseDetail: React.FC = () => {
                     className="w-full flex items-center justify-between p-5 hover:bg-gray-100 transition-colors text-left"
                   >
                     <div className="flex items-center gap-4">
-                      <div className="w-8 h-8 rounded-full bg-[#6C2BFF]/10 text-[#6C2BFF] flex items-center justify-center font-black text-sm shrink-0">{i + 1}</div>
+                      <div className="w-8 h-8 rounded-full bg-[#1F8A4C]/10 text-[#1F8A4C] flex items-center justify-center font-black text-sm shrink-0">{i + 1}</div>
                       <span className="font-bold text-gray-900 pr-4">{mod.title}</span>
                     </div>
                     <div className="flex items-center gap-4 whitespace-nowrap">
@@ -462,7 +462,7 @@ const CourseDetail: React.FC = () => {
                         <ul className="space-y-3">
                           {mod.topics.map((topic: string, tIdx: number) => (
                             <li key={tIdx} className="flex items-start gap-3 text-sm text-gray-700">
-                              <PlayCircle className="w-4 h-4 text-[#6C2BFF] mt-0.5 shrink-0" />
+                              <PlayCircle className="w-4 h-4 text-[#1F8A4C] mt-0.5 shrink-0" />
                               <span className="leading-relaxed">{topic}</span>
                             </li>
                           ))}
@@ -480,7 +480,7 @@ const CourseDetail: React.FC = () => {
               <div className="text-center mt-6">
                 <button
                   onClick={() => setIsCurriculumModalOpen(true)}
-                  className="px-6 py-3 bg-white border border-gray-200 text-gray-900 font-bold text-sm rounded-xl shadow-sm hover:border-[#6C2BFF]/40 transition-colors"
+                  className="px-6 py-3 bg-white border border-gray-200 text-gray-900 font-bold text-sm rounded-xl shadow-sm hover:border-[#1F8A4C]/40 transition-colors"
                 >
                   View All {courseModules.length} Modules
                 </button>
@@ -499,8 +499,8 @@ const CourseDetail: React.FC = () => {
                 { i: Users, t: 'Community Support', d: 'Get help, share, and grow together.' }
               ].map((item, idx) => (
                 <div key={idx} className="flex gap-4 items-start">
-                  <div className="w-10 h-10 rounded-xl bg-[#6C2BFF]/10 flex items-center justify-center flex-shrink-0">
-                    <item.i className="w-5 h-5 text-[#6C2BFF]" />
+                  <div className="w-10 h-10 rounded-xl bg-[#1F8A4C]/10 flex items-center justify-center flex-shrink-0">
+                    <item.i className="w-5 h-5 text-[#1F8A4C]" />
                   </div>
                   <div>
                     <h4 className="font-bold text-gray-900 text-sm mb-1">{item.t}</h4>
@@ -529,8 +529,8 @@ const CourseDetail: React.FC = () => {
               { t: 'ML Ops Engineer', s: '₹12L - ₹26L' },
               { t: 'AI Research', s: '₹6L - ₹15L' }
             ].map((role, i) => (
-              <div key={i} className="bg-white border border-gray-200 shadow-sm rounded-xl p-5 text-center hover:border-[#6C2BFF]/40 transition-colors">
-                <Briefcase className="w-6 h-6 text-[#6C2BFF] mx-auto mb-3" />
+              <div key={i} className="bg-white border border-gray-200 shadow-sm rounded-xl p-5 text-center hover:border-[#1F8A4C]/40 transition-colors">
+                <Briefcase className="w-6 h-6 text-[#1F8A4C] mx-auto mb-3" />
                 <h4 className="font-bold text-gray-900 text-sm mb-2">{role.t}</h4>
                 <div className="text-[#10B981] font-black text-lg">{role.s}</div>
                 <div className="text-xs text-gray-500 mt-1">per year</div>
@@ -541,11 +541,11 @@ const CourseDetail: React.FC = () => {
       </div>
 
       {/* 8. CERTIFICATE (DARK) */}
-      <div className="py-20 px-3 sm:px-6 bg-[#05050A]">
+      <div className="py-20 px-3 sm:px-6 bg-[#121212]">
         <div className="max-w-7xl mx-auto bg-gradient-to-r from-[#1A0B3B] to-[#0A0514] border border-white/10 rounded-[2rem] p-4 sm:p-8 md:p-16 flex flex-col lg:flex-row items-center gap-6 sm:gap-12 overflow-hidden relative">
-          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#6C2BFF]/20 rounded-full blur-[100px]" />
+          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#1F8A4C]/20 rounded-full blur-[100px]" />
           <div className="flex-1 relative z-10">
-            <div className="inline-flex items-center gap-2 text-[#A88CFF] font-bold text-sm tracking-widest uppercase mb-4">
+            <div className="inline-flex items-center gap-2 text-[#7FD3A0] font-bold text-sm tracking-widest uppercase mb-4">
               <Award className="w-5 h-5" /> Official Credential
             </div>
             <h2 className="text-xl sm:text-3xl md:text-5xl font-black text-white mb-6">Certificate of Completion</h2>
@@ -563,7 +563,7 @@ const CourseDetail: React.FC = () => {
               <div className="absolute top-4 left-4 w-12 h-12 border-t-2 border-l-2 border-[#111827]" />
               <div className="absolute bottom-4 right-4 w-12 h-12 border-b-2 border-r-2 border-[#111827]" />
               <img src="/images/studlyf.png" alt="STUDLYF" className="h-8 mx-auto mb-4 filter brightness-0" />
-              <div className="text-[#6C2BFF] font-serif text-2xl mb-1 uppercase tracking-widest">Certificate</div>
+              <div className="text-[#1F8A4C] font-serif text-2xl mb-1 uppercase tracking-widest">Certificate</div>
               <div className="text-xs text-gray-500 uppercase tracking-widest mb-8">Of Completion</div>
               <div className="text-[10px] text-gray-400 mb-1">This is to certify that</div>
               <div className="text-3xl font-serif text-gray-900 border-b border-gray-300 mx-12 pb-2 mb-4">Your Name</div>
@@ -571,7 +571,7 @@ const CourseDetail: React.FC = () => {
               <div className="font-bold text-gray-900 text-sm px-8 mb-8">{course.title}</div>
               <div className="flex justify-between items-end px-4">
                 <div className="text-center"><div className="border-b border-gray-400 w-24 pb-1 mb-1 text-[10px] italic">Sai Eshwar</div><div className="text-[8px] text-gray-500 uppercase">CEO & Founder of STUDLYF</div></div>
-                <div className="w-12 h-12 bg-gradient-to-br from-[#6C2BFF] to-[#EC4899] rounded-full flex items-center justify-center text-white text-[8px] font-bold shadow-lg">SEAL</div>
+                <div className="w-12 h-12 bg-gradient-to-br from-[#1F8A4C] to-[#166B3A] rounded-full flex items-center justify-center text-white text-[8px] font-bold shadow-lg">SEAL</div>
                 <div className="text-center"><div className="border-b border-gray-400 w-24 pb-1 mb-1 text-[10px]">24 May 2026</div><div className="text-[8px] text-gray-500 uppercase">Date</div></div>
               </div>
             </div>
@@ -592,7 +592,7 @@ const CourseDetail: React.FC = () => {
               <div
                 key={blog.id}
                 onClick={() => navigate('/blog')}
-                className="min-w-[85vw] sm:min-w-[350px] md:min-w-0 snap-center md:snap-align-none bg-white border border-gray-200 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] rounded-[1.5rem] overflow-hidden hover:shadow-[0_20px_40px_-15px_rgba(108,43,255,0.15)] hover:border-[#6C2BFF]/30 hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer flex flex-col shrink-0 md:shrink"
+                className="min-w-[85vw] sm:min-w-[350px] md:min-w-0 snap-center md:snap-align-none bg-white border border-gray-200 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] rounded-[1.5rem] overflow-hidden hover:shadow-[0_20px_40px_-15px_rgba(31, 138, 76,0.15)] hover:border-[#1F8A4C]/30 hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer flex flex-col shrink-0 md:shrink"
               >
                 {/* Top Image */}
                 <div className="h-48 overflow-hidden relative">
@@ -603,14 +603,14 @@ const CourseDetail: React.FC = () => {
                 {/* Middle Content */}
                 <div className="p-6 flex flex-col flex-1">
                   <div className="flex items-center justify-between mb-4">
-                    <span className="px-3 py-1 bg-[#6C2BFF]/10 text-[#6C2BFF] text-[11px] font-black uppercase tracking-widest rounded-full">{blog.category}</span>
+                    <span className="px-3 py-1 bg-[#1F8A4C]/10 text-[#1F8A4C] text-[11px] font-black uppercase tracking-widest rounded-full">{blog.category}</span>
                     <span className="text-[11px] font-bold text-gray-400">{blog.readTime}</span>
                   </div>
-                  <h4 className="font-bold text-gray-900 text-lg mb-2 leading-snug group-hover:text-[#6C2BFF] transition-colors">{blog.title}</h4>
+                  <h4 className="font-bold text-gray-900 text-lg mb-2 leading-snug group-hover:text-[#1F8A4C] transition-colors">{blog.title}</h4>
                   <p className="text-sm text-gray-500 mb-6 line-clamp-2 leading-relaxed">{blog.desc}</p>
 
                   {/* Bottom CTA */}
-                  <div className="mt-auto flex items-center font-bold text-sm text-[#6C2BFF]">
+                  <div className="mt-auto flex items-center font-bold text-sm text-[#1F8A4C]">
                     Read Blog <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
@@ -626,16 +626,16 @@ const CourseDetail: React.FC = () => {
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
               <div>
-                <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-gray-900 tracking-tight">Related Courses <span className="text-[#A88CFF]">You May Like</span></h2>
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-gray-900 tracking-tight">Related Courses <span className="text-[#7FD3A0]">You May Like</span></h2>
               </div>
-              <button onClick={() => navigate('/learn/courses-overview')} className="text-[#6C2BFF] font-bold text-sm flex items-center gap-1 hover:text-[#5B21D6] transition-colors">
+              <button onClick={() => navigate('/learn/courses-overview')} className="text-[#1F8A4C] font-bold text-sm flex items-center gap-1 hover:text-[#5B21D6] transition-colors">
                 View All Courses <ChevronRight className="w-4 h-4" />
               </button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {relatedCourses.map(rc => (
-                <div key={rc._id} onClick={() => navigate(`/learn/courses/${rc._id}`)} className="bg-white border border-gray-200 shadow-sm rounded-2xl overflow-hidden hover:border-[#6C2BFF]/50 transition-colors group cursor-pointer">
+                <div key={rc._id} onClick={() => navigate(`/learn/courses/${rc._id}`)} className="bg-white border border-gray-200 shadow-sm rounded-2xl overflow-hidden hover:border-[#1F8A4C]/50 transition-colors group cursor-pointer">
                   <div className="h-40 overflow-hidden relative">
                     <img src={rc.image || 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80'} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={rc.title} />
                   </div>
@@ -648,7 +648,7 @@ const CourseDetail: React.FC = () => {
                     </div>
                     <div className="flex items-center justify-between mt-4">
                       <span className="font-black text-gray-900 text-xl">₹{rc.price || 0}</span>
-                      <button className="px-4 py-2 bg-gray-100 text-gray-900 rounded-lg text-xs font-bold hover:bg-[#6C2BFF] hover:text-white transition-colors">View Details</button>
+                      <button className="px-4 py-2 bg-gray-100 text-gray-900 rounded-lg text-xs font-bold hover:bg-[#1F8A4C] hover:text-white transition-colors">View Details</button>
                     </div>
                   </div>
                 </div>
@@ -661,10 +661,10 @@ const CourseDetail: React.FC = () => {
       {/* 9. STICKY FOOTER (LIGHT) */}
       <div className="fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-xl border-t border-gray-200 shadow-[0_-10px_30px_rgba(0,0,0,0.05)] z-50 md:block">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 flex justify-between items-center text-xs sm:text-sm font-bold text-gray-700">
-          <div className="flex items-center gap-2"><Shield className="w-4 h-4 text-[#6C2BFF]" /> 14-Day Guarantee</div>
-          <div className="flex items-center gap-2"><InfinityIcon className="w-4 h-4 text-[#6C2BFF]" /> Lifetime Access</div>
-          <div className="flex items-center gap-2"><Smartphone className="w-4 h-4 text-[#6C2BFF]" /> Mobile & Desktop</div>
-          <div className="flex items-center gap-2"><Users className="w-4 h-4 text-[#6C2BFF]" /> Community Support</div>
+          <div className="flex items-center gap-2"><Shield className="w-4 h-4 text-[#1F8A4C]" /> 14-Day Guarantee</div>
+          <div className="flex items-center gap-2"><InfinityIcon className="w-4 h-4 text-[#1F8A4C]" /> Lifetime Access</div>
+          <div className="flex items-center gap-2"><Smartphone className="w-4 h-4 text-[#1F8A4C]" /> Mobile & Desktop</div>
+          <div className="flex items-center gap-2"><Users className="w-4 h-4 text-[#1F8A4C]" /> Community Support</div>
         </div>
       </div>
 
@@ -675,7 +675,7 @@ const CourseDetail: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#05050A]/80 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#121212]/80 backdrop-blur-sm"
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
@@ -704,7 +704,7 @@ const CourseDetail: React.FC = () => {
                     <div key={i} className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
                       <div className="p-6">
                         <div className="flex items-start md:items-center gap-4 mb-4 flex-col md:flex-row">
-                          <div className="w-10 h-10 rounded-full bg-[#6C2BFF]/10 text-[#6C2BFF] flex items-center justify-center font-black text-base shrink-0">{i + 1}</div>
+                          <div className="w-10 h-10 rounded-full bg-[#1F8A4C]/10 text-[#1F8A4C] flex items-center justify-center font-black text-base shrink-0">{i + 1}</div>
                           <div className="flex-1">
                             <h4 className="font-bold text-gray-900 text-lg leading-tight mb-1">{mod.title}</h4>
                           </div>
@@ -735,7 +735,7 @@ const CourseDetail: React.FC = () => {
 
                               return (
                                 <li key={tIdx} className="flex items-start gap-3 text-sm text-gray-700">
-                                  <PlayCircle className="w-4 h-4 text-[#6C2BFF] mt-0.5 shrink-0" />
+                                  <PlayCircle className="w-4 h-4 text-[#1F8A4C] mt-0.5 shrink-0" />
                                   <span className="leading-relaxed">{displayValue}</span>
                                 </li>
                               );

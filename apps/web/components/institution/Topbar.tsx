@@ -110,7 +110,7 @@ const Topbar: React.FC<{ onNavigateToSettings?: () => void }> = ({ onNavigateToS
             {/* Left Side: Greeting */}
             <div className="hidden lg:block">
                 <h1 className="text-2xl font-sans font-bold text-slate-900 flex items-center gap-3">
-                    Welcome Back, <span className="text-[#6C3BFF]">{displayName}</span> 👋
+                    Welcome Back, <span className="text-[#1F8A4C]">{displayName}</span> 👋
                 </h1>
                 <p className="text-slate-400 text-sm font-medium mt-1">Here's your institutional overview for today.</p>
             </div>
@@ -118,11 +118,11 @@ const Topbar: React.FC<{ onNavigateToSettings?: () => void }> = ({ onNavigateToS
             {/* Center: Search Bar */}
             <div className="flex-1 max-w-xl mx-8 hidden md:block">
                 <div className="relative group">
-                    <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#6C3BFF] transition-colors" size={18} />
+                    <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#1F8A4C] transition-colors" size={18} />
                     <input 
                         type="text" 
                         placeholder="Search events, students, or reports..." 
-                        className="w-full pl-14 pr-6 py-4 bg-white/70 backdrop-blur-xl border border-white/20 rounded-[2rem] shadow-xl shadow-slate-200/40 focus:ring-4 focus:ring-purple-50 focus:border-[#6C3BFF] outline-none transition-all placeholder:text-slate-400 font-medium"
+                        className="w-full pl-14 pr-6 py-4 bg-white/70 backdrop-blur-xl border border-white/20 rounded-[2rem] shadow-xl shadow-slate-200/40 focus:ring-4 focus:ring-purple-50 focus:border-[#1F8A4C] outline-none transition-all placeholder:text-slate-400 font-medium"
                     />
                     <div className="absolute right-4 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-50 text-[10px] font-bold text-slate-400 rounded-lg border border-slate-100">
                         ⌘ K
@@ -138,7 +138,7 @@ const Topbar: React.FC<{ onNavigateToSettings?: () => void }> = ({ onNavigateToS
                     <button 
                         onClick={() => setIsNotifOpen(!isNotifOpen)}
                         className={`relative p-3.5 border rounded-2xl transition-all group ${
-                            isNotifOpen ? 'bg-purple-50 border-purple-200 text-[#6C3BFF]' : 'bg-white border-slate-100 text-slate-600 hover:text-[#6C3BFF] hover:border-purple-100'
+                            isNotifOpen ? 'bg-purple-50 border-purple-200 text-[#1F8A4C]' : 'bg-white border-slate-100 text-slate-600 hover:text-[#1F8A4C] hover:border-purple-100'
                         }`}
                     >
                         <Bell size={20} className={isNotifOpen ? '' : 'group-hover:rotate-12 transition-transform'} />
@@ -159,7 +159,7 @@ const Topbar: React.FC<{ onNavigateToSettings?: () => void }> = ({ onNavigateToS
                             >
                                 <div className="p-5 border-b border-slate-50 flex items-center justify-between">
                                     <h3 className="font-black text-slate-900 text-sm uppercase tracking-widest">Notifications</h3>
-                                    <span className="px-2 py-0.5 bg-purple-50 text-[#6C3BFF] text-[10px] font-bold rounded-lg">{notifCount} New</span>
+                                    <span className="px-2 py-0.5 bg-purple-50 text-[#1F8A4C] text-[10px] font-bold rounded-lg">{notifCount} New</span>
                                 </div>
                                 
                                 <div className="max-h-[400px] overflow-y-auto no-scrollbar">
@@ -194,7 +194,7 @@ const Topbar: React.FC<{ onNavigateToSettings?: () => void }> = ({ onNavigateToS
                                 {notifications.length > 0 && (
                                     <button 
                                         onClick={handleMarkAsRead}
-                                        className="w-full py-4 bg-slate-50 text-[10px] font-black text-slate-400 uppercase tracking-widest hover:text-[#6C3BFF] transition-colors"
+                                        className="w-full py-4 bg-slate-50 text-[10px] font-black text-slate-400 uppercase tracking-widest hover:text-[#1F8A4C] transition-colors"
                                     >
                                         Mark all as read
                                     </button>
@@ -209,7 +209,7 @@ const Topbar: React.FC<{ onNavigateToSettings?: () => void }> = ({ onNavigateToS
                     onClick={onNavigateToSettings}
                     className="flex items-center gap-3 p-1.5 pr-5 bg-white border border-slate-100 rounded-[2rem] shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all cursor-pointer group relative"
                 >
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#6C3BFF] to-[#9F6BFF] flex items-center justify-center text-white font-bold shadow-lg shadow-purple-100 overflow-hidden">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#1F8A4C] to-[#9F6BFF] flex items-center justify-center text-white font-bold shadow-lg shadow-purple-100 overflow-hidden">
                         {getLogoUrl() && !imgError ? (
                             <img 
                                 src={getLogoUrl()!} 
@@ -225,7 +225,7 @@ const Topbar: React.FC<{ onNavigateToSettings?: () => void }> = ({ onNavigateToS
                         )}
                     </div>
                     <div className="hidden sm:block max-w-[140px] overflow-hidden">
-                        <p className="text-sm font-bold text-slate-900 leading-tight group-hover:text-[#6C3BFF] transition-colors truncate">
+                        <p className="text-sm font-bold text-slate-900 leading-tight group-hover:text-[#1F8A4C] transition-colors truncate">
                             {(profile?.name || displayName).split(' ')[0]}
                         </p>
                         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Admin</p>

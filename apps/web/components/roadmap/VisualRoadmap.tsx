@@ -31,8 +31,8 @@ export const VisualRoadmap: React.FC<VisualRoadmapProps> = ({
         >
           Start here
         </motion.div>
-        <div className="w-0.5 h-16 bg-gradient-to-b from-[#1A1A1A] to-[#6C2BFF] relative">
-          <ArrowDown className="w-4 h-4 text-[#6C2BFF] absolute bottom-0 -left-[7px]" />
+        <div className="w-0.5 h-16 bg-gradient-to-b from-[#1A1A1A] to-[#1F8A4C] relative">
+          <ArrowDown className="w-4 h-4 text-[#1F8A4C] absolute bottom-0 -left-[7px]" />
         </div>
       </div>
 
@@ -55,11 +55,11 @@ export const VisualRoadmap: React.FC<VisualRoadmapProps> = ({
                     isPast 
                       ? 'bg-emerald-500' 
                       : isActive 
-                        ? 'bg-gradient-to-b from-emerald-500 to-[#6C2BFF] dashed' 
+                        ? 'bg-gradient-to-b from-emerald-500 to-[#1F8A4C] dashed' 
                         : 'bg-gray-200'
                   }`} />
                   <ArrowDown className={`w-3.5 h-3.5 absolute -bottom-1 -left-[6px] ${
-                    isActive ? 'text-[#6C2BFF]' : isPast ? 'text-emerald-500' : 'text-gray-300'
+                    isActive ? 'text-[#1F8A4C]' : isPast ? 'text-emerald-500' : 'text-gray-300'
                   }`} />
                 </div>
               )}
@@ -74,7 +74,7 @@ export const VisualRoadmap: React.FC<VisualRoadmapProps> = ({
                     ? 'bg-gray-50 border-gray-100 text-gray-400' 
                     : isPast 
                       ? 'bg-emerald-50 border-emerald-200 text-emerald-900 font-extrabold'
-                      : 'bg-white border-[#6C2BFF]/30 text-[#1A1A1A] font-black ring-4 ring-[#6C2BFF]/10'
+                      : 'bg-white border-[#1F8A4C]/30 text-[#1A1A1A] font-black ring-4 ring-[#1F8A4C]/10'
                 }`}
               >
                 <div className="flex items-center gap-2.5 justify-center">
@@ -83,7 +83,7 @@ export const VisualRoadmap: React.FC<VisualRoadmapProps> = ({
                       ? 'bg-gray-200/50 text-gray-400' 
                       : isPast 
                         ? 'bg-emerald-500 text-white' 
-                        : 'bg-[#6C2BFF] text-white'
+                        : 'bg-[#1F8A4C] text-white'
                   }`}>
                     Phase {chapIdx + 1}
                   </span>
@@ -109,7 +109,7 @@ export const VisualRoadmap: React.FC<VisualRoadmapProps> = ({
                           ? 'bg-gray-50/70 border-gray-100/80 cursor-not-allowed opacity-60' 
                           : isCompleted 
                             ? 'bg-white border-emerald-200 hover:border-emerald-400 hover:shadow-[0_10px_30px_rgba(16,185,129,0.08)] cursor-pointer' 
-                            : 'bg-white border-gray-200 hover:border-[#6C2BFF]/40 hover:shadow-[0_10px_30px_rgba(108,43,255,0.08)] cursor-pointer'
+                            : 'bg-white border-gray-200 hover:border-[#1F8A4C]/40 hover:shadow-[0_10px_30px_rgba(31, 138, 76,0.08)] cursor-pointer'
                       }`}
                     >
                       {/* Top line indicator for locked vs unlocked */}
@@ -118,7 +118,7 @@ export const VisualRoadmap: React.FC<VisualRoadmapProps> = ({
                           ? 'bg-gray-200' 
                           : isCompleted 
                             ? 'bg-emerald-500' 
-                            : 'bg-gradient-to-r from-[#6C2BFF] to-[#EC4899]'
+                            : 'bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]'
                       }`} />
 
                       <div className="mb-4">
@@ -140,7 +140,7 @@ export const VisualRoadmap: React.FC<VisualRoadmapProps> = ({
                             ) : isCompleted ? (
                               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                             ) : (
-                              <Play className="w-4 h-4 text-[#6C2BFF] animate-pulse" />
+                              <Play className="w-4 h-4 text-[#1F8A4C] animate-pulse" />
                             )}
                           </div>
                         </div>
@@ -159,7 +159,7 @@ export const VisualRoadmap: React.FC<VisualRoadmapProps> = ({
                       <div className="flex items-center justify-between border-t border-gray-100 pt-3 mt-1 text-[10px] text-gray-400 font-bold uppercase tracking-wider">
                         <span>{node.keyConcepts?.length || 0} Key Concepts</span>
                         {!isLocked && (
-                          <span className="text-[#6C2BFF] group-hover:underline flex items-center gap-0.5">
+                          <span className="text-[#1F8A4C] group-hover:underline flex items-center gap-0.5">
                             Details →
                           </span>
                         )}

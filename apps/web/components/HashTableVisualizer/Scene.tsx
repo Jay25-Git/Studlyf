@@ -27,7 +27,7 @@ export default function Scene({ buckets }: SceneProps) {
     <Canvas camera={{ position: [0, 8, 16], fov: 50 }} style={{ position: 'absolute', inset: 0 }}>
       <SkyGradient />
       <ambientLight intensity={0.4} color="#b8a9e8" />
-      <directionalLight position={[10, 15, 10]} intensity={0.6} color="#c4b5fd" />
+      <directionalLight position={[10, 15, 10]} intensity={0.6} color="#7FD3A0" />
       <Grid args={[60, 60]} cellSize={1} cellThickness={0.5} cellColor="#4a3a8a" sectionSize={5} sectionThickness={1} sectionColor="#6b4ecf" fadeDistance={40} fadeStrength={1} position={[0, -0.01, 0]} infiniteGrid />
 
       {buckets.map((bucket, i) => {
@@ -36,9 +36,9 @@ export default function Scene({ buckets }: SceneProps) {
           <group key={`bucket-${bucket.index}`}>
             <group position={[bx, 0.3, 0]}>
               <RoundedBox args={[1.2, 0.5, 1.2]} radius={0.06} smoothness={4}>
-                <meshStandardMaterial color="#1e1b4b" emissive="#312e81" emissiveIntensity={0.2} metalness={0.3} roughness={0.5} transparent opacity={0.8} />
+                <meshStandardMaterial color="#121212" emissive="#166B3A" emissiveIntensity={0.2} metalness={0.3} roughness={0.5} transparent opacity={0.8} />
               </RoundedBox>
-              <Text position={[0, 0, 0.62]} fontSize={0.22} color="#818cf8" anchorX="center" anchorY="middle">[{bucket.index}]</Text>
+              <Text position={[0, 0, 0.62]} fontSize={0.22} color="#7FD3A0" anchorX="center" anchorY="middle">[{bucket.index}]</Text>
             </group>
             {bucket.entries.map((entry, j) => (
               <HashEntryCube key={entry.id} entry={entry} x={bx} y={1.2 + j * 1.1} z={0} />

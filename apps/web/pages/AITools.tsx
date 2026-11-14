@@ -85,8 +85,8 @@ const AITools: React.FC = () => {
     return (
         <div className="min-h-screen bg-white text-[#111827] pt-32 pb-20 px-3 sm:px-6 lg:px-12 relative overflow-hidden">
             {/* Design Accents */}
-            <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-[#7C3AED]/5 to-transparent pointer-events-none" />
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#7C3AED]/5 rounded-full blur-[120px] -mr-64 -mt-64 pointer-events-none" />
+            <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-[#1F8A4C]/5 to-transparent pointer-events-none" />
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#1F8A4C]/5 rounded-full blur-[120px] -mr-64 -mt-64 pointer-events-none" />
 
             <div className="max-w-7xl mx-auto relative z-10">
 
@@ -97,7 +97,7 @@ const AITools: React.FC = () => {
                         animate={{ y: 0, opacity: 1 }}
                         className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tighter leading-tight text-[#111827] uppercase"
                     >
-                        AI DISCOVERY <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B]">HUB.</span>
+                        AI DISCOVERY <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">HUB.</span>
                     </motion.h1>
 
                     <motion.p
@@ -139,7 +139,7 @@ const AITools: React.FC = () => {
                         onClick={() => setFilterTab('bookmarked')}
                         className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all border ${
                             filterTab === 'bookmarked'
-                                ? 'bg-[#7C3AED] text-white border-[#7C3AED] shadow-md'
+                                ? 'bg-[#1F8A4C] text-white border-[#1F8A4C] shadow-md'
                                 : 'bg-white text-gray-500 border-gray-200 hover:border-gray-300 hover:shadow-sm hover:text-gray-800'
                         }`}
                     >
@@ -162,7 +162,7 @@ const AITools: React.FC = () => {
                             <p className="text-red-500 text-center mb-8 max-w-md">{error}</p>
                             <button
                                 onClick={fetchTools}
-                                className="flex items-center gap-2 px-8 py-3 bg-[#7C3AED] text-white rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-[#6D28D9] transition-all shadow-xl shadow-[#7C3AED]/20 active:scale-95"
+                                className="flex items-center gap-2 px-8 py-3 bg-[#1F8A4C] text-white rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-[#166B3A] transition-all shadow-xl shadow-[#1F8A4C]/20 active:scale-95"
                             >
                                 <RefreshCw className="w-4 h-4" />
                                 Retry Sync

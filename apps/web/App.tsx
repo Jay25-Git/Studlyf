@@ -280,10 +280,10 @@ const App: React.FC = () => {
 
   return (
     <div
-      className={`relative min-h-screen flex flex-col selection:bg-[#7C3AED] selection:text-white ${
+      className={`relative min-h-screen flex flex-col selection:bg-[#1F8A4C] selection:text-white ${
         isDashboard || isAdmin || isCompanyModules
           ? 'bg-transparent'
-          : 'bg-white'
+          : 'bg-[#F4F1EA]'
       }`}
     >
 
@@ -315,7 +315,7 @@ const App: React.FC = () => {
       <main className="flex-grow">
         <Suspense
           fallback={
-            <div className="h-screen flex items-center justify-center font-mono text-xs tracking-widest uppercase text-[#7C3AED]">
+            <div className="h-screen flex items-center justify-center font-mono text-xs tracking-widest uppercase text-[#1F8A4C]">
               Synchronizing Protocol...
             </div>
           }

@@ -17,7 +17,7 @@ const featuresData: Record<string, {
         description: 'Master new skills with our hands-on, project-based courses designed by industry experts. From coding to data science, learn by doing.',
         icon: '🎓',
         benefits: ['Project-based curriculum', 'Real-world scenarios', 'Expert mentorship', 'Certificate of completion'],
-        color: '#7C3AED'
+        color: '#1F8A4C'
     },
     'learn-modules': {
         title: 'Company Learning Modules',
@@ -38,7 +38,7 @@ const featuresData: Record<string, {
         description: 'Visualize your learning journey and identify skill gaps with our advanced Knowledge Graph technology. See exactly what you know and what to learn next.',
         icon: '🕸️',
         benefits: ['Visual skill mapping', 'Personalized path', 'Gap analysis', 'Progress tracking'],
-        color: '#ec4899'
+        color: '#166B3A'
     },
     'prep-portfolio': {
         title: 'Portfolio Builder',
@@ -59,14 +59,14 @@ const featuresData: Record<string, {
         description: 'Validate your expertise with our rigorous technical assessments. Earn badges and prove your proficiency to potential employers.',
         icon: '📝',
         benefits: ['Standardized tests', 'Skill badges', 'Detailed report', 'Benchmark scores'],
-        color: '#8b5cf6'
+        color: '#1F8A4C'
     },
     'prep-mock': {
         title: 'AI Mock Interviews',
         description: 'Practice with our AI interviewer that adapts to your responses. Get instant feedback on your tone, content, and body language to ace your real interviews.',
         icon: '🤖',
         benefits: ['Real-time feedback', 'Industry-specific questions', 'Confidence building', 'Performance analytics'],
-        color: '#8b5cf6'
+        color: '#1F8A4C'
     },
     'prep-projects': {
         title: 'Real-world Projects',
@@ -165,7 +165,7 @@ const FeaturePreview: React.FC = () => {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => navigate('/login')}
-                                className="px-8 py-4 bg-[#7C3AED] text-white rounded-xl font-bold text-lg shadow-xl shadow-purple-500/30 flex items-center justify-center gap-3 w-full sm:w-auto"
+                                className="px-8 py-4 bg-[#1F8A4C] text-white rounded-xl font-bold text-lg shadow-xl shadow-purple-500/30 flex items-center justify-center gap-3 w-full sm:w-auto"
                             >
                                 <Lock size={20} />
                                 Login to Access
@@ -201,7 +201,7 @@ const FeaturePreview: React.FC = () => {
                                 </div>
 
                                 <div className="mt-8 pt-8 border-t border-gray-100 flex justify-between items-center">
-                                    <div className="text-sm font-bold text-[#7C3AED]">PREMIUM FEATURE</div>
+                                    <div className="text-sm font-bold text-[#1F8A4C]">PREMIUM FEATURE</div>
                                     <div className="px-4 py-1.5 bg-yellow-100 text-yellow-700 text-xs font-bold rounded-full">
                                         LOCKED
                                     </div>

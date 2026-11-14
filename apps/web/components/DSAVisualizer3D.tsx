@@ -107,7 +107,7 @@ function DSAVisualizer3D({ input }: { input: string }) {
       char,
       index,
       position: [index * 2 - (input.length - 1), 0, 0] as [number, number, number],
-      color: '#4F46E5',
+      color: '#166B3A',
       isPalindrome: false,
       radius: 0.5
     }));
@@ -168,7 +168,7 @@ function DSAVisualizer3D({ input }: { input: string }) {
           ...char,
           color: (char.index >= currentPal.start && char.index <= currentPal.end)
             ? '#10B981' // Green for palindrome
-            : '#4F46E5' // Blue for normal
+            : '#166B3A' // Blue for normal
         })));
 
         setCurrentStep(prev => prev + 1);
@@ -190,7 +190,7 @@ function DSAVisualizer3D({ input }: { input: string }) {
     setCurrentStep(0);
     setIsPlaying(false);
     setCurrentPalindrome(null);
-    setCharacters(prev => prev.map(char => ({ ...char, color: '#4F46E5' })));
+    setCharacters(prev => prev.map(char => ({ ...char, color: '#166B3A' })));
   };
 
   return (

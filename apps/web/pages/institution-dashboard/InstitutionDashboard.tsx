@@ -278,7 +278,7 @@ const InstitutionDashboard: React.FC = () => {
 
                                 <button 
                                     onClick={() => setIsTourOpen(true)}
-                                    className="w-9 h-9 bg-white border border-slate-200 rounded-full flex items-center justify-center text-slate-400 hover:text-[#6C3BFF] transition-all shadow-sm"
+                                    className="w-9 h-9 bg-white border border-slate-200 rounded-full flex items-center justify-center text-slate-400 hover:text-[#1F8A4C] transition-all shadow-sm"
                                 >
                                     <Info size={16} />
                                 </button>

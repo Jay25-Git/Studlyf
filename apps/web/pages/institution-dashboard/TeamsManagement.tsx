@@ -166,7 +166,7 @@ const TeamsManagement: React.FC<TeamsManagementProps> = ({ institutionId }) => {
                     onClick={handleRefresh}
                     disabled={refreshing || loading}
                     title="Refresh events and teams"
-                    className="p-3 bg-white border border-slate-200 text-slate-400 hover:text-[#6C3BFF] hover:border-[#6C3BFF] rounded-2xl transition-all shadow-sm disabled:opacity-60"
+                    className="p-3 bg-white border border-slate-200 text-slate-400 hover:text-[#1F8A4C] hover:border-[#1F8A4C] rounded-2xl transition-all shadow-sm disabled:opacity-60"
                 >
                     <RefreshCw size={20} className={refreshing || loading ? 'animate-spin' : ''} />
                 </button>
@@ -178,7 +178,7 @@ const TeamsManagement: React.FC<TeamsManagementProps> = ({ institutionId }) => {
                     <select
                         value={selectedEventId}
                         onChange={(e) => setSelectedEventId(e.target.value)}
-                        className="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-[#6C3BFF]/20 focus:border-[#6C3BFF] transition-all outline-none font-bold text-slate-700 appearance-none"
+                        className="w-full px-5 py-3 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-[#1F8A4C]/20 focus:border-[#1F8A4C] transition-all outline-none font-bold text-slate-700 appearance-none"
                     >
                         <option value="">Choose an event</option>
                         {events.map(ev => (
@@ -196,13 +196,13 @@ const TeamsManagement: React.FC<TeamsManagementProps> = ({ institutionId }) => {
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Search teams..."
-                                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-[#6C3BFF]/20 focus:border-[#6C3BFF] transition-all outline-none font-bold text-slate-700"
+                                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-[#1F8A4C]/20 focus:border-[#1F8A4C] transition-all outline-none font-bold text-slate-700"
                             />
                         </div>
                         <select 
                             value={filterStatus}
                             onChange={(e) => setFilterStatus(e.target.value)}
-                            className="px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-slate-700 outline-none focus:ring-2 focus:ring-[#6C3BFF]/20"
+                            className="px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-slate-700 outline-none focus:ring-2 focus:ring-[#1F8A4C]/20"
                         >
                             <option value="All">All</option>
                             <option value="Approved">Approved</option>
@@ -223,7 +223,7 @@ const TeamsManagement: React.FC<TeamsManagementProps> = ({ institutionId }) => {
                 </div>
             ) : loading ? (
                 <div className="flex flex-col items-center justify-center p-10 sm:p-20">
-                    <div className="w-12 h-12 border-4 border-slate-100 border-t-[#6C3BFF] rounded-full animate-spin mb-4" />
+                    <div className="w-12 h-12 border-4 border-slate-100 border-t-[#1F8A4C] rounded-full animate-spin mb-4" />
                     <p className="text-slate-500 font-bold uppercase tracking-widest text-[10px]">Loading Teams...</p>
                 </div>
             ) : filteredTeams.length === 0 ? (
@@ -255,7 +255,7 @@ const TeamsManagement: React.FC<TeamsManagementProps> = ({ institutionId }) => {
                                             <td className="px-8 py-5">
                                                 <button 
                                                     onClick={() => setSelectedTeam(team)}
-                                                    className="text-sm font-black text-slate-900 hover:text-[#6C3BFF] transition-colors"
+                                                    className="text-sm font-black text-slate-900 hover:text-[#1F8A4C] transition-colors"
                                                 >
                                                     {team.team_name || 'Unnamed Team'}
                                                 </button>

@@ -33,7 +33,7 @@ const Example = () => {
       gradient: 'from-pink-500 to-rose-500',
       badgeBg: 'bg-pink-50 text-pink-600 border-pink-100',
       btnBg: 'bg-pink-50 text-pink-600 hover:bg-pink-100',
-      shadowHover: 'hover:shadow-[0_30px_60px_-15px_rgba(236,72,153,0.25)]',
+      shadowHover: 'hover:shadow-[0_30px_60px_-15px_rgba(22, 107, 58,0.25)]',
       phoneAlign: 'left-[10%]',
       objectPosPhone: 'object-left-top'
     },
@@ -55,10 +55,10 @@ const Example = () => {
   ];
 
   return (
-    <section className="relative w-full overflow-hidden py-24 bg-white font-['Poppins']">
+    <section className="relative w-full overflow-hidden py-24 bg-white font-['Manrope']">
       {/* Ambient Glows */}
-      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[60%] bg-[#7C3AED]/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[45%] h-[55%] bg-[#EC4899]/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[60%] bg-[#1F8A4C]/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[45%] h-[55%] bg-[#166B3A]/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="w-full relative z-10 pl-6 sm:pl-12 lg:pl-16">
         {/* Section Header */}
@@ -69,7 +69,7 @@ const Example = () => {
             viewport={{ once: true }}
             className="text-4xl md:text-5xl lg:text-6xl font-black text-black tracking-tight leading-[1.1] uppercase"
           >
-            Explore <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B]">STUDLYF Ecosystem</span>
+            Explore <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">STUDLYF Ecosystem</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}

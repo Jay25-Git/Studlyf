@@ -115,7 +115,7 @@ export const PublicResumeView: React.FC = () => {
     return (
       <div className="min-h-screen bg-[#F8F9FC] flex flex-col items-center justify-center p-4">
         <div className="flex flex-col items-center gap-4 bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
-          <div className="w-12 h-12 border-4 border-[#6C2BFF] border-t-transparent rounded-full animate-spin" />
+          <div className="w-12 h-12 border-4 border-[#1F8A4C] border-t-transparent rounded-full animate-spin" />
           <p className="text-sm font-bold text-gray-700">Loading Resume...</p>
         </div>
       </div>
@@ -150,7 +150,7 @@ export const PublicResumeView: React.FC = () => {
           <div className="flex flex-col gap-3">
             <button
               onClick={() => navigate('/login')}
-              className="w-full py-3 bg-[#6C2BFF] hover:bg-[#5b22dc] text-white font-bold rounded-xl text-sm transition-all shadow-md shadow-[#6C2BFF]/20"
+              className="w-full py-3 bg-[#1F8A4C] hover:bg-[#5b22dc] text-white font-bold rounded-xl text-sm transition-all shadow-md shadow-[#1F8A4C]/20"
             >
               Log In to StudLyf
             </button>
@@ -186,7 +186,7 @@ export const PublicResumeView: React.FC = () => {
 
           <button
             onClick={() => navigate('/')}
-            className="w-full py-3 bg-[#6C2BFF] text-white font-bold rounded-xl text-sm hover:bg-[#5b22dc] transition-all flex items-center justify-center gap-2"
+            className="w-full py-3 bg-[#1F8A4C] text-white font-bold rounded-xl text-sm hover:bg-[#5b22dc] transition-all flex items-center justify-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" /> Return to StudLyf
           </button>
@@ -235,7 +235,7 @@ export const PublicResumeView: React.FC = () => {
 
             <button
               onClick={handlePrint}
-              className="px-4 py-2 rounded-xl bg-[#6C2BFF] hover:bg-[#5b22dc] text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md shadow-[#6C2BFF]/20"
+              className="px-4 py-2 rounded-xl bg-[#1F8A4C] hover:bg-[#5b22dc] text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md shadow-[#1F8A4C]/20"
             >
               <Download className="w-4 h-4" />
               <span>Download PDF</span>
@@ -258,7 +258,7 @@ export const PublicResumeView: React.FC = () => {
               {fullName}
             </h1>
             {personalInfo?.jobTitle && (
-              <p className="text-lg font-bold text-[#6C2BFF] mb-4">
+              <p className="text-lg font-bold text-[#1F8A4C] mb-4">
                 {personalInfo.jobTitle}
               </p>
             )}
@@ -266,12 +266,12 @@ export const PublicResumeView: React.FC = () => {
             {/* Contact Details */}
             <div className="flex flex-wrap items-center gap-y-2 gap-x-6 text-sm text-gray-600 font-medium">
               {personalInfo?.email && (
-                <a href={`mailto:${personalInfo.email}`} className="flex items-center gap-1.5 hover:text-[#6C2BFF] transition-colors">
+                <a href={`mailto:${personalInfo.email}`} className="flex items-center gap-1.5 hover:text-[#1F8A4C] transition-colors">
                   <Mail className="w-4 h-4 text-gray-400" /> {personalInfo.email}
                 </a>
               )}
               {personalInfo?.phone && (
-                <a href={`tel:${personalInfo.phone}`} className="flex items-center gap-1.5 hover:text-[#6C2BFF] transition-colors">
+                <a href={`tel:${personalInfo.phone}`} className="flex items-center gap-1.5 hover:text-[#1F8A4C] transition-colors">
                   <Phone className="w-4 h-4 text-gray-400" /> {personalInfo.phone}
                 </a>
               )}
@@ -295,7 +295,7 @@ export const PublicResumeView: React.FC = () => {
                       href={link.url.startsWith('http') ? link.url : `https://${link.url}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 hover:text-[#6C2BFF] hover:border-[#6C2BFF]/30 transition-all"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-50 border border-gray-200 text-xs font-bold text-gray-700 hover:text-[#1F8A4C] hover:border-[#1F8A4C]/30 transition-all"
                     >
                       {isLinkedin && <Linkedin className="w-3.5 h-3.5 text-blue-600" />}
                       {isGithub && <Github className="w-3.5 h-3.5 text-gray-900" />}
@@ -311,7 +311,7 @@ export const PublicResumeView: React.FC = () => {
           {/* Professional Summary */}
           {summary && (
             <div className="mb-8">
-              <h2 className="text-xs font-black uppercase tracking-widest text-[#6C2BFF] mb-3">
+              <h2 className="text-xs font-black uppercase tracking-widest text-[#1F8A4C] mb-3">
                 Professional Summary
               </h2>
               <p className="text-sm text-gray-700 leading-relaxed font-medium">
@@ -323,7 +323,7 @@ export const PublicResumeView: React.FC = () => {
           {/* Experience */}
           {experience && experience.length > 0 && (
             <div className="mb-8">
-              <h2 className="text-xs font-black uppercase tracking-widest text-[#6C2BFF] mb-4 flex items-center gap-2">
+              <h2 className="text-xs font-black uppercase tracking-widest text-[#1F8A4C] mb-4 flex items-center gap-2">
                 <Briefcase className="w-4 h-4" /> Work Experience
               </h2>
               <div className="space-y-6">
@@ -354,7 +354,7 @@ export const PublicResumeView: React.FC = () => {
           {/* Education */}
           {education && education.length > 0 && (
             <div className="mb-8">
-              <h2 className="text-xs font-black uppercase tracking-widest text-[#6C2BFF] mb-4 flex items-center gap-2">
+              <h2 className="text-xs font-black uppercase tracking-widest text-[#1F8A4C] mb-4 flex items-center gap-2">
                 <GraduationCap className="w-4 h-4" /> Education
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -375,7 +375,7 @@ export const PublicResumeView: React.FC = () => {
           {/* Skills */}
           {skills && (skills.languages?.length || skills.frameworks?.length || skills.tools?.length) ? (
             <div className="mb-8">
-              <h2 className="text-xs font-black uppercase tracking-widest text-[#6C2BFF] mb-4 flex items-center gap-2">
+              <h2 className="text-xs font-black uppercase tracking-widest text-[#1F8A4C] mb-4 flex items-center gap-2">
                 <Code2 className="w-4 h-4" /> Technical Skills
               </h2>
               <div className="space-y-3">
@@ -422,7 +422,7 @@ export const PublicResumeView: React.FC = () => {
           {/* Projects */}
           {projects && projects.length > 0 && (
             <div className="mb-8">
-              <h2 className="text-xs font-black uppercase tracking-widest text-[#6C2BFF] mb-4 flex items-center gap-2">
+              <h2 className="text-xs font-black uppercase tracking-widest text-[#1F8A4C] mb-4 flex items-center gap-2">
                 <FolderGit2 className="w-4 h-4" /> Key Projects
               </h2>
               <div className="space-y-4">
@@ -435,7 +435,7 @@ export const PublicResumeView: React.FC = () => {
                           href={proj.link.startsWith('http') ? proj.link : `https://${proj.link}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-bold text-[#6C2BFF] hover:underline inline-flex items-center gap-1"
+                          className="text-xs font-bold text-[#1F8A4C] hover:underline inline-flex items-center gap-1"
                         >
                           View Project <ExternalLink className="w-3 h-3" />
                         </a>
@@ -456,7 +456,7 @@ export const PublicResumeView: React.FC = () => {
           {/* Certifications */}
           {certifications && certifications.length > 0 && (
             <div className="mb-6">
-              <h2 className="text-xs font-black uppercase tracking-widest text-[#6C2BFF] mb-4 flex items-center gap-2">
+              <h2 className="text-xs font-black uppercase tracking-widest text-[#1F8A4C] mb-4 flex items-center gap-2">
                 <Award className="w-4 h-4" /> Certifications & Achievements
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

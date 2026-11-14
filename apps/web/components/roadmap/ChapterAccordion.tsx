@@ -35,14 +35,14 @@ const ChapterAccordion: React.FC<ChapterAccordionProps> = ({
       {/* Chapter Header */}
       <div className={`flex items-center gap-4 mb-6 p-4 rounded-2xl border ${
         isActive 
-          ? 'bg-gradient-to-r from-[#6C2BFF]/5 to-transparent border-[#6C2BFF]/20 shadow-sm' 
+          ? 'bg-gradient-to-r from-[#1F8A4C]/5 to-transparent border-[#1F8A4C]/20 shadow-sm' 
           : isPast
             ? 'bg-emerald-50/50 border-emerald-100'
             : 'bg-gray-50 border-gray-100'
       }`}>
         <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-black text-xl flex-shrink-0 shadow-sm ${
           isActive 
-            ? 'bg-[#6C2BFF] text-white' 
+            ? 'bg-[#1F8A4C] text-white' 
             : isPast
               ? 'bg-emerald-500 text-white'
               : 'bg-gray-200 text-gray-400'
@@ -52,7 +52,7 @@ const ChapterAccordion: React.FC<ChapterAccordionProps> = ({
         
         <div className="flex-1 min-w-0">
           <span className={`text-[10px] font-black uppercase tracking-widest block mb-0.5 ${
-            isActive ? 'text-[#6C2BFF]' : isPast ? 'text-emerald-600' : 'text-gray-400'
+            isActive ? 'text-[#1F8A4C]' : isPast ? 'text-emerald-600' : 'text-gray-400'
           }`}>
             {isPast ? 'Completed Phase' : isFuture ? 'Locked Phase' : 'Current Phase'}
           </span>

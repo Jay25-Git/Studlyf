@@ -95,31 +95,31 @@ function timeAgo(dateString: string): string {
 
 function SkeletonCard() {
   return (
-    <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] p-4 animate-pulse">
+    <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] p-4 animate-pulse">
       <div className="flex gap-4">
         <div className="flex flex-col items-center gap-1 w-10">
-          <div className="w-6 h-6 bg-[#f0ecfa] rounded" />
-          <div className="w-8 h-4 bg-[#f0ecfa] rounded" />
-          <div className="w-6 h-6 bg-[#f0ecfa] rounded" />
+          <div className="w-6 h-6 bg-[#ECE7DC] rounded" />
+          <div className="w-8 h-4 bg-[#ECE7DC] rounded" />
+          <div className="w-6 h-6 bg-[#ECE7DC] rounded" />
         </div>
         <div className="flex-1 space-y-3">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-[#f0ecfa] rounded-full" />
-            <div className="w-24 h-3 bg-[#f0ecfa] rounded" />
-            <div className="w-12 h-3 bg-[#f0ecfa] rounded" />
+            <div className="w-8 h-8 bg-[#ECE7DC] rounded-full" />
+            <div className="w-24 h-3 bg-[#ECE7DC] rounded" />
+            <div className="w-12 h-3 bg-[#ECE7DC] rounded" />
           </div>
-          <div className="w-3/4 h-5 bg-[#f0ecfa] rounded" />
-          <div className="w-full h-3 bg-[#f0ecfa] rounded" />
-          <div className="w-2/3 h-3 bg-[#f0ecfa] rounded" />
+          <div className="w-3/4 h-5 bg-[#ECE7DC] rounded" />
+          <div className="w-full h-3 bg-[#ECE7DC] rounded" />
+          <div className="w-2/3 h-3 bg-[#ECE7DC] rounded" />
           <div className="flex gap-2">
-            <div className="w-12 h-5 bg-[#f0ecfa] rounded-full" />
-            <div className="w-16 h-5 bg-[#f0ecfa] rounded-full" />
-            <div className="w-10 h-5 bg-[#f0ecfa] rounded-full" />
+            <div className="w-12 h-5 bg-[#ECE7DC] rounded-full" />
+            <div className="w-16 h-5 bg-[#ECE7DC] rounded-full" />
+            <div className="w-10 h-5 bg-[#ECE7DC] rounded-full" />
           </div>
           <div className="flex gap-4">
-            <div className="w-16 h-3 bg-[#f0ecfa] rounded" />
-            <div className="w-12 h-3 bg-[#f0ecfa] rounded" />
-            <div className="w-12 h-3 bg-[#f0ecfa] rounded" />
+            <div className="w-16 h-3 bg-[#ECE7DC] rounded" />
+            <div className="w-12 h-3 bg-[#ECE7DC] rounded" />
+            <div className="w-12 h-3 bg-[#ECE7DC] rounded" />
           </div>
         </div>
       </div>
@@ -332,9 +332,9 @@ export default function CommunityFeed() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fbfaff] text-[#14102b] pt-24">
+    <div className="min-h-screen bg-[#F4F1EA] text-[#121212] pt-24">
       {/* Top Nav */}
-      <div className="sticky top-24 z-40 bg-white/90 backdrop-blur-xl border-b border-[#e8e3f5]">
+      <div className="sticky top-24 z-40 bg-white/90 backdrop-blur-xl border-b border-[#ECE7DC]">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-4 flex items-center justify-between">
           <h1 className="text-2xl font-bold">Community</h1>
           <Link
@@ -359,7 +359,7 @@ export default function CommunityFeed() {
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   sortBy === opt.value
                     ? 'bg-purple-600 text-white shadow-lg shadow-purple-600/25'
-                    : 'bg-white text-slate-600 hover:bg-[#f0ecfa]'
+                    : 'bg-white text-slate-600 hover:bg-[#ECE7DC]'
                 }`}
               >
                 <Icon size={16} />
@@ -378,7 +378,7 @@ export default function CommunityFeed() {
               className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap transition-all ${
                 selectedCategory === cat.value
                   ? 'bg-purple-600/20 text-purple-700 border border-purple-500/50'
-                  : 'bg-white text-slate-600 border border-transparent hover:bg-[#f0ecfa]'
+                  : 'bg-white text-slate-600 border border-transparent hover:bg-[#ECE7DC]'
               }`}
             >
               {cat.label}
@@ -397,12 +397,12 @@ export default function CommunityFeed() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search projects..."
-            className="w-full bg-white border border-[#e8e3f5] rounded-xl pl-10 pr-10 py-3 text-[#14102b] placeholder-slate-400 focus:outline-none focus:border-purple-500 transition-colors"
+            className="w-full bg-white border border-[#ECE7DC] rounded-xl pl-10 pr-10 py-3 text-[#121212] placeholder-slate-400 focus:outline-none focus:border-purple-500 transition-colors"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#14102b] transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#121212] transition-colors"
             >
               <X size={16} />
             </button>
@@ -445,7 +445,7 @@ export default function CommunityFeed() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.95 }}
                       transition={{ delay: idx * 0.03 }}
-                      className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] hover:border-purple-500/30 transition-all group"
+                      className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] hover:border-purple-500/30 transition-all group"
                     >
                       <div className="flex p-4 gap-4">
                         {/* Vote Column */}
@@ -506,7 +506,7 @@ export default function CommunityFeed() {
                             to={`/community/${post.id}`}
                             className="block group/title"
                           >
-                            <h3 className="text-base font-semibold text-[#14102b] group-hover/title:text-purple-700 transition-colors mb-1 break-words line-clamp-2">
+                            <h3 className="text-base font-semibold text-[#121212] group-hover/title:text-purple-700 transition-colors mb-1 break-words line-clamp-2">
                               {post.title}
                             </h3>
                           </Link>
@@ -536,7 +536,7 @@ export default function CommunityFeed() {
                           <div className="flex items-center gap-4 text-slate-500">
                             <Link
                               to={`/community/${post.id}`}
-                              className="flex items-center gap-1 text-xs hover:text-[#14102b] transition-colors"
+                              className="flex items-center gap-1 text-xs hover:text-[#121212] transition-colors"
                             >
                               <MessageCircle size={14} />
                               {post.comment_count}
@@ -547,7 +547,7 @@ export default function CommunityFeed() {
                             </span>
                             <button
                               onClick={() => handleShare(post.id)}
-                              className="flex items-center gap-1 text-xs hover:text-[#14102b] transition-colors"
+                              className="flex items-center gap-1 text-xs hover:text-[#121212] transition-colors"
                             >
                               <Share2 size={14} />
                               {post.share_count}
@@ -555,7 +555,7 @@ export default function CommunityFeed() {
                             <button
                               onClick={() => handleSave(post.id)}
                               className={`flex items-center gap-1 text-xs transition-colors ${
-                                post.is_saved ? 'text-yellow-600' : 'hover:text-[#14102b]'
+                                post.is_saved ? 'text-yellow-600' : 'hover:text-[#121212]'
                               }`}
                             >
                               <Bookmark size={14} fill={post.is_saved ? 'currentColor' : 'none'} />
@@ -566,7 +566,7 @@ export default function CommunityFeed() {
                                 href={post.github_link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-1 text-xs hover:text-[#14102b] transition-colors"
+                                className="flex items-center gap-1 text-xs hover:text-[#121212] transition-colors"
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <Github size={14} />
@@ -577,7 +577,7 @@ export default function CommunityFeed() {
                                 href={post.website_link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-1 text-xs hover:text-[#14102b] transition-colors"
+                                className="flex items-center gap-1 text-xs hover:text-[#121212] transition-colors"
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <ExternalLink size={14} />
@@ -610,7 +610,7 @@ export default function CommunityFeed() {
                     <button
                       onClick={loadMore}
                       disabled={loadingMore}
-                      className="flex items-center gap-2 px-6 py-2.5 bg-white hover:bg-[#f0ecfa] border border-[#e8e3f5] rounded-lg text-sm font-medium transition-colors disabled:opacity-50"
+                      className="flex items-center gap-2 px-6 py-2.5 bg-white hover:bg-[#ECE7DC] border border-[#ECE7DC] rounded-lg text-sm font-medium transition-colors disabled:opacity-50"
                     >
                       {loadingMore ? (
                         <>
@@ -630,8 +630,8 @@ export default function CommunityFeed() {
           {/* Right Sidebar */}
           <aside className="hidden lg:block w-72 flex-shrink-0 space-y-6">
             {/* Top Builders */}
-            <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] p-4">
-              <h3 className="font-semibold text-[#14102b] mb-3 flex items-center gap-2">
+            <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] p-4">
+              <h3 className="font-semibold text-[#121212] mb-3 flex items-center gap-2">
                 <Trophy size={18} className="text-yellow-600" />
                 Top Builders
               </h3>
@@ -684,8 +684,8 @@ export default function CommunityFeed() {
             </div>
 
             {/* Popular Tags */}
-            <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] p-4">
-              <h3 className="font-semibold text-[#14102b] mb-3 flex items-center gap-2">
+            <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] p-4">
+              <h3 className="font-semibold text-[#121212] mb-3 flex items-center gap-2">
                 <Tag size={18} className="text-purple-600" />
                 Popular Tags
               </h3>
@@ -709,8 +709,8 @@ export default function CommunityFeed() {
             </div>
 
             {/* Categories */}
-            <div className="bg-white border border-[#e8e3f5] rounded-xl shadow-[0_1px_3px_rgba(20,16,43,0.05)] p-4">
-              <h3 className="font-semibold text-[#14102b] mb-3">Categories</h3>
+            <div className="bg-white border border-[#ECE7DC] rounded-xl shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] p-4">
+              <h3 className="font-semibold text-[#121212] mb-3">Categories</h3>
               <div className="space-y-1">
                 {CATEGORIES.filter((c) => c.value !== 'all').map((cat) => (
                   <button
@@ -719,7 +719,7 @@ export default function CommunityFeed() {
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors ${
                       selectedCategory === cat.value
                         ? 'bg-purple-600/20 text-purple-700'
-                        : 'text-slate-600 hover:bg-[#f6f3ff]'
+                        : 'text-slate-600 hover:bg-[#F4F1EA]'
                     }`}
                   >
                     <span>{cat.label}</span>

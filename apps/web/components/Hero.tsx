@@ -21,8 +21,8 @@ const Hero: React.FC = () => {
         style={{ y: bgY }}
         className="absolute inset-0 z-0"
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A] via-[#1E1B4B]/80 to-[#0F172A]/40"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(124,58,237,0.12),transparent_70%)]"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A] via-[#121212]/80 to-[#0F172A]/40"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(31, 138, 76,0.12),transparent_70%)]"></div>
         <div className="absolute inset-0 bg-grid-tech opacity-[0.15]"></div>
       </motion.div>
 
@@ -35,7 +35,7 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, ease: [0.19, 1, 0.22, 1] }}
-              className="inline-flex items-center gap-3 sm:gap-4 mb-8 sm:mb-10 bg-[#7C3AED] px-4 py-2 sm:px-6 sm:py-2.5 rounded-xl shadow-2xl shadow-[#7C3AED]/20"
+              className="inline-flex items-center gap-3 sm:gap-4 mb-8 sm:mb-10 bg-[#1F8A4C] px-4 py-2 sm:px-6 sm:py-2.5 rounded-xl shadow-2xl shadow-[#1F8A4C]/20"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-white"></span>
               <span className="font-mono text-[9px] sm:text-[11px] text-white font-bold tracking-[0.4em] sm:tracking-[0.5em] uppercase">Protocol_v3.0.1 // Active</span>
@@ -52,7 +52,7 @@ const Hero: React.FC = () => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 2, ease: [0.19, 1, 0.22, 1], delay: 0.3 }}
-                className="text-[#7C3AED] italic font-poppins lowercase font-normal tracking-tight block"
+                className="text-[#1F8A4C] italic font-poppins lowercase font-normal tracking-tight block"
               >
                 Readiness.
               </motion.span>
@@ -77,7 +77,7 @@ const Hero: React.FC = () => {
                 onClick={() => navigate('/learn/courses')}
                 whileHover={{ scale: 0.96 }}
                 whileTap={{ scale: 0.92 }}
-                className="px-10 py-5 sm:px-12 sm:py-7 bg-[#7C3AED] text-white font-bold rounded-2xl shadow-3xl shadow-[#7C3AED]/40 text-[10px] sm:text-xs tracking-[0.4em] uppercase group overflow-hidden relative"
+                className="px-10 py-5 sm:px-12 sm:py-7 bg-[#1F8A4C] text-white font-bold rounded-2xl shadow-3xl shadow-[#1F8A4C]/40 text-[10px] sm:text-xs tracking-[0.4em] uppercase group overflow-hidden relative"
               >
                 <span className="relative z-10">Explore Standards</span>
                 <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></div>
@@ -89,7 +89,7 @@ const Hero: React.FC = () => {
                 }}
                 whileHover={{ scale: 0.96 }}
                 whileTap={{ scale: 0.92 }}
-                className="px-10 py-5 sm:px-12 sm:py-7 bg-white/5 text-white font-bold rounded-2xl border border-white/20 hover:border-[#7C3AED] transition-all text-[10px] sm:text-xs tracking-[0.4em] uppercase backdrop-blur-sm"
+                className="px-10 py-5 sm:px-12 sm:py-7 bg-white/5 text-white font-bold rounded-2xl border border-white/20 hover:border-[#1F8A4C] transition-all text-[10px] sm:text-xs tracking-[0.4em] uppercase backdrop-blur-sm"
               >
                 How it works
               </motion.button>
@@ -104,7 +104,7 @@ const Hero: React.FC = () => {
             className="hidden lg:block relative lg:ml-auto"
           >
             <div className="relative z-10 aspect-[4/5] w-full max-w-lg">
-              <div className="absolute inset-0 bg-[#7C3AED]/20 blur-[120px] rounded-full animate-pulse" />
+              <div className="absolute inset-0 bg-[#1F8A4C]/20 blur-[120px] rounded-full animate-pulse" />
               <div className="relative h-full w-full rounded-[4.5rem] overflow-hidden border-8 border-white/5 shadow-[0_50px_100px_rgba(0,0,0,0.5)]">
                 <WebImage
                   src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1200"
@@ -131,7 +131,7 @@ const Hero: React.FC = () => {
                     key={i}
                     animate={{ opacity: [0.2, 1, 0.2] }}
                     transition={{ duration: 2, repeat: Infinity, delay: i * 0.2 }}
-                    className="w-2 h-2 rounded-full bg-[#7C3AED]"
+                    className="w-2 h-2 rounded-full bg-[#1F8A4C]"
                   />
                 ))}
               </div>
@@ -147,7 +147,7 @@ const Hero: React.FC = () => {
           transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
           className="w-24 h-24 sm:w-32 sm:h-32 border border-white/5 rounded-full flex items-center justify-center p-2"
         >
-          <div className="w-full h-full border-t border-[#7C3AED]/40 rounded-full"></div>
+          <div className="w-full h-full border-t border-[#1F8A4C]/40 rounded-full"></div>
         </motion.div>
         <div className="absolute inset-0 flex items-center justify-center font-mono text-[8px] text-white/20 tracking-widest uppercase">
           Audit Cycle

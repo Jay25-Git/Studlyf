@@ -23,7 +23,7 @@ export function TreeLine({ fromX, fromY, toX, toY }: TreeLineProps) {
   return (
     <mesh position={[mid.x, mid.y, 0]} rotation={[0, 0, angle]}>
       <boxGeometry args={[len, 0.06, 0.06]} />
-      <meshStandardMaterial color="#a78bfa" emissive="#7c3aed" emissiveIntensity={0.4} transparent opacity={0.7} />
+      <meshStandardMaterial color="#7FD3A0" emissive="#1F8A4C" emissiveIntensity={0.4} transparent opacity={0.7} />
     </mesh>
   );
 }

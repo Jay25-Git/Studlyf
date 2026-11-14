@@ -123,7 +123,7 @@ const LandingHero: React.FC = () => {
                             </motion.div>
                         </div>
 
-                        <p aria-hidden="true" className="text-[60px] sm:text-[100px] md:text-[140px] font-['Poppins'] font-bold text-black leading-none tracking-tight relative z-20">
+                        <p aria-hidden="true" className="text-[60px] sm:text-[100px] md:text-[140px] font-['Manrope'] font-bold text-black leading-none tracking-tight relative z-20">
                             Learn
                         </p>
 
@@ -157,7 +157,7 @@ const LandingHero: React.FC = () => {
                             </div>
                         </div>
 
-                        <p aria-hidden="true" className="text-[60px] sm:text-[100px] md:text-[140px] font-['Poppins'] font-bold text-black leading-[1.1] tracking-tight flex items-center relative z-20 pb-4">
+                        <p aria-hidden="true" className="text-[60px] sm:text-[100px] md:text-[140px] font-['Manrope'] font-bold text-black leading-[1.1] tracking-tight flex items-center relative z-20 pb-4">
                             <span>by&nbsp;</span>
                             <span className="relative inline-block min-w-[200px] sm:min-w-[320px] md:min-w-[580px]">
                                 <AnimatePresence mode="wait">

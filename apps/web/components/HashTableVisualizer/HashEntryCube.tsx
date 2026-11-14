@@ -27,7 +27,7 @@ export function HashEntryCube({ entry, x, y, z }: HashEntryCubeProps) {
     groupRef.current.scale.setScalar(nextScale);
   });
 
-  const baseColor = entry.highlighted ? '#facc15' : '#7c3aed';
+  const baseColor = entry.highlighted ? '#facc15' : '#1F8A4C';
 
   return (
     <group ref={groupRef} position={[x, y, z]}>
@@ -35,7 +35,7 @@ export function HashEntryCube({ entry, x, y, z }: HashEntryCubeProps) {
         <meshStandardMaterial color={baseColor} emissive={baseColor} emissiveIntensity={0.35} metalness={0.3} roughness={0.4} transparent opacity={0.9} />
       </RoundedBox>
       <Text position={[0, 0.12, 0.42]} fontSize={0.2} color="white" anchorX="center" anchorY="middle">{`k:${entry.key}`}</Text>
-      <Text position={[0, -0.15, 0.42]} fontSize={0.18} color="#c4b5fd" anchorX="center" anchorY="middle">{`v:${entry.value}`}</Text>
+      <Text position={[0, -0.15, 0.42]} fontSize={0.18} color="#7FD3A0" anchorX="center" anchorY="middle">{`v:${entry.value}`}</Text>
     </group>
   );
 }

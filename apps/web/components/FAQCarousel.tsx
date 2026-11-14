@@ -59,7 +59,7 @@ const FAQCarousel: React.FC = () => {
   };
 
   return (
-    <section className="py-20 bg-[#F5F3FF] overflow-hidden">
+    <section className="py-20 bg-[#F4F1EA] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
 
@@ -70,7 +70,7 @@ const FAQCarousel: React.FC = () => {
             transition={{ delay: 0.1 }}
             className="text-5xl sm:text-6xl font-black text-[#111827] uppercase tracking-tighter font-poppins"
           >
-            The Standard, <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B] inline-block">CLARIFIED.</span>
+            The Standard, <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block">CLARIFIED.</span>
           </motion.h3>
         </div>
 
@@ -78,14 +78,14 @@ const FAQCarousel: React.FC = () => {
           {/* Navigation Arrows */}
           <button
             onClick={handlePrev}
-            className="absolute left-8 z-20 p-5 rounded-full bg-white/80 backdrop-blur-md shadow-2xl border border-gray-100 text-[#7C3AED] hover:scale-110 active:scale-95 transition-all focus:outline-none cursor-pointer"
+            className="absolute left-8 z-20 p-5 rounded-full bg-white/80 backdrop-blur-md shadow-2xl border border-gray-100 text-[#1F8A4C] hover:scale-110 active:scale-95 transition-all focus:outline-none cursor-pointer"
           >
             <ChevronLeft className="w-10 h-10" />
           </button>
 
           <button
             onClick={handleNext}
-            className="absolute right-8 z-20 p-5 rounded-full bg-white/80 backdrop-blur-md shadow-2xl border border-gray-100 text-[#7C3AED] hover:scale-110 active:scale-95 transition-all focus:outline-none cursor-pointer"
+            className="absolute right-8 z-20 p-5 rounded-full bg-white/80 backdrop-blur-md shadow-2xl border border-gray-100 text-[#1F8A4C] hover:scale-110 active:scale-95 transition-all focus:outline-none cursor-pointer"
           >
             <ChevronRight className="w-10 h-10" />
           </button>
@@ -132,7 +132,7 @@ const FAQCarousel: React.FC = () => {
                   >
                     <div
                       onClick={() => !isCenter && (isLeft ? handlePrev() : handleNext())}
-                      className={`bg-white rounded-[2.5rem] p-8 border border-gray-100 shadow-[0_24px_48px_-12px_rgba(124,58,237,0.08)] overflow-hidden group cursor-pointer transition-all duration-500 font-poppins ${isCenter ? 'ring-2 ring-[#7C3AED]/20 shadow-[0_24px_56px_-14px_rgba(124,58,237,0.15)] bg-white/95 backdrop-blur-sm' : 'hover:scale-[1.02]'
+                      className={`bg-white rounded-[2.5rem] p-8 border border-gray-100 shadow-[0_24px_48px_-12px_rgba(31, 138, 76,0.08)] overflow-hidden group cursor-pointer transition-all duration-500 font-poppins ${isCenter ? 'ring-2 ring-[#1F8A4C]/20 shadow-[0_24px_56px_-14px_rgba(31, 138, 76,0.15)] bg-white/95 backdrop-blur-sm' : 'hover:scale-[1.02]'
                         }`}
                     >
                       <div className="h-48 rounded-2xl mb-8 overflow-hidden bg-white">
@@ -159,7 +159,7 @@ const FAQCarousel: React.FC = () => {
                             e.stopPropagation();
                             navigate(item.route);
                           }}
-                          className="mt-8 text-[10px] font-black text-[#7C3AED] uppercase tracking-[0.2em] flex items-center gap-3 hover:gap-5 transition-all group/btn font-poppins"
+                          className="mt-8 text-[10px] font-black text-[#1F8A4C] uppercase tracking-[0.2em] flex items-center gap-3 hover:gap-5 transition-all group/btn font-poppins"
                         >
                           Know More <ChevronRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
                         </motion.button>
@@ -177,7 +177,7 @@ const FAQCarousel: React.FC = () => {
             <button
               key={index}
               onClick={() => setCurrentIndex(index)}
-              className={`h-1.5 transition-all duration-300 rounded-full ${index === currentIndex ? 'w-8 bg-[#7C3AED]' : 'w-2 bg-gray-200 hover:bg-gray-300'
+              className={`h-1.5 transition-all duration-300 rounded-full ${index === currentIndex ? 'w-8 bg-[#1F8A4C]' : 'w-2 bg-gray-200 hover:bg-gray-300'
                 }`}
             />
           ))}

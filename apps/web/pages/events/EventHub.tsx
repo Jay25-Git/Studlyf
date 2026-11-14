@@ -715,7 +715,7 @@ const EventHub: React.FC = () => {
                                                     {dynamicFields.map((field: any) => {
                                                         const key = `${submissionStage!.id}-${field.id}`;
                                                         const fieldType = (field.type || 'text').toLowerCase();
-                                                        const inputClass = "w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-medium text-slate-900 outline-none focus:ring-4 focus:ring-purple-50 focus:border-[#6C3BFF]/30 transition-all";
+                                                        const inputClass = "w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-medium text-slate-900 outline-none focus:ring-4 focus:ring-purple-50 focus:border-[#1F8A4C]/30 transition-all";
 
                                                         return (
                                                             <div key={field.id} className="space-y-3">
@@ -870,7 +870,7 @@ const EventHub: React.FC = () => {
                                                     <button
                                                         type="submit"
                                                         disabled={submitting === submissionStage?.id}
-                                                        className="w-full py-5 bg-gradient-to-r from-[#6C3BFF] to-purple-700 text-white rounded-[2rem] font-black uppercase tracking-widest text-[11px] hover:shadow-2xl hover:shadow-purple-500/30 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                                                        className="w-full py-5 bg-gradient-to-r from-[#1F8A4C] to-purple-700 text-white rounded-[2rem] font-black uppercase tracking-widest text-[11px] hover:shadow-2xl hover:shadow-purple-500/30 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                                                     >
                                                         {submitting === submissionStage?.id ? (
                                                             <><Loader2 size={16} className="animate-spin" /> Submitting...</>
@@ -892,9 +892,9 @@ const EventHub: React.FC = () => {
                                         <div className="p-6 bg-slate-50 border border-slate-100 rounded-[2rem] space-y-3">
                                             <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Submission Guidelines</p>
                                             <ul className="space-y-2 text-sm text-slate-600 font-medium">
-                                                <li className="flex items-start gap-2"><span className="text-[#6C3BFF] font-black mt-0.5">→</span> Fill all required fields marked with *.</li>
-                                                <li className="flex items-start gap-2"><span className="text-[#6C3BFF] font-black mt-0.5">→</span> You can re-submit before the deadline to update your project.</li>
-                                                <li className="flex items-start gap-2"><span className="text-[#6C3BFF] font-black mt-0.5">→</span> Scores and rubrics are confidential — managed by institution judges.</li>
+                                                <li className="flex items-start gap-2"><span className="text-[#1F8A4C] font-black mt-0.5">→</span> Fill all required fields marked with *.</li>
+                                                <li className="flex items-start gap-2"><span className="text-[#1F8A4C] font-black mt-0.5">→</span> You can re-submit before the deadline to update your project.</li>
+                                                <li className="flex items-start gap-2"><span className="text-[#1F8A4C] font-black mt-0.5">→</span> Scores and rubrics are confidential — managed by institution judges.</li>
                                                 {needsTeam && (
                                                     <li className="flex items-start gap-2"><span className="text-amber-500 font-black mt-0.5">⚠</span> Only the team leader can submit on behalf of the team.</li>
                                                 )}
@@ -1029,7 +1029,7 @@ const EventHub: React.FC = () => {
                                                     <button
                                                         onClick={generateInvite}
                                                         disabled={working}
-                                                        className="px-8 py-4 rounded-2xl bg-[#6C3BFF] text-white text-[10px] font-black uppercase tracking-widest hover:bg-purple-700 transition-all shadow-xl shadow-purple-900/10"
+                                                        className="px-8 py-4 rounded-2xl bg-[#1F8A4C] text-white text-[10px] font-black uppercase tracking-widest hover:bg-purple-700 transition-all shadow-xl shadow-purple-900/10"
                                                     >
                                                         {working ? 'Generating...' : 'Generate Invite Code'}
                                                     </button>

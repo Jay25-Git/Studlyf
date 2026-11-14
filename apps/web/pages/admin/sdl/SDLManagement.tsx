@@ -67,7 +67,7 @@ const statusColor = (s: string) => {
     case 'in_progress': return 'text-amber-700 bg-amber-500/10 border-amber-500/20';
     case 'completed': return 'text-blue-600 bg-blue-500/10 border-blue-500/20';
     case 'archived': return 'text-slate-600 bg-gray-500/10 border-gray-500/20';
-    default: return 'text-slate-500 bg-white border-[#e8e3f5]';
+    default: return 'text-slate-500 bg-white border-[#ECE7DC]';
   }
 };
 
@@ -194,23 +194,23 @@ const SDLManagement: React.FC = () => {
       {/* ── Header ── */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-3xl font-bold text-[#14102b] tracking-tight flex items-center gap-3">
+          <h1 className="text-xl sm:text-3xl font-bold text-[#121212] tracking-tight flex items-center gap-3">
             <Layers size={28} className="text-purple-600" />
-            Build A <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B]">Project</span>
+            Build A <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">Project</span>
           </h1>
           <p className="text-slate-500 text-sm mt-1">Manage projects, teams, and collaboration across the platform.</p>
         </div>
         <div className="flex items-center gap-3">
           <button
             onClick={fetchAll}
-            className="px-4 py-2 bg-white hover:bg-[#f6f3ff] border border-[#e8e3f5] rounded-xl text-xs font-bold text-[#14102b] transition-all flex items-center gap-2"
+            className="px-4 py-2 bg-white hover:bg-[#F4F1EA] border border-[#ECE7DC] rounded-xl text-xs font-bold text-[#121212] transition-all flex items-center gap-2"
           >
             <RefreshCw size={14} /> Refresh
           </button>
           <button
             onClick={handleSeed}
             disabled={seeding}
-            className="px-4 py-2 bg-[#7C3AED] hover:bg-[#6D28D9] rounded-xl text-xs font-bold text-white transition-all shadow-lg shadow-purple-500/20 flex items-center gap-2 disabled:opacity-50"
+            className="px-4 py-2 bg-[#1F8A4C] hover:bg-[#166B3A] rounded-xl text-xs font-bold text-white transition-all shadow-lg shadow-purple-500/20 flex items-center gap-2 disabled:opacity-50"
           >
             <Database size={14} />
             {seeding ? 'Seeding...' : 'Seed Projects'}
@@ -222,7 +222,7 @@ const SDLManagement: React.FC = () => {
       {loading ? (
         <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-3">
           {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="bg-white border border-[#e8e3f5] rounded-2xl p-5 animate-pulse h-24" />
+            <div key={i} className="bg-white border border-[#ECE7DC] rounded-2xl p-5 animate-pulse h-24" />
           ))}
         </div>
       ) : (
@@ -233,10 +233,10 @@ const SDLManagement: React.FC = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
-              className="bg-white shadow-sm border border-[#e8e3f5] rounded-2xl p-4 hover:bg-[#f6f3ff] transition-all"
+              className="bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-4 hover:bg-[#F4F1EA] transition-all"
             >
               <kpi.icon size={18} className={`${kpi.color} mb-2`} />
-              <div className="text-xl font-bold text-[#14102b]">{kpi.value}</div>
+              <div className="text-xl font-bold text-[#121212]">{kpi.value}</div>
               <div className="text-[10px] text-slate-500 uppercase tracking-widest font-bold mt-0.5">{kpi.label}</div>
             </motion.div>
           ))}
@@ -251,8 +251,8 @@ const SDLManagement: React.FC = () => {
             key={s}
             onClick={() => setFilterStatus(s)}
             className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${filterStatus === s
-              ? 'bg-[#7C3AED]/20 text-[#7C3AED] border border-[#7C3AED]/30'
-              : 'text-slate-500 hover:text-slate-700 border border-transparent hover:border-[#e8e3f5]'
+              ? 'bg-[#1F8A4C]/20 text-[#1F8A4C] border border-[#1F8A4C]/30'
+              : 'text-slate-500 hover:text-slate-700 border border-transparent hover:border-[#ECE7DC]'
               }`}
           >
             {s || 'All'}
@@ -264,23 +264,23 @@ const SDLManagement: React.FC = () => {
       {loading ? (
         <div className="text-center py-16 text-slate-500 text-sm animate-pulse">Loading projects...</div>
       ) : projects.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-2xl border border-[#e8e3f5]">
+        <div className="text-center py-20 bg-white rounded-2xl border border-[#ECE7DC]">
           <Database size={40} className="mx-auto text-slate-400 mb-4" />
           <p className="text-slate-500 text-sm mb-2">No SDL projects in database yet.</p>
           <p className="text-slate-400 text-xs mb-6">Click "Seed Projects" to populate the lab with starter projects.</p>
           <button
             onClick={handleSeed}
             disabled={seeding}
-            className="px-6 py-3 bg-[#7C3AED] rounded-xl text-xs font-bold text-white disabled:opacity-50"
+            className="px-6 py-3 bg-[#1F8A4C] rounded-xl text-xs font-bold text-white disabled:opacity-50"
           >
             {seeding ? 'Seeding...' : 'Seed 6 Starter Projects'}
           </button>
         </div>
       ) : (
-        <div className="bg-white shadow-sm rounded-2xl border border-[#e8e3f5] overflow-hidden">
+        <div className="bg-white shadow-sm rounded-2xl border border-[#ECE7DC] overflow-hidden">
           {/* Table Header */}
           <div className="overflow-x-auto">
-          <div className="grid grid-cols-12 gap-3 px-3 sm:px-6 py-3 border-b border-[#e8e3f5] text-[10px] font-bold text-slate-500 uppercase tracking-widest min-w-[700px]">
+          <div className="grid grid-cols-12 gap-3 px-3 sm:px-6 py-3 border-b border-[#ECE7DC] text-[10px] font-bold text-slate-500 uppercase tracking-widest min-w-[700px]">
             <div className="col-span-3">Project</div>
             <div className="col-span-1">Type</div>
             <div className="col-span-1">Status</div>
@@ -299,11 +299,11 @@ const SDLManagement: React.FC = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, height: 0 }}
-                className="grid grid-cols-12 gap-3 px-3 sm:px-6 py-4 border-b border-[#e8e3f5] hover:bg-[#f6f3ff] transition-colors items-center group min-w-[700px]"
+                className="grid grid-cols-12 gap-3 px-3 sm:px-6 py-4 border-b border-[#ECE7DC] hover:bg-[#F4F1EA] transition-colors items-center group min-w-[700px]"
               >
                 {/* Title + Owner */}
                 <div className="col-span-3">
-                  <span className="text-sm font-semibold text-[#14102b] block truncate group-hover:text-purple-700 transition-colors">
+                  <span className="text-sm font-semibold text-[#121212] block truncate group-hover:text-purple-700 transition-colors">
                     {project.title}
                   </span>
                   <span className="text-[10px] text-slate-500">{project.owner_name}</span>

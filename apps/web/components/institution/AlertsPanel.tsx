@@ -78,20 +78,20 @@ const AlertsPanel: React.FC<AlertsPanelProps> = ({ institutionId, onUpgrade }) =
                 <div className="flex items-center gap-6 border-b border-slate-50">
                     <button 
                         onClick={() => setActiveTab('upcoming')}
-                        className={`text-[11px] font-black uppercase tracking-[0.2em] relative pb-4 transition-all ${activeTab === 'upcoming' ? 'text-[#6C3BFF]' : 'text-slate-400 hover:text-slate-600'}`}
+                        className={`text-[11px] font-black uppercase tracking-[0.2em] relative pb-4 transition-all ${activeTab === 'upcoming' ? 'text-[#1F8A4C]' : 'text-slate-400 hover:text-slate-600'}`}
                     >
                         Upcoming Activity
                         {activeTab === 'upcoming' && (
-                            <motion.div layoutId="panelTab" className="absolute bottom-0 left-0 right-0 h-1 bg-[#6C3BFF] rounded-full" />
+                            <motion.div layoutId="panelTab" className="absolute bottom-0 left-0 right-0 h-1 bg-[#1F8A4C] rounded-full" />
                         )}
                     </button>
                     <button 
                         onClick={() => setActiveTab('new')}
-                        className={`text-[11px] font-black uppercase tracking-[0.2em] relative pb-4 transition-all ${activeTab === 'new' ? 'text-[#6C3BFF]' : 'text-slate-400 hover:text-slate-600'}`}
+                        className={`text-[11px] font-black uppercase tracking-[0.2em] relative pb-4 transition-all ${activeTab === 'new' ? 'text-[#1F8A4C]' : 'text-slate-400 hover:text-slate-600'}`}
                     >
                         What's New
                         {activeTab === 'new' && (
-                            <motion.div layoutId="panelTab" className="absolute bottom-0 left-0 right-0 h-1 bg-[#6C3BFF] rounded-full" />
+                            <motion.div layoutId="panelTab" className="absolute bottom-0 left-0 right-0 h-1 bg-[#1F8A4C] rounded-full" />
                         )}
                     </button>
                 </div>
@@ -112,12 +112,12 @@ const AlertsPanel: React.FC<AlertsPanelProps> = ({ institutionId, onUpgrade }) =
                                 const timeStr = formatTime(item.start_date || item.created_at);
                                 return (
                                     <div key={item._id} className="group flex items-start gap-4 cursor-pointer">
-                                        <div className="w-12 h-12 bg-slate-50 rounded-2xl flex flex-col items-center justify-center border border-slate-100 group-hover:border-[#6C3BFF] transition-colors">
-                                            <span className="text-[10px] font-black text-[#6C3BFF] uppercase tracking-tighter">{timeStr.split(' ')[1]}</span>
+                                        <div className="w-12 h-12 bg-slate-50 rounded-2xl flex flex-col items-center justify-center border border-slate-100 group-hover:border-[#1F8A4C] transition-colors">
+                                            <span className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-tighter">{timeStr.split(' ')[1]}</span>
                                             <span className="text-sm font-black text-slate-900 leading-tight">{timeStr.split(' ')[0]}</span>
                                         </div>
                                         <div className="flex-1">
-                                            <h4 className="font-bold text-slate-900 group-hover:text-[#6C3BFF] transition-colors">{item.title}</h4>
+                                            <h4 className="font-bold text-slate-900 group-hover:text-[#1F8A4C] transition-colors">{item.title}</h4>
                                             <div className="flex items-center gap-2 mt-1">
                                                 <Clock size={12} className="text-slate-300" />
                                                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{formatDateLabel(item.start_date || item.created_at)}</span>
@@ -152,14 +152,14 @@ const AlertsPanel: React.FC<AlertsPanelProps> = ({ institutionId, onUpgrade }) =
                                         initial={{ opacity: 0, x: 20 }}
                                         animate={{ opacity: 1, x: 0 }}
                                         transition={{ delay: idx * 0.1 }}
-                                        className="group relative p-4 bg-slate-50/50 hover:bg-[#6C3BFF]/5 rounded-3xl border border-transparent hover:border-[#6C3BFF]/10 transition-all cursor-pointer"
+                                        className="group relative p-4 bg-slate-50/50 hover:bg-[#1F8A4C]/5 rounded-3xl border border-transparent hover:border-[#1F8A4C]/10 transition-all cursor-pointer"
                                     >
                                         <div className="flex gap-4">
-                                            <div className="w-10 h-10 bg-white rounded-2xl shadow-sm flex items-center justify-center text-slate-400 group-hover:text-[#6C3BFF] transition-all">
+                                            <div className="w-10 h-10 bg-white rounded-2xl shadow-sm flex items-center justify-center text-slate-400 group-hover:text-[#1F8A4C] transition-all">
                                                 <Zap size={18} />
                                             </div>
                                             <div className="flex-1">
-                                                <p className="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#6C3BFF] transition-colors">{n.message || 'Notification'}</p>
+                                                <p className="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#1F8A4C] transition-colors">{n.message || 'Notification'}</p>
                                                 <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">
                                                     {n.created_at ? new Date(n.created_at).toLocaleString() : 'Just now'}
                                                 </p>

@@ -301,7 +301,7 @@ const OpportunitiesManagement: React.FC<OpportunitiesManagementProps> = ({ insti
                             key={tab}
                             onClick={() => { setTypeTab(tab); setSearchQuery(''); }}
                             className={`px-5 py-2 rounded-full text-xs font-bold transition-all ${
-                                typeTab === tab ? 'bg-[#6C3BFF] text-white shadow-lg shadow-[#6C3BFF]/20' : 'bg-white text-slate-500 border border-slate-200 hover:border-slate-300'
+                                typeTab === tab ? 'bg-[#1F8A4C] text-white shadow-lg shadow-[#1F8A4C]/20' : 'bg-white text-slate-500 border border-slate-200 hover:border-slate-300'
                             }`}
                         >
                             {tab}

@@ -8,7 +8,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
     const location = useLocation();
 
     if (loading) {
-        return <div className="h-screen flex items-center justify-center font-mono text-xs tracking-widest uppercase text-[#7C3AED]">Verifying Authority...</div>;
+        return <div className="h-screen flex items-center justify-center font-mono text-xs tracking-widest uppercase text-[#1F8A4C]">Verifying Authority...</div>;
     }
 
     if (!user) {

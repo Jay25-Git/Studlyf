@@ -8,7 +8,7 @@ const highlights = [
     title: 'Career Pathways', 
     desc: 'Goal-based pathways designed to help students learn, build, and grow faster.', 
     icon: Star, 
-    color: 'from-[#FF7AB6] to-[#7C3AED]',
+    color: 'from-[#FF7AB6] to-[#1F8A4C]',
     glow: 'bg-[#FF7AB6]',
     action: 'tracks' as const,
     label: 'Pathways',
@@ -18,7 +18,7 @@ const highlights = [
     title: 'Career Opportunities', 
     desc: 'Discover internships, hackathons, startup roles, workshops, and real exposure.', 
     icon: Calendar, 
-    color: 'from-[#06B6D4] to-[#4F46E5]',
+    color: 'from-[#06B6D4] to-[#166B3A]',
     glow: 'bg-[#06B6D4]',
     action: 'learnHub' as const,
     label: 'Opportunities',
@@ -95,7 +95,7 @@ const ColorfulHighlights: React.FC = () => {
           className="mb-16 sm:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6"
         >
           <div className="max-w-2xl">
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7C3AED] mb-3">Explore Studlyf</h3>
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#1F8A4C] mb-3">Explore Studlyf</h3>
             <p className="text-3xl sm:text-5xl font-black text-[#0F172A] tracking-tight">
               Everything you need to <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-800 to-gray-400">build your future.</span>
             </p>
@@ -121,7 +121,7 @@ const ColorfulHighlights: React.FC = () => {
                 whileHover={{ y: -6 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => handleCardAction(h.action)}
-                className="group text-left rounded-[28px] overflow-hidden bg-white border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.08)] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 relative"
+                className="group text-left rounded-[28px] overflow-hidden bg-white border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.08)] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#1F8A4C]/30 relative"
               >
                 {/* Top decorative gradient bar */}
                 <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${h.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
@@ -142,16 +142,16 @@ const ColorfulHighlights: React.FC = () => {
                   </div>
                   
                   <div className="flex-grow">
-                    <h4 className="font-bold text-xl text-[#0F172A] mb-3 tracking-tight group-hover:text-[#7C3AED] transition-colors duration-300">{h.title}</h4>
+                    <h4 className="font-bold text-xl text-[#0F172A] mb-3 tracking-tight group-hover:text-[#1F8A4C] transition-colors duration-300">{h.title}</h4>
                     <p className="text-[14px] text-[#64748B] leading-relaxed font-medium">{h.desc}</p>
                   </div>
                   
                   <div className="mt-8 pt-4 border-t border-gray-50 flex items-center justify-between">
-                    <span className="text-[12px] font-bold text-[#0F172A] group-hover:text-[#7C3AED] transition-colors duration-300">
+                    <span className="text-[12px] font-bold text-[#0F172A] group-hover:text-[#1F8A4C] transition-colors duration-300">
                       {h.btnText}
                     </span>
-                    <div className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-[#7C3AED]/10 transition-colors duration-300">
-                      <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-[#7C3AED] transition-colors duration-300" />
+                    <div className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-[#1F8A4C]/10 transition-colors duration-300">
+                      <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-[#1F8A4C] transition-colors duration-300" />
                     </div>
                   </div>
                 </div>

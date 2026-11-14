@@ -1788,7 +1788,7 @@ const OpportunityDetails: React.FC = () => {
                                         />
                                     ) : null}
                                     <div 
-                                        className="w-full h-full bg-gradient-to-br from-purple-50 to-indigo-50 text-[#6C3BFF] font-black text-4xl md:text-5xl flex items-center justify-center uppercase drop-shadow-sm"
+                                        className="w-full h-full bg-gradient-to-br from-purple-50 to-indigo-50 text-[#1F8A4C] font-black text-4xl md:text-5xl flex items-center justify-center uppercase drop-shadow-sm"
                                         style={{ display: logoSrc ? 'none' : 'flex' }}
                                     >
                                         {orgDisplay.charAt(0)}
@@ -2043,7 +2043,7 @@ const OpportunityDetails: React.FC = () => {
 
                                                     {/* Right content */}
                                                     <div className={`flex-1 bg-white border rounded-2xl p-5 shadow-sm transition-all ${
-                                                        canAct ? 'hover:border-[#6C3BFF]/40 hover:shadow-md cursor-pointer' : 'opacity-60 cursor-not-allowed'
+                                                        canAct ? 'hover:border-[#1F8A4C]/40 hover:shadow-md cursor-pointer' : 'opacity-60 cursor-not-allowed'
                                                     }`}
                                                         onClick={canAct ? () => handleStageClick(s) : () => !isAuthorized && alert("This stage is locked. Please complete previous stages to unlock.")}
                                                         aria-disabled={!canAct}
@@ -2084,7 +2084,7 @@ const OpportunityDetails: React.FC = () => {
                                                                     <button
                                                                         type="button"
                                                                         onClick={(e) => { e.stopPropagation(); handleStageClick(s); }}
-                                                                        className="px-5 py-2.5 bg-[#6C3BFF] text-white rounded-xl text-xs font-black uppercase tracking-wider hover:bg-purple-700 transition-colors"
+                                                                        className="px-5 py-2.5 bg-[#1F8A4C] text-white rounded-xl text-xs font-black uppercase tracking-wider hover:bg-purple-700 transition-colors"
                                                                     >
                                                                         {actionLabel}
                                                                     </button>
@@ -3035,7 +3035,7 @@ const OpportunityDetails: React.FC = () => {
                                         case 'register':
                                         default:
                                             return (
-                                                <button type="button" onClick={() => setShowRegistrationModal(true)} className="group relative w-full py-4 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white rounded-full text-base md:text-lg font-black tracking-widest uppercase shadow-[0_4px_20px_rgba(108,59,255,0.4)] hover:shadow-[0_8px_30px_rgba(108,59,255,0.6)] transform hover:-translate-y-1 transition-all duration-300 flex justify-center items-center overflow-hidden">
+                                                <button type="button" onClick={() => setShowRegistrationModal(true)} className="group relative w-full py-4 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white rounded-full text-base md:text-lg font-black tracking-widest uppercase shadow-[0_4px_20px_rgba(31, 138, 76,0.4)] hover:shadow-[0_8px_30px_rgba(31, 138, 76,0.6)] transform hover:-translate-y-1 transition-all duration-300 flex justify-center items-center overflow-hidden">
                                                     <div className="absolute inset-0 w-full h-full bg-white/20 blur-xl group-hover:scale-150 transition-transform duration-500 rounded-full scale-0"></div>
                                                     <span className="relative z-10">{regCTA.label}</span>
                                                 </button>
@@ -3160,7 +3160,7 @@ const OpportunityDetails: React.FC = () => {
                                             setCurrentStepIndex(0);
                                             scrollToSection('details');
                                         }}
-                                        className="mt-6 px-6 py-3 bg-[#6C3BFF] text-white rounded-xl font-black text-xs uppercase tracking-wider"
+                                        className="mt-6 px-6 py-3 bg-[#1F8A4C] text-white rounded-xl font-black text-xs uppercase tracking-wider"
                                     >
                                         Go to Details
                                     </button>
@@ -3230,7 +3230,7 @@ const OpportunityDetails: React.FC = () => {
                                                     <button
                                                         type="submit"
                                                         disabled={submitting}
-                                                        className="px-6 py-2.5 bg-[#6C3BFF] hover:bg-purple-700 text-white rounded-xl text-xs font-black uppercase tracking-wider"
+                                                        className="px-6 py-2.5 bg-[#1F8A4C] hover:bg-purple-700 text-white rounded-xl text-xs font-black uppercase tracking-wider"
                                                     >
                                                         {submitting ? <Loader2 size={14} className="animate-spin" /> : submitted ? 'Update Registration' : 'Register'}
                                                     </button>
@@ -3249,12 +3249,12 @@ const OpportunityDetails: React.FC = () => {
                                                     <React.Fragment key={stepItem.id}>
                                                         <div className="flex items-center gap-1.5">
                                                             <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold transition-all
-                                                                ${idx === currentStepIndex ? 'bg-[#6C3BFF] text-white ring-4 ring-purple-100' :
+                                                                ${idx === currentStepIndex ? 'bg-[#1F8A4C] text-white ring-4 ring-purple-100' :
                                                                   idx < currentStepIndex ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-500'}`}
                                                             >
                                                                 {idx < currentStepIndex ? '✓' : idx + 1}
                                                             </div>
-                                                            <span className={`text-[11px] font-bold hidden sm:inline ${idx === currentStepIndex ? 'text-[#6C3BFF]' : 'text-slate-500'}`}>
+                                                            <span className={`text-[11px] font-bold hidden sm:inline ${idx === currentStepIndex ? 'text-[#1F8A4C]' : 'text-slate-500'}`}>
                                                                 {stepItem.title}
                                                             </span>
                                                         </div>
@@ -3294,16 +3294,16 @@ const OpportunityDetails: React.FC = () => {
                                                                     <label className="text-sm font-black text-slate-900">How would you like to participate?</label>
                                                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                                                 {String(opportunity?.participationType || opportunity?.participation_type || 'individual').toLowerCase() === 'both' && (
-                                                                    <button type="button" onClick={() => setTeamAction('individual')} className={`p-4 rounded-xl border-2 text-left transition-all ${teamAction === 'individual' ? 'border-[#6C3BFF] bg-purple-50' : 'border-slate-100 bg-white hover:border-slate-200'}`}>
+                                                                    <button type="button" onClick={() => setTeamAction('individual')} className={`p-4 rounded-xl border-2 text-left transition-all ${teamAction === 'individual' ? 'border-[#1F8A4C] bg-purple-50' : 'border-slate-100 bg-white hover:border-slate-200'}`}>
                                                                         <div className="font-black text-slate-800 text-sm">Individual</div>
                                                                         <div className="text-[10px] text-slate-500 font-bold mt-1">Participate solo</div>
                                                                     </button>
                                                                 )}
-                                                                <button type="button" onClick={() => setTeamAction('create')} className={`p-4 rounded-xl border-2 text-left transition-all ${teamAction === 'create' ? 'border-[#6C3BFF] bg-purple-50' : 'border-slate-100 bg-white hover:border-slate-200'}`}>
+                                                                <button type="button" onClick={() => setTeamAction('create')} className={`p-4 rounded-xl border-2 text-left transition-all ${teamAction === 'create' ? 'border-[#1F8A4C] bg-purple-50' : 'border-slate-100 bg-white hover:border-slate-200'}`}>
                                                                     <div className="font-black text-slate-800 text-sm">Create Team</div>
                                                                     <div className="text-[10px] text-slate-500 font-bold mt-1">Form a new team</div>
                                                                 </button>
-                                                                <button type="button" onClick={() => setTeamAction('join')} className={`p-4 rounded-xl border-2 text-left transition-all ${teamAction === 'join' ? 'border-[#6C3BFF] bg-purple-50' : 'border-slate-100 bg-white hover:border-slate-200'}`}>
+                                                                <button type="button" onClick={() => setTeamAction('join')} className={`p-4 rounded-xl border-2 text-left transition-all ${teamAction === 'join' ? 'border-[#1F8A4C] bg-purple-50' : 'border-slate-100 bg-white hover:border-slate-200'}`}>
                                                                     <div className="font-black text-slate-800 text-sm">Join Team</div>
                                                                     <div className="text-[10px] text-slate-500 font-bold mt-1">Use an invite code</div>
                                                                 </button>
@@ -3340,7 +3340,7 @@ const OpportunityDetails: React.FC = () => {
                                                                     {field.label}
                                                                     {field.required && <span className="text-rose-500">*</span>}
                                                                     {isPrefilled && (
-                                                                        <span className="text-[9px] bg-purple-50 text-[#6C3BFF] border border-purple-100 px-1.5 py-0.5 rounded ml-auto font-bold">
+                                                                        <span className="text-[9px] bg-purple-50 text-[#1F8A4C] border border-purple-100 px-1.5 py-0.5 rounded ml-auto font-bold">
                                                                             Prefilled
                                                                         </span>
                                                                     )}
@@ -3366,9 +3366,9 @@ const OpportunityDetails: React.FC = () => {
                                                                             }}
                                                                         />
                                                                         {uploadingField === field.id ? (
-                                                                            <div className="flex items-center gap-3 p-3 border border-[#6C3BFF]/30 rounded-xl bg-[#6C3BFF]/5 animate-pulse">
-                                                                                <Loader2 className="animate-spin text-[#6C3BFF]" size={18} />
-                                                                                <span className="text-xs text-[#6C3BFF] font-semibold animate-pulse">
+                                                                            <div className="flex items-center gap-3 p-3 border border-[#1F8A4C]/30 rounded-xl bg-[#1F8A4C]/5 animate-pulse">
+                                                                                <Loader2 className="animate-spin text-[#1F8A4C]" size={18} />
+                                                                                <span className="text-xs text-[#1F8A4C] font-semibold animate-pulse">
                                                                                     Uploading your file... Please wait.
                                                                                 </span>
                                                                             </div>
@@ -3441,7 +3441,7 @@ const OpportunityDetails: React.FC = () => {
                                                                         value={regAnswers[field.id] ?? field.prefilled_value ?? ''}
                                                                         onChange={e => setRegAnswers(p => ({ ...p, [field.id]: e.target.value }))}
                                                                         readOnly={isEmail}
-                                                                        className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl outline-none text-sm resize-none min-h-[90px] focus:border-[#6C3BFF] transition-colors"
+                                                                        className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl outline-none text-sm resize-none min-h-[90px] focus:border-[#1F8A4C] transition-colors"
                                                                     />
                                                                 ) : field.type === 'checkbox' ? (
                                                                     <label className="flex items-center gap-3 text-sm text-slate-700 cursor-pointer">
@@ -3449,7 +3449,7 @@ const OpportunityDetails: React.FC = () => {
                                                                             type="checkbox"
                                                                             checked={regAnswers[field.id] === 'true' || regAnswers[field.id] === 'on'}
                                                                             onChange={e => setRegAnswers(p => ({ ...p, [field.id]: e.target.checked ? 'on' : '' }))}
-                                                                            className="rounded border-slate-300 text-[#6C3BFF] focus:ring-[#6C3BFF]"
+                                                                            className="rounded border-slate-300 text-[#1F8A4C] focus:ring-[#1F8A4C]"
                                                                         />
                                                                         {field.label}
                                                                     </label>
@@ -3457,7 +3457,7 @@ const OpportunityDetails: React.FC = () => {
                                                                     <select
                                                                         value={regAnswers[field.id] ?? field.prefilled_value ?? ''}
                                                                         onChange={e => setRegAnswers(p => ({ ...p, [field.id]: e.target.value }))}
-                                                                        className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl outline-none text-sm focus:border-[#6C3BFF] transition-colors"
+                                                                        className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl outline-none text-sm focus:border-[#1F8A4C] transition-colors"
                                                                     >
                                                                         <option value="">Select option</option>
                                                                         {(field.options || []).map((o: string) => (
@@ -3471,7 +3471,7 @@ const OpportunityDetails: React.FC = () => {
                                                                         onChange={e => setRegAnswers(p => ({ ...p, [field.id]: e.target.value }))}
                                                                         readOnly={isEmail}
                                                                         placeholder={field.placeholder || (field.id === 'college' ? (((user?.role as string) === 'professional' || user?.isProfessional) ? 'e.g. Google, Stripe' : 'e.g. Stanford University') : '')}
-                                                                        className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl outline-none text-sm focus:border-[#6C3BFF] transition-colors"
+                                                                        className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl outline-none text-sm focus:border-[#1F8A4C] transition-colors"
                                                                     />
                                                                 )}
                                                                 {field.help_text && (
@@ -3523,7 +3523,7 @@ const OpportunityDetails: React.FC = () => {
                                                                     setCurrentStepIndex(p => Math.min(activeSteps.length - 1, p + 1));
                                                                 }
                                                             }}
-                                                            className="px-6 py-2.5 bg-[#6C3BFF] hover:bg-purple-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all"
+                                                            className="px-6 py-2.5 bg-[#1F8A4C] hover:bg-purple-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all"
                                                         >
                                                             Next
                                                         </button>
@@ -3531,7 +3531,7 @@ const OpportunityDetails: React.FC = () => {
                                                         <button
                                                             type="submit"
                                                             disabled={submitting}
-                                                            className="px-6 py-2.5 bg-[#6C3BFF] hover:bg-purple-700 disabled:opacity-40 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2"
+                                                            className="px-6 py-2.5 bg-[#1F8A4C] hover:bg-purple-700 disabled:opacity-40 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2"
                                                         >
                                                             {submitting ? <Loader2 size={14} className="animate-spin" /> : null}
                                                             {submitting ? 'Submitting...' : submitted ? 'Update Registration' : 'Submit Registration'}

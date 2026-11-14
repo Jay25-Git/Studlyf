@@ -105,11 +105,11 @@ const RightHoverPanel: React.FC = () => {
           <div className={`fixed right-4 bottom-5 z-[9999] transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${menuClosing ? 'opacity-0 scale-90 translate-y-8' : 'opacity-100 scale-100 translate-y-0'}`}>
           <style>{`
         @keyframes floatBob { 0% { transform: translateY(0);} 50% { transform: translateY(-6px);} 100% { transform: translateY(0);} }
-        @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(124,58,237,0.6);} 70% { box-shadow: 0 0 0 18px rgba(124,58,237,0);} 100% { box-shadow: 0 0 0 0 rgba(124,58,237,0);} }
+        @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(31, 138, 76,0.6);} 70% { box-shadow: 0 0 0 18px rgba(31, 138, 76,0);} 100% { box-shadow: 0 0 0 0 rgba(31, 138, 76,0);} }
       `}</style>
           {/* Expanded circular menu */}
           <div className="relative w-[260px] h-[260px]">
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#5b21b6]/90 to-[#7c3aed]/80 shadow-2xl backdrop-blur-md flex items-center justify-center">
+            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#166B3A]/90 to-[#1F8A4C]/80 shadow-2xl backdrop-blur-md flex items-center justify-center">
               <div className="relative flex flex-col items-center pointer-events-none transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)]">
                 <div
                   className="w-24 h-24 rounded-full bg-gradient-to-br from-pink-500 to-violet-500 flex items-center justify-center text-white text-xl font-semibold"

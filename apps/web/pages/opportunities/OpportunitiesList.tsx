@@ -249,9 +249,9 @@ const OpportunitiesList: React.FC = () => {
                             <div className="mt-6 flex gap-3 justify-end">
                                 <button type="button" onClick={() => { setIneligibleModal({ visible: false }); navigate(`/opportunities/${ineligibleModal.opp?._id}`); }} className="px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-bold hover:bg-slate-50">View details</button>
                                 {user ? (
-                                    <button type="button" onClick={() => { setIneligibleModal({ visible: false }); navigate('/my-profile'); }} className="px-4 py-2 rounded-xl bg-[#6C3BFF] text-white text-sm font-black">Update profile</button>
+                                    <button type="button" onClick={() => { setIneligibleModal({ visible: false }); navigate('/my-profile'); }} className="px-4 py-2 rounded-xl bg-[#1F8A4C] text-white text-sm font-black">Update profile</button>
                                 ) : (
-                                    <button type="button" onClick={() => { setIneligibleModal({ visible: false }); navigate(`/login?next=/profile`); }} className="px-4 py-2 rounded-xl bg-[#6C3BFF] text-white text-sm font-black">Login to update</button>
+                                    <button type="button" onClick={() => { setIneligibleModal({ visible: false }); navigate(`/login?next=/profile`); }} className="px-4 py-2 rounded-xl bg-[#1F8A4C] text-white text-sm font-black">Login to update</button>
                                 )}
                                 {(ineligibleModal.opp && (ineligibleModal.opp.contact_email || ineligibleModal.opp.contactEmail)) ? (
                                     <a href={`mailto:${ineligibleModal.opp.contact_email || ineligibleModal.opp.contactEmail}`} className="px-4 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 text-sm font-bold">Contact host</a>

@@ -216,7 +216,7 @@ const PostJobModal: React.FC<PostJobModalProps> = ({ isOpen, onClose, institutio
                     <div className="w-72 bg-white border-r border-slate-200 p-8 flex flex-col shrink-0">
                         <div className="mb-10">
                             <h3 className="text-xl font-bold text-slate-800 flex items-center gap-2">
-                                <Briefcase className="text-[#6C3BFF]" size={24} />
+                                <Briefcase className="text-[#1F8A4C]" size={24} />
                                 Post a Job
                             </h3>
                         </div>
@@ -225,13 +225,13 @@ const PostJobModal: React.FC<PostJobModalProps> = ({ isOpen, onClose, institutio
                             {steps.map((s, idx) => (
                                 <div key={s.id} className="flex items-start gap-4 mb-8 relative">
                                     <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs z-10 transition-all ${
-                                        step === s.id ? 'bg-[#6C3BFF] text-white shadow-lg shadow-purple-100' : 
+                                        step === s.id ? 'bg-[#1F8A4C] text-white shadow-lg shadow-purple-100' : 
                                         step > s.id ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-400'
                                     }`}>
                                         {step > s.id ? '✓' : s.id}
                                     </div>
                                     <div className="flex flex-col pt-1">
-                                        <span className={`text-[13px] font-bold ${step === s.id ? 'text-[#6C3BFF]' : 'text-slate-500'}`}>Step {s.id}</span>
+                                        <span className={`text-[13px] font-bold ${step === s.id ? 'text-[#1F8A4C]' : 'text-slate-500'}`}>Step {s.id}</span>
                                         <span className={`text-[13px] font-medium mt-0.5 ${step === s.id ? 'text-slate-800' : 'text-slate-400'}`}>{s.label}</span>
                                     </div>
                                     {idx < steps.length - 1 && (
@@ -245,7 +245,7 @@ const PostJobModal: React.FC<PostJobModalProps> = ({ isOpen, onClose, institutio
                     {/* Main Content Area */}
                     <div className="flex-1 flex flex-col bg-white overflow-hidden relative">
                         <button onClick={onClose} className="absolute right-6 top-6 z-20 p-2 hover:bg-slate-100 rounded-full text-slate-400 transition-all"><X size={20} /></button>
-                        <div className="h-16 bg-gradient-to-r from-[#6C3BFF] to-[#8E66FF] w-full shrink-0" />
+                        <div className="h-16 bg-gradient-to-r from-[#1F8A4C] to-[#8E66FF] w-full shrink-0" />
 
                         <div className="flex-1 overflow-y-auto p-12 custom-scrollbar">
                             <div className="max-w-3xl mx-auto space-y-8 pb-20">
@@ -255,12 +255,12 @@ const PostJobModal: React.FC<PostJobModalProps> = ({ isOpen, onClose, institutio
                                         <h4 className="text-lg font-bold text-slate-800 border-b pb-2">1. Basic Job Information</h4>
                                         
                                         <div className="flex items-center gap-8 mb-6">
-                                            <label className="group relative w-24 h-24 bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:bg-slate-50 hover:border-[#6C3BFF] transition-all overflow-hidden">
+                                            <label className="group relative w-24 h-24 bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:bg-slate-50 hover:border-[#1F8A4C] transition-all overflow-hidden">
                                                 {logoPreview ? (
                                                     <img src={logoPreview} alt="Company Logo" className="w-full h-full object-cover" />
                                                 ) : (
                                                     <>
-                                                        <Upload className="text-[#6C3BFF] mb-2" size={20} />
+                                                        <Upload className="text-[#1F8A4C] mb-2" size={20} />
                                                         <span className="text-[10px] font-bold text-slate-500 uppercase">Logo</span>
                                                     </>
                                                 )}
@@ -275,18 +275,18 @@ const PostJobModal: React.FC<PostJobModalProps> = ({ isOpen, onClose, institutio
                                         <div className="grid grid-cols-2 gap-6">
                                             <div>
                                                 <label className="block text-xs font-bold text-slate-500 mb-2">Job Title *</label>
-                                                <input type="text" value={formData.jobTitle} onChange={e => setFormData({...formData, jobTitle: e.target.value})} placeholder="e.g. Senior Frontend Engineer" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF]" />
+                                                <input type="text" value={formData.jobTitle} onChange={e => setFormData({...formData, jobTitle: e.target.value})} placeholder="e.g. Senior Frontend Engineer" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C]" />
                                             </div>
                                             <div>
                                                 <label className="block text-xs font-bold text-slate-500 mb-2">Company Name *</label>
-                                                <input type="text" value={formData.companyName} onChange={e => setFormData({...formData, companyName: e.target.value})} placeholder="e.g. Acme Corp" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF]" />
+                                                <input type="text" value={formData.companyName} onChange={e => setFormData({...formData, companyName: e.target.value})} placeholder="e.g. Acme Corp" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C]" />
                                             </div>
                                         </div>
 
                                         <div className="grid grid-cols-2 gap-6">
                                             <div>
                                                 <label className="block text-xs font-bold text-slate-500 mb-2">Job Location Type</label>
-                                                <select value={formData.locationType} onChange={e => setFormData({...formData, locationType: e.target.value})} className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF]">
+                                                <select value={formData.locationType} onChange={e => setFormData({...formData, locationType: e.target.value})} className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C]">
                                                     <option>On-site</option>
                                                     <option>Remote</option>
                                                     <option>Hybrid</option>
@@ -294,7 +294,7 @@ const PostJobModal: React.FC<PostJobModalProps> = ({ isOpen, onClose, institutio
                                             </div>
                                             <div>
                                                 <label className="block text-xs font-bold text-slate-500 mb-2">Employment Type</label>
-                                                <select value={formData.employmentType} onChange={e => setFormData({...formData, employmentType: e.target.value})} className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF]">
+                                                <select value={formData.employmentType} onChange={e => setFormData({...formData, employmentType: e.target.value})} className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C]">
                                                     <option>Full-time</option>
                                                     <option>Part-time</option>
                                                     <option>Contract</option>
@@ -308,15 +308,15 @@ const PostJobModal: React.FC<PostJobModalProps> = ({ isOpen, onClose, institutio
                                         
                                         <div>
                                             <label className="block text-xs font-bold text-slate-500 mb-2">Job Summary</label>
-                                            <textarea rows={3} value={formData.jobSummary} onChange={e => setFormData({...formData, jobSummary: e.target.value})} placeholder="Brief overview of the role..." className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF] resize-none" />
+                                            <textarea rows={3} value={formData.jobSummary} onChange={e => setFormData({...formData, jobSummary: e.target.value})} placeholder="Brief overview of the role..." className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C] resize-none" />
                                         </div>
                                         <div>
                                             <label className="block text-xs font-bold text-slate-500 mb-2">Responsibilities</label>
-                                            <textarea rows={4} value={formData.responsibilities} onChange={e => setFormData({...formData, responsibilities: e.target.value})} placeholder="- Write clean code&#10;- Collaborate with team..." className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF] resize-none" />
+                                            <textarea rows={4} value={formData.responsibilities} onChange={e => setFormData({...formData, responsibilities: e.target.value})} placeholder="- Write clean code&#10;- Collaborate with team..." className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C] resize-none" />
                                         </div>
                                         <div>
                                             <label className="block text-xs font-bold text-slate-500 mb-2">Requirements</label>
-                                            <textarea rows={3} value={formData.requirements} onChange={e => setFormData({...formData, requirements: e.target.value})} placeholder="- 3+ years experience&#10;- React proficiency..." className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF] resize-none" />
+                                            <textarea rows={3} value={formData.requirements} onChange={e => setFormData({...formData, requirements: e.target.value})} placeholder="- 3+ years experience&#10;- React proficiency..." className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C] resize-none" />
                                         </div>
                                     </motion.div>
                                 )}
@@ -329,14 +329,14 @@ const PostJobModal: React.FC<PostJobModalProps> = ({ isOpen, onClose, institutio
                                                 <label className="block text-xs font-bold text-slate-500 mb-2">Min Salary (Annual)</label>
                                                 <div className="relative">
                                                     <DollarSign size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-                                                    <input type="number" value={formData.salaryMin} onChange={e => setFormData({...formData, salaryMin: e.target.value})} placeholder="e.g. 50000" className="w-full pl-10 p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF]" />
+                                                    <input type="number" value={formData.salaryMin} onChange={e => setFormData({...formData, salaryMin: e.target.value})} placeholder="e.g. 50000" className="w-full pl-10 p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C]" />
                                                 </div>
                                             </div>
                                             <div>
                                                 <label className="block text-xs font-bold text-slate-500 mb-2">Max Salary (Annual)</label>
                                                 <div className="relative">
                                                     <DollarSign size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-                                                    <input type="number" value={formData.salaryMax} onChange={e => setFormData({...formData, salaryMax: e.target.value})} placeholder="e.g. 80000" className="w-full pl-10 p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF]" />
+                                                    <input type="number" value={formData.salaryMax} onChange={e => setFormData({...formData, salaryMax: e.target.value})} placeholder="e.g. 80000" className="w-full pl-10 p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C]" />
                                                 </div>
                                             </div>
                                         </div>
@@ -348,7 +348,7 @@ const PostJobModal: React.FC<PostJobModalProps> = ({ isOpen, onClose, institutio
                                                     <button 
                                                         key={benefit} 
                                                         onClick={() => toggleBenefit(benefit)}
-                                                        className={`px-4 py-2 rounded-full text-xs font-bold transition-all border ${formData.benefits.includes(benefit) ? 'bg-[#6C3BFF] text-white border-[#6C3BFF]' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'}`}
+                                                        className={`px-4 py-2 rounded-full text-xs font-bold transition-all border ${formData.benefits.includes(benefit) ? 'bg-[#1F8A4C] text-white border-[#1F8A4C]' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'}`}
                                                     >
                                                         {benefit}
                                                     </button>
@@ -359,7 +359,7 @@ const PostJobModal: React.FC<PostJobModalProps> = ({ isOpen, onClose, institutio
                                         <h4 className="text-lg font-bold text-slate-800 border-b pb-2 mt-8">4. Skills Required</h4>
                                         <div>
                                             <label className="block text-xs font-bold text-slate-500 mb-2">Add Skills (Press Enter)</label>
-                                            <div className="p-2 bg-slate-50 border border-slate-200 rounded-xl focus-within:border-[#6C3BFF] flex flex-wrap gap-2">
+                                            <div className="p-2 bg-slate-50 border border-slate-200 rounded-xl focus-within:border-[#1F8A4C] flex flex-wrap gap-2">
                                                 {formData.skills.map(skill => (
                                                     <span key={skill} className="px-3 py-1 bg-white border border-slate-200 rounded-lg text-xs font-bold flex items-center gap-2">
                                                         {skill}
@@ -379,7 +379,7 @@ const PostJobModal: React.FC<PostJobModalProps> = ({ isOpen, onClose, institutio
 
                                         <h4 className="text-lg font-bold text-slate-800 border-b pb-2 mt-8">5. Experience Level</h4>
                                         <div>
-                                            <select value={formData.experienceLevel} onChange={e => setFormData({...formData, experienceLevel: e.target.value})} className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF]">
+                                            <select value={formData.experienceLevel} onChange={e => setFormData({...formData, experienceLevel: e.target.value})} className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C]">
                                                 <option>Fresher</option>
                                                 <option>0–2 years</option>
                                                 <option>2–5 years</option>
@@ -395,29 +395,29 @@ const PostJobModal: React.FC<PostJobModalProps> = ({ isOpen, onClose, institutio
                                         <div className="grid grid-cols-2 gap-6">
                                             <div>
                                                 <label className="block text-xs font-bold text-slate-500 mb-2">Application Deadline</label>
-                                                <input type="date" value={formData.deadline} onChange={e => setFormData({...formData, deadline: e.target.value})} className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF]" />
+                                                <input type="date" value={formData.deadline} onChange={e => setFormData({...formData, deadline: e.target.value})} className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C]" />
                                             </div>
                                             <div>
                                                 <label className="block text-xs font-bold text-slate-500 mb-2">Number of Openings</label>
-                                                <input type="number" min={1} value={formData.openings} onChange={e => setFormData({...formData, openings: parseInt(e.target.value) || 1})} className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF]" />
+                                                <input type="number" min={1} value={formData.openings} onChange={e => setFormData({...formData, openings: parseInt(e.target.value) || 1})} className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C]" />
                                             </div>
                                         </div>
 
                                         <div>
                                             <label className="block text-xs font-bold text-slate-500 mb-2">Application Method</label>
                                             <div className="flex gap-4 mb-4">
-                                                <button onClick={() => setFormData({...formData, applicationMethod: 'Platform'})} className={`flex-1 py-3 rounded-xl border ${formData.applicationMethod === 'Platform' ? 'bg-[#6C3BFF]/10 border-[#6C3BFF] text-[#6C3BFF] font-bold' : 'bg-slate-50 border-slate-200 text-slate-500'}`}>Apply on Platform</button>
-                                                <button onClick={() => setFormData({...formData, applicationMethod: 'External'})} className={`flex-1 py-3 rounded-xl border ${formData.applicationMethod === 'External' ? 'bg-[#6C3BFF]/10 border-[#6C3BFF] text-[#6C3BFF] font-bold' : 'bg-slate-50 border-slate-200 text-slate-500'}`}>External Link</button>
+                                                <button onClick={() => setFormData({...formData, applicationMethod: 'Platform'})} className={`flex-1 py-3 rounded-xl border ${formData.applicationMethod === 'Platform' ? 'bg-[#1F8A4C]/10 border-[#1F8A4C] text-[#1F8A4C] font-bold' : 'bg-slate-50 border-slate-200 text-slate-500'}`}>Apply on Platform</button>
+                                                <button onClick={() => setFormData({...formData, applicationMethod: 'External'})} className={`flex-1 py-3 rounded-xl border ${formData.applicationMethod === 'External' ? 'bg-[#1F8A4C]/10 border-[#1F8A4C] text-[#1F8A4C] font-bold' : 'bg-slate-50 border-slate-200 text-slate-500'}`}>External Link</button>
                                             </div>
                                             {formData.applicationMethod === 'External' && (
-                                                <input type="url" value={formData.externalLink} onChange={e => setFormData({...formData, externalLink: e.target.value})} placeholder="https://careers.company.com" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF]" />
+                                                <input type="url" value={formData.externalLink} onChange={e => setFormData({...formData, externalLink: e.target.value})} placeholder="https://careers.company.com" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C]" />
                                             )}
                                         </div>
 
                                         <h4 className="text-lg font-bold text-slate-800 border-b pb-2 mt-8">7. Screening Questions (Optional)</h4>
                                         <div>
                                             <div className="flex gap-2 mb-4">
-                                                <input type="text" value={formData.questionInput} onChange={e => setFormData({...formData, questionInput: e.target.value})} placeholder="Add a custom screening question..." className="flex-1 p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF]" />
+                                                <input type="text" value={formData.questionInput} onChange={e => setFormData({...formData, questionInput: e.target.value})} placeholder="Add a custom screening question..." className="flex-1 p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C]" />
                                                 <button onClick={handleAddQuestion} className="px-6 bg-slate-800 text-white rounded-xl font-bold hover:bg-slate-900 transition-all">Add</button>
                                             </div>
                                             <div className="space-y-2">
@@ -433,16 +433,16 @@ const PostJobModal: React.FC<PostJobModalProps> = ({ isOpen, onClose, institutio
                                         <h4 className="text-lg font-bold text-slate-800 border-b pb-2 mt-8">8. Company Details</h4>
                                         <div>
                                             <label className="block text-xs font-bold text-slate-500 mb-2">About Company</label>
-                                            <textarea rows={4} value={formData.aboutCompany} onChange={e => setFormData({...formData, aboutCompany: e.target.value})} placeholder="Describe your company culture, mission..." className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF] resize-none" />
+                                            <textarea rows={4} value={formData.aboutCompany} onChange={e => setFormData({...formData, aboutCompany: e.target.value})} placeholder="Describe your company culture, mission..." className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C] resize-none" />
                                         </div>
                                         <div className="grid grid-cols-2 gap-6 mt-4">
                                             <div>
                                                 <label className="block text-xs font-bold text-slate-500 mb-2">Website URL</label>
-                                                <input type="url" value={formData.websiteUrl} onChange={e => setFormData({...formData, websiteUrl: e.target.value})} placeholder="https://" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF]" />
+                                                <input type="url" value={formData.websiteUrl} onChange={e => setFormData({...formData, websiteUrl: e.target.value})} placeholder="https://" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C]" />
                                             </div>
                                             <div>
                                                 <label className="block text-xs font-bold text-slate-500 mb-2">Industry Type</label>
-                                                <input type="text" value={formData.industryType} onChange={e => setFormData({...formData, industryType: e.target.value})} placeholder="e.g. Technology, Finance" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#6C3BFF]" />
+                                                <input type="text" value={formData.industryType} onChange={e => setFormData({...formData, industryType: e.target.value})} placeholder="e.g. Technology, Finance" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#1F8A4C]" />
                                             </div>
                                         </div>
                                     </motion.div>
@@ -519,7 +519,7 @@ const PostJobModal: React.FC<PostJobModalProps> = ({ isOpen, onClose, institutio
                                     <Save size={16} /> Save Draft
                                 </button>
                                 {step < steps.length ? (
-                                    <button onClick={handleNext} className="px-8 py-3 bg-[#6C3BFF] text-white font-bold rounded-xl hover:bg-[#5B21B6] transition-all shadow-lg shadow-purple-200">
+                                    <button onClick={handleNext} className="px-8 py-3 bg-[#1F8A4C] text-white font-bold rounded-xl hover:bg-[#166B3A] transition-all shadow-lg shadow-purple-200">
                                         Next Step
                                     </button>
                                 ) : (

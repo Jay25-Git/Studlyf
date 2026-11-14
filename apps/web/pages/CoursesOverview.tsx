@@ -81,7 +81,7 @@ const DarkCourseCard = ({
   return (
     <motion.div
       whileHover={{ y: -8 }}
-      className="bg-white border border-[#e8e3f5] rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(20,16,43,0.05)] hover:shadow-[0_12px_30px_rgba(108,43,255,0.15)] transition-all flex flex-col cursor-pointer group h-full"
+      className="bg-white border border-[#ECE7DC] rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(18, 18, 18,0.05)] hover:shadow-[0_12px_30px_rgba(31, 138, 76,0.15)] transition-all flex flex-col cursor-pointer group h-full"
       onClick={() => onCardClick({ _id, title, description, role_tag, difficulty, skills, duration, image, standard, rating, price, is_bestseller, is_premium, user_state } as Course)}
     >
       <div className="h-40 relative overflow-hidden flex-shrink-0">
@@ -89,21 +89,21 @@ const DarkCourseCard = ({
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-90" />
 
         <div className="absolute top-3 left-3">
-          <span className="bg-gradient-to-r from-[#6C2BFF] to-[#8B5CF6] text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
+          <span className="bg-gradient-to-r from-[#1F8A4C] to-[#1F8A4C] text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
             {is_bestseller ? 'Popular' : is_premium ? 'Premium' : 'Trending'}
           </span>
         </div>
       </div>
 
       <div className="p-5 flex flex-col flex-grow">
-        <span className="text-[#6C2BFF] text-[10px] font-black uppercase tracking-widest mb-2">{role_tag || 'DEVELOPMENT'}</span>
-        <h3 className="text-[#14102b] font-bold text-lg leading-tight mb-3 line-clamp-2">{title}</h3>
+        <span className="text-[#1F8A4C] text-[10px] font-black uppercase tracking-widest mb-2">{role_tag || 'DEVELOPMENT'}</span>
+        <h3 className="text-[#121212] font-bold text-lg leading-tight mb-3 line-clamp-2">{title}</h3>
 
         <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 mb-4 mt-auto">
           {rating && (
             <div className="flex items-center gap-1 text-amber-500">
               <Star className="w-3 h-3 fill-current" />
-              <span className="font-bold text-[#14102b]">{rating.toFixed(1)}</span>
+              <span className="font-bold text-[#121212]">{rating.toFixed(1)}</span>
               <span className="text-slate-400">({total_reviews >= 1000 ? (total_reviews / 1000).toFixed(1) + 'k' : total_reviews})</span>
             </div>
           )}
@@ -117,8 +117,8 @@ const DarkCourseCard = ({
           </div>
         </div>
 
-        <div className="pt-4 border-t border-[#f0ecfa]">
-          <button className="w-full py-2.5 rounded-lg bg-[#6C2BFF] text-white text-sm font-bold group-hover:bg-[#5a1ee6] transition-colors shadow-sm">
+        <div className="pt-4 border-t border-[#ECE7DC]">
+          <button className="w-full py-2.5 rounded-lg bg-[#1F8A4C] text-white text-sm font-bold group-hover:bg-[#5a1ee6] transition-colors shadow-sm">
             {user_state === 'ENROLLED' ? 'Continue Learning' : 'Start Learning'}
           </button>
         </div>
@@ -128,15 +128,15 @@ const DarkCourseCard = ({
 };
 
 const carouselCards = [
-  { id: 1, title: 'AI & Machine Learning', subtext: 'Build intelligent systems', gradient: 'from-[#6C2BFF] to-[#8B5CF6]', icon: BrainCircuit, route: '/roadmaps/ai-ml-engineer' },
-  { id: 2, title: 'Full Stack Development', subtext: 'Build modern web apps', gradient: 'from-[#4338CA] to-[#6C2BFF]', icon: Layout, route: '/roadmaps/frontend-developer' },
-  { id: 3, title: 'Product & Startups', subtext: 'Build products that scale', gradient: 'from-[#EC4899] to-[#8B5CF6]', icon: Rocket, route: '/roadmaps/product-manager' },
-  { id: 4, title: 'UI / UX Design', subtext: 'Design experiences people love', gradient: 'from-[#C084FC] to-[#EC4899]', icon: Monitor, route: '/roadmaps/ui-ux-designer' },
-  { id: 5, title: 'Data Science & Analytics', subtext: 'Turn data into insights', gradient: 'from-[#3730A3] to-[#8B5CF6]', icon: Database, route: '/roadmaps/data-analyst' },
-  { id: 6, title: 'Career Growth & Soft Skills', subtext: 'Prepare for placements', gradient: 'from-[#6C2BFF] to-[#EC4899]', icon: TrendingUp, route: '/learn/career-fit' },
-  { id: 7, title: 'Cybersecurity', subtext: 'Secure digital systems', gradient: 'from-[#312E81] to-[#8B5CF6]', icon: Briefcase, route: '/roadmaps/cybersecurity' },
-  { id: 8, title: 'Backend Development', subtext: 'Build scalable servers', gradient: 'from-[#4F46E5] to-[#8B5CF6]', icon: Database, route: '/roadmaps/backend-developer' },
-  { id: 9, title: 'Interview & Placement Prep', subtext: 'Crack opportunities confidently', gradient: 'from-[#C084FC] to-[#6C2BFF]', icon: CheckCircle, route: '/job-prep/mock-interview' },
+  { id: 1, title: 'AI & Machine Learning', subtext: 'Build intelligent systems', gradient: 'from-[#1F8A4C] to-[#1F8A4C]', icon: BrainCircuit, route: '/roadmaps/ai-ml-engineer' },
+  { id: 2, title: 'Full Stack Development', subtext: 'Build modern web apps', gradient: 'from-[#166B3A] to-[#1F8A4C]', icon: Layout, route: '/roadmaps/frontend-developer' },
+  { id: 3, title: 'Product & Startups', subtext: 'Build products that scale', gradient: 'from-[#166B3A] to-[#1F8A4C]', icon: Rocket, route: '/roadmaps/product-manager' },
+  { id: 4, title: 'UI / UX Design', subtext: 'Design experiences people love', gradient: 'from-[#7FD3A0] to-[#166B3A]', icon: Monitor, route: '/roadmaps/ui-ux-designer' },
+  { id: 5, title: 'Data Science & Analytics', subtext: 'Turn data into insights', gradient: 'from-[#166B3A] to-[#1F8A4C]', icon: Database, route: '/roadmaps/data-analyst' },
+  { id: 6, title: 'Career Growth & Soft Skills', subtext: 'Prepare for placements', gradient: 'from-[#1F8A4C] to-[#166B3A]', icon: TrendingUp, route: '/learn/career-fit' },
+  { id: 7, title: 'Cybersecurity', subtext: 'Secure digital systems', gradient: 'from-[#166B3A] to-[#1F8A4C]', icon: Briefcase, route: '/roadmaps/cybersecurity' },
+  { id: 8, title: 'Backend Development', subtext: 'Build scalable servers', gradient: 'from-[#166B3A] to-[#1F8A4C]', icon: Database, route: '/roadmaps/backend-developer' },
+  { id: 9, title: 'Interview & Placement Prep', subtext: 'Crack opportunities confidently', gradient: 'from-[#7FD3A0] to-[#1F8A4C]', icon: CheckCircle, route: '/job-prep/mock-interview' },
 ];
 
 const PremiumExploreCarousel = () => {
@@ -177,7 +177,7 @@ const PremiumExploreCarousel = () => {
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }
                     }}
-                    className={`relative overflow-hidden rounded-[2rem] p-8 aspect-[4/3] flex flex-col justify-between group cursor-pointer bg-gradient-to-br ${card.gradient} shadow-md hover:shadow-2xl hover:shadow-[#6C2BFF]/30 transition-all duration-300 hover:-translate-y-2`}
+                    className={`relative overflow-hidden rounded-[2rem] p-8 aspect-[4/3] flex flex-col justify-between group cursor-pointer bg-gradient-to-br ${card.gradient} shadow-md hover:shadow-2xl hover:shadow-[#1F8A4C]/30 transition-all duration-300 hover:-translate-y-2`}
                   >
                     <div className="bg-white/20 w-12 h-12 rounded-2xl flex items-center justify-center backdrop-blur-md z-10 shadow-sm border border-white/20">
                       <card.icon className="w-6 h-6 text-white" />
@@ -266,7 +266,7 @@ const PremiumExploreCarousel = () => {
               key={idx}
               onClick={() => setCurrentIndex(idx)}
               className={`transition-all duration-300 rounded-full ${currentIndex === idx
-                ? 'w-4 h-4 bg-[#6C2BFF]'
+                ? 'w-4 h-4 bg-[#1F8A4C]'
                 : 'w-2.5 h-2.5 bg-gray-200 hover:bg-gray-300'
                 }`}
             />
@@ -384,8 +384,8 @@ const CoursesOverview: React.FC = () => {
   if (loading) return (
     <div className="min-h-screen bg-[#F8F9FC] px-3 sm:px-6 py-32">
       <div className="max-w-7xl mx-auto rounded-[2.5rem] bg-white border border-gray-100 shadow-sm p-8 sm:p-10">
-        <div className="flex items-center gap-3 mb-6 text-[#6C2BFF] font-black text-[10px] uppercase tracking-[0.3em]">
-          <div className="w-4 h-4 rounded-full border-2 border-[#6C2BFF]/20 border-t-[#6C2BFF] animate-spin" />
+        <div className="flex items-center gap-3 mb-6 text-[#1F8A4C] font-black text-[10px] uppercase tracking-[0.3em]">
+          <div className="w-4 h-4 rounded-full border-2 border-[#1F8A4C]/20 border-t-[#1F8A4C] animate-spin" />
           Loading courses overview
         </div>
         <div className="h-14 w-4/5 rounded-full bg-gray-100 animate-pulse mb-4" />
@@ -401,8 +401,8 @@ const CoursesOverview: React.FC = () => {
       {/* Hero Section */}
       <div className="bg-gradient-to-b from-[#F4F2FE] via-[#FAF9FF] to-white pt-32 pb-24 px-3 sm:px-6 relative overflow-hidden">
         {/* Soft background glow orbs */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-[#6C2BFF]/10 to-transparent rounded-full blur-[100px] pointer-events-none transform translate-x-1/3 -translate-y-1/3 z-0" />
-        <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-[#EC4899]/5 to-transparent rounded-full blur-[80px] pointer-events-none transform -translate-x-1/2 -translate-y-1/2 z-0" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-[#1F8A4C]/10 to-transparent rounded-full blur-[100px] pointer-events-none transform translate-x-1/3 -translate-y-1/3 z-0" />
+        <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-[#166B3A]/5 to-transparent rounded-full blur-[80px] pointer-events-none transform -translate-x-1/2 -translate-y-1/2 z-0" />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
 
@@ -410,10 +410,10 @@ const CoursesOverview: React.FC = () => {
           <div className="flex-1 flex flex-col items-start text-left">
             <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[5rem] font-black leading-[1.05] tracking-tight text-[#1A1A1A] mb-6">
               MASTER REAL SKILLS,<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C2BFF] to-[#EC4899]">NOT JUST COURSES</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">NOT JUST COURSES</span>
             </h1>
 
-            <p className="text-[#6C2BFF] font-black text-lg md:text-xl mb-6 tracking-wider uppercase">
+            <p className="text-[#1F8A4C] font-black text-lg md:text-xl mb-6 tracking-wider uppercase">
               AI • Development • Product • Career Systems
             </p>
 
@@ -441,7 +441,7 @@ const CoursesOverview: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 md:gap-10 text-sm w-full">
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-white shadow-sm border border-gray-100 rounded-xl flex items-center justify-center text-[#6C2BFF]">
+                <div className="w-10 h-10 bg-white shadow-sm border border-gray-100 rounded-xl flex items-center justify-center text-[#1F8A4C]">
                   <User className="w-5 h-5" />
                 </div>
                 <div>
@@ -451,7 +451,7 @@ const CoursesOverview: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-white shadow-sm border border-gray-100 rounded-xl flex items-center justify-center text-[#6C2BFF]">
+                <div className="w-10 h-10 bg-white shadow-sm border border-gray-100 rounded-xl flex items-center justify-center text-[#1F8A4C]">
                   <BookOpen className="w-5 h-5" />
                 </div>
                 <div>
@@ -461,7 +461,7 @@ const CoursesOverview: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-white shadow-sm border border-gray-100 rounded-xl flex items-center justify-center text-[#6C2BFF]">
+                <div className="w-10 h-10 bg-white shadow-sm border border-gray-100 rounded-xl flex items-center justify-center text-[#1F8A4C]">
                   <Briefcase className="w-5 h-5" />
                 </div>
                 <div>
@@ -474,14 +474,14 @@ const CoursesOverview: React.FC = () => {
 
           {/* Right Side: Image Card */}
           <div className="flex-1 w-full max-w-lg lg:max-w-none relative mt-10 lg:mt-0">
-            <div className="relative rounded-[2rem] shadow-[0_20px_50px_rgba(108,43,255,0.15)] border border-white/50 bg-white p-2">
+            <div className="relative rounded-[2rem] shadow-[0_20px_50px_rgba(31, 138, 76,0.15)] border border-white/50 bg-white p-2">
               <div className="relative rounded-[1.5rem] overflow-hidden">
                 <img
                   src="/images/course-overview-hero.png"
                   alt="Collaborative learning"
                   className="w-full h-auto aspect-[4/3] object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-tr from-[#6C2BFF]/20 to-transparent mix-blend-overlay"></div>
+                <div className="absolute inset-0 bg-gradient-to-tr from-[#1F8A4C]/20 to-transparent mix-blend-overlay"></div>
               </div>
 
               {/* Floating Stat Cards */}
@@ -490,7 +490,7 @@ const CoursesOverview: React.FC = () => {
                 transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
                 className="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-4 z-20"
               >
-                <div className="bg-[#F4EEFF] p-3 rounded-xl text-[#6C2BFF]">
+                <div className="bg-[#F4EEFF] p-3 rounded-xl text-[#1F8A4C]">
                   <TrendingUp className="w-6 h-6" />
                 </div>
                 <div>
@@ -533,7 +533,7 @@ const CoursesOverview: React.FC = () => {
       </div>
 
       {/* Scrolling Logo Marquee */}
-      <div className="relative w-full z-30 bg-white border-y border-[#e8e3f5] shadow-sm flex flex-col -mt-8 md:-mt-16">
+      <div className="relative w-full z-30 bg-white border-y border-[#ECE7DC] shadow-sm flex flex-col -mt-8 md:-mt-16">
         <div className="h-[80px] relative overflow-hidden flex items-center">
           <motion.div
             animate={{ x: ["0%", "-50%"] }}
@@ -551,22 +551,22 @@ const CoursesOverview: React.FC = () => {
           </motion.div>
         </div>
         {/* Blue/purple accent line at bottom */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-[#2563EB] via-[#6C2BFF] to-[#8B5CF6]" />
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#2563EB] via-[#1F8A4C] to-[#1F8A4C]" />
       </div>
 
       {/* Recommended Courses Section (Dark Theme) */}
-      <div id="courses-section" className="bg-[#fbfaff] py-24 px-3 sm:px-6 relative">
+      <div id="courses-section" className="bg-[#F4F1EA] py-24 px-3 sm:px-6 relative">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] pointer-events-none" />
         <div className="max-w-7xl mx-auto relative z-10">
 
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12 gap-6">
             <div>
-              <div className="inline-flex items-center gap-2 bg-[#6C2BFF]/10 px-4 py-2 rounded-full border border-[#6C2BFF]/20 mb-4">
-                <Star className="w-4 h-4 text-[#6C2BFF]" />
-                <span className="text-xs font-bold text-[#6C2BFF] uppercase tracking-wider">Curated Learning Tracks</span>
+              <div className="inline-flex items-center gap-2 bg-[#1F8A4C]/10 px-4 py-2 rounded-full border border-[#1F8A4C]/20 mb-4">
+                <Star className="w-4 h-4 text-[#1F8A4C]" />
+                <span className="text-xs font-bold text-[#1F8A4C] uppercase tracking-wider">Curated Learning Tracks</span>
               </div>
-              <h2 className="text-xl sm:text-3xl md:text-4xl font-black text-[#14102b] uppercase tracking-tight">Explore Courses</h2>
-              <p className="text-[#5b5675] mt-3 text-base md:text-lg max-w-2xl">
+              <h2 className="text-xl sm:text-3xl md:text-4xl font-black text-[#121212] uppercase tracking-tight">Explore Courses</h2>
+              <p className="text-[#5E5B55] mt-3 text-base md:text-lg max-w-2xl">
                 Industry-ready programs designed for practical outcomes.
               </p>
             </div>
@@ -579,18 +579,18 @@ const CoursesOverview: React.FC = () => {
                   placeholder="Search courses..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-white border border-[#e8e3f5] rounded-xl py-3 pl-10 pr-4 text-[#14102b] placeholder-slate-400 text-sm focus:outline-none focus:border-[#6C2BFF] transition-colors shadow-sm"
+                  className="w-full bg-white border border-[#ECE7DC] rounded-xl py-3 pl-10 pr-4 text-[#121212] placeholder-slate-400 text-sm focus:outline-none focus:border-[#1F8A4C] transition-colors shadow-sm"
                 />
               </div>
             </div>
           </div>
 
           {filteredCourses.length === 0 ? (
-            <div className="text-center py-20 bg-white rounded-3xl border border-[#e8e3f5] shadow-sm">
+            <div className="text-center py-20 bg-white rounded-3xl border border-[#ECE7DC] shadow-sm">
               <Monitor className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-              <div className="text-xl font-bold text-[#14102b] mb-2">No Courses Found</div>
+              <div className="text-xl font-bold text-[#121212] mb-2">No Courses Found</div>
               <p className="text-slate-500 text-sm">Try adjusting your filters or search query.</p>
-              <button onClick={() => { setSearchQuery(''); }} className="mt-6 text-[#6C2BFF] hover:text-[#5a1ee6] font-bold underline transition-colors">
+              <button onClick={() => { setSearchQuery(''); }} className="mt-6 text-[#1F8A4C] hover:text-[#5a1ee6] font-bold underline transition-colors">
                 Clear Filters
               </button>
             </div>
@@ -643,20 +643,20 @@ const CoursesOverview: React.FC = () => {
       {/* Quote Section */}
       <div className="bg-white py-12 px-3 sm:px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="bg-[#f6f3ff] border border-[#e8e3f5] rounded-3xl p-6 sm:p-8 md:p-12 flex flex-col md:flex-row items-center gap-6 sm:gap-10 relative overflow-hidden shadow-sm">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#6C2BFF]/10 rounded-full blur-3xl" />
+          <div className="bg-[#F4F1EA] border border-[#ECE7DC] rounded-3xl p-6 sm:p-8 md:p-12 flex flex-col md:flex-row items-center gap-6 sm:gap-10 relative overflow-hidden shadow-sm">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#1F8A4C]/10 rounded-full blur-3xl" />
             <img
               src="/images/OIP.webp"
               alt="Satya Nadella"
-              className="w-48 h-48 md:w-64 md:h-64 object-cover rounded-2xl z-10 shadow-lg border border-[#e8e3f5] bg-white"
+              className="w-48 h-48 md:w-64 md:h-64 object-cover rounded-2xl z-10 shadow-lg border border-[#ECE7DC] bg-white"
             />
             <div className="z-10 relative">
-              <div className="text-[#6C2BFF] text-6xl font-serif absolute -top-8 -left-4 opacity-30">"</div>
-              <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#14102b] leading-tight mb-6 relative z-10">
+              <div className="text-[#1F8A4C] text-6xl font-serif absolute -top-8 -left-4 opacity-30">"</div>
+              <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#121212] leading-tight mb-6 relative z-10">
                 The world is changing faster than ever. The best way to prepare for the future is to keep learning, unlearn and relearn. Build skills, build confidence, and most importantly, build the future.
               </h3>
               <div>
-                <div className="text-[#14102b] font-bold text-lg">Satya Nadella</div>
+                <div className="text-[#121212] font-bold text-lg">Satya Nadella</div>
                 <div className="text-slate-500 text-sm">CEO, Microsoft</div>
               </div>
             </div>
@@ -669,7 +669,7 @@ const CoursesOverview: React.FC = () => {
           <div className="text-center max-w-4xl mx-auto mb-20">
             <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 tracking-tighter leading-[1.05] flex flex-col items-center justify-center gap-2">
               <span className="text-[#1A1A1A]">How Our Courses</span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C2BFF] via-[#A88CFF] to-[#EC4899] drop-shadow-sm pb-2">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#7FD3A0] to-[#166B3A] drop-shadow-sm pb-2">
                 Build Your Future
               </span>
             </h2>
@@ -705,7 +705,7 @@ const CoursesOverview: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className={`bg-white rounded-[32px] p-6 lg:p-8 flex flex-col ${card.reverse ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-8 lg:gap-12 shadow-[0_8px_30px_rgba(108,43,255,0.04)] border border-purple-50 hover:shadow-[0_24px_50px_rgba(108,43,255,0.08)] hover:-translate-y-1 transition-all duration-500 group`}
+                className={`bg-white rounded-[32px] p-6 lg:p-8 flex flex-col ${card.reverse ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-8 lg:gap-12 shadow-[0_8px_30px_rgba(31, 138, 76,0.04)] border border-purple-50 hover:shadow-[0_24px_50px_rgba(31, 138, 76,0.08)] hover:-translate-y-1 transition-all duration-500 group`}
               >
                 {/* Image Side (40%) */}
                 <div className="w-full md:w-[40%] h-64 md:h-[300px] lg:h-[340px] rounded-3xl overflow-hidden relative flex-shrink-0">
@@ -719,7 +719,7 @@ const CoursesOverview: React.FC = () => {
 
                 {/* Text Side (60%) */}
                 <div className={`w-full md:w-[60%] flex flex-col justify-center ${card.reverse ? 'md:pl-4 lg:pl-10' : 'md:pr-4 lg:pr-10'}`}>
-                  <h3 className="text-3xl lg:text-4xl font-black text-[#1A1A1A] mb-4 lg:mb-6 tracking-tight leading-tight group-hover:text-[#6C2BFF] transition-colors duration-300">
+                  <h3 className="text-3xl lg:text-4xl font-black text-[#1A1A1A] mb-4 lg:mb-6 tracking-tight leading-tight group-hover:text-[#1F8A4C] transition-colors duration-300">
                     {card.heading}
                   </h3>
                   <p className="text-gray-500 text-lg lg:text-xl leading-relaxed font-medium">
@@ -758,20 +758,20 @@ const CoursesOverview: React.FC = () => {
                     <div key={faq.q} className="border-b border-gray-200 pb-4">
                       <button
                         onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                        className="w-full flex justify-between items-center text-left text-sm font-bold text-gray-700 hover:text-[#6C2BFF] transition-colors py-3 group"
+                        className="w-full flex justify-between items-center text-left text-sm font-bold text-gray-700 hover:text-[#1F8A4C] transition-colors py-3 group"
                       >
                         {faq.q}
                         <motion.div
                           initial={false}
                           animate={
                             isOpen
-                              ? { scale: [1, 1.4, 1], rotate: [0, 90, 135], backgroundColor: "#6C2BFF", borderColor: "#6C2BFF" }
+                              ? { scale: [1, 1.4, 1], rotate: [0, 90, 135], backgroundColor: "#1F8A4C", borderColor: "#1F8A4C" }
                               : { scale: [1, 1.4, 1], rotate: [135, 45, 0], backgroundColor: "transparent", borderColor: "#D1D5DB" }
                           }
                           transition={{ duration: 0.6, ease: "easeInOut", times: [0, 0.5, 1] }}
                           className="w-7 h-7 flex-shrink-0 ml-4 rounded-full border-2 flex items-center justify-center shadow-sm"
                         >
-                          <Plus className={`w-3.5 h-3.5 transition-colors duration-300 ${isOpen ? 'text-white' : 'text-gray-500 group-hover:text-[#6C2BFF]'}`} />
+                          <Plus className={`w-3.5 h-3.5 transition-colors duration-300 ${isOpen ? 'text-white' : 'text-gray-500 group-hover:text-[#1F8A4C]'}`} />
                         </motion.div>
                       </button>
                       <AnimatePresence>
@@ -819,7 +819,7 @@ const CoursesOverview: React.FC = () => {
                   to={res.link}
                   className="flex gap-4 items-start p-4 rounded-2xl hover:bg-[#F8F9FC] transition-colors cursor-pointer border border-transparent hover:border-gray-100"
                 >
-                  <div className="bg-[#F4EEFF] p-3 rounded-xl text-[#6C2BFF]">
+                  <div className="bg-[#F4EEFF] p-3 rounded-xl text-[#1F8A4C]">
                     <res.icon className="w-5 h-5" />
                   </div>
                   <div>
@@ -865,27 +865,27 @@ const CoursesOverview: React.FC = () => {
       </div>
 
       {/* Final CTA */}
-      <div className="bg-[#f6f3ff] border-t border-[#e8e3f5] py-24 px-3 sm:px-6 text-center relative overflow-hidden mt-10">
+      <div className="bg-[#F4F1EA] border-t border-[#ECE7DC] py-24 px-3 sm:px-6 text-center relative overflow-hidden mt-10">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-[0.04] pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#6C2BFF]/10 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#1F8A4C]/10 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="relative z-10">
-          <div className="inline-block bg-white px-4 py-1.5 rounded-full border border-[#e8e3f5] mb-6">
-            <span className="text-xs font-bold text-[#6C2BFF] uppercase tracking-[0.2em]">Ready To Level Up?</span>
+          <div className="inline-block bg-white px-4 py-1.5 rounded-full border border-[#ECE7DC] mb-6">
+            <span className="text-xs font-bold text-[#1F8A4C] uppercase tracking-[0.2em]">Ready To Level Up?</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-6xl font-black uppercase text-[#14102b] leading-tight mb-6">
-            Start Building <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C2BFF] to-[#EC4899]">Your Future</span> Today
+          <h2 className="text-3xl sm:text-4xl md:text-6xl font-black uppercase text-[#121212] leading-tight mb-6">
+            Start Building <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">Your Future</span> Today
           </h2>
-          <p className="text-[#5b5675] text-lg mb-10">Join ambitious learners building real skills.</p>
+          <p className="text-[#5E5B55] text-lg mb-10">Join ambitious learners building real skills.</p>
 
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <button onClick={() => {
               const el = document.getElementById('courses-section');
               el?.scrollIntoView({ behavior: 'smooth' });
-            }} className="bg-[#6C2BFF] hover:bg-[#4B1DCC] text-white px-10 py-4 rounded-full font-bold transition-all shadow-[0_8px_24px_rgba(108,43,255,0.3)]">
+            }} className="bg-[#1F8A4C] hover:bg-[#4B1DCC] text-white px-10 py-4 rounded-full font-bold transition-all shadow-[0_8px_24px_rgba(31, 138, 76,0.3)]">
               Explore Courses →
             </button>
-            <Link to="/learn/career-fit" className="bg-white text-[#14102b] border border-[#e8e3f5] hover:bg-[#f0ecfa] px-10 py-4 rounded-full font-bold transition-all">
+            <Link to="/learn/career-fit" className="bg-white text-[#121212] border border-[#ECE7DC] hover:bg-[#ECE7DC] px-10 py-4 rounded-full font-bold transition-all">
               Take Career Assessment
             </Link>
           </div>

@@ -1,7 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import InteractiveCreature from './InteractiveCreature';
 
 interface AuthLayoutProps {
     children: React.ReactNode;
@@ -10,156 +8,54 @@ interface AuthLayoutProps {
     title?: React.ReactNode;
     subtitle?: string;
     tags?: string[];
+    /** Kept for compatibility with older callers; the new design has one look. */
     creatureVariant?: 'purple' | 'indigo' | 'emerald' | 'amber';
-    /** When true, branding column shrinks and form column grows — ideal for institution signup */
+    /** When true, the claim column shrinks and the form column grows (institution signup). */
     wideForm?: boolean;
 }
 
+/** Shell for account pages (forgot/reset password, verify email, institution signup) in the "Receipts" design. */
 const AuthLayout: React.FC<AuthLayoutProps> = ({
     children,
     branding,
     fullWidth = false,
-    title = (
-        <>
-            Own Your <br className="hidden lg:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-500">
-                Capability.
-            </span>
-        </>
-    ),
-    subtitle = 'Access your dashboard and career tools.',
-    tags = ['Verified Skills', 'Career Growth', 'Elite Talent'],
-    creatureVariant = 'purple',
+    title = <>Own your <span className="text-[#1F8A4C]">record.</span></>,
+    subtitle = 'Your hackathons, teams, results and certificates in one place.',
+    tags = ['Verified skills', 'Real projects', 'Checkable results'],
     wideForm = false,
-}) => {
-    const glowColor =
-        creatureVariant === 'emerald'
-            ? 'bg-emerald-600/10'
-            : creatureVariant === 'amber'
-            ? 'bg-amber-600/10'
-            : creatureVariant === 'indigo'
-            ? 'bg-indigo-600/10'
-            : 'bg-purple-600/10';
+}) => (
+    <div className="rcpt rcpt-grid min-h-screen">
+        <header className="mx-auto flex max-w-[1180px] items-center justify-between px-5 py-5">
+            <Link to="/" className="font-display text-[28px] leading-none tracking-wide text-[#121212]">STUDLYF</Link>
+            <Link to="/h" className="text-sm font-bold text-[#121212] hover:text-[#1F8A4C]">Hackathons</Link>
+        </header>
 
-    const tagColor =
-        creatureVariant === 'emerald'
-            ? 'text-emerald-700'
-            : creatureVariant === 'indigo'
-            ? 'text-indigo-700'
-            : 'text-purple-700';
-
-    const creatureGlow =
-        creatureVariant === 'emerald'
-            ? 'bg-emerald-500/20'
-            : creatureVariant === 'indigo'
-            ? 'bg-indigo-500/20'
-            : 'bg-purple-500/20';
-
-    return (
-        <div className="min-h-screen relative flex items-center justify-center bg-[#fbfaff] overflow-x-hidden py-10 px-4 sm:px-6">
-            {/* Top Logo */}
-            <Link
-                to="/"
-                className="absolute top-6 left-6 z-50 group transition-transform active:scale-95"
+        {fullWidth ? (
+            <main className="mx-auto flex max-w-[1180px] justify-center px-5 pb-16">{children}</main>
+        ) : (
+            <main
+                className={`mx-auto grid max-w-[1180px] items-start gap-10 px-5 pb-16 pt-4 lg:gap-16 lg:pt-10 ${
+                    wideForm ? 'lg:grid-cols-[0.8fr_1.4fr]' : 'lg:grid-cols-[1fr_480px]'
+                }`}
             >
-                <div className="flex items-center px-1 py-1">
-                    <img
-                        src="/images-optimized/studlyf_secondary.webp"
-                        alt="STUDLYF Logo"
-                        className="h-8 sm:h-10 w-auto object-contain drop-shadow-sm group-hover:opacity-80 transition-opacity"
-                    />
-                </div>
-            </Link>
-
-            {/* Background glow */}
-            <div
-                className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-[140px] pointer-events-none ${glowColor}`}
-            />
-
-            {fullWidth ? (
-                <div className="relative z-10 w-full max-w-[1400px] flex items-center justify-center min-h-[70vh]">
-                    {children}
-                </div>
-            ) : (
-                <div className="relative z-10 w-full max-w-[1500px] flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-16 pt-16 lg:pt-0">
-
-                    {/* ── Branding column ── */}
-                    {branding ? (
-                        branding
-                    ) : (
-                        <div
-                            className={`hidden lg:flex flex-col text-center space-y-8 shrink-0 ${
-                                wideForm ? 'lg:w-[28%] lg:pl-6' : 'lg:w-[35%] lg:pl-10'
-                            }`}
-                        >
-                            <motion.div
-                                initial={{ scale: 0.8, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                                transition={{ duration: 0.8, ease: 'easeOut' }}
-                                className="flex justify-center pb-10"
-                            >
-                                <div className="relative">
-                                    <InteractiveCreature
-                                        variant={creatureVariant}
-                                        className={`origin-center ${wideForm ? 'scale-100 lg:scale-[1.15]' : 'scale-110 lg:scale-[1.35]'}`}
-                                    />
-                                    <div
-                                        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full blur-2xl -z-10 ${creatureGlow}`}
-                                    />
-                                </div>
-                            </motion.div>
-
-                            <motion.div
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.8, delay: 0.3 }}
-                                className="space-y-4"
-                            >
-                                <h2
-                                    className={`font-black text-[#14102b] leading-[1.1] tracking-tight ${
-                                        wideForm
-                                            ? 'text-3xl sm:text-4xl lg:text-5xl'
-                                            : 'text-4xl sm:text-5xl lg:text-6xl'
-                                    }`}
-                                >
-                                    {title}
-                                </h2>
-                                <p className="text-gray-600 text-base lg:text-lg max-w-xs mx-auto font-medium leading-relaxed">
-                                    {subtitle}
-                                </p>
-                            </motion.div>
-
-                            <motion.div
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                transition={{ delay: 0.6 }}
-                                className="flex flex-wrap gap-2 justify-center"
-                            >
-                                {tags.map((tag) => (
-                                    <span
-                                        key={tag}
-                                        className={`px-3 py-1.5 bg-white border border-gray-200 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.15em] backdrop-blur-sm ${tagColor}`}
-                                    >
-                                        {tag}
-                                    </span>
-                                ))}
-                            </motion.div>
+                {branding ?? (
+                    <section className="hidden lg:block lg:pt-10">
+                        <span className="rcpt-label">STUDLYF account</span>
+                        <h1 className={`mt-5 text-[#121212] ${wideForm ? 'text-[clamp(2.6rem,4.6vw,4rem)]' : 'text-[clamp(3rem,6vw,5.2rem)]'}`}>{title}</h1>
+                        <p className="mt-6 max-w-[30em] text-[1.12rem] leading-relaxed text-[#5E5B55]">{subtitle}</p>
+                        <div className="mt-8 flex flex-wrap gap-2">
+                            {tags.map((tag) => (
+                                <span key={tag} className="rounded-full border-[1.5px] border-[#121212] px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#121212]">
+                                    {tag}
+                                </span>
+                            ))}
                         </div>
-                    )}
-
-                    {/* ── Auth card column ── */}
-                    <div
-                        className={`w-full flex justify-center min-w-0 ${
-                            wideForm ? 'lg:w-[72%]' : 'lg:w-[65%]'
-                        }`}
-                    >
-                        {children}
-                    </div>
-                </div>
-            )}
-        </div>
-    );
-};
+                    </section>
+                )}
+                <section className="rcpt-card w-full min-w-0 p-6 sm:p-9 [&>*]:!max-w-none">{children}</section>
+            </main>
+        )}
+    </div>
+);
 
 export default AuthLayout;
-

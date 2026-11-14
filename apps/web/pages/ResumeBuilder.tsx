@@ -120,13 +120,13 @@ const DEFAULT_RESUME_DATA: ResumeData = {
 
 // --- Styles ---
 const styles = `
-  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800;900&display=swap');
 
   :root {
-    --v-purple: #6d28d9;
-    --v-purple-mid: #7c3aed;
-    --v-purple-soft: #8b5cf6;
-    --v-purple-pale: #ede9fe;
+    --v-purple: #166B3A;
+    --v-purple-mid: #1F8A4C;
+    --v-purple-soft: #1F8A4C;
+    --v-purple-pale: #DCEFE2;
     --v-border: #e4e7ec;
     --v-border-strong: #c8cdd6;
     --v-text: #0f172a;
@@ -142,7 +142,7 @@ const styles = `
 
   body {
     background: var(--v-bg);
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Manrope', sans-serif;
     color: var(--v-text);
     -webkit-font-smoothing: antialiased;
   }
@@ -160,7 +160,7 @@ const styles = `
     border-radius: 8px;
     padding: 9px 12px;
     font-size: 13.5px;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Manrope', sans-serif;
     color: var(--v-text);
     transition: border-color 0.15s, box-shadow 0.15s;
     outline: none;
@@ -168,7 +168,7 @@ const styles = `
   }
   .v-input:focus {
     border-color: var(--v-purple-mid);
-    box-shadow: 0 0 0 3px rgba(124,58,237,0.08);
+    box-shadow: 0 0 0 3px rgba(31, 138, 76,0.08);
   }
   .v-input::placeholder { color: var(--v-text-faint); }
 
@@ -195,7 +195,7 @@ const styles = `
   }
 
   /* ── Classic resume typography ── */
-  .classic-resume { font-family: 'Poppins', sans-serif; color: #111; }
+  .classic-resume { font-family: 'Manrope', sans-serif; color: #111; }
   .classic-resume h1 { font-size: 22pt; font-weight: 400; text-align: center; margin-bottom: 4pt; }
   .classic-resume .contact { font-size: 9pt; text-align: center; margin-bottom: 10pt; color: #333; }
   .classic-resume h2 { font-size: 9.5pt; font-weight: bold; border-bottom: 1px solid #111; margin: 10pt 0 5pt; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -226,7 +226,7 @@ const styles = `
     border-radius: 10px;
     font-weight: 600;
     font-size: 14px;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Manrope', sans-serif;
     cursor: pointer;
     overflow: hidden;
     display: inline-flex;
@@ -234,7 +234,7 @@ const styles = `
     justify-content: center;
     gap: 7px;
     transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 4px 16px rgba(109,40,217,0.25);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 4px 16px rgba(22, 107, 58,0.25);
     white-space: nowrap;
   }
   .v-btn-primary::after {
@@ -249,7 +249,7 @@ const styles = `
   .v-btn-primary:hover {
     background: var(--v-purple-mid);
     transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1), 0 8px 24px rgba(109,40,217,0.35);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1), 0 8px 24px rgba(22, 107, 58,0.35);
   }
   .v-btn-primary:active { transform: scale(0.99); }
   .v-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -262,7 +262,7 @@ const styles = `
     border-radius: 8px;
     font-weight: 500;
     font-size: 13.5px;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Manrope', sans-serif;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -317,8 +317,8 @@ const styles = `
   /* ── Landing grid bg ── */
   .grid-bg {
     background-image:
-      linear-gradient(rgba(109,40,217,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(109,40,217,0.04) 1px, transparent 1px);
+      linear-gradient(rgba(22, 107, 58,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(22, 107, 58,0.04) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 
@@ -330,7 +330,7 @@ const styles = `
   .float-anim-2 { animation: float 6s ease-in-out infinite 1.5s; }
 
   .hero-glow {
-    background: radial-gradient(ellipse 70% 50% at 50% -5%, rgba(109,40,217,0.12) 0%, transparent 70%);
+    background: radial-gradient(ellipse 70% 50% at 50% -5%, rgba(22, 107, 58,0.12) 0%, transparent 70%);
   }
 `;
 
@@ -994,7 +994,7 @@ export default function ResumeBuilder() {
                             <motion.h1
                                 variants={fadeUp} initial="hidden" animate="visible" custom={1}
                                 className="text-4xl md:text-6xl font-bold text-gray-950 leading-[1.1] tracking-tight mb-6"
-                                style={{ fontFamily: "'Poppins', sans-serif" }}
+                                style={{ fontFamily: "'Manrope', sans-serif" }}
                             >
                                 Build a resume<br />
                                 <span style={{ color: 'var(--v-purple)' }}>that gets noticed.</span>
@@ -1282,7 +1282,7 @@ export default function ResumeBuilder() {
                 </section>
 
                 {/* ── FINAL CTA ── */}
-                <section className="py-16 sm:py-24 bg-[#f6f3ff] border-t border-[#e8e3f5] relative overflow-hidden">
+                <section className="py-16 sm:py-24 bg-[#F4F1EA] border-t border-[#ECE7DC] relative overflow-hidden">
                     <div className="absolute inset-0 grid-bg opacity-40" />
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-96 w-96 bg-violet-300/20 rounded-full blur-3xl" />
                     <div className="max-w-2xl mx-auto px-3 sm:px-6 text-center relative z-10">
@@ -1458,15 +1458,15 @@ export default function ResumeBuilder() {
         return (
             <div className="modern-resume w-full">
                 <style>{`
-                    .modern-resume { font-family: 'Poppins', sans-serif; color: #1e293b; }
+                    .modern-resume { font-family: 'Manrope', sans-serif; color: #1e293b; }
                     .modern-header { text-align: center; margin-bottom: 30px; }
-                    .modern-name { font-family: 'Poppins', sans-serif; font-size: 32pt; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; color: #1e293b; }
+                    .modern-name { font-family: 'Manrope', sans-serif; font-size: 32pt; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; color: #1e293b; }
                     .modern-name span { font-weight: 600; }
                     .modern-contact { font-size: 10pt; color: #64748b; letter-spacing: 1px; margin-bottom: 20px; }
                     .modern-divider { border-bottom: 1px solid #e2e8f0; width: 100%; margin-bottom: 30px; }
                     .modern-section { margin-bottom: 25px; }
                     .modern-section-title { display: flex; align-items: center; margin-bottom: 12px; }
-                    .modern-section-title h2 { font-family: 'Poppins', sans-serif; font-size: 11pt; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #0f172a; margin-right: 15px; white-space: nowrap; }
+                    .modern-section-title h2 { font-family: 'Manrope', sans-serif; font-size: 11pt; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #0f172a; margin-right: 15px; white-space: nowrap; }
                     .modern-section-line { height: 1px; background: #f1f5f9; flex-grow: 1; }
                     .modern-entry { margin-bottom: 12px; }
                     .modern-entry-header { display: flex; justify-content: space-between; font-weight: 700; font-size: 11pt; color: #1e293b; }

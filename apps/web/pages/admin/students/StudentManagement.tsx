@@ -126,15 +126,15 @@ const StudentManagement: React.FC = () => {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl sm:text-3xl font-bold text-[#14102b] tracking-tight">Student Management</h1>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-[#121212] tracking-tight">Student Management</h1>
                     <p className="text-slate-500 mt-1">Manage, track, and support the entire student community.</p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <button onClick={handleExportCSV} className="flex items-center gap-2 px-4 py-2 bg-white hover:bg-[#f6f3ff] border border-[#e8e3f5] rounded-xl text-sm font-medium transition-colors text-[#14102b]">
+                    <button onClick={handleExportCSV} className="flex items-center gap-2 px-4 py-2 bg-white hover:bg-[#F4F1EA] border border-[#ECE7DC] rounded-xl text-sm font-medium transition-colors text-[#121212]">
                         <Download size={18} />
                         Export CSV
                     </button>
-                    <button onClick={() => setIsRegisterModalOpen(true)} className="flex items-center gap-2 px-4 py-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-xl text-sm font-medium transition-colors shadow-lg shadow-purple-500/20">
+                    <button onClick={() => setIsRegisterModalOpen(true)} className="flex items-center gap-2 px-4 py-2 bg-[#1F8A4C] hover:bg-[#166B3A] text-white rounded-xl text-sm font-medium transition-colors shadow-lg shadow-purple-500/20">
                         <UserPlus size={18} />
                         Register Student
                     </button>
@@ -142,14 +142,14 @@ const StudentManagement: React.FC = () => {
             </div>
 
             {/* Filters and Search */}
-            <div className="bg-white shadow-sm border border-[#e8e3f5] rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 custom-scrollbar">
                     {tabs.map(tab => (
                         <button
                             key={tab}
                             onClick={() => setActiveTab(tab)}
                             className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${activeTab === tab
-                                ? 'bg-[#f6f3ff] text-[#14102b] border border-[#e8e3f5]'
+                                ? 'bg-[#F4F1EA] text-[#121212] border border-[#ECE7DC]'
                                 : 'text-slate-500 hover:text-slate-700'
                                 }`}
                         >
@@ -162,7 +162,7 @@ const StudentManagement: React.FC = () => {
                     <input
                         type="search"
                         placeholder="Search students..."
-                        className="w-full pl-10 pr-4 py-2 bg-white border border-[#e8e3f5] rounded-xl text-sm text-[#14102b] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 transition-all"
+                        className="w-full pl-10 pr-4 py-2 bg-white border border-[#ECE7DC] rounded-xl text-sm text-[#121212] focus:outline-none focus:ring-2 focus:ring-[#1F8A4C]/50 transition-all"
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -170,11 +170,11 @@ const StudentManagement: React.FC = () => {
             </div>
 
             {/* Students Table */}
-            <div className="bg-white shadow-sm border border-[#e8e3f5] rounded-2xl overflow-hidden">
+            <div className="bg-white shadow-sm border border-[#ECE7DC] rounded-2xl overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="bg-white border-b border-[#e8e3f5]">
+                            <tr className="bg-white border-b border-[#ECE7DC]">
                                 <th className="px-3 sm:px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Student</th>
                                 <th className="px-3 sm:px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Course & College</th>
                                 <th className="px-3 sm:px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-center">Skill Score</th>
@@ -183,21 +183,21 @@ const StudentManagement: React.FC = () => {
                                 <th className="px-3 sm:px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#e8e3f5]">
+                        <tbody className="divide-y divide-[#ECE7DC]">
                             {filteredStudents.map((student) => (
                                 <motion.tr
                                     key={student.id}
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
-                                    className={`hover:bg-[#f6f3ff] transition-colors group ${student.restricted ? 'opacity-50 grayscale' : ''}`}
+                                    className={`hover:bg-[#F4F1EA] transition-colors group ${student.restricted ? 'opacity-50 grayscale' : ''}`}
                                 >
                                     <td className="px-3 sm:px-6 py-4">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-500/20 to-blue-500/20 border border-[#e8e3f5] flex items-center justify-center font-bold text-slate-700">
+                                            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-500/20 to-blue-500/20 border border-[#ECE7DC] flex items-center justify-center font-bold text-slate-700">
                                                 {student.name.charAt(0)}
                                             </div>
                                             <div>
-                                                <div className="text-sm font-semibold text-[#14102b] flex items-center gap-2">
+                                                <div className="text-sm font-semibold text-[#121212] flex items-center gap-2">
                                                     {student.name}
                                                     {student.restricted && <ShieldAlert size={12} className="text-red-500" />}
                                                 </div>
@@ -222,7 +222,7 @@ const StudentManagement: React.FC = () => {
                                             student.status === 'Hiring Ready' ? 'bg-blue-500/10 text-blue-500 border-blue-500/20' :
                                                 student.status === 'Interviewing' ? 'bg-yellow-500/10 text-amber-600 border-yellow-500/20' :
                                                     student.status === 'Needs Improvement' ? 'bg-red-500/10 text-red-500 border-red-500/20' :
-                                                        'bg-[#f6f3ff] text-slate-600 border-[#e8e3f5]'
+                                                        'bg-[#F4F1EA] text-slate-600 border-[#ECE7DC]'
                                             }`}>
                                             {student.status}
                                         </span>
@@ -232,13 +232,13 @@ const StudentManagement: React.FC = () => {
                                     </td>
                                     <td className="px-3 sm:px-6 py-4 text-right">
                                         <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                            <a href={`mailto:${student.email}`} className="p-2 hover:bg-[#f6f3ff] rounded-lg text-slate-600 hover:text-[#14102b] transition-all shadow-sm" title="Send Email">
+                                            <a href={`mailto:${student.email}`} className="p-2 hover:bg-[#F4F1EA] rounded-lg text-slate-600 hover:text-[#121212] transition-all shadow-sm" title="Send Email">
                                                 <Mail size={16} />
                                             </a>
-                                            <button onClick={() => toggleRestriction(student.id, student.restricted)} className={`p-2 hover:bg-[#f6f3ff] rounded-lg ${student.restricted ? 'text-red-500' : 'text-slate-600'} hover:text-red-500 transition-all shadow-sm`} title={student.restricted ? "Unrestrict Account" : "Restrict Account"}>
+                                            <button onClick={() => toggleRestriction(student.id, student.restricted)} className={`p-2 hover:bg-[#F4F1EA] rounded-lg ${student.restricted ? 'text-red-500' : 'text-slate-600'} hover:text-red-500 transition-all shadow-sm`} title={student.restricted ? "Unrestrict Account" : "Restrict Account"}>
                                                 <ShieldAlert size={16} />
                                             </button>
-                                            <button className="p-2 hover:bg-[#f6f3ff] rounded-lg text-slate-600 hover:text-[#14102b] transition-all shadow-sm">
+                                            <button className="p-2 hover:bg-[#F4F1EA] rounded-lg text-slate-600 hover:text-[#121212] transition-all shadow-sm">
                                                 <MoreVertical size={16} />
                                             </button>
                                         </div>
@@ -260,7 +260,7 @@ const StudentManagement: React.FC = () => {
             {/* Pagination Controls */}
             <div className="flex items-center justify-between px-4">
                 <div className="text-sm text-slate-500">
-                    Showing <span className="text-[#14102b] font-medium">{filteredStudents.length}</span> of <span className="text-[#14102b] font-medium">{students.length}</span> recorded students
+                    Showing <span className="text-[#121212] font-medium">{filteredStudents.length}</span> of <span className="text-[#121212] font-medium">{students.length}</span> recorded students
                 </div>
             </div>
 
@@ -268,15 +268,15 @@ const StudentManagement: React.FC = () => {
             <AnimatePresence>
                 {isRegisterModalOpen && (
                     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setIsRegisterModalOpen(false)} className="absolute inset-0 bg-[#14102b]/40 backdrop-blur-sm" />
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setIsRegisterModalOpen(false)} className="absolute inset-0 bg-[#121212]/40 backdrop-blur-sm" />
                         <motion.div 
                             initial={{ scale: 0.9, opacity: 0, y: 20 }} 
                             animate={{ scale: 1, opacity: 1, y: 0 }} 
                             exit={{ scale: 0.9, opacity: 0, y: 20 }}
-                            className="relative bg-white border border-[#e8e3f5] w-full max-w-md rounded-[2rem] p-8 shadow-2xl overflow-hidden"
+                            className="relative bg-white border border-[#ECE7DC] w-full max-w-md rounded-[2rem] p-8 shadow-2xl overflow-hidden"
                         >
                             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 via-blue-500 to-purple-500" />
-                            <h2 className="text-2xl font-bold text-[#14102b] mb-2">Register New Student</h2>
+                            <h2 className="text-2xl font-bold text-[#121212] mb-2">Register New Student</h2>
                             <p className="text-slate-500 text-sm mb-6 uppercase tracking-widest font-black">Direct Portal Entry</p>
 
                             <form onSubmit={handleRegister} className="space-y-4">
@@ -286,7 +286,7 @@ const StudentManagement: React.FC = () => {
                                         required
                                         type="text" 
                                         placeholder="Enter name"
-                                        className="w-full bg-white border border-[#e8e3f5] rounded-xl px-4 py-3 text-[#14102b] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 transition-all"
+                                        className="w-full bg-white border border-[#ECE7DC] rounded-xl px-4 py-3 text-[#121212] focus:outline-none focus:ring-2 focus:ring-[#1F8A4C]/50 transition-all"
                                         value={newStudent.name}
                                         onChange={e => setNewStudent({...newStudent, name: e.target.value})}
                                     />
@@ -297,7 +297,7 @@ const StudentManagement: React.FC = () => {
                                         required
                                         type="email" 
                                         placeholder="student@example.com"
-                                        className="w-full bg-white border border-[#e8e3f5] rounded-xl px-4 py-3 text-[#14102b] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 transition-all"
+                                        className="w-full bg-white border border-[#ECE7DC] rounded-xl px-4 py-3 text-[#121212] focus:outline-none focus:ring-2 focus:ring-[#1F8A4C]/50 transition-all"
                                         value={newStudent.email}
                                         onChange={e => setNewStudent({...newStudent, email: e.target.value})}
                                     />
@@ -307,18 +307,18 @@ const StudentManagement: React.FC = () => {
                                     <input 
                                         type="text" 
                                         placeholder="Partner College"
-                                        className="w-full bg-white border border-[#e8e3f5] rounded-xl px-4 py-3 text-[#14102b] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/50 transition-all"
+                                        className="w-full bg-white border border-[#ECE7DC] rounded-xl px-4 py-3 text-[#121212] focus:outline-none focus:ring-2 focus:ring-[#1F8A4C]/50 transition-all"
                                         value={newStudent.college}
                                         onChange={e => setNewStudent({...newStudent, college: e.target.value})}
                                     />
                                 </div>
                                 
                                 <div className="pt-4 flex gap-3">
-                                    <button type="button" onClick={() => setIsRegisterModalOpen(false)} className="flex-1 py-4 bg-white hover:bg-[#f6f3ff] text-[#14102b] rounded-xl text-xs font-black uppercase tracking-[0.2em] transition-all">Cancel</button>
+                                    <button type="button" onClick={() => setIsRegisterModalOpen(false)} className="flex-1 py-4 bg-white hover:bg-[#F4F1EA] text-[#121212] rounded-xl text-xs font-black uppercase tracking-[0.2em] transition-all">Cancel</button>
                                     <button 
                                         type="submit" 
                                         disabled={registering}
-                                        className="flex-3 py-4 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-xl text-xs font-black uppercase tracking-[0.2em] transition-all shadow-xl shadow-purple-500/20 disabled:opacity-50"
+                                        className="flex-3 py-4 bg-[#1F8A4C] hover:bg-[#166B3A] text-white rounded-xl text-xs font-black uppercase tracking-[0.2em] transition-all shadow-xl shadow-purple-500/20 disabled:opacity-50"
                                     >
                                         {registering ? 'Processing...' : 'Register Protocol'}
                                     </button>

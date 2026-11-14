@@ -73,7 +73,7 @@ const PaymentManagement: React.FC = () => {
             {/* Header section with Financial Summary */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-6">
                 <div>
-                    <h1 className="text-xl sm:text-3xl font-black text-[#14102b] tracking-tight uppercase">Payment Ledger</h1>
+                    <h1 className="text-xl sm:text-3xl font-black text-[#121212] tracking-tight uppercase">Payment Ledger</h1>
                     <p className="text-slate-600 text-sm mt-1">Institutional transaction monitoring and revenue attribution.</p>
                 </div>
                 <div className="flex flex-wrap gap-4">
@@ -82,7 +82,7 @@ const PaymentManagement: React.FC = () => {
                             <TrendingUp size={20} />
                         </div>
                         <div>
-                            <div className="text-xl font-bold text-[#14102b]">${totalRevenue}</div>
+                            <div className="text-xl font-bold text-[#121212]">${totalRevenue}</div>
                             <div className="text-[10px] text-emerald-700 uppercase tracking-widest font-black">Gross Revenue</div>
                         </div>
                     </div>
@@ -98,16 +98,16 @@ const PaymentManagement: React.FC = () => {
                         placeholder="Search transactions by user or txn hash..." 
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-white border border-[#e8e3f5] rounded-2xl py-3.5 pl-12 pr-4 text-[#14102b] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all font-medium"
+                        className="w-full bg-white border border-[#ECE7DC] rounded-2xl py-3.5 pl-12 pr-4 text-[#121212] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all font-medium"
                     />
                 </div>
-                <button onClick={handleExportData} className="whitespace-nowrap bg-white border border-[#e8e3f5] text-slate-600 px-6 py-3.5 rounded-2xl font-bold text-sm flex items-center gap-2 hover:text-[#14102b] transition-all shadow-sm active:scale-95">
+                <button onClick={handleExportData} className="whitespace-nowrap bg-white border border-[#ECE7DC] text-slate-600 px-6 py-3.5 rounded-2xl font-bold text-sm flex items-center gap-2 hover:text-[#121212] transition-all shadow-sm active:scale-95">
                     <Download size={18} /> Export Data
                 </button>
             </div>
 
             {/* Content Table */}
-            <div className="bg-white shadow-sm border border-[#e8e3f5] rounded-[2.5rem] overflow-hidden backdrop-blur-xl">
+            <div className="bg-white shadow-sm border border-[#ECE7DC] rounded-[2.5rem] overflow-hidden backdrop-blur-xl">
                 <div className="overflow-x-auto custom-scrollbar">
                     <table className="w-full text-left border-collapse">
                         <thead>
@@ -120,7 +120,7 @@ const PaymentManagement: React.FC = () => {
                                 <th className="px-8 py-6 text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] text-right">Protocol</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#e8e3f5] font-poppins">
+                        <tbody className="divide-y divide-[#ECE7DC] font-poppins">
                             <AnimatePresence mode='wait'>
                                 {loading ? (
                                     <tr>
@@ -154,14 +154,14 @@ const PaymentManagement: React.FC = () => {
                                             </td>
                                             <td className="px-8 py-6">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-600 border border-[#e8e3f5]">
+                                                    <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-600 border border-[#ECE7DC]">
                                                         {p.user[0]}
                                                     </div>
-                                                    <span className="text-sm font-bold text-[#14102b] tracking-tight">{p.user}</span>
+                                                    <span className="text-sm font-bold text-[#121212] tracking-tight">{p.user}</span>
                                                 </div>
                                             </td>
                                             <td className="px-8 py-6">
-                                                <span className="text-sm font-black text-[#14102b] bg-slate-100 px-3 py-1 rounded-lg border border-[#e8e3f5]">
+                                                <span className="text-sm font-black text-[#121212] bg-slate-100 px-3 py-1 rounded-lg border border-[#ECE7DC]">
                                                     {p.amount}
                                                 </span>
                                             </td>
@@ -182,7 +182,7 @@ const PaymentManagement: React.FC = () => {
                                                 </span>
                                             </td>
                                             <td className="px-8 py-6 text-right">
-                                                <button className="p-2.5 text-slate-500 hover:text-[#14102b] hover:bg-slate-100 rounded-xl transition-all active:scale-90">
+                                                <button className="p-2.5 text-slate-500 hover:text-[#121212] hover:bg-slate-100 rounded-xl transition-all active:scale-90">
                                                     <MoreVertical size={16} />
                                                 </button>
                                             </td>

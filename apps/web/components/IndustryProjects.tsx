@@ -99,8 +99,8 @@ const IndustryProjects: React.FC = () => {
     return (
         <section ref={containerRef} className="py-24 bg-[#F9FAFB] overflow-hidden relative font-poppins text-[#111827] min-h-[900px]">
             {/* Soft Ambient Background Glows */}
-            <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#6C3BFF]/5 blur-[120px] rounded-full -translate-y-1/2 pointer-events-none" />
-            <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#6C3BFF]/5 blur-[120px] rounded-full translate-y-1/2 pointer-events-none" />
+            <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#1F8A4C]/5 blur-[120px] rounded-full -translate-y-1/2 pointer-events-none" />
+            <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#1F8A4C]/5 blur-[120px] rounded-full translate-y-1/2 pointer-events-none" />
 
             <div className="max-w-7xl mx-auto px-6 relative z-10 h-full">
                 {/* Header */}
@@ -112,7 +112,7 @@ const IndustryProjects: React.FC = () => {
                         transition={{ duration: 0.8 }}
                     >
                         <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight leading-none uppercase text-[#111827]">
-                            Amazing <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C3BFF] to-[#9D7CFF]">Projects</span> Industry People Are Working On
+                            Amazing <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#9D7CFF]">Projects</span> Industry People Are Working On
                         </h2>
                         <p className="text-[#475569] text-lg font-medium max-w-2xl mx-auto">
                             Hands-on real-world projects designed with industry experts.
@@ -140,12 +140,12 @@ const IndustryProjects: React.FC = () => {
                                             initial={{ opacity: 0, y: 20 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             transition={{ duration: 0.4, delay: i * 0.1 }}
-                                            whileHover={{ y: -10, boxShadow: "0 30px 60px -15px rgba(108, 59, 255, 0.15)" }}
+                                            whileHover={{ y: -10, boxShadow: "0 30px 60px -15px rgba(31, 138, 76, 0.15)" }}
                                             className="h-full bg-white rounded-[3.5rem] border border-gray-100 p-10 flex flex-col shadow-sm relative overflow-hidden group min-h-[480px] cursor-pointer"
                                             onClick={() => handleViewProject(project)}
                                         >
                                             <div className="relative z-20">
-                                                <h3 className="text-3xl font-black mb-6 group-hover:text-[#6C3BFF] transition-colors leading-tight uppercase tracking-tighter text-[#111827]">
+                                                <h3 className="text-3xl font-black mb-6 group-hover:text-[#1F8A4C] transition-colors leading-tight uppercase tracking-tighter text-[#111827]">
                                                     {project.title}
                                                 </h3>
                                                 <p className="text-[#475569] text-base mb-10 leading-relaxed line-clamp-4 font-medium">
@@ -161,7 +161,7 @@ const IndustryProjects: React.FC = () => {
 
                                             <div className="mt-auto relative z-20">
                                                 <button
-                                                    className="px-8 py-4 bg-[#6C3BFF] text-white rounded-2xl font-black uppercase tracking-widest text-[10px] hover:bg-[#5A2EE5] transition-all shadow-lg shadow-[#6C3BFF]/20"
+                                                    className="px-8 py-4 bg-[#1F8A4C] text-white rounded-2xl font-black uppercase tracking-widest text-[10px] hover:bg-[#166B3A] transition-all shadow-lg shadow-[#1F8A4C]/20"
                                                 >
                                                     View Project
                                                 </button>
@@ -176,20 +176,20 @@ const IndustryProjects: React.FC = () => {
                                         {Array.from({ length: projects.length - 2 }).map((_, i) => (
                                             <div
                                                 key={i}
-                                                className={`h-1.5 rounded-full transition-all duration-300 ${currentIndex === i ? 'w-12 bg-[#6C3BFF]' : 'w-3 bg-gray-200'}`}
+                                                className={`h-1.5 rounded-full transition-all duration-300 ${currentIndex === i ? 'w-12 bg-[#1F8A4C]' : 'w-3 bg-gray-200'}`}
                                             />
                                         ))}
                                     </div>
                                     <div className="flex gap-4">
                                         <button
                                             onClick={(e) => { e.stopPropagation(); prevProject(); }}
-                                            className="p-4 bg-white border border-gray-200 rounded-2xl hover:bg-[#6C3BFF] hover:border-[#6C3BFF] hover:text-white transition-all group shadow-sm"
+                                            className="p-4 bg-white border border-gray-200 rounded-2xl hover:bg-[#1F8A4C] hover:border-[#1F8A4C] hover:text-white transition-all group shadow-sm"
                                         >
                                             <ChevronLeft className="w-6 h-6 group-hover:scale-110 transition-transform" />
                                         </button>
                                         <button
                                             onClick={(e) => { e.stopPropagation(); nextProject(); }}
-                                            className="p-4 bg-white border border-gray-200 rounded-2xl hover:bg-[#6C3BFF] hover:border-[#6C3BFF] hover:text-white transition-all group shadow-sm"
+                                            className="p-4 bg-white border border-gray-200 rounded-2xl hover:bg-[#1F8A4C] hover:border-[#1F8A4C] hover:text-white transition-all group shadow-sm"
                                         >
                                             <ChevronRight className="w-6 h-6 group-hover:scale-110 transition-transform" />
                                         </button>
@@ -208,7 +208,7 @@ const IndustryProjects: React.FC = () => {
                             >
                                 <button
                                     onClick={handleCloseDetail}
-                                    className="absolute top-10 right-10 p-4 bg-gray-50 hover:bg-[#6C3BFF] hover:text-white rounded-2xl transition-all group z-20 border border-gray-200"
+                                    className="absolute top-10 right-10 p-4 bg-gray-50 hover:bg-[#1F8A4C] hover:text-white rounded-2xl transition-all group z-20 border border-gray-200"
                                 >
                                     <ArrowRight className="w-6 h-6 rotate-180 group-hover:scale-110 transition-transform text-gray-500 group-hover:text-white" />
                                 </button>
@@ -220,11 +220,11 @@ const IndustryProjects: React.FC = () => {
                                         transition={{ delay: 0.3 }}
                                         className="flex flex-col justify-center"
                                     >
-                                        <h3 className="text-4xl sm:text-5xl font-black mb-8 uppercase tracking-tighter text-[#6C3BFF] italic leading-tight">
+                                        <h3 className="text-4xl sm:text-5xl font-black mb-8 uppercase tracking-tighter text-[#1F8A4C] italic leading-tight">
                                             {selectedProject.title}
                                         </h3>
                                         <div className="space-y-8 mb-12">
-                                            <p className="text-[#111827] text-xl leading-relaxed font-bold border-l-4 border-[#6C3BFF] pl-6">
+                                            <p className="text-[#111827] text-xl leading-relaxed font-bold border-l-4 border-[#1F8A4C] pl-6">
                                                 {selectedProject.shortDesc}
                                             </p>
                                             <p className="text-[#475569] text-lg leading-relaxed max-w-xl font-medium">
@@ -234,18 +234,18 @@ const IndustryProjects: React.FC = () => {
 
                                         <div className="flex items-center gap-8 mb-12">
                                             <div className="w-20 h-20 rounded-[2rem] bg-gray-50 flex items-center justify-center border border-gray-100 shadow-sm">
-                                                <div className="text-[#6C3BFF] scale-150">
+                                                <div className="text-[#1F8A4C] scale-150">
                                                     {selectedProject.icon}
                                                 </div>
                                             </div>
                                             <div className="flex flex-col">
-                                                <span className="text-[12px] font-black uppercase tracking-[0.6em] text-[#6C3BFF]">Project Signature</span>
+                                                <span className="text-[12px] font-black uppercase tracking-[0.6em] text-[#1F8A4C]">Project Signature</span>
                                                 <span className="text-sm text-[#111827] font-black tracking-widest uppercase">{selectedProject.tag}</span>
                                             </div>
                                         </div>
 
                                         <div className="mt-auto">
-                                            <button className="px-16 py-6 bg-[#6C3BFF] text-white rounded-[2rem] font-black uppercase tracking-[0.4em] text-sm hover:scale-105 transition-all shadow-xl shadow-[#6C3BFF]/20 active:scale-95 border border-white/10">
+                                            <button className="px-16 py-6 bg-[#1F8A4C] text-white rounded-[2rem] font-black uppercase tracking-[0.4em] text-sm hover:scale-105 transition-all shadow-xl shadow-[#1F8A4C]/20 active:scale-95 border border-white/10">
                                                 Collab Now
                                             </button>
                                         </div>
@@ -263,7 +263,7 @@ const IndustryProjects: React.FC = () => {
                                             <div className="absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-white/5" />
 
                                             <div className="absolute top-8 left-8">
-                                                <span className="px-6 py-2 bg-white/95 backdrop-blur-xl rounded-full text-[10px] font-black uppercase tracking-[0.3em] border border-gray-100 text-[#6C3BFF] shadow-2xl">
+                                                <span className="px-6 py-2 bg-white/95 backdrop-blur-xl rounded-full text-[10px] font-black uppercase tracking-[0.3em] border border-gray-100 text-[#1F8A4C] shadow-2xl">
                                                     In Development
                                                 </span>
                                             </div>
@@ -271,7 +271,7 @@ const IndustryProjects: React.FC = () => {
 
                                         <div className="p-10 bg-gray-50/50 backdrop-blur-3xl flex flex-wrap gap-4 border-t border-gray-100">
                                             {selectedProject.skills.map(skill => (
-                                                <span key={skill} className="px-6 py-3 bg-white border border-gray-200 rounded-3xl text-[11px] font-black uppercase tracking-widest text-[#6C3BFF] shadow-sm hover:shadow-md transition-shadow">
+                                                <span key={skill} className="px-6 py-3 bg-white border border-gray-200 rounded-3xl text-[11px] font-black uppercase tracking-widest text-[#1F8A4C] shadow-sm hover:shadow-md transition-shadow">
                                                     {skill}
                                                 </span>
                                             ))}
@@ -279,7 +279,7 @@ const IndustryProjects: React.FC = () => {
                                     </motion.div>
                                 </div>
 
-                                <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-[#6C3BFF]/5 blur-[100px] rounded-full" />
+                                <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-[#1F8A4C]/5 blur-[100px] rounded-full" />
                             </motion.div>
                         )}
                     </AnimatePresence>

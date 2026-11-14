@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from "react";
 import Navigation from "../components/Navigation";
 
-const PURPLE = "#7C3AED";
+const PURPLE = "#1F8A4C";
 const BG = "#F4F4F6";
 
 const STORAGE_KEY = "skillAssessmentHistory";
 
 const getLevel = (score: number) => {
   if (score >= 90) return { label: "Expert",       color: "#10B981", bg: "#ECFDF5" };
-  if (score >= 70) return { label: "Advanced",     color: PURPLE,    bg: "#F5F3FF" };
+  if (score >= 70) return { label: "Advanced",     color: PURPLE,    bg: "#F4F1EA" };
   if (score >= 40) return { label: "Intermediate", color: "#F59E0B", bg: "#FFFBEB" };
   return              { label: "Beginner",        color: "#EF4444", bg: "#FEF2F2" };
 };
@@ -93,7 +93,7 @@ function HistoryCard({ record, prev, isLatest }: {
   const fmtTime   = new Date(record.date).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
 
   return (
-    <div style={{ background: "white", borderRadius: 16, padding: 20, boxShadow: isLatest ? `0 0 0 2px ${PURPLE}, 0 8px 30px rgba(124,58,237,0.15)` : "0 4px 16px rgba(0,0,0,0.05)", border: isLatest ? `2px solid ${PURPLE}` : "1px solid #f3f4f6", position: "relative", transition: "all 0.2s" }}>
+    <div style={{ background: "white", borderRadius: 16, padding: 20, boxShadow: isLatest ? `0 0 0 2px ${PURPLE}, 0 8px 30px rgba(31, 138, 76,0.15)` : "0 4px 16px rgba(0,0,0,0.05)", border: isLatest ? `2px solid ${PURPLE}` : "1px solid #f3f4f6", position: "relative", transition: "all 0.2s" }}>
       {isLatest && (
         <div style={{ position: "absolute", top: -10, right: 16, background: PURPLE, color: "white", fontSize: 9, fontWeight: 800, letterSpacing: 1, borderRadius: 6, padding: "3px 8px" }}>LATEST</div>
       )}
@@ -101,7 +101,7 @@ function HistoryCard({ record, prev, isLatest }: {
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <span style={{ fontSize: 24 }}>{record.icon}</span>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 800, color: "#1a1a2e" }}>{record.skill}</div>
+            <div style={{ fontSize: 13, fontWeight: 800, color: "#121212" }}>{record.skill}</div>
             <div style={{ fontSize: 10, color: "#9CA3AF", marginTop: 2 }}>{fmtDate} · {fmtTime}</div>
           </div>
         </div>
@@ -121,7 +121,7 @@ function HistoryCard({ record, prev, isLatest }: {
       </div>
 
       <div style={{ height: 6, borderRadius: 3, background: "#F3F4F6", marginBottom: 14, overflow: "hidden" }}>
-        <div style={{ height: "100%", borderRadius: 3, width: `${record.score}%`, background: `linear-gradient(90deg, ${PURPLE}, #EC4899)`, transition: "width 0.6s ease" }} />
+        <div style={{ height: "100%", borderRadius: 3, width: `${record.score}%`, background: `linear-gradient(90deg, ${PURPLE}, #166B3A)`, transition: "width 0.6s ease" }} />
       </div>
 
       <button onClick={() => setExpanded(e => !e)}
@@ -180,7 +180,7 @@ function SkillGroup({ records }: { records: AssessmentRecord[] }) {
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20, paddingBottom: 16, borderBottom: "1px solid #f3f4f6" }}>
         <span style={{ fontSize: 28 }}>{first.icon}</span>
         <div>
-          <div style={{ fontSize: 16, fontWeight: 800, color: "#1a1a2e" }}>{first.skill}</div>
+          <div style={{ fontSize: 16, fontWeight: 800, color: "#121212" }}>{first.skill}</div>
           <div style={{ fontSize: 10, color: "#9CA3AF", letterSpacing: 1, marginTop: 2 }}>
             {records.length} ASSESSMENT{records.length > 1 ? "S" : ""} · {first.category.toUpperCase()}
           </div>
@@ -241,14 +241,14 @@ function FilterBar({ skills, activeSkill, onSkillChange, sortOrder, onSortChange
       <div style={{ fontSize: 10, fontWeight: 700, color: "#9CA3AF", letterSpacing: 2, marginRight: 4 }}>FILTER:</div>
       {["All", ...skills].map(s => (
         <button key={s} onClick={() => onSkillChange(s)}
-          style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1, borderRadius: 8, cursor: "pointer", padding: "6px 14px", border: `2px solid ${activeSkill === s ? PURPLE : "#e5e7eb"}`, background: activeSkill === s ? "#F5F3FF" : "white", color: activeSkill === s ? PURPLE : "#6B7280" }}>
+          style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1, borderRadius: 8, cursor: "pointer", padding: "6px 14px", border: `2px solid ${activeSkill === s ? PURPLE : "#e5e7eb"}`, background: activeSkill === s ? "#F4F1EA" : "white", color: activeSkill === s ? PURPLE : "#6B7280" }}>
           {s.toUpperCase()}
         </button>
       ))}
       <div style={{ marginLeft: "auto", display: "flex", gap: 8 }}>
         {(["desc", "asc"] as const).map(o => (
           <button key={o} onClick={() => onSortChange(o)}
-            style={{ fontSize: 9, fontWeight: 800, letterSpacing: 1, borderRadius: 8, cursor: "pointer", padding: "6px 12px", border: `2px solid ${sortOrder === o ? PURPLE : "#e5e7eb"}`, background: sortOrder === o ? "#F5F3FF" : "white", color: sortOrder === o ? PURPLE : "#6B7280" }}>
+            style={{ fontSize: 9, fontWeight: 800, letterSpacing: 1, borderRadius: 8, cursor: "pointer", padding: "6px 12px", border: `2px solid ${sortOrder === o ? PURPLE : "#e5e7eb"}`, background: sortOrder === o ? "#F4F1EA" : "white", color: sortOrder === o ? PURPLE : "#6B7280" }}>
             {o === "desc" ? "NEWEST FIRST" : "OLDEST FIRST"}
           </button>
         ))}
@@ -313,17 +313,17 @@ export default function SkillAssessmentHistory() {
   const grouped = groupBySkill(filtered);
 
   return (
-    <div style={{ minHeight: "100vh", background: BG, fontFamily: "'Poppins', sans-serif" }}>
+    <div style={{ minHeight: "100vh", background: BG, fontFamily: "'Manrope', sans-serif" }}>
       <Navigation />
       <div style={{ padding: "32px 40px", marginTop: 80, maxWidth: 900, margin: "80px auto 0" }}>
         {/* Page header */}
         <div style={{ marginBottom: 32 }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(124,58,237,0.08)", border: "1px solid rgba(124,58,237,0.2)", borderRadius: 20, padding: "6px 14px", marginBottom: 16 }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(31, 138, 76,0.08)", border: "1px solid rgba(31, 138, 76,0.2)", borderRadius: 20, padding: "6px 14px", marginBottom: 16 }}>
             <span style={{ color: PURPLE, fontWeight: 800, fontSize: 10, letterSpacing: 2 }}>📊 ASSESSMENT HISTORY</span>
           </div>
           <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
             <div>
-              <h1 style={{ fontSize: 32, fontWeight: 900, color: "#1a1a2e", margin: 0, textTransform: "uppercase" }}>
+              <h1 style={{ fontSize: 32, fontWeight: 900, color: "#121212", margin: 0, textTransform: "uppercase" }}>
                 YOUR <span style={{ color: PURPLE }}>PROGRESS.</span>
               </h1>
               <p style={{ color: "#6B7280", fontSize: 14, marginTop: 8, marginBottom: 0 }}>
@@ -331,7 +331,7 @@ export default function SkillAssessmentHistory() {
               </p>
             </div>
             <button onClick={() => window.location.href = "/skill-assessment"}
-              style={{ background: PURPLE, color: "white", border: "none", borderRadius: 10, padding: "12px 24px", fontWeight: 800, fontSize: 11, cursor: "pointer", letterSpacing: 1, boxShadow: "0 4px 16px rgba(124,58,237,0.3)", flexShrink: 0 }}>
+              style={{ background: PURPLE, color: "white", border: "none", borderRadius: 10, padding: "12px 24px", fontWeight: 800, fontSize: 11, cursor: "pointer", letterSpacing: 1, boxShadow: "0 4px 16px rgba(31, 138, 76,0.3)", flexShrink: 0 }}>
               + NEW ASSESSMENT
             </button>
           </div>
@@ -377,7 +377,7 @@ export default function SkillAssessmentHistory() {
             )}
             <div style={{ textAlign: "center", paddingTop: 16, paddingBottom: 40, display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
               <button onClick={() => window.location.href = "/skill-assessment"}
-                style={{ background: PURPLE, color: "white", border: "none", borderRadius: 12, padding: "14px 36px", fontWeight: 800, fontSize: 12, cursor: "pointer", letterSpacing: 1, boxShadow: "0 4px 20px rgba(124,58,237,0.3)" }}>
+                style={{ background: PURPLE, color: "white", border: "none", borderRadius: 12, padding: "14px 36px", fontWeight: 800, fontSize: 12, cursor: "pointer", letterSpacing: 1, boxShadow: "0 4px 20px rgba(31, 138, 76,0.3)" }}>
                 TAKE NEW ASSESSMENT →
               </button>
               <button onClick={() => window.location.href = "/mock-interview"}

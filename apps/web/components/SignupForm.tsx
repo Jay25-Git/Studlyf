@@ -305,7 +305,7 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSwitchToLogin, transparent = 
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full mt-4 py-4 bg-[#6d3ff0] text-white rounded-xl font-bold text-[15px] text-[11px] hover:bg-purple-700 transition-all shadow-lg shadow-purple-200 flex items-center justify-center gap-2"
+                                className="w-full mt-4 py-4 bg-[#1F8A4C] text-white rounded-xl font-bold text-[15px] text-[11px] hover:bg-purple-700 transition-all shadow-lg shadow-purple-200 flex items-center justify-center gap-2"
                             >
                                 {loading ? 'Creating account…' : 'Create account'}
                                 <ArrowRight size={16} />

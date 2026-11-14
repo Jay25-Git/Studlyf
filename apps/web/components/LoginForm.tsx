@@ -225,7 +225,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSwitchToSignup, transparent = f
                 <button
                     type="submit"
                     disabled={loading}
-                    className="mt-4 flex h-12 w-full items-center justify-center rounded-xl bg-[#6d3ff0] text-[15px] font-semibold text-white transition-colors hover:bg-[#5b30d6] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d3ff0]"
+                    className="mt-4 flex h-12 w-full items-center justify-center rounded-xl bg-[#1F8A4C] text-[15px] font-semibold text-white transition-colors hover:bg-[#166B3A] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F8A4C]"
                 >
                     {loading ? 'Signing in…' : 'Sign in'}
                 </button>

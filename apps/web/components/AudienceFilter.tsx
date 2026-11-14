@@ -37,7 +37,7 @@ const AudienceFilter: React.FC = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <h3 className="text-xl font-bold text-[#111827] mb-12 uppercase tracking-[0.2em] border-l-4 border-[#7C3AED] pl-6 font-sans">
+              <h3 className="text-xl font-bold text-[#111827] mb-12 uppercase tracking-[0.2em] border-l-4 border-[#1F8A4C] pl-6 font-sans">
                 Institutional Selection
               </h3>
 
@@ -52,7 +52,7 @@ const AudienceFilter: React.FC = () => {
                   <ul className="space-y-4">
                     {["Serious learners seeking credibility", "Builders who want honest evaluation", "People comfortable being challenged"].map((item, i) => (
                       <li key={i} className="flex items-center text-[#374151] font-medium">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED] mr-4 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#1F8A4C] mr-4 shrink-0" />
                         {item}
                       </li>
                     ))}

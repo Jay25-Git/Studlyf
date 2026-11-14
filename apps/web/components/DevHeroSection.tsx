@@ -4,13 +4,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 const CARDS = [
     {
         img: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=500&h=500&fit=crop',
-        bg: '#F5F3FF',
+        bg: '#F4F1EA',
         title: 'Cognitive AI<br/>Intelligence',
         desc: 'Master Large Language Models and Generative AI protocols. Build the future of intelligence with clinical precision.'
     },
     {
         img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc51?w=500&h=500&fit=crop',
-        bg: '#EEF2FF',
+        bg: '#F4F1EA',
         title: 'System Design<br/>Authority',
         desc: 'Architect resilient distributed systems at global scale. Deconstruct complex infrastructures into manageable micro-protocols.'
     },
@@ -134,10 +134,10 @@ export const DevHeroSection: React.FC = () => {
     const colBData = CARDS.filter((_, i) => i % 2 === 1);
 
     return (
-        <section className="relative w-full max-w-[1040px] h-[540px] bg-[#f2f2f2] rounded-[24px] overflow-hidden shadow-[0_2px_0_rgba(255,255,255,0.8)_inset,0_20px_60px_rgba(0,0,0,0.14),0_4px_16px_rgba(0,0,0,0.06)] mx-auto my-20 grid grid-cols-1 lg:grid-cols-[52%_48%] font-['Poppins']">
+        <section className="relative w-full max-w-[1040px] h-[540px] bg-[#f2f2f2] rounded-[24px] overflow-hidden shadow-[0_2px_0_rgba(255,255,255,0.8)_inset,0_20px_60px_rgba(0,0,0,0.14),0_4px_16px_rgba(0,0,0,0.06)] mx-auto my-20 grid grid-cols-1 lg:grid-cols-[52%_48%] font-['Manrope']">
             <style>
                 {`
-                @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;900&display=swap');
+                @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;900&display=swap');
                 
                 .card-blur-heavy {
                     filter: blur(8px) brightness(0.82);

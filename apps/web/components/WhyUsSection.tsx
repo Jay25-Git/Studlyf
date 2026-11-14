@@ -8,10 +8,10 @@ import {
 } from 'lucide-react';
 
 const stats = [
-    { value: "1 Lakh+", label: "Media Reach", icon: <Server className="w-5 h-5 text-[#7C3AED]" /> },
-    { value: "40+", label: "Sessions", icon: <GraduationCap className="w-5 h-5 text-[#7C3AED]" /> },
-    { value: "3+", label: "Startups Supported", icon: <Building2 className="w-5 h-5 text-[#7C3AED]" /> },
-    { value: "15+", label: "Hiring Partners", icon: <Users className="w-5 h-5 text-[#7C3AED]" /> },
+    { value: "1 Lakh+", label: "Media Reach", icon: <Server className="w-5 h-5 text-[#1F8A4C]" /> },
+    { value: "40+", label: "Sessions", icon: <GraduationCap className="w-5 h-5 text-[#1F8A4C]" /> },
+    { value: "3+", label: "Startups Supported", icon: <Building2 className="w-5 h-5 text-[#1F8A4C]" /> },
+    { value: "15+", label: "Hiring Partners", icon: <Users className="w-5 h-5 text-[#1F8A4C]" /> },
 ];
 
 const features = [
@@ -27,11 +27,11 @@ interface StripeBurstProps {
 }
 
 const themes: Record<string, string[]> = {
-    'Pre-dawn': ['#1E1B4B', '#312E81', '#4338CA', '#5850EC'],
-    'Sunrise': ['#F59E0B', '#EF4444', '#7C3AED', '#A78BFA'],
+    'Pre-dawn': ['#121212', '#166B3A', '#166B3A', '#5850EC'],
+    'Sunrise': ['#F59E0B', '#EF4444', '#1F8A4C', '#7FD3A0'],
     'Daytime': ['#3B82F6', '#60A5FA', '#93C5FD', '#BFDBFE'],
-    'Dusk': ['#7C3AED', '#A78BFA', '#DDD6FE', '#C4B5FD'],
-    'Sunset': ['#F87171', '#F472B6', '#818CF8', '#6366F1'],
+    'Dusk': ['#1F8A4C', '#7FD3A0', '#DCEFE2', '#7FD3A0'],
+    'Sunset': ['#F87171', '#166B3A', '#7FD3A0', '#1F8A4C'],
     'Night': ['#0F172A', '#1E293B', '#334155', '#475569']
 };
 
@@ -178,7 +178,7 @@ const WhyUsSection: React.FC = () => {
                         viewport={{ once: true }}
                         className="text-4xl sm:text-5xl font-black text-[#111827] uppercase tracking-tighter"
                     >
-                        Why <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B]">US?</span>
+                        Why <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">US?</span>
                     </motion.h2>
                 </div>
 
@@ -186,9 +186,9 @@ const WhyUsSection: React.FC = () => {
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="bg-white rounded-[2.5rem] p-4 mb-8 flex flex-wrap justify-around items-center border border-gray-100 shadow-[0_32px_64px_-16px_rgba(124,58,237,0.1)] relative overflow-hidden group"
+                    className="bg-white rounded-[2.5rem] p-4 mb-8 flex flex-wrap justify-around items-center border border-gray-100 shadow-[0_32px_64px_-16px_rgba(31, 138, 76,0.1)] relative overflow-hidden group"
                 >
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#7C3AED]/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#1F8A4C]/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
 
                     {stats.map((stat, i) => (
                         <motion.div
@@ -200,14 +200,14 @@ const WhyUsSection: React.FC = () => {
                                 initial={{ scale: 0 }}
                                 whileInView={{ scale: 1 }}
                                 transition={{ delay: i * 0.1 + 0.5, type: 'spring' }}
-                                className="w-10 h-10 bg-[#F5F3FF] rounded-2xl flex items-center justify-center mb-4 text-[#7C3AED]"
+                                className="w-10 h-10 bg-[#F4F1EA] rounded-2xl flex items-center justify-center mb-4 text-[#1F8A4C]"
                             >
                                 {stat.icon}
                             </motion.div>
                             <span className="text-3xl sm:text-4xl font-black text-[#111827] tracking-tighter">
                                 <Counter value={stat.value} delay={i * 0.2 + 0.3} />
                             </span>
-                            <span className="text-[10px] font-black text-[#7C3AED] uppercase tracking-[0.2em] opacity-80">
+                            <span className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-[0.2em] opacity-80">
                                 {stat.label}
                             </span>
                         </motion.div>
@@ -226,7 +226,7 @@ const WhyUsSection: React.FC = () => {
                             <h3 className="text-xl md:text-2xl font-black text-[#111827] uppercase tracking-tight">
                                 Institutional Outreach
                             </h3>
-                            <p className="text-[10px] sm:text-xs font-bold text-[#7C3AED] uppercase tracking-[0.2em] mt-1">
+                            <p className="text-[10px] sm:text-xs font-bold text-[#1F8A4C] uppercase tracking-[0.2em] mt-1">
                                 CEO Campus Visits
                             </p>
                         </div>
@@ -267,7 +267,7 @@ const WhyUsSection: React.FC = () => {
                                             <div className="absolute inset-0 bg-gradient-to-t from-[#111827]/60 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
                                         </div>
                                         <div className="px-1 flex flex-col">
-                                            <h4 className="text-sm font-bold text-gray-900 group-hover/card:text-[#7C3AED] transition-colors truncate">{visit.college}</h4>
+                                            <h4 className="text-sm font-bold text-gray-900 group-hover/card:text-[#1F8A4C] transition-colors truncate">{visit.college}</h4>
                                             <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mt-0.5">Leadership Session</span>
                                         </div>
                                     </div>
@@ -280,12 +280,12 @@ const WhyUsSection: React.FC = () => {
                         </div>
                     </motion.div>
 
-                    <div className="relative h-full min-h-[300px] flex items-end justify-center bg-gradient-to-b from-transparent to-[#F5F3FF]/30 rounded-[3rem]">
+                    <div className="relative h-full min-h-[300px] flex items-end justify-center bg-gradient-to-b from-transparent to-[#F4F1EA]/30 rounded-[3rem]">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.8 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
-                            className="absolute inset-0 z-0 bg-white shadow-inner rounded-[2.5rem] border border-[#7C3AED]/10 overflow-hidden"
+                            className="absolute inset-0 z-0 bg-white shadow-inner rounded-[2.5rem] border border-[#1F8A4C]/10 overflow-hidden"
                         >
                             <StripeBurst isPaused={isPaused} theme={currentTheme} />
                         </motion.div>
@@ -294,7 +294,7 @@ const WhyUsSection: React.FC = () => {
                             <div className="flex gap-2">
                                 <button
                                     onClick={() => setIsPaused(!isPaused)}
-                                    className="p-3 bg-white/80 backdrop-blur-md rounded-xl border border-gray-100 text-gray-600 hover:text-[#7C3AED] hover:shadow-lg transition-all shadow-sm"
+                                    className="p-3 bg-white/80 backdrop-blur-md rounded-xl border border-gray-100 text-gray-600 hover:text-[#1F8A4C] hover:shadow-lg transition-all shadow-sm"
                                 >
                                     {isPaused
                                         ? <Play className="w-4 h-4 fill-current" />
@@ -303,7 +303,7 @@ const WhyUsSection: React.FC = () => {
 
                                 <button
                                     onClick={() => setShowThemePanel(!showThemePanel)}
-                                    className="p-3 bg-white/80 backdrop-blur-md rounded-xl border border-gray-100 text-gray-600 hover:text-[#7C3AED] hover:shadow-lg transition-all shadow-sm"
+                                    className="p-3 bg-white/80 backdrop-blur-md rounded-xl border border-gray-100 text-gray-600 hover:text-[#1F8A4C] hover:shadow-lg transition-all shadow-sm"
                                 >
                                     <Sun className="w-4 h-4" />
                                 </button>
@@ -323,8 +323,8 @@ const WhyUsSection: React.FC = () => {
                                                 setShowThemePanel(false);
                                             }}
                                             className={`flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold transition-all ${currentTheme === theme
-                                                ? 'bg-[#7C3AED] text-white shadow-lg'
-                                                : 'text-gray-500 hover:bg-[#F5F3FF] hover:text-[#7C3AED]'
+                                                ? 'bg-[#1F8A4C] text-white shadow-lg'
+                                                : 'text-gray-500 hover:bg-[#F4F1EA] hover:text-[#1F8A4C]'
                                                 }`}
                                         >
                                             {themeIcons[theme]}
@@ -339,8 +339,8 @@ const WhyUsSection: React.FC = () => {
                 </div>
             </div>
 
-            <div className="absolute top-1/2 left-0 w-64 h-64 bg-[#7C3AED]/5 blur-[120px] rounded-full -translate-x-1/2" />
-            <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#7C3AED]/5 blur-[150px] rounded-full translate-x-1/4 translate-y-1/4" />
+            <div className="absolute top-1/2 left-0 w-64 h-64 bg-[#1F8A4C]/5 blur-[120px] rounded-full -translate-x-1/2" />
+            <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#1F8A4C]/5 blur-[150px] rounded-full translate-x-1/4 translate-y-1/4" />
         </section>
     );
 };

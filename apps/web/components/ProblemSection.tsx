@@ -13,7 +13,7 @@ const ProblemSection: React.FC = () => {
   const y = useTransform(scrollYProgress, [0, 1], [-50, 50]);
 
   return (
-    <section ref={containerRef} className="bg-[#FAF9FF] py-32 px-6 border-y border-[#7C3AED]/5 overflow-hidden">
+    <section ref={containerRef} className="bg-[#FAF9FF] py-32 px-6 border-y border-[#1F8A4C]/5 overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           <motion.div
@@ -38,7 +38,7 @@ const ProblemSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="text-sm font-bold text-[#7C3AED] uppercase tracking-[0.4em] mb-6 font-sans"
+              className="text-sm font-bold text-[#1F8A4C] uppercase tracking-[0.4em] mb-6 font-sans"
             >
               The Trust Gap
             </motion.h2>
@@ -50,7 +50,7 @@ const ProblemSection: React.FC = () => {
               className="font-poppins text-5xl md:text-6xl text-[#0F172A] italic mb-8 leading-tight"
             >
               Capability is rare. <br />
-              <span className="text-[#7C3AED] not-italic font-sans font-bold tracking-tighter uppercase text-4xl">Claims are everywhere.</span>
+              <span className="text-[#1F8A4C] not-italic font-sans font-bold tracking-tighter uppercase text-4xl">Claims are everywhere.</span>
             </motion.h3>
             <motion.p
               initial={{ opacity: 0, y: 30 }}
@@ -73,9 +73,9 @@ const ProblemSection: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.8, delay: 0.3 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="p-6 bg-white rounded-2xl shadow-sm border border-[#7C3AED]/5 flex items-center gap-6 group hover:border-[#7C3AED]/30 transition-all"
+                  className="p-6 bg-white rounded-2xl shadow-sm border border-[#1F8A4C]/5 flex items-center gap-6 group hover:border-[#1F8A4C]/30 transition-all"
                 >
-                  <div className="w-10 h-10 rounded-full bg-[#F5F3FF] text-[#7C3AED] flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-[#7C3AED] group-hover:text-white transition-colors">
+                  <div className="w-10 h-10 rounded-full bg-[#F4F1EA] text-[#1F8A4C] flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-[#1F8A4C] group-hover:text-white transition-colors">
                     0{i + 1}
                   </div>
                   <div>

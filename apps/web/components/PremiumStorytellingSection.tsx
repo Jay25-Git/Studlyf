@@ -17,7 +17,7 @@ const PremiumStorytellingSection: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/job-prep/portfolio')}
-              className="px-8 py-4 rounded-3xl bg-[#7C3AED] font-semibold text-white shadow-xl hover:bg-[#6D28D9] transition"
+              className="px-8 py-4 rounded-3xl bg-[#1F8A4C] font-semibold text-white shadow-xl hover:bg-[#166B3A] transition"
             >
               Start Your Story
             </button>

@@ -29,10 +29,10 @@ const BentoCard = ({ title, desc, children, className = "", to = "#", onClick }:
   <Link
     to={to}
     onClick={onClick}
-    className={`bg-white/80 backdrop-blur-sm rounded-[1.5rem] p-5 relative overflow-hidden group border border-transparent hover:border-[#7C3AED]/20 hover:shadow-xl transition-all ${className}`}
+    className={`bg-white/80 backdrop-blur-sm rounded-[1.5rem] p-5 relative overflow-hidden group border border-transparent hover:border-[#1F8A4C]/20 hover:shadow-xl transition-all ${className}`}
   >
     <div className="relative z-10">
-      <h3 className="text-base font-bold text-[#111827] mb-1.5 tracking-tight group-hover:text-[#7C3AED] transition-colors">{title}</h3>
+      <h3 className="text-base font-bold text-[#111827] mb-1.5 tracking-tight group-hover:text-[#1F8A4C] transition-colors">{title}</h3>
       <p className="text-[11px] text-[#6B7280] leading-relaxed max-w-[180px] mb-3">{desc}</p>
     </div>
     {children}
@@ -41,7 +41,7 @@ const BentoCard = ({ title, desc, children, className = "", to = "#", onClick }:
 
 const LearnDropdown = ({ onItemClick }: { onItemClick: () => void }) => (
   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
-    <BentoCard onClick={onItemClick} to="/roadmaps" title="Career Roadmaps" desc="Execution-first role tracks for software, AI, & design." className="lg:col-span-1 lg:row-span-2 min-h-[160px] lg:min-h-[180px] bg-[#6C2BFF]/5 hover:border-[#6C2BFF]/30">
+    <BentoCard onClick={onItemClick} to="/roadmaps" title="Career Roadmaps" desc="Execution-first role tracks for software, AI, & design." className="lg:col-span-1 lg:row-span-2 min-h-[160px] lg:min-h-[180px] bg-[#1F8A4C]/5 hover:border-[#1F8A4C]/30">
       <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=400" className="absolute bottom-0 right-0 w-full h-1/2 object-cover opacity-100 transition-all duration-700 rounded-b-[1.5rem]" alt="Career Roadmaps" />
     </BentoCard>
     <BentoCard onClick={onItemClick} to="/learn/courses-overview" title="Courses" desc="Role-focused tracks for elite engineering readiness." className="lg:col-span-1 lg:row-span-2 min-h-[160px] lg:min-h-[180px]">
@@ -65,7 +65,7 @@ const JobPrepDropdown = ({ onItemClick }: { onItemClick: () => void }) => (
           <div className="w-1 h-1 rounded-full bg-yellow-400"></div>
           <div className="w-1 h-1 rounded-full bg-green-400"></div>
         </div>
-        <div className="space-y-1.5"><div className="h-2 w-2/3 bg-white/10 rounded"></div><div className="h-8 w-full bg-gradient-to-tr from-[#7C3AED]/30 to-transparent rounded border border-white/5"></div></div>
+        <div className="space-y-1.5"><div className="h-2 w-2/3 bg-white/10 rounded"></div><div className="h-8 w-full bg-gradient-to-tr from-[#1F8A4C]/30 to-transparent rounded border border-white/5"></div></div>
       </div>
     </BentoCard>
     <BentoCard onClick={onItemClick} to="/job-prep/resume-builder" title="Resume Builder" desc="Create instant resumes." className="md:col-span-1 md:row-span-2 min-h-[160px] md:min-h-[180px]">
@@ -171,7 +171,7 @@ const Navigation: React.FC = () => {
           <motion.div
             initial={{ y: -40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            className="relative z-[110] h-12 sm:h-16 bg-[#7C3AED]/95 backdrop-blur-xl rounded-[1.1rem] sm:rounded-[1.75rem] px-4 sm:px-7 lg:px-10 flex items-center justify-between shadow-[0_18px_40px_rgba(124,58,237,0.26)] border border-white/15"
+            className="relative z-[110] h-12 sm:h-16 bg-[#1F8A4C]/95 backdrop-blur-xl rounded-[1.1rem] sm:rounded-[1.75rem] px-4 sm:px-7 lg:px-10 flex items-center justify-between shadow-[0_18px_40px_rgba(31, 138, 76,0.26)] border border-white/15"
           >
             <div className="flex items-center lg:w-[250px] gap-4">
               <button
@@ -254,7 +254,7 @@ const Navigation: React.FC = () => {
                       {profilePhoto ? (
                         <AvatarImage src={profilePhoto} alt="" className="w-full h-full" />
                       ) : (
-                        <User className="w-5 h-5 text-white group-hover/profile:text-[#A78BFA] transition-colors" />
+                        <User className="w-5 h-5 text-white group-hover/profile:text-[#7FD3A0] transition-colors" />
                       )}
                     </button>
                     
@@ -269,7 +269,7 @@ const Navigation: React.FC = () => {
                         >
                           {/* Top Profile Header */}
                           <div className="p-5 flex items-center gap-4 bg-gradient-to-br from-[#F8F7FF] to-white border-b border-slate-100">
-                            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#7C3AED] to-[#A78BFA] flex items-center justify-center text-white font-black text-xl shadow-lg shadow-[#7C3AED]/20 ring-4 ring-white shrink-0 overflow-hidden">
+                            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#1F8A4C] to-[#7FD3A0] flex items-center justify-center text-white font-black text-xl shadow-lg shadow-[#1F8A4C]/20 ring-4 ring-white shrink-0 overflow-hidden">
                               {profilePhoto ? (
                                 <AvatarImage src={profilePhoto} alt="" className="w-full h-full object-cover" />
                               ) : (
@@ -285,16 +285,16 @@ const Navigation: React.FC = () => {
                           {/* Core User Actions */}
                           <div className="p-3">
                             <div className="space-y-1">
-                              <span className="px-3 text-[9px] font-black uppercase tracking-[0.2em] text-[#7C3AED]/60 mb-2 block">
+                              <span className="px-3 text-[9px] font-black uppercase tracking-[0.2em] text-[#1F8A4C]/60 mb-2 block">
                                 Member Center
                               </span>
                               
                               <Link
                                 to="/dashboard/profile"
                                 onClick={() => setIsUserDropdownOpen(false)}
-                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:text-[#7C3AED] hover:bg-[#7C3AED]/5 transition-all text-sm font-semibold group"
+                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:text-[#1F8A4C] hover:bg-[#1F8A4C]/5 transition-all text-sm font-semibold group"
                               >
-                                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-50 group-hover:bg-white group-hover:shadow-sm text-slate-400 group-hover:text-[#7C3AED] transition-all">
+                                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-50 group-hover:bg-white group-hover:shadow-sm text-slate-400 group-hover:text-[#1F8A4C] transition-all">
                                   <User className="w-4 h-4" />
                                 </span>
                                 My Profile
@@ -303,9 +303,9 @@ const Navigation: React.FC = () => {
                               <Link
                                 to="/dashboard/my-courses"
                                 onClick={() => setIsUserDropdownOpen(false)}
-                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:text-[#7C3AED] hover:bg-[#7C3AED]/5 transition-all text-sm font-semibold group"
+                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:text-[#1F8A4C] hover:bg-[#1F8A4C]/5 transition-all text-sm font-semibold group"
                               >
-                                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-50 group-hover:bg-white group-hover:shadow-sm text-slate-400 group-hover:text-[#7C3AED] transition-all">
+                                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-50 group-hover:bg-white group-hover:shadow-sm text-slate-400 group-hover:text-[#1F8A4C] transition-all">
                                   <BookOpen className="w-4 h-4" />
                                 </span>
                                 My Courses
@@ -314,9 +314,9 @@ const Navigation: React.FC = () => {
                               <Link
                                 to="/opportunities/my-applications"
                                 onClick={() => setIsUserDropdownOpen(false)}
-                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:text-[#7C3AED] hover:bg-[#7C3AED]/5 transition-all text-sm font-semibold group"
+                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:text-[#1F8A4C] hover:bg-[#1F8A4C]/5 transition-all text-sm font-semibold group"
                               >
-                                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-50 group-hover:bg-white group-hover:shadow-sm text-slate-400 group-hover:text-[#7C3AED] transition-all">
+                                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-50 group-hover:bg-white group-hover:shadow-sm text-slate-400 group-hover:text-[#1F8A4C] transition-all">
                                   <Briefcase className="w-4 h-4" />
                                 </span>
                                 My Applications
@@ -357,7 +357,7 @@ const Navigation: React.FC = () => {
                   <motion.button
                     onClick={() => navigate('/signup')}
                     whileHover={{ scale: 0.96, backgroundColor: '#f9fafb' }}
-                    className="bg-white text-[#7C3AED] px-4 py-2 sm:px-10 sm:py-2.5 rounded-lg sm:rounded-xl font-bold text-[8px] sm:text-[9px] uppercase tracking-[0.15em] sm:tracking-[0.25em] shadow-xl whitespace-nowrap"
+                    className="bg-white text-[#1F8A4C] px-4 py-2 sm:px-10 sm:py-2.5 rounded-lg sm:rounded-xl font-bold text-[8px] sm:text-[9px] uppercase tracking-[0.15em] sm:tracking-[0.25em] shadow-xl whitespace-nowrap"
                   >
                     Get Started
                   </motion.button>
@@ -406,7 +406,7 @@ const Navigation: React.FC = () => {
                           <BentoCard onClick={() => setActiveMobileOverlay(null)} to="/learn/company-modules" title="Company Learning Modules" desc="Institutional training for corporate internal teams." className="min-h-[140px] bg-white/5 border-white/10">
                             <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=400" className="absolute bottom-0 right-0 w-1/3 h-full object-cover opacity-20" alt="Corporate" />
                           </BentoCard>
-                          <BentoCard onClick={() => setActiveMobileOverlay(null)} to="/studhub" title="STUDHub" desc="The central nervous system for your student growth." className="min-h-[140px] bg-[#6C2BFF]/5 border-white/10 hover:border-[#6C2BFF]/30">
+                          <BentoCard onClick={() => setActiveMobileOverlay(null)} to="/studhub" title="STUDHub" desc="The central nervous system for your student growth." className="min-h-[140px] bg-[#1F8A4C]/5 border-white/10 hover:border-[#1F8A4C]/30">
                             <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=400" className="absolute bottom-0 right-0 w-1/3 h-full object-cover opacity-20" alt="STUDHub" />
                           </BentoCard>
                         </>
@@ -433,7 +433,7 @@ const Navigation: React.FC = () => {
                   initial={{ opacity: 0, y: -10, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -5, scale: 0.98 }}
-                  className="hidden lg:block absolute top-[calc(100%+12px)] left-0 right-0 bg-[#F5F3FF] border border-[#7C3AED]/10 py-10 px-10 z-[90] shadow-[0_40px_80px_rgba(124,58,237,0.15)] rounded-[3rem]"
+                  className="hidden lg:block absolute top-[calc(100%+12px)] left-0 right-0 bg-[#F4F1EA] border border-[#1F8A4C]/10 py-10 px-10 z-[90] shadow-[0_40px_80px_rgba(31, 138, 76,0.15)] rounded-[3rem]"
                   onMouseEnter={() => handleMouseEnter(activeMenu)}
                   onMouseLeave={handleMouseLeave}
                 >
@@ -477,17 +477,17 @@ const Navigation: React.FC = () => {
 
                   <div className="flex-grow overflow-y-auto p-6 space-y-8">
                     <div className="space-y-4">
-                      <p className="text-[10px] font-black text-[#7C3AED] uppercase tracking-[0.4em]">Curated Tracks</p>
+                      <p className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-[0.4em]">Curated Tracks</p>
                       <div className="grid gap-3">
 
                         {/* LEARN (Expandable Accordion) */}
                         <div className="bg-white/5 rounded-2xl border border-white/5 overflow-hidden transition-all">
                           <button
                             onClick={() => setExpandedMobileSection(expandedMobileSection === 'learn' ? null : 'learn')}
-                            className="w-full flex items-center justify-between p-4 hover:bg-[#7C3AED]/10 text-left transition-all"
+                            className="w-full flex items-center justify-between p-4 hover:bg-[#1F8A4C]/10 text-left transition-all"
                           >
                             <div className="flex items-center gap-4">
-                              <div className="w-10 h-10 rounded-xl bg-[#7C3AED]/20 flex items-center justify-center text-[#A78BFA]">
+                              <div className="w-10 h-10 rounded-xl bg-[#1F8A4C]/20 flex items-center justify-center text-[#7FD3A0]">
                                 <BookOpen className="w-5 h-5" />
                               </div>
                               <div>
@@ -495,7 +495,7 @@ const Navigation: React.FC = () => {
                                 <p className="text-[10px] text-white/40">Courses & Modules</p>
                               </div>
                             </div>
-                            <ChevronDown className={`w-4 h-4 text-white/60 transition-transform duration-300 ${expandedMobileSection === 'learn' ? 'rotate-180 text-[#A78BFA]' : ''}`} />
+                            <ChevronDown className={`w-4 h-4 text-white/60 transition-transform duration-300 ${expandedMobileSection === 'learn' ? 'rotate-180 text-[#7FD3A0]' : ''}`} />
                           </button>
 
                           <AnimatePresence>
@@ -512,7 +512,7 @@ const Navigation: React.FC = () => {
                                   onClick={() => setMobileMenuOpen(false)}
                                   className="flex items-center gap-3 p-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors"
                                 >
-                                  <Compass className="w-4 h-4 text-[#A78BFA]" />
+                                  <Compass className="w-4 h-4 text-[#7FD3A0]" />
                                   <span>Career Roadmaps</span>
                                 </Link>
                                 <Link
@@ -520,7 +520,7 @@ const Navigation: React.FC = () => {
                                   onClick={() => setMobileMenuOpen(false)}
                                   className="flex items-center gap-3 p-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors"
                                 >
-                                  <BookOpen className="w-4 h-4 text-[#A78BFA]" />
+                                  <BookOpen className="w-4 h-4 text-[#7FD3A0]" />
                                   <span>All Courses</span>
                                 </Link>
                                 <Link
@@ -528,7 +528,7 @@ const Navigation: React.FC = () => {
                                   onClick={() => setMobileMenuOpen(false)}
                                   className="flex items-center gap-3 p-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors"
                                 >
-                                  <Layers className="w-4 h-4 text-[#A78BFA]" />
+                                  <Layers className="w-4 h-4 text-[#7FD3A0]" />
                                   <span>Company Modules</span>
                                 </Link>
                               </motion.div>
@@ -540,10 +540,10 @@ const Navigation: React.FC = () => {
                         <div className="bg-white/5 rounded-2xl border border-white/5 overflow-hidden transition-all">
                           <button
                             onClick={() => setExpandedMobileSection(expandedMobileSection === 'jobprep' ? null : 'jobprep')}
-                            className="w-full flex items-center justify-between p-4 hover:bg-[#7C3AED]/10 text-left transition-all"
+                            className="w-full flex items-center justify-between p-4 hover:bg-[#1F8A4C]/10 text-left transition-all"
                           >
                             <div className="flex items-center gap-4">
-                              <div className="w-10 h-10 rounded-xl bg-[#7C3AED]/20 flex items-center justify-center text-[#A78BFA]">
+                              <div className="w-10 h-10 rounded-xl bg-[#1F8A4C]/20 flex items-center justify-center text-[#7FD3A0]">
                                 <Briefcase className="w-5 h-5" />
                               </div>
                               <div>
@@ -551,7 +551,7 @@ const Navigation: React.FC = () => {
                                 <p className="text-[10px] text-white/40">Portfolio & Career Tools</p>
                               </div>
                             </div>
-                            <ChevronDown className={`w-4 h-4 text-white/60 transition-transform duration-300 ${expandedMobileSection === 'jobprep' ? 'rotate-180 text-[#A78BFA]' : ''}`} />
+                            <ChevronDown className={`w-4 h-4 text-white/60 transition-transform duration-300 ${expandedMobileSection === 'jobprep' ? 'rotate-180 text-[#7FD3A0]' : ''}`} />
                           </button>
 
                           <AnimatePresence>
@@ -568,7 +568,7 @@ const Navigation: React.FC = () => {
                                   onClick={() => setMobileMenuOpen(false)}
                                   className="flex items-center gap-3 p-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors"
                                 >
-                                  <FileText className="w-4 h-4 text-[#A78BFA]" />
+                                  <FileText className="w-4 h-4 text-[#7FD3A0]" />
                                   <span>Resume Builder</span>
                                 </Link>
                                 <Link
@@ -576,7 +576,7 @@ const Navigation: React.FC = () => {
                                   onClick={() => setMobileMenuOpen(false)}
                                   className="flex items-center gap-3 p-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors"
                                 >
-                                  <Bot className="w-4 h-4 text-[#A78BFA]" />
+                                  <Bot className="w-4 h-4 text-[#7FD3A0]" />
                                   <span>Mock Tests & Interviews</span>
                                 </Link>
                                 <Link
@@ -584,7 +584,7 @@ const Navigation: React.FC = () => {
                                   onClick={() => setMobileMenuOpen(false)}
                                   className="flex items-center gap-3 p-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors"
                                 >
-                                  <Code className="w-4 h-4 text-[#A78BFA]" />
+                                  <Code className="w-4 h-4 text-[#7FD3A0]" />
                                   <span>Build A Project</span>
                                 </Link>
                                 <Link
@@ -592,7 +592,7 @@ const Navigation: React.FC = () => {
                                   onClick={() => setMobileMenuOpen(false)}
                                   className="flex items-center gap-3 p-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors"
                                 >
-                                  <Sparkles className="w-4 h-4 text-[#A78BFA]" />
+                                  <Sparkles className="w-4 h-4 text-[#7FD3A0]" />
                                   <span>Portfolio Builder</span>
                                 </Link>
                               </motion.div>
@@ -604,9 +604,9 @@ const Navigation: React.FC = () => {
                         <Link
                           to="/studott"
                           onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center gap-4 p-4 bg-white/5 rounded-2xl border border-white/5 hover:border-[#7C3AED]/30 transition-all hover:bg-[#7C3AED]/10 group text-left"
+                          className="flex items-center gap-4 p-4 bg-white/5 rounded-2xl border border-white/5 hover:border-[#1F8A4C]/30 transition-all hover:bg-[#1F8A4C]/10 group text-left"
                         >
-                          <div className="w-10 h-10 rounded-xl bg-[#7C3AED]/20 flex items-center justify-center text-[#A78BFA]">
+                          <div className="w-10 h-10 rounded-xl bg-[#1F8A4C]/20 flex items-center justify-center text-[#7FD3A0]">
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                           </div>
                           <div>
@@ -619,15 +619,15 @@ const Navigation: React.FC = () => {
                         <Link
                           to="/opportunities"
                           onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center gap-4 p-4 bg-white/5 rounded-2xl border border-white/5 hover:border-[#7C3AED]/30 transition-all hover:bg-[#7C3AED]/10 group text-left relative overflow-hidden"
+                          className="flex items-center gap-4 p-4 bg-white/5 rounded-2xl border border-white/5 hover:border-[#1F8A4C]/30 transition-all hover:bg-[#1F8A4C]/10 group text-left relative overflow-hidden"
                         >
-                          <div className="w-10 h-10 rounded-xl bg-[#7C3AED]/20 flex items-center justify-center text-[#A78BFA]">
+                          <div className="w-10 h-10 rounded-xl bg-[#1F8A4C]/20 flex items-center justify-center text-[#7FD3A0]">
                             <Briefcase className="w-5 h-5" />
                           </div>
                           <div>
                             <div className="flex items-center gap-2">
                               <p className="text-sm font-bold text-white uppercase tracking-wider">OPPORTUNITIES</p>
-                              <span className="text-[9px] font-extrabold bg-[#7C3AED] text-white px-2 py-0.5 rounded-full uppercase">New</span>
+                              <span className="text-[9px] font-extrabold bg-[#1F8A4C] text-white px-2 py-0.5 rounded-full uppercase">New</span>
                             </div>
                             <p className="text-[10px] text-white/40">Internships, Jobs & Events</p>
                           </div>
@@ -637,9 +637,9 @@ const Navigation: React.FC = () => {
                         <Link
                           to="/community"
                           onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center gap-4 p-4 bg-white/5 rounded-2xl border border-white/5 hover:border-[#7C3AED]/30 transition-all hover:bg-[#7C3AED]/10 group text-left"
+                          className="flex items-center gap-4 p-4 bg-white/5 rounded-2xl border border-white/5 hover:border-[#1F8A4C]/30 transition-all hover:bg-[#1F8A4C]/10 group text-left"
                         >
-                          <div className="w-10 h-10 rounded-xl bg-[#7C3AED]/20 flex items-center justify-center text-[#A78BFA]">
+                          <div className="w-10 h-10 rounded-xl bg-[#1F8A4C]/20 flex items-center justify-center text-[#7FD3A0]">
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                           </div>
                           <div>
@@ -694,7 +694,7 @@ const Navigation: React.FC = () => {
                           <div className="grid gap-2">
                             <button
                               onClick={() => { navigate('/login'); setMobileMenuOpen(false); }}
-                              className="w-full py-4 bg-[#7C3AED] text-white rounded-xl text-xs font-bold uppercase tracking-[0.25em] shadow-lg shadow-[#7C3AED]/20"
+                              className="w-full py-4 bg-[#1F8A4C] text-white rounded-xl text-xs font-bold uppercase tracking-[0.25em] shadow-lg shadow-[#1F8A4C]/20"
                             >
                               Login
                             </button>

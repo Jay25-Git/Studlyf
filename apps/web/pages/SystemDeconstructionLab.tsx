@@ -217,7 +217,7 @@ const ProjectFeedRow: React.FC<{ project: SDLProject; onClick: () => void }> = (
       whileHover={{ scale: 1.005 }}
       transition={{ duration: 0.2 }}
       onClick={onClick}
-      className="group cursor-pointer bg-white rounded-xl border border-gray-100 hover:border-violet-500/30 hover:shadow-[0_8px_30px_rgba(139,92,246,0.12)] transition-all duration-300 p-4 sm:p-5 flex gap-4 sm:gap-6 items-center"
+      className="group cursor-pointer bg-white rounded-xl border border-gray-100 hover:border-violet-500/30 hover:shadow-[0_8px_30px_rgba(31, 138, 76,0.12)] transition-all duration-300 p-4 sm:p-5 flex gap-4 sm:gap-6 items-center"
     >
       {/* Upvote Block (Left) */}
       <div className="flex flex-col items-center justify-center gap-1 shrink-0">
@@ -410,13 +410,13 @@ const SystemDeconstructionLab: React.FC = () => {
               display: inline-flex;
               align-items: center;
               justify-content: center;
-              background: #7C3AED;
+              background: #1F8A4C;
               color: #fff;
               font-weight: 800;
               border: none;
               overflow: hidden;
               transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
-              box-shadow: 0 4px 20px rgba(124,58,237,0.4), 0 1px 0 rgba(255,255,255,0.12) inset;
+              box-shadow: 0 4px 20px rgba(31, 138, 76,0.4), 0 1px 0 rgba(255,255,255,0.12) inset;
           }
           .glow-btn-inline::before {
               content: '';
@@ -438,7 +438,7 @@ const SystemDeconstructionLab: React.FC = () => {
           }
           .glow-btn-inline:hover {
               transform: translateY(-2px) scale(1.02);
-              box-shadow: 0 0 0 5px rgba(139,92,246,0.18), 0 0 32px 12px rgba(139,92,246,0.45), 0 16px 40px rgba(109,40,217,0.5);
+              box-shadow: 0 0 0 5px rgba(31, 138, 76,0.18), 0 0 32px 12px rgba(31, 138, 76,0.45), 0 16px 40px rgba(22, 107, 58,0.5);
           }
           .glow-btn-inline:active { transform: scale(0.97); }
           .glow-orb {
@@ -449,9 +449,9 @@ const SystemDeconstructionLab: React.FC = () => {
               z-index: 1;
           }
           .glow-orb-tab { filter: blur(5px); }
-          .glow-orb1 { width:28px; height:28px; background:radial-gradient(circle,rgba(196,168,255,0.95),transparent 70%); top:-4px; left:18px; animation:sdf-orb1 3.2s ease-in-out infinite; }
+          .glow-orb1 { width:28px; height:28px; background:radial-gradient(circle,rgba(127, 211, 160,0.95),transparent 70%); top:-4px; left:18px; animation:sdf-orb1 3.2s ease-in-out infinite; }
           .glow-orb2 { width:22px; height:22px; background:radial-gradient(circle,rgba(255,255,255,0.8),transparent 70%);  bottom:-2px; right:48px; animation:sdf-orb2 4s ease-in-out infinite; }
-          .glow-orb3 { width:18px; height:18px; background:radial-gradient(circle,rgba(167,139,250,0.9),transparent 70%); top:4px; right:18px;  animation:sdf-orb3 2.6s ease-in-out infinite; }
+          .glow-orb3 { width:18px; height:18px; background:radial-gradient(circle,rgba(127, 211, 160,0.9),transparent 70%); top:4px; right:18px;  animation:sdf-orb3 2.6s ease-in-out infinite; }
           .glow-label { position:relative; z-index:5; display:flex; align-items:center; gap:8px; }
         `}</style>
         <motion.header
@@ -468,7 +468,7 @@ const SystemDeconstructionLab: React.FC = () => {
               </div>
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#111827] mb-6 tracking-tighter leading-[0.9]">
                 Build A<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6C4DFF] via-[#EC4899] to-[#FF5B5B]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">
                   PROJECT
                 </span>
               </h1>

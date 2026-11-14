@@ -138,7 +138,7 @@ const MyApplications: React.FC = () => {
 
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
                     <div>
-                        <h1 className="text-xl sm:text-3xl font-black text-slate-900 tracking-tight uppercase">My <span className="text-[#7C3AED]">dashboard</span></h1>
+                        <h1 className="text-xl sm:text-3xl font-black text-slate-900 tracking-tight uppercase">My <span className="text-[#1F8A4C]">dashboard</span></h1>
                         <p className="text-sm text-slate-500 mt-2">
                             Manage your active applications and saved opportunities.
                         </p>
@@ -256,7 +256,7 @@ const MyApplications: React.FC = () => {
                                             {oid ? (
                                                 <Link
                                                     to={`/opportunities/${oid}`}
-                                                    className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#7C3AED] text-white text-xs font-black uppercase tracking-widest hover:bg-[#5B21B6] transition-colors shrink-0"
+                                                    className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#1F8A4C] text-white text-xs font-black uppercase tracking-widest hover:bg-[#166B3A] transition-colors shrink-0"
                                                 >
                                                     View listing <ExternalLink size={14} />
                                                 </Link>

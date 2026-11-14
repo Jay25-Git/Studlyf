@@ -202,24 +202,24 @@ const AssessmentManagement: React.FC = () => {
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-xl sm:text-3xl font-bold text-[#14102b] tracking-tight">Assessment Control</h1>
+                    <h1 className="text-xl sm:text-3xl font-bold text-[#121212] tracking-tight">Assessment Control</h1>
                     <p className="text-slate-500 mt-1">Configure logic, AI evaluation, and grant certifications.</p>
                 </div>
                 <div className="flex flex-col sm:flex-row items-center gap-3">
-                    <button onClick={() => { setView('history'); fetchHistory(); }} className={`flex items-center gap-2 px-4 py-2 ${view === 'history' ? 'bg-[#7C3AED] shadow-lg shadow-purple-500/20 text-white' : 'bg-white hover:bg-[#f6f3ff] text-slate-700'} border border-[#e8e3f5] rounded-xl text-sm font-medium transition-colors`}>
+                    <button onClick={() => { setView('history'); fetchHistory(); }} className={`flex items-center gap-2 px-4 py-2 ${view === 'history' ? 'bg-[#1F8A4C] shadow-lg shadow-purple-500/20 text-white' : 'bg-white hover:bg-[#F4F1EA] text-slate-700'} border border-[#ECE7DC] rounded-xl text-sm font-medium transition-colors`}>
                         <Settings2 size={18} />
                         Evaluation History
                     </button>
-                    <button onClick={() => { setView('templates'); fetchCertTemplates(); }} className={`flex items-center gap-2 px-4 py-2 ${view === 'templates' ? 'bg-amber-500 text-white' : 'bg-white hover:bg-[#f6f3ff] text-slate-700'} border border-[#e8e3f5] rounded-xl text-sm font-medium transition-colors`}>
+                    <button onClick={() => { setView('templates'); fetchCertTemplates(); }} className={`flex items-center gap-2 px-4 py-2 ${view === 'templates' ? 'bg-amber-500 text-white' : 'bg-white hover:bg-[#F4F1EA] text-slate-700'} border border-[#ECE7DC] rounded-xl text-sm font-medium transition-colors`}>
                         🏅 Cert Templates
                     </button>
                     {view === 'assessments' ? (
-                        <button onClick={() => { setView('submissions'); fetchSubmissions(); }} className="flex items-center gap-2 px-4 py-2 bg-white hover:bg-[#f6f3ff] border border-[#e8e3f5] rounded-xl text-sm font-medium transition-colors text-[#14102b]">
+                        <button onClick={() => { setView('submissions'); fetchSubmissions(); }} className="flex items-center gap-2 px-4 py-2 bg-white hover:bg-[#F4F1EA] border border-[#ECE7DC] rounded-xl text-sm font-medium transition-colors text-[#121212]">
                             <CheckCircle size={18} />
                             Evaluate Candidates
                         </button>
                     ) : (
-                        <button onClick={() => setView('assessments')} className="flex items-center gap-2 px-4 py-2 bg-white hover:bg-[#f6f3ff] border border-[#e8e3f5] rounded-xl text-sm font-medium transition-colors text-[#14102b]">
+                        <button onClick={() => setView('assessments')} className="flex items-center gap-2 px-4 py-2 bg-white hover:bg-[#F4F1EA] border border-[#ECE7DC] rounded-xl text-sm font-medium transition-colors text-[#121212]">
                             Back to Assessments
                         </button>
                     )}
@@ -228,7 +228,7 @@ const AssessmentManagement: React.FC = () => {
                             alert("Assessments are built directly within your courses! Redirecting to Curriculum Builder...");
                             navigate("/admin/courses");
                         }}
-                        className="flex items-center gap-2 px-4 py-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-xl text-sm font-medium transition-colors shadow-lg shadow-purple-500/20">
+                        className="flex items-center gap-2 px-4 py-2 bg-[#1F8A4C] hover:bg-[#166B3A] text-white rounded-xl text-sm font-medium transition-colors shadow-lg shadow-purple-500/20">
                         <Plus size={18} />
                         New Assessment
                     </button>
@@ -241,26 +241,26 @@ const AssessmentManagement: React.FC = () => {
                     {/* Quick Stats */}
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                         {kpiMetrics.map(stat => (
-                            <div key={stat.label} className="bg-white shadow-sm border border-[#e8e3f5] rounded-2xl p-4 flex items-center gap-4">
+                            <div key={stat.label} className="bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-4 flex items-center gap-4">
                                 <div className={`p-2 rounded-xl bg-white ${stat.color}`}>
                                     <stat.icon size={20} />
                                 </div>
                                 <div>
                                     <div className="text-sm text-slate-500">{stat.label}</div>
-                                    <div className="text-xl font-bold text-[#14102b]">{stat.value}</div>
+                                    <div className="text-xl font-bold text-[#121212]">{stat.value}</div>
                                 </div>
                             </div>
                         ))}
                     </div>
 
                     {/* Assessments List */}
-                    <div className="bg-white shadow-sm border border-[#e8e3f5] rounded-2xl overflow-hidden">
-                        <div className="px-3 sm:px-6 py-4 border-b border-[#e8e3f5] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                            <h2 className="text-lg font-bold text-[#14102b]">Active Assessments</h2>
+                    <div className="bg-white shadow-sm border border-[#ECE7DC] rounded-2xl overflow-hidden">
+                        <div className="px-3 sm:px-6 py-4 border-b border-[#ECE7DC] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                            <h2 className="text-lg font-bold text-[#121212]">Active Assessments</h2>
                             <div className="flex items-center gap-4">
                                 <div className="flex items-center gap-2">
                                     <span className="text-xs text-slate-500">Master AI Eval</span>
-                                    <button onClick={() => setAiScoring(!aiScoring)} className="text-[#7C3AED] transition-all">
+                                    <button onClick={() => setAiScoring(!aiScoring)} className="text-[#1F8A4C] transition-all">
                                         {aiScoring ? <ToggleRight size={28} /> : <ToggleLeft size={28} className="text-slate-400" />}
                                     </button>
                                 </div>
@@ -269,7 +269,7 @@ const AssessmentManagement: React.FC = () => {
                         <div className="overflow-x-auto">
                             <table className="w-full text-left font-sans">
                                 <thead>
-                                    <tr className="bg-white text-xs font-semibold text-slate-500 uppercase tracking-widest border-b border-[#e8e3f5]">
+                                    <tr className="bg-white text-xs font-semibold text-slate-500 uppercase tracking-widest border-b border-[#ECE7DC]">
                                         <th className="px-6 py-4">Assessment Name</th>
                                         <th className="px-6 py-4 text-center">Difficulty</th>
                                         <th className="px-6 py-4 text-center">Questions</th>
@@ -278,12 +278,12 @@ const AssessmentManagement: React.FC = () => {
                                         <th className="px-6 py-4 text-right">Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-[#e8e3f5]">
+                                <tbody className="divide-y divide-[#ECE7DC]">
                                     {assessments.map(test => (
-                                        <tr key={test.id} className="hover:bg-[#f6f3ff] transition-colors group">
+                                        <tr key={test.id} className="hover:bg-[#F4F1EA] transition-colors group">
                                             <td className="px-6 py-4">
                                                 <div>
-                                                    <div className="text-sm font-semibold text-[#14102b]">{test.name}</div>
+                                                    <div className="text-sm font-semibold text-[#121212]">{test.name}</div>
                                                     {test.cheatingFlags > 0 && (
                                                         <div className="flex items-center gap-1 text-[10px] text-red-600 mt-1 font-bold">
                                                             <ShieldAlert size={10} /> {test.cheatingFlags} Flags Detected
@@ -299,7 +299,7 @@ const AssessmentManagement: React.FC = () => {
                                                 </span>
                                             </td>
                                             <td className="px-6 py-4 text-center text-sm text-slate-600 font-mono">{test.questionsCount}</td>
-                                            <td className="px-6 py-4 text-center font-bold text-[#14102b]">{test.passRate}%</td>
+                                            <td className="px-6 py-4 text-center font-bold text-[#121212]">{test.passRate}%</td>
                                             <td className="px-6 py-4">
                                                 <div className="flex items-center gap-2">
                                                     <div className={`w-1.5 h-1.5 rounded-full ${test.status === 'Active' ? 'bg-green-500 shadow-[0_0_8px_#22c55e]' : 'bg-[#ece6ff]'}`} />
@@ -308,13 +308,13 @@ const AssessmentManagement: React.FC = () => {
                                             </td>
                                             <td className="px-6 py-4">
                                                 <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                                    <button onClick={() => alert(`Edit Logic config for ${test.name}`)} className="p-2 hover:bg-[#f6f3ff] rounded-lg text-slate-500 hover:text-[#14102b] transition-all shadow-sm" title="Edit Logic">
+                                                    <button onClick={() => alert(`Edit Logic config for ${test.name}`)} className="p-2 hover:bg-[#F4F1EA] rounded-lg text-slate-500 hover:text-[#121212] transition-all shadow-sm" title="Edit Logic">
                                                         <Edit size={16} />
                                                     </button>
-                                                    <button onClick={() => alert(`Analytics Heatmap for ${test.name} - Under Construction`)} className="p-2 hover:bg-[#f6f3ff] rounded-lg text-slate-500 hover:text-[#14102b] transition-all shadow-sm" title="View Heatmap">
+                                                    <button onClick={() => alert(`Analytics Heatmap for ${test.name} - Under Construction`)} className="p-2 hover:bg-[#F4F1EA] rounded-lg text-slate-500 hover:text-[#121212] transition-all shadow-sm" title="View Heatmap">
                                                         <BarChart3 size={16} />
                                                     </button>
-                                                    <button onClick={() => { setSelectedAssessment(test); setView('preview'); }} className="p-2 hover:bg-[#f6f3ff] rounded-lg text-slate-500 hover:text-[#14102b] transition-all shadow-sm" title="Preview Mode">
+                                                    <button onClick={() => { setSelectedAssessment(test); setView('preview'); }} className="p-2 hover:bg-[#F4F1EA] rounded-lg text-slate-500 hover:text-[#121212] transition-all shadow-sm" title="Preview Mode">
                                                         <ExternalLink size={16} />
                                                     </button>
                                                 </div>
@@ -329,19 +329,19 @@ const AssessmentManagement: React.FC = () => {
             )}
 
             {view === 'submissions' && (
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white shadow-sm border border-[#e8e3f5] rounded-2xl overflow-hidden p-3 sm:p-6 font-sans">
-                    <h3 className="text-xl font-bold text-[#14102b] mb-6">Pending Student Evaluations</h3>
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white shadow-sm border border-[#ECE7DC] rounded-2xl overflow-hidden p-3 sm:p-6 font-sans">
+                    <h3 className="text-xl font-bold text-[#121212] mb-6">Pending Student Evaluations</h3>
                     <div className="space-y-4">
                         {submissions.length === 0 && <p className="text-slate-500">No pending assessments or track completions to review.</p>}
                         {submissions.map((sub, idx) => {
                             const isFinalTrack = sub.final_assessment_passed === true;
                             const itemKey = `${sub.user_id}-${sub.module_id || 'final'}`;
                             return (
-                                <div key={idx} className="bg-white shadow-sm border border-[#e8e3f5] p-5 rounded-2xl flex flex-col md:flex-row gap-6 items-start md:items-center justify-between border-l-4 border-l-[#7C3AED]">
+                                <div key={idx} className="bg-white shadow-sm border border-[#ECE7DC] p-5 rounded-2xl flex flex-col md:flex-row gap-6 items-start md:items-center justify-between border-l-4 border-l-[#1F8A4C]">
                                     <div className="flex-grow">
                                         <div className="flex items-center gap-3 mb-2">
-                                            <div className="text-sm font-bold text-[#14102b]">{sub.user_id}</div>
-                                            <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${isFinalTrack ? 'bg-amber-500/20 text-amber-500 border border-amber-500/30' : 'bg-[#7C3AED]/20 text-[#7C3AED] border border-[#7C3AED]/30'}`}>
+                                            <div className="text-sm font-bold text-[#121212]">{sub.user_id}</div>
+                                            <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${isFinalTrack ? 'bg-amber-500/20 text-amber-500 border border-amber-500/30' : 'bg-[#1F8A4C]/20 text-[#1F8A4C] border border-[#1F8A4C]/30'}`}>
                                                 {isFinalTrack ? '🏆 Final Track Completed' : '📂 Capstone Submissions'}
                                             </span>
                                         </div>
@@ -352,7 +352,7 @@ const AssessmentManagement: React.FC = () => {
                                         </div>
 
                                         <div className="flex flex-wrap gap-4">
-                                            {sub.deployed_link && <a href={sub.deployed_link} target="_blank" className="text-xs text-[#7C3AED] hover:underline flex items-center gap-1"><ExternalLink size={12} /> Live App</a>}
+                                            {sub.deployed_link && <a href={sub.deployed_link} target="_blank" className="text-xs text-[#1F8A4C] hover:underline flex items-center gap-1"><ExternalLink size={12} /> Live App</a>}
                                             {sub.github_link && <a href={sub.github_link} target="_blank" className="text-xs text-blue-600 hover:underline flex items-center gap-1"><ExternalLink size={12} /> Repository</a>}
                                             {sub.file_url && <a href={`${API_BASE_URL}${sub.file_url}`} target="_blank" className="text-xs text-green-600 hover:underline flex items-center gap-1"><ArrowUpRight size={12} /> Submission File</a>}
                                         </div>
@@ -362,7 +362,7 @@ const AssessmentManagement: React.FC = () => {
                                         <textarea
                                             placeholder="Leave professional feedback..."
                                             rows={2}
-                                            className="w-full bg-white border border-[#e8e3f5] rounded-xl px-3 py-2 text-xs text-[#14102b] focus:ring-1 focus:ring-[#7C3AED] resize-none"
+                                            className="w-full bg-white border border-[#ECE7DC] rounded-xl px-3 py-2 text-xs text-[#121212] focus:ring-1 focus:ring-[#1F8A4C] resize-none"
                                             value={comments[itemKey] || ''}
                                             onChange={(e) => setComments({ ...comments, [itemKey]: e.target.value })}
                                         />
@@ -370,7 +370,7 @@ const AssessmentManagement: React.FC = () => {
                                         <div className="flex flex-col gap-2">
                                             <div className="flex items-center gap-2">
                                                 <select
-                                                    className="flex-grow bg-white border border-[#e8e3f5] rounded-xl px-3 py-2 text-xs text-[#14102b] focus:ring-1 focus:ring-[#7C3AED]"
+                                                    className="flex-grow bg-white border border-[#ECE7DC] rounded-xl px-3 py-2 text-xs text-[#121212] focus:ring-1 focus:ring-[#1F8A4C]"
                                                     value={selectedTemplatePerId[itemKey] || 'standard'}
                                                     onChange={(e) => setSelectedTemplatePerId({ ...selectedTemplatePerId, [itemKey]: e.target.value })}
                                                 >
@@ -396,7 +396,7 @@ const AssessmentManagement: React.FC = () => {
                                                 />
                                                 <label
                                                     htmlFor={`manual-cert-${idx}`}
-                                                    className="w-full flex justify-center items-center gap-2 px-4 py-2 bg-[#7C3AED]/20 text-[#7C3AED] text-[10px] font-bold uppercase rounded-xl border border-[#7C3AED]/30 hover:bg-[#7C3AED]/30 cursor-pointer transition-all"
+                                                    className="w-full flex justify-center items-center gap-2 px-4 py-2 bg-[#1F8A4C]/20 text-[#1F8A4C] text-[10px] font-bold uppercase rounded-xl border border-[#1F8A4C]/30 hover:bg-[#1F8A4C]/30 cursor-pointer transition-all"
                                                 >
                                                     <ExternalLink size={12} /> Upload Manual Certificate
                                                 </label>
@@ -419,33 +419,33 @@ const AssessmentManagement: React.FC = () => {
                     className="space-y-6"
                 >
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div className="bg-white shadow-sm border border-[#e8e3f5] rounded-2xl p-4 sm:p-6">
+                        <div className="bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-4 sm:p-6">
                             <div className="text-sm font-bold text-slate-500 mb-1">Total Evaluated</div>
-                            <div className="text-xl sm:text-3xl font-bold text-[#14102b] mb-2">{history.length}</div>
-                            <div className="h-1 bg-[#f6f3ff] rounded-full w-full overflow-hidden"><div className="h-full bg-blue-500 w-full" /></div>
+                            <div className="text-xl sm:text-3xl font-bold text-[#121212] mb-2">{history.length}</div>
+                            <div className="h-1 bg-[#F4F1EA] rounded-full w-full overflow-hidden"><div className="h-full bg-blue-500 w-full" /></div>
                         </div>
-                        <div className="bg-white shadow-sm border border-[#e8e3f5] border-b-4 border-b-green-500 rounded-2xl p-4 sm:p-6">
+                        <div className="bg-white shadow-sm border border-[#ECE7DC] border-b-4 border-b-green-500 rounded-2xl p-4 sm:p-6">
                             <div className="text-sm font-bold text-slate-500 mb-1">Approved & Certified</div>
                             <div className="text-xl sm:text-3xl font-bold text-green-600 mb-2">{history.filter(h => h.review_status === 'approved').length}</div>
                         </div>
-                        <div className="bg-white shadow-sm border border-[#e8e3f5] border-b-4 border-b-red-500 rounded-2xl p-4 sm:p-6">
+                        <div className="bg-white shadow-sm border border-[#ECE7DC] border-b-4 border-b-red-500 rounded-2xl p-4 sm:p-6">
                             <div className="text-sm font-bold text-slate-500 mb-1">Rejected / Demanded Revisions</div>
                             <div className="text-xl sm:text-3xl font-bold text-red-600 mb-2">{history.filter(h => h.review_status === 'rejected').length}</div>
                         </div>
                     </div>
 
-                    <div className="bg-white shadow-sm border border-[#e8e3f5] rounded-2xl overflow-hidden p-3 sm:p-6">
-                        <h3 className="text-xl font-bold text-[#14102b] mb-6">Evaluation Logs</h3>
+                    <div className="bg-white shadow-sm border border-[#ECE7DC] rounded-2xl overflow-hidden p-3 sm:p-6">
+                        <h3 className="text-xl font-bold text-[#121212] mb-6">Evaluation Logs</h3>
                         <div className="space-y-4">
                             {history.length === 0 && <p className="text-slate-500">No historical evaluations found.</p>}
                             {history.map((log, idx) => (
-                                <div key={idx} className="bg-[#f6f3ff] border border-[#e8e3f5] p-4 rounded-xl flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
+                                <div key={idx} className="bg-[#F4F1EA] border border-[#ECE7DC] p-4 rounded-xl flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
                                     <div className="space-y-1">
-                                        <div className="text-sm font-bold text-[#14102b]">Student: {log.user_id}</div>
+                                        <div className="text-sm font-bold text-[#121212]">Student: {log.user_id}</div>
                                         <div className="text-xs text-slate-500">Module / Quiz: {log.module_id}</div>
                                         <div className="text-[10px] text-slate-500 italic mt-1">Evaluated on: {new Date(log.review_date).toLocaleDateString()} {new Date(log.review_date).toLocaleTimeString()}</div>
                                     </div>
-                                    <div className="bg-white border border-[#e8e3f5] p-3 rounded-lg flex-grow max-w-xl">
+                                    <div className="bg-white border border-[#ECE7DC] p-3 rounded-lg flex-grow max-w-xl">
                                         <div className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-1">Admin Comment Log</div>
                                         <p className="text-sm text-slate-700">{log.admin_comment || <span className="text-slate-500 italic">No comment provided</span>}</p>
                                     </div>
@@ -462,14 +462,14 @@ const AssessmentManagement: React.FC = () => {
             )}
 
             {/* AI Reasoning Preview Section - premium touch */}
-                    <div className="bg-white shadow-sm border border-[#e8e3f5] rounded-2xl p-4 sm:p-8 relative overflow-hidden">
+                    <div className="bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-4 sm:p-8 relative overflow-hidden">
                 <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-                    <BrainCircuit size={120} className="text-[#7C3AED]" />
+                    <BrainCircuit size={120} className="text-[#1F8A4C]" />
                 </div>
                 <div className="relative z-10 max-w-2xl">
-                    <h3 className="text-2xl font-bold text-[#14102b] mb-4 flex items-center gap-3">
+                    <h3 className="text-2xl font-bold text-[#121212] mb-4 flex items-center gap-3">
                         Machine Evaluations
-                        <span className="px-2 py-1 bg-[#7C3AED]/20 text-[#7C3AED] rounded text-xs font-mono uppercase tracking-widest border border-[#7C3AED]/30">v4.2-Neural</span>
+                        <span className="px-2 py-1 bg-[#1F8A4C]/20 text-[#1F8A4C] rounded text-xs font-mono uppercase tracking-widest border border-[#1F8A4C]/30">v4.2-Neural</span>
                     </h3>
                     <p className="text-slate-500 leading-relaxed mb-6">
                         The current scoring engine uses multi-modal analysis to verify student logic. It looks for coding patterns, time-per-node complexity, and behavioral consistency to assign "Trust Scores".
@@ -495,11 +495,11 @@ const AssessmentManagement: React.FC = () => {
                 <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="bg-white shadow-sm border border-[#e8e3f5] rounded-2xl p-3 sm:p-6"
+                    className="bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-3 sm:p-6"
                 >
-                    <div className="flex flex-col sm:flex-row justify-between items-start mb-8 border-b border-[#e8e3f5] pb-6 gap-4">
+                    <div className="flex flex-col sm:flex-row justify-between items-start mb-8 border-b border-[#ECE7DC] pb-6 gap-4">
                         <div>
-                            <h2 className="text-2xl font-bold text-[#14102b] mb-2">{selectedAssessment.name}</h2>
+                            <h2 className="text-2xl font-bold text-[#121212] mb-2">{selectedAssessment.name}</h2>
                             <div className="flex gap-4 text-sm text-slate-500">
                                 <span>Module ID: {selectedAssessment.rawData.module_id}</span>
                                 <span>Difficulty: <span className="text-blue-600 font-bold">{selectedAssessment.difficulty}</span></span>
@@ -509,19 +509,19 @@ const AssessmentManagement: React.FC = () => {
                     </div>
 
                     <div className="space-y-6">
-                        <h3 className="text-lg font-bold text-[#14102b] mb-4">Questions Preview & Logic Configuration</h3>
+                        <h3 className="text-lg font-bold text-[#121212] mb-4">Questions Preview & Logic Configuration</h3>
 
                         {selectedAssessment.rawData.questions?.map((q: any, i: number) => (
-                            <div key={i} className="bg-white border border-[#e8e3f5] rounded-xl p-5">
-                                <div className="text-sm font-bold text-[#7C3AED] mb-2 uppercase tracking-wide">Question {i + 1}</div>
-                                <div className="text-lg text-[#14102b] mb-4">{q.question}</div>
+                            <div key={i} className="bg-white border border-[#ECE7DC] rounded-xl p-5">
+                                <div className="text-sm font-bold text-[#1F8A4C] mb-2 uppercase tracking-wide">Question {i + 1}</div>
+                                <div className="text-lg text-[#121212] mb-4">{q.question}</div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
                                     {q.options?.map((opt: string, optIdx: number) => {
                                         const isCorrect = q.correct_answers?.includes(optIdx);
                                         return (
-                                            <div key={optIdx} className={`p-3 rounded-lg border ${isCorrect ? 'bg-green-500/10 border-green-500/50 text-green-600' : 'bg-white border-[#e8e3f5] text-slate-600'} flex items-center gap-3`}>
-                                                <div className={`w-4 h-4 rounded-full border flex flex-shrink-0 items-center justify-center ${isCorrect ? 'border-green-500' : 'border-[#e8e3f5]'}`}>
+                                            <div key={optIdx} className={`p-3 rounded-lg border ${isCorrect ? 'bg-green-500/10 border-green-500/50 text-green-600' : 'bg-white border-[#ECE7DC] text-slate-600'} flex items-center gap-3`}>
+                                                <div className={`w-4 h-4 rounded-full border flex flex-shrink-0 items-center justify-center ${isCorrect ? 'border-green-500' : 'border-[#ECE7DC]'}`}>
                                                     {isCorrect && <div className="w-2 h-2 rounded-full bg-green-500" />}
                                                 </div>
                                                 <span className="text-sm">{opt}</span>
@@ -529,7 +529,7 @@ const AssessmentManagement: React.FC = () => {
                                         );
                                     })}
                                 </div>
-                                <div className="text-xs text-slate-500 bg-white p-3 rounded-lg border border-[#e8e3f5]">
+                                <div className="text-xs text-slate-500 bg-white p-3 rounded-lg border border-[#ECE7DC]">
                                     <span className="font-bold text-slate-500">Explanation Log: </span>
                                     {q.explanation || 'No explanation provided for incorrect selections.'}
                                 </div>
@@ -540,14 +540,14 @@ const AssessmentManagement: React.FC = () => {
             )}
             {view === 'templates' && (
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-8">
-                    <div className="bg-white shadow-sm border border-[#e8e3f5] rounded-2xl p-3 sm:p-6">
-                        <h3 className="text-xl font-bold text-[#14102b] mb-2">🏅 Certificate Templates Library</h3>
-                        <p className="text-slate-500 text-sm mb-6">Stored templates appear in the evaluation dropdown. Use <code className="text-[#7C3AED]">{'{student_name}'}</code>, <code className="text-[#7C3AED]">{'{course_title}'}</code>, <code className="text-[#7C3AED]">{'{issue_date}'}</code>, <code className="text-[#7C3AED]">{'{certificate_id}'}</code> as placeholders.</p>
+                    <div className="bg-white shadow-sm border border-[#ECE7DC] rounded-2xl p-3 sm:p-6">
+                        <h3 className="text-xl font-bold text-[#121212] mb-2">🏅 Certificate Templates Library</h3>
+                        <p className="text-slate-500 text-sm mb-6">Stored templates appear in the evaluation dropdown. Use <code className="text-[#1F8A4C]">{'{student_name}'}</code>, <code className="text-[#1F8A4C]">{'{course_title}'}</code>, <code className="text-[#1F8A4C]">{'{issue_date}'}</code>, <code className="text-[#1F8A4C]">{'{certificate_id}'}</code> as placeholders.</p>
                         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mb-8">
                             {certTemplates.map((tmpl: any) => (
-                                <div key={tmpl.template_id} className="bg-[#f6f3ff] border border-[#e8e3f5] rounded-xl p-4 flex flex-col gap-2">
+                                <div key={tmpl.template_id} className="bg-[#F4F1EA] border border-[#ECE7DC] rounded-xl p-4 flex flex-col gap-2">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-sm font-bold text-[#14102b]">{tmpl.name}</span>
+                                        <span className="text-sm font-bold text-[#121212]">{tmpl.name}</span>
                                         {tmpl.is_builtin
                                             ? <span className="text-[9px] font-bold text-amber-700 uppercase tracking-widest bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">Built-in</span>
                                             : <button onClick={() => deleteTemplate(tmpl.template_id)} className="text-red-600 hover:text-red-700 text-[10px] font-bold uppercase">Delete</button>
@@ -558,20 +558,20 @@ const AssessmentManagement: React.FC = () => {
                                 </div>
                             ))}
                         </div>
-                        <div className="border-t border-[#e8e3f5] pt-6">
-                            <h4 className="text-sm font-bold text-[#14102b] mb-4">Add New Template</h4>
+                        <div className="border-t border-[#ECE7DC] pt-6">
+                            <h4 className="text-sm font-bold text-[#121212] mb-4">Add New Template</h4>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                                 <input
                                     type="text" placeholder="Template Name"
                                     value={newTemplate.name}
                                     onChange={(e) => setNewTemplate({ ...newTemplate, name: e.target.value })}
-                                    className="bg-white border border-[#e8e3f5] rounded-lg px-3 py-2 text-sm text-[#14102b] focus:ring-1 focus:ring-[#7C3AED] placeholder-gray-400"
+                                    className="bg-white border border-[#ECE7DC] rounded-lg px-3 py-2 text-sm text-[#121212] focus:ring-1 focus:ring-[#1F8A4C] placeholder-gray-400"
                                 />
                                 <input
                                     type="text" placeholder="Description (optional)"
                                     value={newTemplate.description}
                                     onChange={(e) => setNewTemplate({ ...newTemplate, description: e.target.value })}
-                                    className="bg-white border border-[#e8e3f5] rounded-lg px-3 py-2 text-sm text-[#14102b] focus:ring-1 focus:ring-[#7C3AED] placeholder-gray-400"
+                                    className="bg-white border border-[#ECE7DC] rounded-lg px-3 py-2 text-sm text-[#121212] focus:ring-1 focus:ring-[#1F8A4C] placeholder-gray-400"
                                 />
                             </div>
                             <textarea
@@ -579,12 +579,12 @@ const AssessmentManagement: React.FC = () => {
                                 rows={8}
                                 value={newTemplate.html_content}
                                 onChange={(e) => setNewTemplate({ ...newTemplate, html_content: e.target.value })}
-                                className="w-full bg-white border border-[#e8e3f5] rounded-lg px-3 py-2 text-xs text-[#14102b] font-mono focus:ring-1 focus:ring-[#7C3AED] placeholder-gray-400 mb-4 resize-none"
+                                className="w-full bg-white border border-[#ECE7DC] rounded-lg px-3 py-2 text-xs text-[#121212] font-mono focus:ring-1 focus:ring-[#1F8A4C] placeholder-gray-400 mb-4 resize-none"
                             />
                             <button
                                 onClick={saveNewTemplate}
                                 disabled={savingTemplate || !newTemplate.name || !newTemplate.html_content}
-                                className="px-8 py-3 bg-[#7C3AED] text-white rounded-xl text-sm font-bold uppercase tracking-widest hover:bg-[#6D28D9] transition-all disabled:opacity-40"
+                                className="px-8 py-3 bg-[#1F8A4C] text-white rounded-xl text-sm font-bold uppercase tracking-widest hover:bg-[#166B3A] transition-all disabled:opacity-40"
                             >
                                 {savingTemplate ? 'Saving...' : '+ Save Template'}
                             </button>

@@ -75,7 +75,7 @@ const TermsOverlay: React.FC<TermsOverlayProps> = ({ onClose }) => {
         transition={{ duration: 0.3 }}
         className="relative w-full max-w-5xl max-h-[95vh] overflow-hidden rounded-3xl lg:rounded-[32px] shadow-2xl flex flex-col lg:flex-row"
         style={{
-          background: "linear-gradient(180deg, #ffffff 0%, #faf5ff 100%)",
+          background: "linear-gradient(180deg, #ffffff 0%, #F4F1EA 100%)",
         }}
       >
         {/* Close Button */}
@@ -189,7 +189,7 @@ const TermsOverlay: React.FC<TermsOverlayProps> = ({ onClose }) => {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(145deg, #7c3aed 0%, #9333ea 45%, #a855f7 100%)",
+                "linear-gradient(145deg, #1F8A4C 0%, #1F8A4C 45%, #1F8A4C 100%)",
             }}
           />
 

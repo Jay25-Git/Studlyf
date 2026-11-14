@@ -25,9 +25,9 @@ const allSchemes = [
     provider: 'AICTE / Govt. of India',
     link: 'https://scholarships.gov.in/',
     icon: GraduationCap,
-    color: 'text-[#EC4899]',
-    bg: 'bg-[#EC4899]/10',
-    btnHover: 'hover:bg-[#EC4899]/20'
+    color: 'text-[#166B3A]',
+    bg: 'bg-[#166B3A]/10',
+    btnHover: 'hover:bg-[#166B3A]/20'
   },
   {
     id: 2,
@@ -39,9 +39,9 @@ const allSchemes = [
     provider: 'Govt. of India',
     link: 'https://scholarships.gov.in/',
     icon: Landmark,
-    color: 'text-[#6C2BFF]',
-    bg: 'bg-[#6C2BFF]/10',
-    btnHover: 'hover:bg-[#6C2BFF]/20'
+    color: 'text-[#1F8A4C]',
+    bg: 'bg-[#1F8A4C]/10',
+    btnHover: 'hover:bg-[#1F8A4C]/20'
   },
   {
     id: 3,
@@ -81,9 +81,9 @@ const allSchemes = [
     provider: 'Startup India',
     link: 'https://seedfund.startupindia.gov.in/',
     icon: Rocket,
-    color: 'text-[#EC4899]',
-    bg: 'bg-[#EC4899]/10',
-    btnHover: 'hover:bg-[#EC4899]/20'
+    color: 'text-[#166B3A]',
+    bg: 'bg-[#166B3A]/10',
+    btnHover: 'hover:bg-[#166B3A]/20'
   },
   {
     id: 6,
@@ -109,9 +109,9 @@ const allSchemes = [
     provider: 'MeitY',
     link: 'https://meity.gov.in/internship-scheme',
     icon: Code,
-    color: 'text-[#6C2BFF]',
-    bg: 'bg-[#6C2BFF]/10',
-    btnHover: 'hover:bg-[#6C2BFF]/20'
+    color: 'text-[#1F8A4C]',
+    bg: 'bg-[#1F8A4C]/10',
+    btnHover: 'hover:bg-[#1F8A4C]/20'
   },
   {
     id: 8,
@@ -217,7 +217,7 @@ const StudentSchemes: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC] text-gray-800 pt-28 font-sans selection:bg-[#EC4899]/20 flex flex-col">
+    <div className="min-h-screen bg-[#F8F9FC] text-gray-800 pt-28 font-sans selection:bg-[#166B3A]/20 flex flex-col">
       
       <div className="max-w-7xl mx-auto px-3 sm:px-6 pb-24 flex-grow w-full relative z-10">
         
@@ -231,13 +231,13 @@ const StudentSchemes: React.FC = () => {
 
         {/* Hero */}
         <div className="text-center max-w-3xl mx-auto mb-16 relative">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-xl h-[250px] bg-[#EC4899]/10 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-xl h-[250px] bg-[#166B3A]/10 rounded-full blur-[100px] pointer-events-none" />
           
-          <div className="inline-flex items-center gap-2 bg-[#EC4899]/10 text-[#EC4899] px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-6 border border-[#EC4899]/20 relative z-10 shadow-sm">
+          <div className="inline-flex items-center gap-2 bg-[#166B3A]/10 text-[#166B3A] px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-6 border border-[#166B3A]/20 relative z-10 shadow-sm">
             <Landmark className="w-4 h-4" /> Government & Private Funding
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black mb-6 tracking-tight text-[#1A1A1A] relative z-10 leading-[1.1]">
-            Student <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC4899] to-[#6C2BFF]">Schemes</span>
+            Student <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#166B3A] to-[#1F8A4C]">Schemes</span>
           </h1>
           <p className="text-base sm:text-lg text-gray-500 font-medium relative z-10">
             Discover verified scholarships, government grants, internships, and funding programs tailored specifically for ambitious students.
@@ -275,7 +275,7 @@ const StudentSchemes: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 onClick={() => handleLinkClick(scheme.link)}
-                className="bg-white border border-gray-200 rounded-[2rem] p-4 sm:p-8 hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] hover:-translate-y-1 hover:border-[#EC4899]/30 transition-all duration-300 group flex flex-col h-full cursor-pointer relative overflow-hidden"
+                className="bg-white border border-gray-200 rounded-[2rem] p-4 sm:p-8 hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] hover:-translate-y-1 hover:border-[#166B3A]/30 transition-all duration-300 group flex flex-col h-full cursor-pointer relative overflow-hidden"
               >
                 {/* Category Badge & Share & Bookmark */}
                 <div className="absolute top-6 right-6 flex items-center gap-2 z-10">
@@ -291,7 +291,7 @@ const StudentSchemes: React.FC = () => {
                   </button>
                   <button
                     onClick={(e) => handleShare(e, scheme.link, scheme.id)}
-                    className="p-1.5 bg-[#F8F9FC] hover:bg-gray-100 text-gray-400 hover:text-[#EC4899] rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
+                    className="p-1.5 bg-[#F8F9FC] hover:bg-gray-100 text-gray-400 hover:text-[#166B3A] rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
                     title="Share Scheme"
                   >
                     {copiedSchemeId === scheme.id ? (
@@ -310,7 +310,7 @@ const StudentSchemes: React.FC = () => {
                 </div>
                 
                 <div className="mb-6">
-                  <h3 className="text-xl font-black text-[#1A1A1A] group-hover:text-[#EC4899] transition-colors leading-tight mb-2 pr-12">{scheme.name}</h3>
+                  <h3 className="text-xl font-black text-[#1A1A1A] group-hover:text-[#166B3A] transition-colors leading-tight mb-2 pr-12">{scheme.name}</h3>
                   <p className="text-sm text-gray-500 font-medium leading-relaxed">{scheme.explanation}</p>
                 </div>
 

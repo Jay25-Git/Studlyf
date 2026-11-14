@@ -807,7 +807,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
 
     if (loading) return (
         <div className="h-96 flex flex-col items-center justify-center gap-4">
-            <Loader2 className="animate-spin text-[#6C3BFF]" size={40} />
+            <Loader2 className="animate-spin text-[#1F8A4C]" size={40} />
             <p className="text-slate-400 font-bold uppercase tracking-widest text-xs">Loading Settings...</p>
         </div>
     );
@@ -867,7 +867,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                             ].map((field) => (
                                 <div key={field.id} className="space-y-3">
                                     <label className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] flex items-center gap-2">
-                                        <field.icon size={14} className="text-[#6C3BFF]" /> {field.label}
+                                        <field.icon size={14} className="text-[#1F8A4C]" /> {field.label}
                                     </label>
                                     <input 
                                         id={field.id}
@@ -875,7 +875,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                         placeholder={field.placeholder}
                                         value={profile[field.id]} 
                                         onChange={handleInputChange}
-                                        className="w-full px-6 py-5 bg-slate-50/50 border border-slate-100 rounded-[1.5rem] focus:bg-white focus:ring-4 focus:ring-purple-50 focus:border-[#6C3BFF] outline-none transition-all font-bold text-slate-800 placeholder:text-slate-300" 
+                                        className="w-full px-6 py-5 bg-slate-50/50 border border-slate-100 rounded-[1.5rem] focus:bg-white focus:ring-4 focus:ring-purple-50 focus:border-[#1F8A4C] outline-none transition-all font-bold text-slate-800 placeholder:text-slate-300" 
                                     />
                                 </div>
                             ))}
@@ -908,7 +908,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                     placeholder="Write a brief description of your institution..."
                                     value={profile.bio}
                                     onChange={handleInputChange}
-                                    className="w-full px-6 py-5 bg-slate-50/50 border border-slate-100 rounded-[1.5rem] focus:bg-white focus:ring-4 focus:ring-purple-50 focus:border-[#6C3BFF] outline-none transition-all resize-none font-bold text-slate-800 placeholder:text-slate-300" 
+                                    className="w-full px-6 py-5 bg-slate-50/50 border border-slate-100 rounded-[1.5rem] focus:bg-white focus:ring-4 focus:ring-purple-50 focus:border-[#1F8A4C] outline-none transition-all resize-none font-bold text-slate-800 placeholder:text-slate-300" 
                                 />
                             </div>
                         </div>
@@ -942,7 +942,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                     </div>
                                     <button 
                                         onClick={() => handleToggle(item.cat, item.id)}
-                                        className={`relative inline-flex h-7 w-12 items-center rounded-full transition-all cursor-pointer ${profile.notifications?.[item.cat]?.[item.id] ? 'bg-[#6C3BFF] shadow-lg shadow-purple-200' : 'bg-slate-200'}`}
+                                        className={`relative inline-flex h-7 w-12 items-center rounded-full transition-all cursor-pointer ${profile.notifications?.[item.cat]?.[item.id] ? 'bg-[#1F8A4C] shadow-lg shadow-purple-200' : 'bg-slate-200'}`}
                                     >
                                         <div className={`h-5 w-5 rounded-full bg-white transition-transform shadow-sm ${profile.notifications?.[item.cat]?.[item.id] ? 'translate-x-6' : 'translate-x-1'}`} />
                                     </button>
@@ -974,7 +974,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                     </div>
                                     <button 
                                         onClick={() => handleToggle(item.cat, item.id)}
-                                        className={`relative inline-flex h-7 w-12 items-center rounded-full transition-all cursor-pointer ${profile.notifications?.[item.cat]?.[item.id] ? 'bg-[#6C3BFF] shadow-lg shadow-purple-200' : 'bg-slate-200'}`}
+                                        className={`relative inline-flex h-7 w-12 items-center rounded-full transition-all cursor-pointer ${profile.notifications?.[item.cat]?.[item.id] ? 'bg-[#1F8A4C] shadow-lg shadow-purple-200' : 'bg-slate-200'}`}
                                     >
                                         <div className={`h-5 w-5 rounded-full bg-white transition-transform shadow-sm ${profile.notifications?.[item.cat]?.[item.id] ? 'translate-x-6' : 'translate-x-1'}`} />
                                     </button>
@@ -1007,7 +1007,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                 />
                                 <button 
                                     onClick={addTeamMember}
-                                    className="flex items-center gap-2 px-6 py-3 bg-[#6C3BFF] text-white text-xs font-black uppercase tracking-widest rounded-xl hover:bg-[#5A2EE5] transition-all shadow-lg shadow-purple-100"
+                                    className="flex items-center gap-2 px-6 py-3 bg-[#1F8A4C] text-white text-xs font-black uppercase tracking-widest rounded-xl hover:bg-[#166B3A] transition-all shadow-lg shadow-purple-100"
                                 >
                                     <Plus size={16} /> Add Member
                                 </button>
@@ -1083,7 +1083,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                             </div>
                             <button
                                 onClick={() => setIsComposeOpen(true)}
-                                className="flex items-center gap-2 px-6 py-3 bg-[#6C3BFF] hover:bg-[#582be6] text-white font-bold text-xs tracking-wider rounded-2xl shadow-lg shadow-purple-100 transition-all uppercase"
+                                className="flex items-center gap-2 px-6 py-3 bg-[#1F8A4C] hover:bg-[#582be6] text-white font-bold text-xs tracking-wider rounded-2xl shadow-lg shadow-purple-100 transition-all uppercase"
                             >
                                 <MessageSquare size={16} />
                                 Compose Broadcast
@@ -1108,7 +1108,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
 
                             {commLoading ? (
                                 <div className="p-16 text-center">
-                                    <div className="animate-spin rounded-full h-8 w-8 border-2 border-t-[#6C3BFF] border-slate-100 mx-auto" />
+                                    <div className="animate-spin rounded-full h-8 w-8 border-2 border-t-[#1F8A4C] border-slate-100 mx-auto" />
                                     <p className="text-slate-400 text-sm mt-3 font-medium">Loading campaign records...</p>
                                 </div>
                             ) : commHistory.length === 0 ? (
@@ -1189,7 +1189,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                             <select
                                                 value={compEventId}
                                                 onChange={(e) => setCompEventId(e.target.value)}
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#6C3BFF] focus:bg-white transition-all font-sans"
+                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#1F8A4C] focus:bg-white transition-all font-sans"
                                                 required
                                             >
                                                 <option value="" disabled>Select an Event</option>
@@ -1207,7 +1207,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                             <select
                                                 value={compSegmentType}
                                                 onChange={(e) => setCompSegmentType(e.target.value)}
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#6C3BFF] focus:bg-white transition-all font-sans"
+                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#1F8A4C] focus:bg-white transition-all font-sans"
                                             >
                                                 <option value="all">All Registered Students</option>
                                                 <option value="by_department">Filter by Department</option>
@@ -1226,7 +1226,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                                     value={compCriteria.department}
                                                     onChange={(e) => setCompCriteria({ ...compCriteria, department: e.target.value })}
                                                     placeholder="e.g. Computer Science"
-                                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:border-[#6C3BFF] focus:bg-white transition-all font-sans"
+                                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:border-[#1F8A4C] focus:bg-white transition-all font-sans"
                                                     required
                                                 />
                                             </div>
@@ -1240,7 +1240,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                                     value={compCriteria.year}
                                                     onChange={(e) => setCompCriteria({ ...compCriteria, year: e.target.value })}
                                                     placeholder="e.g. 3rd Year or 2026"
-                                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:border-[#6C3BFF] focus:bg-white transition-all font-sans"
+                                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:border-[#1F8A4C] focus:bg-white transition-all font-sans"
                                                     required
                                                 />
                                             </div>
@@ -1252,7 +1252,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                                 <select
                                                     value={compCriteria.status}
                                                     onChange={(e) => setCompCriteria({ ...compCriteria, status: e.target.value })}
-                                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#6C3BFF] focus:bg-white transition-all font-sans"
+                                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#1F8A4C] focus:bg-white transition-all font-sans"
                                                 >
                                                     <option value="APPROVED">Approved / Confirmed</option>
                                                     <option value="PENDING">Pending Approval</option>
@@ -1270,7 +1270,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                                     max="100"
                                                     value={compCriteria.min_score}
                                                     onChange={(e) => setCompCriteria({ ...compCriteria, min_score: Number(e.target.value) })}
-                                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:border-[#6C3BFF] focus:bg-white transition-all font-sans"
+                                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:border-[#1F8A4C] focus:bg-white transition-all font-sans"
                                                     required
                                                 />
                                                 <p className="text-[10px] text-slate-400 font-medium font-sans">Targets candidates scoring at or above this score threshold.</p>
@@ -1283,7 +1283,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                             {compEstimating ? (
                                                 <span className="text-xs text-slate-400 animate-pulse font-medium font-sans">Estimating count...</span>
                                             ) : (
-                                                <span className="text-xs font-black text-[#6C3BFF] bg-purple-50 px-3.5 py-1 rounded-full uppercase tracking-wider font-sans">
+                                                <span className="text-xs font-black text-[#1F8A4C] bg-purple-50 px-3.5 py-1 rounded-full uppercase tracking-wider font-sans">
                                                     {compTargetCount !== null ? `${compTargetCount} matching` : '0 matching'}
                                                 </span>
                                             )}
@@ -1300,7 +1300,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                                         onClick={() => setCompChannel(channel)}
                                                         className={`p-3 border rounded-2xl text-center text-xs font-semibold transition-all font-sans ${
                                                             compChannel === channel
-                                                                ? 'border-[#6C3BFF] bg-purple-50/40 text-[#6C3BFF] font-bold'
+                                                                ? 'border-[#1F8A4C] bg-purple-50/40 text-[#1F8A4C] font-bold'
                                                                 : 'border-slate-200 hover:border-slate-300 text-slate-500'
                                                         }`}
                                                     >
@@ -1318,7 +1318,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                                 value={compSubject}
                                                 onChange={(e) => setCompSubject(e.target.value)}
                                                 placeholder="Enter message subject"
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:border-[#6C3BFF] focus:bg-white transition-all font-sans"
+                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:border-[#1F8A4C] focus:bg-white transition-all font-sans"
                                                 required
                                             />
                                         </div>
@@ -1331,7 +1331,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                                 onChange={(e) => setCompMessage(e.target.value)}
                                                 placeholder="Write your email/notification details here..."
                                                 rows={6}
-                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:border-[#6C3BFF] focus:bg-white transition-all font-sans"
+                                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 focus:outline-none focus:border-[#1F8A4C] focus:bg-white transition-all font-sans"
                                                 required
                                             />
                                         </div>
@@ -1348,7 +1348,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                             <button
                                                 type="submit"
                                                 disabled={compSubmitting || compTargetCount === 0}
-                                                className="flex-1 py-3 bg-[#6C3BFF] hover:bg-[#582be6] disabled:bg-slate-100 disabled:text-slate-400 text-white rounded-2xl text-xs font-black uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-lg shadow-purple-50 font-sans"
+                                                className="flex-1 py-3 bg-[#1F8A4C] hover:bg-[#582be6] disabled:bg-slate-100 disabled:text-slate-400 text-white rounded-2xl text-xs font-black uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-lg shadow-purple-50 font-sans"
                                             >
                                                 {compSubmitting ? (
                                                     <div className="animate-spin rounded-full h-4 w-4 border-2 border-t-white border-purple-200" />
@@ -1378,7 +1378,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                     <button
                                         key={r}
                                         onClick={() => setOnboardingRole(r)}
-                                        className={`px-6 py-2.5 rounded-xl text-xs font-black capitalize tracking-widest transition-all ${onboardingRole === r ? 'bg-white text-[#6C3BFF] shadow-sm' : 'text-slate-400'}`}
+                                        className={`px-6 py-2.5 rounded-xl text-xs font-black capitalize tracking-widest transition-all ${onboardingRole === r ? 'bg-white text-[#1F8A4C] shadow-sm' : 'text-slate-400'}`}
                                     >
                                         {r}s
                                     </button>
@@ -1411,12 +1411,12 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                             />
                             <div className="space-y-4 relative z-10">
                                 <div className="w-20 h-20 bg-white rounded-[2rem] shadow-2xl shadow-purple-200 flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-500">
-                                    <Upload className="text-[#6C3BFF]" size={32} />
+                                    <Upload className="text-[#1F8A4C]" size={32} />
                                 </div>
                                 <div>
                                     <h3 className="text-xl font-bold text-slate-900 font-sans">Drop CSV File Here</h3>
                                     <p className="text-slate-400 text-xs mt-2 font-medium">
-                                        Columns required: <span className="text-[#6C3BFF] font-bold">Name, Email, Phone</span>
+                                        Columns required: <span className="text-[#1F8A4C] font-bold">Name, Email, Phone</span>
                                     </p>
                                 </div>
                             </div>
@@ -1429,7 +1429,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                             <div className="bg-white rounded-[3rem] border border-slate-100 overflow-hidden shadow-2xl shadow-slate-200/20 animate-in zoom-in-95 duration-500">
                                 <div className="p-8 border-b border-slate-50 flex items-center justify-between bg-slate-50/30">
                                     <div className="flex items-center gap-3">
-                                        <div className="w-8 h-8 bg-[#6C3BFF] rounded-full flex items-center justify-center text-white text-xs font-black">
+                                        <div className="w-8 h-8 bg-[#1F8A4C] rounded-full flex items-center justify-center text-white text-xs font-black">
                                             {bulkList.length}
                                         </div>
                                         <h3 className="font-bold text-slate-900 font-sans">Detected Members</h3>
@@ -1494,7 +1494,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                                 setIsOnboarding(false);
                                             }
                                         }}
-                                        className="w-full bg-slate-900 text-white py-5 rounded-2xl font-black text-xs uppercase tracking-[0.2em] hover:bg-[#6C3BFF] transition-all flex items-center justify-center gap-3 shadow-2xl shadow-purple-100"
+                                        className="w-full bg-slate-900 text-white py-5 rounded-2xl font-black text-xs uppercase tracking-[0.2em] hover:bg-[#1F8A4C] transition-all flex items-center justify-center gap-3 shadow-2xl shadow-purple-100"
                                     >
                                         {isOnboarding ? <Loader2 className="animate-spin" size={20} /> : <Zap size={20} className="fill-white" />}
                                         {isOnboarding ? 'Processing...' : `Onboard All ${onboardingRole}s Now`}
@@ -1514,7 +1514,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                             </div>
                             <button
                                 onClick={() => setBlockModalOpen(true)}
-                                className="flex items-center gap-2 px-6 py-3 bg-[#6C3BFF] text-white text-xs font-black uppercase tracking-widest rounded-xl hover:bg-[#5A2EE5] transition-all shadow-lg shadow-purple-100"
+                                className="flex items-center gap-2 px-6 py-3 bg-[#1F8A4C] text-white text-xs font-black uppercase tracking-widest rounded-xl hover:bg-[#166B3A] transition-all shadow-lg shadow-purple-100"
                             >
                                 <Plus size={16} />
                                 <span>Block Entity</span>
@@ -1725,7 +1725,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                         <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
                                             {eventPackages.map((p: any, i: number) => (
                                                 <a key={i} href={p.url || p.link} target="_blank" rel="noreferrer" className="p-4 bg-white rounded-xl border border-slate-100 hover:shadow-md transition-all">
-                                                    <div className="text-sm font-bold text-[#6C3BFF]">{p.title || p.name || p.label || p.url}</div>
+                                                    <div className="text-sm font-bold text-[#1F8A4C]">{p.title || p.name || p.label || p.url}</div>
                                                     <div className="text-xs text-slate-400 mt-1 truncate">{p.url || p.link}</div>
                                                 </a>
                                             ))}
@@ -1766,7 +1766,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                 <div className="text-center space-y-2 py-8">
                                     <h3 className="text-2xl sm:text-4xl font-black text-slate-800">Available Plans</h3>
                                     <p className="text-sm text-slate-400 font-medium tracking-wide">All at no cost — choose the plan that works best for you</p>
-                                    <p className="text-xs font-black uppercase tracking-widest text-[#6C3BFF]">
+                                    <p className="text-xs font-black uppercase tracking-widest text-[#1F8A4C]">
                                         Active Subscription: {plansData.plans.find((p: any) => p.id === plansData.currentPlanId)?.name || plansData.currentPlanId}
                                     </p>
                                     {plansData.pendingPlan && (
@@ -2097,7 +2097,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
         const selectedEvent = events.find((e: any) => (e._id || e.event_id) === selectedEventId);
 
         if (loading) {
-            return <div className="flex justify-center py-24"><Loader2 className="animate-spin text-[#6C3BFF]" size={32} /></div>;
+            return <div className="flex justify-center py-24"><Loader2 className="animate-spin text-[#1F8A4C]" size={32} /></div>;
         }
 
         return (
@@ -2111,14 +2111,14 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                     <div className="flex items-center gap-4">
                         <label className="text-xs font-black text-slate-500 uppercase tracking-widest">Event</label>
                         <select value={selectedEventId} onChange={(e) => setSelectedEventId(e.target.value)}
-                            className="px-5 py-3 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none min-w-[240px]">
+                            className="px-5 py-3 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none min-w-[240px]">
                             {events.length === 0 && <option value="">No events available</option>}
                             {events.map((ev: any) => (
                                 <option key={ev._id || ev.event_id} value={ev._id || ev.event_id}>{ev.title || ev.name || ev.event_name}</option>
                             ))}
                         </select>
                     </div>
-                    <button onClick={handleAddRule} className="flex items-center gap-2 px-6 py-3 bg-[#6C3BFF] text-white text-xs font-black uppercase tracking-widest rounded-xl hover:bg-[#5A2EE5] transition-all shadow-lg shadow-purple-100">
+                    <button onClick={handleAddRule} className="flex items-center gap-2 px-6 py-3 bg-[#1F8A4C] text-white text-xs font-black uppercase tracking-widest rounded-xl hover:bg-[#166B3A] transition-all shadow-lg shadow-purple-100">
                         <Plus size={16} /> Add Rule
                     </button>
                 </div>
@@ -2143,7 +2143,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                             <div className="space-y-2">
                                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Rule Name</label>
                                 <input type="text" value={formData.rule_name} onChange={(e) => setFormData(f => ({ ...f, rule_name: e.target.value }))}
-                                    placeholder="e.g., Winner" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                                    placeholder="e.g., Winner" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
                             </div>
                             <div className="space-y-2">
                                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Certificate Type</label>
@@ -2155,7 +2155,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                         rule_config: ct?.defaultConfig || getDefaultConfig(ct?.defaultRuleType || 'custom'),
                                     }));
                                 }}
-                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none">
+                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none">
                                     {certificateTypes.map(ct => <option key={ct.value} value={ct.value}>{ct.label}</option>)}
                                 </select>
                             </div>
@@ -2169,7 +2169,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                             ? { ...getDefaultConfig(newType) } : {},
                                     }));
                                 }}
-                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none">
+                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none">
                                     <option value="top_n">Top N</option>
                                     <option value="rank_range">Rank Range</option>
                                     <option value="rank">Exact Rank</option>
@@ -2184,7 +2184,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                             <div className="space-y-2">
                                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</label>
                                 <select value={formData.status} onChange={(e) => setFormData(f => ({ ...f, status: e.target.value }))}
-                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none">
+                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none">
                                     <option value="active">Active</option><option value="draft">Draft</option><option value="archived">Archived</option>
                                 </select>
                             </div>
@@ -2194,7 +2194,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Number of Top Positions</label>
                                 <input type="number" min={1} defaultValue={formData.rule_config.top_n ?? 1} key={editingRule?.rule_id || 'new-topn'}
                                   onBlur={(e) => { const v = parseInt(e.target.value); if (!isNaN(v) && v >= 1) setFormData(f => ({ ...f, rule_config: { ...f.rule_config, top_n: v } })); }}
-                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
                             </div>
                         )}
                         {formData.rule_type === 'rank_range' && (
@@ -2202,12 +2202,12 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                 <div className="space-y-2">
                                     <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Rank Start</label>
                                     <input type="number" min={1} value={formData.rule_config.rank_start ?? ''} onChange={(e) => setFormData(f => ({ ...f, rule_config: { ...f.rule_config, rank_start: parseInt(e.target.value) || 1 } }))}
-                                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
                                 </div>
                                 <div className="space-y-2">
                                     <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Rank End</label>
                                     <input type="number" min={1} value={formData.rule_config.rank_end ?? ''} onChange={(e) => setFormData(f => ({ ...f, rule_config: { ...f.rule_config, rank_end: parseInt(e.target.value) || 1 } }))}
-                                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
                                 </div>
                             </div>
                         )}
@@ -2215,28 +2215,28 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                             <div className="space-y-2">
                                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Exact Rank</label>
                                 <input type="number" min={1} value={formData.rule_config.rank ?? ''} onChange={(e) => setFormData(f => ({ ...f, rule_config: { ...f.rule_config, rank: parseInt(e.target.value) || 1 } }))}
-                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
                             </div>
                         )}
                         {formData.rule_type === 'score_threshold' && (
                             <div className="space-y-2">
                                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Minimum Score</label>
                                 <input type="number" min={0} value={formData.rule_config.minimum_score ?? ''} onChange={(e) => setFormData(f => ({ ...f, rule_config: { ...f.rule_config, minimum_score: parseInt(e.target.value) || 0 } }))}
-                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
                             </div>
                         )}
                         {formData.rule_type === 'submission_completed' && (
                             <div className="space-y-2">
                                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Required Stage</label>
                                 <input type="text" value={formData.rule_config.required_stage ?? ''} onChange={(e) => setFormData(f => ({ ...f, rule_config: { ...f.rule_config, required_stage: e.target.value } }))}
-                                    placeholder="e.g., final" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                                    placeholder="e.g., final" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
                             </div>
                         )}
                         {formData.rule_type === 'stage_completed' && (
                             <div className="space-y-2">
                                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Stage ID</label>
                                 <input type="text" value={formData.rule_config.stage_id ?? ''} onChange={(e) => setFormData(f => ({ ...f, rule_config: { ...f.rule_config, stage_id: e.target.value } }))}
-                                    placeholder="Stage identifier" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                                    placeholder="Stage identifier" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
                             </div>
                         )}
                         {formData.rule_type === 'custom' && (
@@ -2248,19 +2248,19 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                         try { setFormData(f => ({ ...f, rule_config: JSON.parse(val) })); }
                                         catch { setFormData(f => ({ ...f, rule_config: val as any })); }
                                     }}
-                                    rows={4} placeholder='{"key": "value"}' className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 font-mono focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                                    rows={4} placeholder='{"key": "value"}' className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 font-mono focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
                             </div>
                         )}
                         <div className="space-y-2">
                             <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Description (optional)</label>
                             <textarea value={formData.rule_description} onChange={(e) => setFormData(f => ({ ...f, rule_description: e.target.value }))} rows={2}
-                                placeholder="Internal notes about this rule..." className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#6C3BFF] outline-none" />
+                                placeholder="Internal notes about this rule..." className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:ring-2 focus:ring-purple-100 focus:border-[#1F8A4C] outline-none" />
                         </div>
                         <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
                             <button onClick={() => { setShowForm(false); setEditingRule(null); }}
                                 className="px-6 py-3 bg-white border border-slate-200 text-slate-600 text-sm font-semibold rounded-xl hover:bg-slate-50 transition-all">Cancel</button>
                             <button onClick={handleSaveRule} disabled={saving}
-                                className="flex items-center gap-2 px-8 py-3 bg-[#6C3BFF] text-white text-sm font-semibold rounded-xl hover:bg-[#5A2EE5] transition-all shadow-lg shadow-purple-100 disabled:opacity-50">
+                                className="flex items-center gap-2 px-8 py-3 bg-[#1F8A4C] text-white text-sm font-semibold rounded-xl hover:bg-[#166B3A] transition-all shadow-lg shadow-purple-100 disabled:opacity-50">
                                 {saving ? <Loader2 className="animate-spin" size={16} /> : <Save size={16} />}
                                 {editingRule ? 'Update Rule' : 'Create Rule'}
                             </button>
@@ -2363,7 +2363,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                     <div className="p-3 bg-white rounded-2xl border border-slate-100 shadow-sm flex items-center gap-3">
                         {packageStatusLoading ? (
                             <div className="flex items-center gap-2">
-                                <Loader2 className="animate-spin text-[#6C3BFF]" size={18} />
+                                <Loader2 className="animate-spin text-[#1F8A4C]" size={18} />
                                 <span className="text-xs font-black text-slate-500 uppercase">Checking package</span>
                             </div>
                         ) : (
@@ -2394,7 +2394,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                             onClick={() => setActiveSection(section.id)}
                             className={`w-full flex items-center justify-between group px-8 py-5 rounded-[2rem] transition-all ${
                                 activeSection === section.id 
-                                    ? 'bg-white text-[#6C3BFF] shadow-2xl shadow-purple-100/50 border-r-4 border-[#6C3BFF]' 
+                                    ? 'bg-white text-[#1F8A4C] shadow-2xl shadow-purple-100/50 border-r-4 border-[#1F8A4C]' 
                                     : 'text-slate-400 hover:bg-white/50 hover:text-slate-600'
                             }`}
                         >
@@ -2435,7 +2435,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                 <button 
                                     onClick={handleSave}
                                     disabled={saving}
-                                    className="flex items-center gap-3 px-12 py-5 bg-[#6C3BFF] text-white rounded-2xl font-black text-sm uppercase tracking-[0.2em] hover:bg-[#5A2EE5] hover:scale-[1.02] active:scale-95 transition-all shadow-2xl shadow-purple-200 disabled:opacity-50 disabled:scale-100"
+                                    className="flex items-center gap-3 px-12 py-5 bg-[#1F8A4C] text-white rounded-2xl font-black text-sm uppercase tracking-[0.2em] hover:bg-[#166B3A] hover:scale-[1.02] active:scale-95 transition-all shadow-2xl shadow-purple-200 disabled:opacity-50 disabled:scale-100"
                                 >
                                     {saving ? (
                                         <Loader2 size={20} className="animate-spin" />

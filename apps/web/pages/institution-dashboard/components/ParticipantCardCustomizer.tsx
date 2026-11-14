@@ -48,7 +48,7 @@ const DEFAULT_CONFIG: CardConfig = {
     backgroundFrom: '#2A1758',
     backgroundTo: '#7c154b',
     textColor: '#ffffff',
-    accentColor: '#6C3BFF',
+    accentColor: '#1F8A4C',
   },
   posterStyle: {
     background: '#fdfae7',
@@ -594,7 +594,7 @@ const ParticipantCardCustomizer: React.FC<{ eventId: string; institutionId: stri
             ) : (
               <div
                 className="rounded-2xl overflow-hidden border border-slate-200 p-4 space-y-3 text-center mx-auto max-w-sm"
-                style={{ background: ps.background, fontFamily: 'Poppins, sans-serif' }}
+                style={{ background: ps.background, fontFamily: 'Manrope, sans-serif' }}
               >
                 <div className="text-[10px] font-black uppercase tracking-widest" style={{ color: ps.accentColor }}>{ps.headerText}</div>
                 <div className="text-2xl font-black tracking-tighter text-slate-900">{config.eventName}</div>

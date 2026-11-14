@@ -18,11 +18,11 @@ const InteractiveCreature: React.FC<InteractiveCreatureProps> = ({
     const variants = {
         purple: {
             body: "bg-[radial-gradient(circle_at_30%_30%,_#C4B5FD_0%,_#7C3AED_60%,_#5B21B6_100%)] shadow-purple-500/40",
-            arm: "bg-[#7C3AED]"
+            arm: "bg-[#1F8A4C]"
         },
         indigo: {
             body: "bg-[radial-gradient(circle_at_30%_30%,_#818CF8_0%,_#4F46E5_60%,_#3730A3_100%)] shadow-indigo-500/40",
-            arm: "bg-[#4F46E5]"
+            arm: "bg-[#166B3A]"
         },
         emerald: {
             body: "bg-[radial-gradient(circle_at_30%_30%,_#6EE7B7_0%,_#10B981_60%,_#047857_100%)] shadow-emerald-500/40",
@@ -183,7 +183,7 @@ const InteractiveCreature: React.FC<InteractiveCreatureProps> = ({
                                         y: { type: "spring", stiffness: 400, damping: 25 },
                                         scaleY: { duration: 0.1 }
                                     }}
-                                    className="w-4 h-4 bg-[#4C1D95] rounded-full flex items-center justify-center"
+                                    className="w-4 h-4 bg-[#166B3A] rounded-full flex items-center justify-center"
                                 >
                                     <div className="absolute top-1 right-1 w-1.5 h-1.5 bg-white rounded-full opacity-80" />
                                 </motion.div>
@@ -198,7 +198,7 @@ const InteractiveCreature: React.FC<InteractiveCreatureProps> = ({
                             width: 24,
                             borderRadius: "0 0 20px 20px"
                         }}
-                        className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-[#4C1D95] opacity-80"
+                        className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-[#166B3A] opacity-80"
                     />
 
                     {/* Cheeks */}

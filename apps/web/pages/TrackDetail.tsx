@@ -47,7 +47,7 @@ const TrackDetail: React.FC = () => {
             <div className="h-screen flex items-center justify-center">
                 <div className="text-center">
                     <h2 className="text-2xl font-black text-gray-900 mb-4">Track Not Found</h2>
-                    <button onClick={() => navigate('/learn/courses-overview')} className="text-[#7C3AED] font-bold underline">Back to Overview</button>
+                    <button onClick={() => navigate('/learn/courses-overview')} className="text-[#1F8A4C] font-bold underline">Back to Overview</button>
                 </div>
             </div>
         );
@@ -102,7 +102,7 @@ const TrackDetail: React.FC = () => {
                         { icon: Award, label: 'Certification', value: 'Verified' },
                     ].map((s, i) => (
                         <div key={i} className="flex flex-col items-center text-center">
-                            <s.icon className="w-5 h-5 mb-3 text-[#7C3AED]" />
+                            <s.icon className="w-5 h-5 mb-3 text-[#1F8A4C]" />
                             <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">{s.label}</p>
                             <p className="text-2xl font-black text-gray-900">{s.value}</p>
                         </div>
@@ -113,8 +113,8 @@ const TrackDetail: React.FC = () => {
             <section className="py-24 px-6 max-w-7xl mx-auto">
                 <div className="flex flex-col md:flex-row justify-between items-end gap-10 mb-20">
                     <div className="max-w-xl">
-                        <span className="text-[10px] font-black uppercase tracking-[0.5em] mb-4 block text-[#7C3AED]">Curriculum Roadmap</span>
-                        <h2 className="text-4xl sm:text-6xl font-black text-gray-900 tracking-tighter leading-tight uppercase">The Path to <br /><span className="text-[#7C3AED]">Engineering Authority</span>.</h2>
+                        <span className="text-[10px] font-black uppercase tracking-[0.5em] mb-4 block text-[#1F8A4C]">Curriculum Roadmap</span>
+                        <h2 className="text-4xl sm:text-6xl font-black text-gray-900 tracking-tighter leading-tight uppercase">The Path to <br /><span className="text-[#1F8A4C]">Engineering Authority</span>.</h2>
                     </div>
                     <div className="text-right">
                         <p className="text-gray-500 font-bold uppercase text-xs tracking-widest">16-Week Intensive Track</p>
@@ -127,7 +127,7 @@ const TrackDetail: React.FC = () => {
                             <motion.div key={i} onMouseEnter={() => setActiveStep(i)}
                                 className={`p-6 rounded-2xl cursor-pointer transition-all border ${activeStep === i ? 'bg-white shadow-2xl scale-105 border-gray-100' : 'bg-transparent border-transparent opacity-50 grayscale'}`}
                             >
-                                <span className="text-2xl font-black mb-2 block text-[#7C3AED]" style={activeStep === i ? { color: detail.accent || '#7C3AED' } : {}}>{step.step || `0${i + 1}`}</span>
+                                <span className="text-2xl font-black mb-2 block text-[#1F8A4C]" style={activeStep === i ? { color: detail.accent || '#1F8A4C' } : {}}>{step.step || `0${i + 1}`}</span>
                                 <h3 className="text-lg font-black text-gray-900 mb-1">{step.title}</h3>
                                 <p className="text-xs text-gray-500 font-medium leading-relaxed">{step.desc}</p>
                             </motion.div>
@@ -147,7 +147,7 @@ const TrackDetail: React.FC = () => {
                                 <div className="absolute top-0 right-0 w-full h-full opacity-10 pointer-events-none">
                                     <div className="absolute inset-0 bg-grid-white/[0.05]" />
                                 </div>
-                                <div className="absolute bottom-[-100px] right-[-100px] w-80 h-80 rounded-full blur-[120px] opacity-30 bg-[#7C3AED]" />
+                                <div className="absolute bottom-[-100px] right-[-100px] w-80 h-80 rounded-full blur-[120px] opacity-30 bg-[#1F8A4C]" />
                             </motion.div>
                         </AnimatePresence>
                     </div>
@@ -158,7 +158,7 @@ const TrackDetail: React.FC = () => {
                 <div className="max-w-7xl mx-auto px-6">
                     <div className="text-center mb-20">
                         <span className="text-[10px] font-black text-gray-400 uppercase tracking-[0.5em] mb-4 block">Real Projects</span>
-                        <h2 className="text-4xl sm:text-6xl font-black text-gray-900 tracking-tighter uppercase">Build Your <span className="text-[#7C3AED]">Evidence</span>.</h2>
+                        <h2 className="text-4xl sm:text-6xl font-black text-gray-900 tracking-tighter uppercase">Build Your <span className="text-[#1F8A4C]">Evidence</span>.</h2>
                     </div>
                     <div className="grid md:grid-cols-2 gap-10">
                         {(detail.projects || []).map((proj: any, i: number) => (
@@ -171,7 +171,7 @@ const TrackDetail: React.FC = () => {
                                     <h3 className="text-2xl font-black text-gray-900 mb-4 uppercase tracking-tighter">{proj.name}</h3>
                                     <p className="text-gray-500 leading-relaxed mb-8">{proj.desc}</p>
                                     <div className="flex items-center justify-between">
-                                        <span className="text-[10px] font-black uppercase tracking-widest text-[#7C3AED] bg-[#F5F3FF] px-4 py-2 rounded-xl">Portfolio Ready</span>
+                                        <span className="text-[10px] font-black uppercase tracking-widest text-[#1F8A4C] bg-[#F4F1EA] px-4 py-2 rounded-xl">Portfolio Ready</span>
                                         <button className="w-12 h-12 rounded-full border border-gray-100 flex items-center justify-center group-hover:bg-black group-hover:text-white transition-all"><ArrowRight className="w-5 h-5" /></button>
                                     </div>
                                 </div>
@@ -185,7 +185,7 @@ const TrackDetail: React.FC = () => {
                 <div className="grid lg:grid-cols-2 gap-20 items-center">
                     <div>
                         <span className="text-[10px] font-black text-gray-400 uppercase tracking-[0.5em] mb-4 block">Industry Authority</span>
-                        <h2 className="text-4xl sm:text-5xl font-black text-gray-900 tracking-tighter uppercase mb-8 leading-tight">Guided by <br /><span className="text-[#7C3AED]">Elite Architects</span>.</h2>
+                        <h2 className="text-4xl sm:text-5xl font-black text-gray-900 tracking-tighter uppercase mb-8 leading-tight">Guided by <br /><span className="text-[#1F8A4C]">Elite Architects</span>.</h2>
                         <div className="space-y-8">
                             {(detail.mentors || []).map((m: any, i: number) => (
                                 <div key={i} className="flex items-center gap-6">
@@ -214,7 +214,7 @@ const TrackDetail: React.FC = () => {
                         <div className="bg-white rounded-[3rem] p-4 shadow-2xl border border-gray-100 relative group">
                             <div className="rounded-[2.5rem] border-[10px] border-gray-50 p-10 flex flex-col items-center text-center">
                                 <div className="mb-12">
-                                    <Award className="w-24 h-24 mx-auto mb-6 text-[#7C3AED]" />
+                                    <Award className="w-24 h-24 mx-auto mb-6 text-[#1F8A4C]" />
                                     <h3 className="text-3xl font-black uppercase tracking-tighter mb-2">Certificate of Excellence</h3>
                                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.4em]">Proprietary Verification Protocol</p>
                                 </div>
@@ -222,7 +222,7 @@ const TrackDetail: React.FC = () => {
                                     <p className="text-sm font-medium text-gray-500 italic">This certifies that</p>
                                     <p className="text-4xl font-poppins font-black text-gray-900">Johnathan Doe</p>
                                     <p className="text-sm font-medium text-gray-500">has successfully completed the 16-week intensive track in</p>
-                                    <p className="text-2xl font-black uppercase tracking-tight text-[#7C3AED]">{detail.title}</p>
+                                    <p className="text-2xl font-black uppercase tracking-tight text-[#1F8A4C]">{detail.title}</p>
                                 </div>
                             </div>
                         </div>
@@ -233,7 +233,7 @@ const TrackDetail: React.FC = () => {
             <section className="bg-gray-50 py-32 px-6">
                 <div className="max-w-4xl mx-auto text-center">
                     <span className="text-[10px] font-black text-gray-400 uppercase tracking-[0.5em] mb-4 block">Access & Enrollment</span>
-                    <h2 className="text-5xl sm:text-7xl font-black text-gray-900 tracking-tighter uppercase mb-6 leading-[0.9]">Invest in Your <br /><span className="text-[#7C3AED]">Engineering Future</span>.</h2>
+                    <h2 className="text-5xl sm:text-7xl font-black text-gray-900 tracking-tighter uppercase mb-6 leading-[0.9]">Invest in Your <br /><span className="text-[#1F8A4C]">Engineering Future</span>.</h2>
                     <p className="text-gray-500 text-lg font-medium mb-16">No hidden fees. Full access to all modules, mentors, and the hiring pipeline.</p>
 
                     <div className="grid md:grid-cols-2 gap-8">
@@ -246,14 +246,14 @@ const TrackDetail: React.FC = () => {
                             </div>
                             <ul className="space-y-4 mb-10">
                                 {['Access to all Courses', 'Project Reviews', 'Community Support', 'Monthly Mentorship'].map(f => (
-                                    <li key={f} className="flex items-center gap-3 text-sm font-bold text-gray-600"><CheckCircle2 className="w-5 h-5 text-[#7C3AED]" /> {f}</li>
+                                    <li key={f} className="flex items-center gap-3 text-sm font-bold text-gray-600"><CheckCircle2 className="w-5 h-5 text-[#1F8A4C]" /> {f}</li>
                                 ))}
                             </ul>
                             <button onClick={() => handleStartLearning('monthly')} className="w-full py-5 rounded-2xl bg-gray-50 text-gray-900 font-black text-xs uppercase tracking-[0.2em] border border-gray-100 hover:bg-gray-100 transition-all">Choose Plan</button>
                         </div>
 
-                        <div className="bg-white rounded-[2.5rem] p-12 border border-[#7C3AED]/20 shadow-2xl relative overflow-hidden text-left">
-                            <div className="absolute top-8 right-8 bg-[#7C3AED] text-white px-4 py-1 rounded-full text-[8px] font-black uppercase tracking-[0.2em]">Save 15%</div>
+                        <div className="bg-white rounded-[2.5rem] p-12 border border-[#1F8A4C]/20 shadow-2xl relative overflow-hidden text-left">
+                            <div className="absolute top-8 right-8 bg-[#1F8A4C] text-white px-4 py-1 rounded-full text-[8px] font-black uppercase tracking-[0.2em]">Save 15%</div>
                             <h4 className="text-xl font-black uppercase tracking-tighter mb-2">Yearly Mastery</h4>
                             <p className="text-gray-500 text-xs font-bold uppercase tracking-widest mb-10">Full Authority Track</p>
                             <div className="flex items-baseline gap-2 mb-10">
@@ -262,12 +262,12 @@ const TrackDetail: React.FC = () => {
                             </div>
                             <ul className="space-y-4 mb-10">
                                 {['Access to all Courses', 'Project Reviews', 'Community Support', 'Hiring Pipeline Access', 'Certificate Included'].map(f => (
-                                    <li key={f} className="flex items-center gap-3 text-sm font-bold text-gray-600"><CheckCircle2 className="w-5 h-5 text-[#7C3AED]" /> {f}</li>
+                                    <li key={f} className="flex items-center gap-3 text-sm font-bold text-gray-600"><CheckCircle2 className="w-5 h-5 text-[#1F8A4C]" /> {f}</li>
                                 ))}
                             </ul>
                             <button onClick={() => handleStartLearning('yearly')}
                                 className="w-full py-5 rounded-2xl text-white font-black text-xs uppercase tracking-[0.2em] shadow-xl transition-all"
-                                style={{ background: 'linear-gradient(135deg, #7C3AED, #6D28D9)' }}
+                                style={{ background: 'linear-gradient(135deg, #1F8A4C, #166B3A)' }}
                             >Choose Mastery</button>
                         </div>
                     </div>
@@ -282,10 +282,10 @@ const TrackDetail: React.FC = () => {
                     </div>
                 </div>
                 <div className="flex items-center gap-4">
-                    <p className="hidden md:block text-[10px] font-bold text-gray-400 uppercase tracking-widest">Next cohort starts in <span className="text-[#7C3AED]">3 days</span></p>
+                    <p className="hidden md:block text-[10px] font-bold text-gray-400 uppercase tracking-widest">Next cohort starts in <span className="text-[#1F8A4C]">3 days</span></p>
                     <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => handleStartLearning()}
                         className="px-10 py-4 text-white font-black text-[11px] uppercase tracking-[0.2em] rounded-2xl shadow-xl transition-all"
-                        style={{ background: 'linear-gradient(135deg, #7C3AED, #6D28D9)' }}
+                        style={{ background: 'linear-gradient(135deg, #1F8A4C, #166B3A)' }}
                     >Start Learning</motion.button>
                 </div>
             </div>
