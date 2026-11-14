@@ -34,8 +34,9 @@ export default function BuilderHack() {
   const regOpen = !regEnd || regEnd.getTime() > now;
   const subOpen = !subEnd || subEnd.getTime() > now;
 
-  const participant = teamMe?.participant || null;
-  const team = teamMe?.team || null;
+  // After logout, ignore the signed-in builder's team data still held in state
+  const participant = (user && teamMe?.participant) || null;
+  const team = (user && teamMe?.team) || null;
   const registered = !!participant;
   const approval = String(participant?.status || '').toLowerCase(); // pending | registered | rejected
   const approved = registered && !['pending', 'rejected', 'waitlisted'].includes(approval);
@@ -54,7 +55,9 @@ export default function BuilderHack() {
       setEvent(ev);
       setStages(list);
       setResults(await api.maybe(`/api/results/${id}`));
-      if (user) {
+      if (!user) {
+        setTeamMe(null); setSub(null); setCert(null);
+      } else {
         const tm = await api.maybe(`/api/teams/me?event_id=${encodeURIComponent(id)}`);
         setTeamMe(tm && (tm.participant || tm.team) ? tm : null);
         const s = list.find((x) => String(x.type).toUpperCase() === STAGE_TYPES.submission);
