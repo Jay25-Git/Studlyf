@@ -1,0 +1,118 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   CHALKBOARD MENU — the hamburger opens a roll-down blackboard.
+   Open: a circle grows out of the burger button until the board fills the screen,
+         and the links are "written" in chalk one by one as it opens.
+   Hover: a chalk circle draws itself around the link.
+   Close: the circle shrinks back into the button.
+   ───────────────────────────────────────────────────────────────────────────── */
+:root {
+  --ch-board: #1E1F1D;
+  --ch-chalk: #F1EEE6;
+  --ch-dim: rgba(241, 238, 230, .7);
+  --ch-green: #7FD3A0;
+  --ch-yellow: #F4D35E;
+  --ch-wood: #6B4A2E;
+  --ch-sketch: "Cabin Sketch", "Kalam", cursive;
+  --ch-hand: "Kalam", "Caveat", cursive;
+}
+
+/* the burger: three chalk strokes that become an ✕ */
+.ch-burger { position: relative; width: 46px; height: 46px; border-radius: 12px; border: 2px solid var(--r-ink); background: var(--r-slip); cursor: pointer; transition: transform .2s var(--r-ease); flex: none; }
+.ch-burger:hover { transform: translateY(-2px); }
+.ch-burger span { position: absolute; left: 11px; right: 11px; height: 2.5px; border-radius: 3px; background: var(--r-ink); transition: transform .45s var(--r-ease), opacity .2s, top .45s var(--r-ease); }
+.ch-burger span:nth-child(1) { top: 14px; }
+.ch-burger span:nth-child(2) { top: 20px; right: 17px; }
+.ch-burger span:nth-child(3) { top: 26px; }
+
+/* the board */
+.ch-board {
+  position: fixed; inset: 0; z-index: 250; color: var(--ch-chalk); overflow: hidden;
+  background:
+    radial-gradient(1200px 600px at 20% 10%, rgba(255, 255, 255, .055), transparent 60%),
+    radial-gradient(900px 500px at 85% 80%, rgba(255, 255, 255, .04), transparent 60%),
+    var(--ch-board);
+  /* a circle that grows out of the burger button until it fills the screen (animated in ChalkMenu.tsx) */
+  clip-path: circle(0px at calc(100% - 40px) 35px);
+  display: flex; flex-direction: column;
+}
+.ch-board::before { /* faint ghosting of old chalk */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .045' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+.ch-top { position: relative; display: flex; align-items: center; justify-content: space-between; height: 70px; }
+.ch-logo { font-family: var(--ch-sketch); font-weight: 700; font-size: 30px; color: var(--ch-chalk); text-decoration: none; letter-spacing: .01em; }
+.ch-close { width: 46px; height: 46px; border-radius: 12px; border: 2px solid rgba(241, 238, 230, .55); background: transparent; color: var(--ch-chalk); cursor: pointer; font-family: var(--ch-sketch); font-size: 26px; line-height: 1; transition: transform .25s var(--r-ease), border-color .2s; }
+.ch-close:hover { transform: rotate(90deg); border-color: var(--ch-chalk); }
+
+.ch-body { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr); gap: clamp(24px, 5vw, 80px); padding: clamp(10px, 3vh, 36px) 0 28px; overflow-y: auto; align-content: start; }
+.ch-kicker { font-family: var(--ch-hand); font-size: 20px; color: var(--ch-dim); }
+.ch-title { font-family: var(--ch-sketch); font-weight: 700; font-size: clamp(2.6rem, 5.2vw, 4.6rem); line-height: 1.02; margin: 6px 0 22px; }
+.ch-title em { font-style: normal; color: var(--ch-green); }
+
+/* I build / I host / I hire */
+.ch-roles { border-top: 2px dashed rgba(241, 238, 230, .28); }
+.ch-role { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 16px 4px; border-bottom: 2px dashed rgba(241, 238, 230, .28); color: var(--ch-chalk); text-decoration: none; }
+.ch-role .n { font-family: var(--ch-hand); font-size: 17px; color: var(--ch-dim); }
+.ch-role b { font-family: var(--ch-sketch); font-weight: 700; font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1; display: block; transition: color .2s; }
+.ch-role .d { font-family: var(--ch-hand); font-size: 17.5px; color: var(--ch-dim); display: block; margin-top: 4px; }
+.ch-role .ar { font-family: var(--ch-hand); font-size: 28px; transition: transform .3s var(--r-ease), color .2s; }
+.ch-role:hover .ar { transform: translateX(8px); color: var(--ch-green); }
+.ch-role:hover b { color: var(--ch-green); }
+
+/* section links, written in chalk */
+.ch-links { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.ch-item { display: flex; flex-direction: column; align-items: inherit; }
+.ch-link { position: relative; display: inline-flex; align-items: baseline; gap: 14px; color: var(--ch-chalk); text-decoration: none; padding: 0 18px; }
+.ch-link .no { font-family: var(--ch-hand); font-size: 17px; color: var(--ch-dim); }
+.ch-link .t { position: relative; font-family: var(--ch-sketch); font-weight: 700; font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: 1.1; text-shadow: 0 0 1px rgba(241, 238, 230, .6), 0 0 14px rgba(241, 238, 230, .08); transition: opacity .25s; }
+.ch-links:hover .ch-item:not(:hover) .t { opacity: .38; }
+.ch-circle { position: absolute; left: -7%; top: -12%; width: 114%; height: 124%; pointer-events: none; overflow: visible; }
+.ch-circle path { fill: none; stroke: var(--ch-green); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .55s cubic-bezier(.6, 0, .3, 1), opacity 0s .55s; }
+.ch-item:hover .ch-circle path, .ch-link:focus-visible .ch-circle path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .55s cubic-bezier(.6, 0, .3, 1), opacity 0s; }
+.ch-subs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .4s var(--r-ease), opacity .3s, margin .3s; padding: 0 18px; }
+.ch-item:hover .ch-subs, .ch-item:focus-within .ch-subs { max-height: 100px; opacity: 1; margin: 2px 0 12px; }
+.ch-subs a { font-family: var(--ch-hand); font-size: 19px; color: var(--ch-dim); text-decoration: none; }
+.ch-subs a:hover, .ch-subs a:focus-visible { color: var(--ch-yellow); text-decoration: underline; text-underline-offset: 4px; }
+
+/* writing in: each line is revealed left→right like a chalk stroke */
+.ch-write { clip-path: inset(0 100% 0 0); }
+.ch-board.open .ch-write { clip-path: inset(-20% -10% -20% 0); transition: clip-path .7s cubic-bezier(.55, .1, .3, 1); transition-delay: calc(.38s + var(--i, 0) * .07s); }
+.ch-board.closing .ch-write { clip-path: inset(-20% -10% -20% 0); transition: none; }
+
+/* bottom: links + the wooden ledge with chalk and duster */
+.ch-foot { position: relative; z-index: 2; flex: none; border-top: 2px dashed rgba(241, 238, 230, .18); padding-top: 12px; }
+.ch-foot-in { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 16px; padding-bottom: 50px; flex-wrap: wrap; }
+.ch-foot a { font-family: var(--ch-hand); font-size: 18px; color: var(--ch-dim); text-decoration: none; margin-right: 18px; }
+.ch-foot a:hover { color: var(--ch-chalk); text-decoration: underline; text-underline-offset: 4px; }
+.ch-ledge { position: relative; height: 16px; background: linear-gradient(#7A5737, var(--ch-wood)); box-shadow: 0 -2px 0 rgba(0, 0, 0, .35) inset; }
+.ch-chalkstick { position: absolute; right: 160px; bottom: 15px; width: 64px; height: 12px; border-radius: 3px; background: linear-gradient(#FBF8F0, #DCD7CB); transform: rotate(-7deg); }
+.ch-duster { position: absolute; right: 44px; bottom: 15px; width: 92px; height: 30px; border-radius: 6px 6px 3px 3px; background: linear-gradient(#F3EEE3 0 38%, #7B5B3E 38%); }
+
+/* closing: the chalk fades as the circle shrinks back into the button */
+.ch-board.closing .ch-body, .ch-board.closing .ch-foot-in { opacity: 0; transition: opacity .35s; }
+
+@media (max-width: 900px) {
+  .ch-body { grid-template-columns: 1fr; padding-bottom: 24px; }
+  .ch-foot-in { padding-bottom: 14px; }
+  .ch-foot a { font-size: 16.5px; margin-right: 14px; }
+  .ch-links { align-items: flex-start; text-align: left; order: -1; }
+  .ch-link { padding: 0; }
+  .ch-subs { justify-content: flex-start; padding: 0; max-height: 100px; opacity: 1; margin: 0 0 10px; }
+  .ch-title { font-size: 2.4rem; }
+  .ch-chalkstick, .ch-duster { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-board { clip-path: none !important; transition: opacity .2s; }
+  .ch-board:not(.open), .ch-board.closing { opacity: 0; }
+  .ch-write { clip-path: none !important; transition: none !important; }
+}
+
+/* chalk-line scrollbar inside the board */
+.ch-body { scrollbar-width: thin; scrollbar-color: rgba(241, 238, 230, .35) transparent; }
+.ch-body::-webkit-scrollbar { width: 6px; }
+.ch-body::-webkit-scrollbar-thumb { background: rgba(241, 238, 230, .35); border-radius: 6px; }
+.ch-body::-webkit-scrollbar-track { background: transparent; }
+.ch-body { overflow-x: hidden; }
+.ch-links { padding-right: 14px; }

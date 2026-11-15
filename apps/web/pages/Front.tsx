@@ -39,7 +39,7 @@ function ClaimsHero() {
   return (
     <div ref={ref}>
       <p className="r-eyebrow">Your résumé says</p>
-      <h1 className="r-display mt-4 text-[clamp(1.75rem,6.4vw,5.6rem)]">
+      <h1 className="r-display r-hero-claims mt-4">
         {CLAIMS.map((c, i) => (
           <span key={c} className="block"><span className={`r-claim ${struck > i ? 'struck' : ''}`}>{c}</span></span>
         ))}
@@ -54,7 +54,7 @@ function ClaimsHero() {
 function PrintedReceipt() {
   const [ref, inView] = useInView<HTMLDivElement>(0.25);
   return (
-    <div ref={ref} className={`r-printer ${inView ? 'in' : ''} mx-auto w-full max-w-[400px]`}>
+    <div ref={ref} className={`r-printer ${inView ? 'in' : ''} mx-auto w-full max-w-[390px]`}>
       <div className="r-feed">
         <div className="r-receipt-shadow">
           <div className="r-receipt">
@@ -125,8 +125,8 @@ const Front: React.FC = () => {
   return (
     <div className="overflow-x-clip">
       {/* ── Hero: claims vs proof ──────────────────────── */}
-      <section className="r-wrap relative grid items-center gap-12 pt-12 pb-16 xl:grid-cols-[1.3fr_1fr] lg:pt-20 lg:pb-24">
-        <div className="min-w-0">
+      <section className="r-wrap r-hero relative grid items-center gap-10 pt-12 pb-16 xl:grid-cols-[1.75fr_1fr] lg:pt-20 lg:pb-24">
+        <div className="min-w-0 [container-type:inline-size]">
           <ClaimsHero />
           <p className="r-lede mt-7">
             STUDLYF turns what you actually do into proof: courses you finish, projects you ship, hackathons judges score.
@@ -139,7 +139,7 @@ const Front: React.FC = () => {
           <p className="r-mono mt-6 text-[#4A4741]">Free for students · No credit card</p>
         </div>
         <div className="relative min-w-0">
-          <span className="r-note -left-2 -top-2 hidden xl:block">this could be yours ↓</span>
+          <span className="r-note left-4 -top-10 hidden xl:block">this could be yours ↓</span>
           <PrintedReceipt />
         </div>
       </section>

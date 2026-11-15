@@ -100,7 +100,7 @@ body {
 .r-bar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 70px; }
 .r-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--r-ink); text-decoration: none; }
 .r-logo b { font-family: var(--r-display); font-weight: 900; font-stretch: 125%; font-size: 26px; letter-spacing: -.03em; line-height: 1; }
-.r-logo small { font-family: var(--r-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 7px; border: 1.5px solid var(--r-ink); border-radius: 6px; }
+.r-logo small { white-space: nowrap; font-family: var(--r-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 7px; border: 1.5px solid var(--r-ink); border-radius: 6px; }
 .r-nav { display: flex; align-items: center; gap: 2px; }
 .r-nav a, .r-nav button.r-navbtn {
   white-space: nowrap; font-family: var(--r-body); font-weight: 700; font-size: 15px; color: var(--r-ink); text-decoration: none;
@@ -244,3 +244,16 @@ body {
   .r-printer .r-receipt-shadow { transform: none; transition: none; }
   .r-claim::after, .r-stamp, .r-hl { transition: none; }
 }
+
+/* featured link in the top bar (outlined pill, like a highlighted entry) */
+.r-nav a.feature { border: 2px solid var(--r-proof); color: var(--r-proof); padding: 7px 14px; border-radius: 999px; margin: 0 4px; }
+.r-nav a.feature:hover, .r-nav a.feature.on { background: var(--r-proof); color: #fff; }
+.r-nav .on:not(.feature) { background: var(--r-hl-yellow); }
+
+/* keep the bar on one line between laptop and wide screens */
+@media (min-width: 1024px) and (max-width: 1279px) { .r-nav a, .r-nav button.r-navbtn { padding: 9px 9px; font-size: 14.5px; } }
+
+/* Hero claims: sized from their own column so the longest word ("COMMUNICATOR.") always fits */
+.r-hero { width: min(1360px, 100% - 32px); }
+.r-hero-claims { font-stretch: 108%; font-size: clamp(1.6rem, 9.3cqi, 6.2rem); }
+@supports not (font-size: 1cqi) { .r-hero-claims { font-size: clamp(1.7rem, 5.4vw, 5rem); } }

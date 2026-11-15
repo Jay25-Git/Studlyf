@@ -2,6 +2,7 @@
 @import "./pages/CoursePlayerStyles.css";
 @import "./ds.css";
 @import "./receipt.css";
+@import "./chalk.css";
 
 @theme {
   /* STUDLYF "Receipts" theme (docs/design/THEME.md). Legacy purple scales are remapped to proof green,

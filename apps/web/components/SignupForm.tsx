@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { Mail, Lock, User, Phone, Building2, CheckCircle2, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, User, Phone, Building2, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { API_BASE_URL } from '../apiConfig';
 import AuthCard from './AuthCard';
 import TermsOverlay from './TermsOverlay';
@@ -32,6 +32,21 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSwitchToLogin, transparent = 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [successMsg, setSuccessMsg] = useState('');
+    const [resendState, setResendState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
+    const resendLink = async () => {
+        setResendState('sending');
+        try {
+            const r = await fetch(`${API_BASE_URL}/api/auth/resend-verification`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email.trim().toLowerCase() }),
+            });
+            setResendState(r.ok ? 'sent' : 'error');
+        } catch {
+            setResendState('error');
+        }
+    };
 
     // Cooldown timer
     useEffect(() => {
@@ -108,8 +123,8 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSwitchToLogin, transparent = 
 
             if (signupRes.ok) {
                 if (selectedRole === 'judge') localStorage.removeItem('pendingJudgeRole');
+                // Logging in is blocked until the email is verified, so stay here and say so
                 setStep(3);
-                setTimeout(() => onSwitchToLogin(), 3000);
             } else {
                 const raw = await signupRes.text();
                 let detail = 'Registration failed.';
@@ -142,7 +157,7 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSwitchToLogin, transparent = 
 
     return (
         <AuthCard
-            title={step === 3 ? 'Welcome Aboard' : 'Create account'}
+            title={step === 3 ? 'Check your email' : 'Create account'}
             maxWidth={cardMaxWidth}
             transparent={transparent}
         >
@@ -321,15 +336,28 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSwitchToLogin, transparent = 
                         animate={{ opacity: 1, scale: 1 }}
                         className="text-center py-8"
                     >
-                        <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
-                            <CheckCircle2 size={40} />
+                        <div className="w-20 h-20 bg-[#B8F0C8] text-[#157A45] rounded-full flex items-center justify-center mx-auto mb-6">
+                            <Mail size={36} />
                         </div>
-                        <h2 className="text-2xl font-black uppercase tracking-tighter text-gray-900 mb-2">
-                            Registration Complete
-                        </h2>
-                        <p className="text-gray-500 text-sm mb-8">Welcome aboard! Your account is ready.</p>
-                        <div className="flex items-center justify-center gap-2 text-purple-600 font-bold text-[10px] uppercase tracking-widest">
-                            Please wait a moment...
+                        <p className="text-[17px] leading-relaxed text-[#141414]">
+                            Your account is created. We sent a verification link to
+                        </p>
+                        <p className="mt-1 mb-4 font-mono text-[15px] font-bold text-[#141414] break-all">{email.trim().toLowerCase()}</p>
+                        <p className="text-[16px] leading-relaxed text-[#4A4741] mb-7">
+                            Open it to verify your email, then log in. It can take a minute to arrive, so check your spam folder too.
+                        </p>
+                        <div className="flex flex-col gap-3">
+                            <button type="button" onClick={onSwitchToLogin}
+                                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-[#157A45] bg-[#157A45] text-[16px] font-bold text-white hover:bg-[#0F6337]">
+                                I've verified, go to log in <ArrowRight size={18} />
+                            </button>
+                            <button type="button" onClick={resendLink} disabled={resendState === 'sending' || resendState === 'sent'}
+                                className="flex h-12 w-full items-center justify-center rounded-xl border-2 border-[#141414] bg-white text-[15px] font-bold text-[#141414] disabled:opacity-60">
+                                {resendState === 'sending' ? 'Sending…' : resendState === 'sent' ? 'New link sent ✓' : 'Resend the link'}
+                            </button>
+                            {resendState === 'error' && (
+                                <p role="alert" className="text-[14px] text-[#D13B29]">Couldn't resend right now. Try again in a minute.</p>
+                            )}
                         </div>
                     </motion.div>
                 )}

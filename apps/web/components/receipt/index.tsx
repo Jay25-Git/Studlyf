@@ -6,8 +6,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Lenis from 'lenis';
 import { useAuth } from '../../AuthContext';
+import { Burger, ChalkMenu, useChalkMenu } from './ChalkMenu';
 
 /* ── Smooth scrolling (Lenis) ───────────────────────────── */
+
+let activeLenis: Lenis | null = null;
+/** The page's smooth-scroll instance (null with reduced motion), e.g. to pause it under a modal. */
+export const getLenis = () => activeLenis;
 
 export function SmoothScroll() {
   const { pathname } = useLocation();
@@ -16,11 +21,12 @@ export function SmoothScroll() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const l = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 0.95 });
     lenis.current = l;
+    activeLenis = l;
     if (import.meta.env.DEV) (window as any).__lenis = l; // lets dev tooling drive the scroll
     let raf = 0;
     const loop = (t: number) => { l.raf(t); raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); l.destroy(); lenis.current = null; };
+    return () => { cancelAnimationFrame(raf); l.destroy(); lenis.current = null; activeLenis = null; };
   }, []);
   useEffect(() => { lenis.current?.scrollTo(0, { immediate: true }); }, [pathname]);
   return null;
@@ -131,88 +137,42 @@ export const SECTIONS: Section[] = [
 /* ── Top bar ────────────────────────────────────────────── */
 
 export function TopBar() {
-  const { user, role, logout } = useAuth() as any;
-  const { pathname } = useLocation();
+  const { user } = useAuth() as any;
   const navigate = useNavigate();
-  const [open, setOpen] = useState<string | null>(null);
-  const [menu, setMenu] = useState(false);
-  const [mobile, setMobile] = useState(false);
-  useEffect(() => { setOpen(null); setMenu(false); setMobile(false); }, [pathname]);
-  const dashboard = role === 'institution' ? '/h/host' : role === 'judge' ? '/h/judge' : role === 'admin' || role === 'super_admin' ? '/admin' : '/dashboard/learner';
-  const current = SECTIONS.find((s) => s.id === open);
-
+  const { pathname } = useLocation();
+  const menu = useChalkMenu();
   return (
-    <header className="r-bar" onMouseLeave={() => setOpen(null)}>
-      <div className="r-wrap r-bar-in">
-        <Link to="/" className="r-logo" aria-label="STUDLYF home"><b>STUDLYF</b><small className="hidden sm:inline">Receipts, not resumes</small></Link>
-        <div className="hidden lg:block"><nav className="r-nav" aria-label="Main">
-          {SECTIONS.map((s) => s.links.length > 1 ? (
-            <button key={s.id} type="button" className={`r-navbtn ${open === s.id ? 'on' : ''}`} aria-expanded={open === s.id}
-              onMouseEnter={() => { setOpen(s.id); prefetch(s.to); }} onFocus={() => setOpen(s.id)} onClick={() => setOpen(open === s.id ? null : s.id)}>
-              {s.label}
-            </button>
-          ) : (
-            <Link key={s.id} to={s.to} onMouseEnter={() => { setOpen(null); prefetch(s.to); }} className={pathname.startsWith(s.to) ? 'on' : ''}>{s.label}</Link>
-          ))}
-        </nav></div>
-        <div className="flex items-center gap-2">
-          {user ? (
-            <div className="relative">
-              <button type="button" className="r-btn sm" onClick={() => setMenu(!menu)} aria-expanded={menu}>
-                <span className="hidden sm:inline">{(user.full_name || user.email || 'You').split(' ')[0]}</span><span className="sm:hidden">{(user.full_name || user.email || 'Y')[0].toUpperCase()}</span> ▾
-              </button>
-              {menu && (
-                <div className="r-receipt r-receipt-shadow absolute right-0 mt-3 w-72 z-[130]" style={{ padding: '22px 18px 26px' }}>
-                  <p className="meta" style={{ textAlign: 'left', marginTop: 0 }}>{user.email}</p>
-                  <hr />
-                  {[['Dashboard', dashboard], ['My profile', '/dashboard/profile'], ['My courses', '/dashboard/my-courses'], ['My applications', '/opportunities/my-applications'], ['Hackathons', '/h']].map(([l, t]) => (
-                    <Link key={t} to={t} className="r-item rounded-md px-1 py-1.5 text-[15px] text-[#141414] hover:bg-[#FFE24D]"><span className="k">{l}</span><span className="dots" /><span className="v">→</span></Link>
-                  ))}
-                  <hr />
-                  <button type="button" onClick={() => logout()} className="w-full text-left text-[15px] font-bold text-[#D13B29] hover:underline">Log out</button>
-                </div>
-              )}
-            </div>
-          ) : (
-            <>
-              <Link to="/login" onMouseEnter={() => prefetch('/login')} className="hidden sm:inline-block rounded-lg px-3 py-2 text-[15px] font-bold text-[#141414] hover:bg-[#FFE24D]">Log in</Link>
-              <button type="button" className="r-btn proof sm" onMouseEnter={() => prefetch('/signup')} onClick={() => navigate('/signup')}>Join free</button>
-            </>
-          )}
-          <span className="lg:hidden"><button type="button" className="r-btn sm" aria-label="Menu" aria-expanded={mobile} onClick={() => setMobile(!mobile)}>{mobile ? '✕' : '☰'}</button></span>
-        </div>
-      </div>
-
-      {current && (
-        <div className="hidden lg:block border-t-2 border-dashed border-[rgba(20,20,20,.3)]" style={{ background: current.hl }}>
-          <div className="r-wrap grid grid-cols-3 gap-3 py-5">
-            {current.links.map((l) => (
-              <Link key={l.to} to={l.to} onMouseEnter={() => prefetch(l.to)} className="r-chip" style={{ ['--hl' as any]: '#FFFEFA' }}>
-                <b>{l.label}</b><span>{l.note}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {mobile && (
-        <div className="lg:hidden border-t-2 border-dashed border-[rgba(20,20,20,.3)] bg-[#FFFEFA] max-h-[78vh] overflow-y-auto" data-lenis-prevent>
-          <div className="r-wrap py-3">
-            {SECTIONS.map((s) => (
-              <div key={s.id} className="border-b-2 border-dashed border-[rgba(20,20,20,.2)] py-3">
-                <Link to={s.to} className="flex items-baseline gap-3 text-[#141414]">
-                  <span className="r-mono text-[#4A4741]">{s.no}</span>
-                  <span className="r-display text-[28px]">{s.label}</span>
+    <>
+      <header className="r-bar">
+        <div className="r-wrap r-bar-in">
+          <Link to="/" className="r-logo" aria-label="STUDLYF home"><b>STUDLYF</b><small className="hidden 2xl:inline">Receipts, not resumes</small></Link>
+          {/* Default links on desktop; the hamburger opens the full chalkboard menu on every screen */}
+          <div className="hidden lg:block">
+            <nav className="r-nav" aria-label="Main">
+              {SECTIONS.map((s) => (
+                <Link key={s.id} to={s.to} onMouseEnter={() => prefetch(s.to)}
+                  className={`${s.id === 'hackathons' ? 'feature' : ''} ${pathname.startsWith(s.to) || (s.id === 'learn' && pathname.startsWith('/learn')) || (s.id === 'jobprep' && pathname.startsWith('/job-prep')) ? 'on' : ''}`}>
+                  {s.label}
                 </Link>
-                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 pl-9">
-                  {s.links.map((l) => <Link key={l.to} to={l.to} className="text-[16px] font-semibold text-[#4A4741] underline-offset-4 hover:underline">{l.label}</Link>)}
-                </div>
-              </div>
-            ))}
+              ))}
+            </nav>
+          </div>
+          <div className="flex items-center gap-2">
+            {!user && (
+              <>
+                <Link to="/login" onMouseEnter={() => prefetch('/login')} className="hidden sm:inline-block whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-bold text-[#141414] hover:bg-[#FFE24D]">Log in</Link>
+                <button type="button" className="r-btn proof sm" onMouseEnter={() => prefetch('/signup')} onClick={() => navigate('/signup')}>Join free</button>
+              </>
+            )}
+            {user && (
+              <span className="hidden sm:inline-block whitespace-nowrap r-mono text-[#4A4741]">Hi, {(user.full_name || user.email || '').split(' ')[0]}</span>
+            )}
+            <Burger open={menu.phase === 'open'} onClick={menu.toggle} />
           </div>
         </div>
-      )}
-    </header>
+      </header>
+      <ChalkMenu phase={menu.phase} onClose={menu.close} onClosed={menu.closed} />
+    </>
   );
 }
 
