@@ -43,7 +43,7 @@ import {
     Copy,
     Check
 } from "lucide-react";
-import Navigation from "../components/Navigation";
+import { TopBar } from '../components/receipt';
 import { generatePdfHtml } from "../utils/resumePdf";
 
 // --- Types ---
@@ -876,7 +876,7 @@ export default function ResumeBuilder() {
         return (
             <div className="min-h-screen flex flex-col bg-[#F8F9FC]" style={{ background: '#f9fafb' }}>
                 <style>{styles}</style>
-                <Navigation />
+                <TopBar />
                 <div className="flex-1 v-scroll overflow-y-auto pt-28 pb-20 px-4 sm:px-8">
                     <div className="max-w-6xl mx-auto">
 
@@ -976,7 +976,7 @@ export default function ResumeBuilder() {
         return (
             <div className="min-h-screen bg-transparent flex flex-col overflow-x-hidden">
                 <style>{styles}</style>
-                <Navigation />
+                <TopBar />
 
                 {/* ── HERO ── */}
                 <section className="relative overflow-hidden grid-bg hero-glow pt-28 pb-20 md:pt-36 md:pb-28">
@@ -1328,7 +1328,7 @@ export default function ResumeBuilder() {
         return (
             <div className="min-h-screen flex flex-col bg-white">
                 <style>{styles}</style>
-                <Navigation />
+                <TopBar />
                 <div className="flex-1 flex flex-col items-center pt-28 sm:pt-36 pb-16 sm:pb-20 px-3 sm:px-6">
                     <motion.div
                         initial={{ opacity: 0, y: 16 }}

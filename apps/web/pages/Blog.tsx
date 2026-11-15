@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Clock, User, Calendar, ArrowRight } from 'lucide-react';
-import Navigation from '../components/Navigation';
 import { API_BASE_URL } from '../apiConfig';
 
 interface BlogArticle {
@@ -128,7 +127,6 @@ const Blog: React.FC = () => {
 
   return (
     <div className="relative bg-slate-50/50 min-h-screen font-sans selection:bg-[#1F8A4C]/20 selection:text-[#1F8A4C]">
-      <Navigation />
       <AnimatePresence mode="wait">
         {!selectedPost ? (
           <motion.div key="list" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="pt-40 pb-20 px-3 sm:px-6">

@@ -1,0 +1,54 @@
+# Netlify build for the STUDLYF web app (apps/web). Mirrors apps/web/vercel.json.
+[build]
+  base = "apps/web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # The production bundle is large; give the build more memory
+  NODE_OPTIONS = "--max-old-space-size=4096"
+
+# API calls go to the deployed FastAPI backend (same paths as vercel.json).
+# NOTE: point this at wherever services/api is deployed.
+[[redirects]]
+  from = "/api/*"
+  to = "https://api.studlyf.in/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/backend-health"
+  to = "https://api.studlyf.in/health"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/generate-portfolio/*"
+  to = "https://api.studlyf.in/generate-portfolio/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/generate-resume/*"
+  to = "https://api.studlyf.in/generate-resume/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/update-portfolio/*"
+  to = "https://api.studlyf.in/update-portfolio/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/generate-summary/*"
+  to = "https://api.studlyf.in/generate-summary/:splat"
+  status = 200
+  force = true
+
+# Single-page app: everything else serves index.html (the app uses hash routes)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

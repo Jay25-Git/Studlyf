@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../apiConfig";
-import Navigation from "../components/Navigation";
+import { TopBar } from '../components/receipt';
 const PURPLE = "#1F8A4C";
 const BG = "#F4F4F6";
 
@@ -1579,7 +1579,7 @@ export default function SkillAssessment() {
 
   return (
     <div style={{ minHeight: "100vh", background: BG, fontFamily: "'Manrope', sans-serif" }}>
-      <Navigation />
+      <TopBar />
 
       {!apiKey ? (
         <ApiKeyScreen onValidate={(key) => { setApiKey(key); setScreen("select"); }} />
