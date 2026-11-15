@@ -257,3 +257,199 @@ body {
 .r-hero { width: min(1360px, 100% - 32px); }
 .r-hero-claims { font-stretch: 108%; font-size: clamp(1.6rem, 9.3cqi, 6.2rem); }
 @supports not (font-size: 1cqi) { .r-hero-claims { font-size: clamp(1.7rem, 5.4vw, 5rem); } }
+
+/* ── Top-bar hover slip: a strip that tears off below the perforated line ─────────────
+   Section features as sticker tiles (thick ink outline, hard offset shadow, a slight tilt
+   that straightens on hover). Motion lives in the open/close only; tiles just lift. */
+.r-nav a.peek:not(.feature):not(.on) { background: var(--r-hl-yellow); }
+.r-nav a.feature.peek { background: var(--r-proof); color: #fff; }
+.r-bar.slip-open { background: var(--r-paper); backdrop-filter: none; }
+
+.r-slip {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: -1;
+  background: var(--r-slip);
+  /* torn bottom edge */
+  --tooth: 12px;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+                conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+                conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+  filter: drop-shadow(0 18px 24px rgba(20, 20, 20, .10));
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path .34s var(--r-ease), visibility 0s linear .34s;
+}
+.r-slip.open { clip-path: inset(0 0 -40px 0); visibility: visible; transition: clip-path .42s var(--r-ease), visibility 0s; }
+/* ruled paper, like the page */
+.r-slip::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background: repeating-linear-gradient(to bottom, transparent 0 31px, var(--r-line) 31px 32px); }
+
+.r-slip-in { position: relative; display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; gap: 40px; padding: 30px 0 46px; }
+
+.r-slip-head { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; animation: r-slip-fade .35s var(--r-ease) both; }
+.r-slip-head .r-mono { color: var(--r-soft); }
+.r-slip-head h3 { margin: 0; font-family: var(--r-display); font-weight: 900; font-stretch: 122%; font-size: clamp(2.2rem, 3.4vw, 3.4rem); line-height: .95; letter-spacing: -.03em; text-transform: uppercase; }
+.r-slip-head h3 mark { color: inherit; padding: 0 .12em; margin-left: -.12em;
+  background: linear-gradient(transparent 52%, var(--hl) 52% 92%, transparent 92%) no-repeat;
+  background-size: 0% 100%; animation: r-slip-swipe .5s .12s var(--r-ease) forwards; }
+.r-slip-head p { margin: 0; max-width: 36ch; font-size: 16.5px; line-height: 1.5; color: var(--r-soft); }
+.r-slip-go { margin-top: 4px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 2px solid var(--r-ink); border-radius: 999px;
+  font-weight: 800; font-size: 15px; color: var(--r-ink); text-decoration: none; background: var(--r-slip); box-shadow: 3px 3px 0 var(--r-ink);
+  transition: transform .18s var(--r-ease), box-shadow .18s var(--r-ease), background .18s; }
+.r-slip-go:hover, .r-slip-go:focus-visible { background: var(--r-ink); color: var(--r-slip); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--hl); }
+.r-slip-go i { font-style: normal; transition: transform .18s var(--r-ease); }
+.r-slip-go:hover i { transform: translateX(4px); }
+.r-slip-scribble { position: absolute; right: 0; top: 2px; font-family: var(--r-hand); font-weight: 700; font-size: 25px; line-height: 1; color: var(--r-proof);
+  transform: rotate(-5deg); white-space: nowrap; }
+.r-slip-scribble::after { content: ""; display: block; height: 6px; margin-top: 2px;
+  background: radial-gradient(circle at 50% -2px, transparent 5px, var(--r-proof) 5.5px 7px, transparent 7.5px) 0 0 / 12px 6px repeat-x; opacity: .7; }
+
+.r-slip-grid { list-style: none; margin: 0; padding: 4px 6px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; align-content: start; }
+.r-slip-grid.single { grid-template-columns: minmax(0, 420px); }
+.r-slip-grid li { animation: r-slip-drop .42s var(--r-ease) both; animation-delay: calc(60ms + var(--i) * 45ms); }
+
+.r-sticker { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 108px; padding: 16px 44px 16px 16px;
+  background: var(--r-slip); color: var(--r-ink); text-decoration: none; border: 2px solid var(--r-ink); border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--r-ink); transform: rotate(var(--tilt, 0deg));
+  transition: transform .2s var(--r-ease), box-shadow .2s var(--r-ease), background .2s; }
+.r-slip-grid li:nth-child(4n+1) .r-sticker { --tilt: -1.2deg; }
+.r-slip-grid li:nth-child(4n+2) .r-sticker { --tilt: .9deg; }
+.r-slip-grid li:nth-child(4n+3) .r-sticker { --tilt: -.6deg; }
+.r-slip-grid li:nth-child(4n+4) .r-sticker { --tilt: 1.3deg; }
+.r-sticker:hover, .r-sticker:focus-visible { background: var(--hl); transform: rotate(0deg) translate(-2px, -3px); box-shadow: 7px 8px 0 var(--r-ink); outline: none; }
+.r-sticker:focus-visible { box-shadow: 7px 8px 0 var(--r-ink), 0 0 0 3px var(--r-slip), 0 0 0 5px var(--r-proof); }
+.r-sticker .tag { font-family: var(--r-mono); font-size: 11.5px; letter-spacing: .1em; color: var(--r-soft);
+  width: 22px; height: 22px; display: grid; place-items: center; border: 1.5px solid currentColor; border-radius: 50%; margin-bottom: 6px; }
+.r-sticker b { font-size: 17px; font-weight: 800; line-height: 1.2; }
+.r-sticker .note { font-size: 14.5px; line-height: 1.4; color: var(--r-soft); }
+.r-sticker:hover .note, .r-sticker:hover .tag { color: var(--r-ink); }
+.r-sticker .arrow { position: absolute; top: 14px; right: 14px; font-style: normal; font-weight: 800; font-size: 18px; line-height: 1;
+  transition: transform .2s var(--r-ease); }
+.r-sticker:hover .arrow { transform: translate(3px, -3px); }
+
+@keyframes r-slip-drop { from { opacity: 0; transform: translateY(-14px) rotate(-2deg); } to { opacity: 1; transform: none; } }
+@keyframes r-slip-fade { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes r-slip-swipe { to { background-size: 100% 100%; } }
+
+@media (max-width: 1279px) {
+  .r-slip-in { grid-template-columns: 1fr 1.6fr; gap: 28px; }
+  .r-slip-scribble { position: static; transform: rotate(-3deg); margin-top: 2px; }
+  .r-slip-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r-slip, .r-slip.open { transition: none; }
+  .r-slip-head, .r-slip-grid li { animation: none; }
+  .r-slip-head h3 mark { animation: none; background-size: 100% 100%; }
+  .r-sticker, .r-sticker:hover { transition: none; }
+}
+/* soft paper wash over the page while a slip is open (never catches the pointer, so leaving still closes it) */
+.r-slip-scrim { position: fixed; inset: 70px 0 0 0; z-index: -2; pointer-events: none; opacity: 0;
+  background: color-mix(in srgb, var(--r-paper) 72%, transparent); backdrop-filter: blur(3px); transition: opacity .25s var(--r-ease); }
+.r-slip-scrim.open { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .r-slip-scrim { transition: none; } }
+/* slip title sized to its own column, so long names ("HACKATHONS", "OPPORTUNITIES") never run into the tiles */
+.r-slip-head { container-type: inline-size; min-width: 0; }
+.r-slip-head h3 { font-size: clamp(1.6rem, 11.5cqi, 3.4rem); max-width: 100%; overflow-wrap: anywhere; }
+@supports not (font-size: 1cqi) { .r-slip-head h3 { font-size: clamp(1.6rem, 2.6vw, 3rem); } }
+/* the handwritten note sits under the button instead of over the title */
+.r-slip-scribble { position: static; transform: rotate(-3deg); margin-top: 6px; }
+/* one line, always: the size comes from the column width divided by the title's letter count */
+.r-slip-head h3 { white-space: nowrap; overflow-wrap: normal; font-size: min(3.4rem, calc(100cqi / (var(--len, 8) * .86))); }
+@supports not (font-size: 1cqi) { .r-slip-head h3 { font-size: min(3rem, calc(30vw / (var(--len, 8) * .86))); } }
+
+/* ── STUDOTT opening: "admit one" ticket on a dark screen ─────────────────────────────
+   0–.5s ticket rises · .5–1s lines print · 1.05s NOW PLAYING stamp · 1.45s stub tears off
+   2s screen rolls up (.65s). Skippable; skipped for reduced motion (see StudottIntro.tsx). */
+.r-ott { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden; cursor: pointer;
+  background: #121212; color: var(--r-ink); font-family: var(--r-body);
+  transition: transform .65s cubic-bezier(.76, 0, .24, 1); }
+.r-ott.roll { transform: translateY(-100%); }
+/* torn paper edge at the bottom of the rising screen */
+.r-ott::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 14px; background: var(--r-paper);
+  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 28px 14px repeat-x;
+          mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 28px 14px repeat-x; }
+/* projector beam: a soft cone of light behind the ticket */
+.r-ott-beam { position: absolute; inset: -20% -10% auto; height: 120%; pointer-events: none;
+  background: radial-gradient(60% 45% at 50% 55%, rgba(255, 226, 77, .16), transparent 70%);
+  animation: r-ott-flicker 2.2s steps(1) both; }
+
+.r-ott-ticket { position: relative; display: grid; grid-template-columns: 1fr auto; width: min(620px, 90vw);
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .45));
+  animation: r-ott-rise .6s var(--r-ease) both; }
+.r-ott-ticket .main, .r-ott-ticket .stub { background: var(--r-slip);
+  /* punched half-circles where main and stub meet */
+  -webkit-mask: radial-gradient(circle 13px at var(--hx) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at var(--hx) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 13px at var(--hx) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at var(--hx) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+.r-ott-ticket .main { --hx: 100%; position: relative; display: flex; flex-direction: column; gap: 10px; padding: 28px 30px 26px; border-radius: 18px 0 0 18px; }
+.r-ott-ticket .stub { --hx: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; width: 118px; padding: 20px 10px;
+  border-radius: 0 18px 18px 0; border-left: 2px dashed rgba(20, 20, 20, .35); transform-origin: 0 100%;
+  animation: r-ott-tear .55s 1.45s cubic-bezier(.5, 0, .75, 0) forwards; }
+.r-ott-ticket .stub .r-mono { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; letter-spacing: .22em; }
+.r-ott-ticket .stub b { font-family: var(--r-mono); font-size: 12px; font-weight: 700; }
+
+.r-ott-ticket .main > * { animation: r-ott-print .4s var(--r-ease) both; }
+.r-ott-ticket .pre { color: var(--r-soft); animation-delay: .45s !important; }
+.r-ott-ticket .name { font-family: var(--r-display); font-weight: 900; font-stretch: 125%; font-size: clamp(2.8rem, 10vw, 4.8rem); line-height: .9; letter-spacing: -.03em; animation-delay: .55s !important; }
+.r-ott-ticket .tag { font-family: var(--r-hand); font-weight: 700; font-size: 27px; line-height: 1; color: var(--r-proof); transform: rotate(-2deg); animation-delay: .7s !important; }
+.r-ott-ticket .row { display: flex; gap: 18px; padding-top: 10px; border-top: 2px dotted rgba(20, 20, 20, .3); animation-delay: .8s !important; }
+.r-ott-ticket .code { height: 34px; width: 70%; background: repeating-linear-gradient(90deg, var(--r-ink) 0 2px, transparent 2px 4px, var(--r-ink) 4px 7px, transparent 7px 9px, var(--r-ink) 9px 10px, transparent 10px 13px); animation-delay: .9s !important; }
+
+.r-ott-stamp { position: absolute; right: 22px; top: 50%; padding: 6px 12px; border: 3.5px solid var(--r-claim); border-radius: 8px; color: var(--r-claim);
+  font-family: var(--r-display); font-weight: 900; font-stretch: 112%; font-size: 24px; letter-spacing: .04em; text-transform: uppercase; line-height: 1;
+  mix-blend-mode: multiply; transform: translateY(-50%) rotate(-12deg);
+  animation: r-ott-stamp .32s 1.05s cubic-bezier(.3, 1.6, .5, 1) both !important; }
+
+.r-ott-skip { position: absolute; right: 22px; bottom: 30px; padding: 9px 14px; border: 1.5px solid rgba(255, 254, 250, .35); border-radius: 999px;
+  background: none; color: rgba(255, 254, 250, .8); cursor: pointer; animation: r-ott-print .4s .6s both; }
+.r-ott-skip:hover, .r-ott-skip:focus-visible { background: var(--r-hl-yellow); color: var(--r-ink); border-color: var(--r-hl-yellow); }
+
+@keyframes r-ott-rise { from { opacity: 0; transform: translateY(60px) rotate(-7deg); } to { opacity: 1; transform: rotate(-2deg); } }
+@keyframes r-ott-print { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes r-ott-stamp { from { opacity: 0; transform: translateY(-50%) rotate(-24deg) scale(2.4); } to { opacity: 1; transform: translateY(-50%) rotate(-12deg) scale(1); } }
+@keyframes r-ott-tear { 0% { transform: none; } 30% { transform: rotate(6deg); } 100% { transform: translate(40px, 160px) rotate(38deg); opacity: 0; } }
+@keyframes r-ott-flicker { 0% { opacity: 0; } 8% { opacity: .6; } 12% { opacity: .2; } 18%, 100% { opacity: 1; } }
+
+@media (max-width: 520px) {
+  .r-ott-ticket .main { padding: 22px 20px; }
+  .r-ott-ticket .stub { width: 74px; }
+  .r-ott-ticket .row { gap: 10px; font-size: 11px; }
+  .r-ott-stamp { font-size: 17px; right: 12px; top: auto; bottom: 22px; transform: rotate(-12deg); animation-name: r-ott-stamp-sm !important; }
+}
+@keyframes r-ott-stamp-sm { from { opacity: 0; transform: rotate(-24deg) scale(2.4); } to { opacity: 1; transform: rotate(-12deg) scale(1); } }
+/* stamp sits in the empty corner beside the barcode, never over the name */
+.r-ott-ticket .main { min-width: 0; }
+.r-ott-ticket .code { width: 52%; }
+.r-ott-stamp { top: auto; bottom: 26px; right: 24px; transform: rotate(-10deg); animation-name: r-ott-stamp-sm !important; }
+@media (max-width: 520px) {
+  .r-ott-ticket { width: calc(100vw - 40px); }
+  .r-ott-ticket .name { font-size: clamp(2rem, 11vw, 2.6rem); }
+  .r-ott-ticket .stub { width: 62px; padding: 16px 6px; }
+  .r-ott-ticket .stub b { font-size: 10.5px; text-align: center; }
+  .r-ott-ticket .code { width: 45%; height: 28px; }
+  .r-ott-stamp { font-size: 15px; bottom: 20px; right: 12px; border-width: 3px; }
+}
+.r-ott-ticket { width: min(660px, 90vw); }
+.r-ott-ticket .name { font-size: clamp(2.6rem, 6.4vw, 4rem); white-space: nowrap; }
+
+/* ── STUDOTT logo: mini admit-one ticket + wordmark ── */
+.r-ottmark { display: inline-flex; align-items: center; gap: 12px; color: var(--r-ink); line-height: 1; }
+.r-ottmark .tixw { flex: none; display: inline-block; filter: drop-shadow(3px 3px 0 var(--r-ink)); transform: rotate(-5deg); transition: transform .2s var(--r-ease); }
+.r-ottmark .tix { position: relative; width: 48px; height: 34px; display: grid; place-items: center; padding-right: 12px;
+  background: var(--r-ink); color: var(--r-proof); border-radius: 7px;
+  /* notches where the stub would tear */
+  -webkit-mask: radial-gradient(circle 4.5px at 73% 0, #0000 96%, #000) top / 100% 51% no-repeat, radial-gradient(circle 4.5px at 73% 100%, #0000 96%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 4.5px at 73% 0, #0000 96%, #000) top / 100% 51% no-repeat, radial-gradient(circle 4.5px at 73% 100%, #0000 96%, #000) bottom / 100% 51% no-repeat; }
+/* paper face inset 2px inside the ink, so the ink reads as the outline (and follows the notches) */
+.r-ottmark .tix::before { content: ""; position: absolute; inset: 2px; border-radius: 5px; background: var(--r-slip);
+  -webkit-mask: inherit; mask: inherit; }
+.r-ottmark .tix::after { content: ""; position: absolute; top: 6px; bottom: 6px; left: 73%; border-left: 1.5px dashed rgba(20, 20, 20, .5); }
+.r-ottmark .tix svg { position: relative; z-index: 1; width: 18px; height: 18px; }
+.r-ottmark:hover .tixw, a:hover .r-ottmark .tixw, button:hover .r-ottmark .tixw, [role=button]:hover .r-ottmark .tixw { transform: rotate(0deg) translateY(-1px); }
+.r-ottmark .word { display: flex; flex-direction: column; gap: 4px; }
+.r-ottmark .word b { font-family: var(--r-display); font-weight: 900; font-stretch: 125%; font-size: 21px; letter-spacing: -.02em; }
+.r-ottmark .word small { font-family: var(--r-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--r-soft); }
+.r-ottmark.sm { gap: 9px; }
+.r-ottmark.sm .tix { width: 40px; height: 28px; padding-right: 10px; }
+.r-ottmark.sm .tix svg { width: 15px; height: 15px; }
+.r-ottmark.sm .word b { font-size: 17px; }
+.r-ottmark.sm .word small { display: none; }

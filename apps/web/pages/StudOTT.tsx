@@ -4,6 +4,8 @@ import { Play, X, Clock, Plus, Home, Headphones, Sparkles, BookOpen, BrainCircui
 import { useNavigate } from 'react-router-dom';
 import Fuse from 'fuse.js';
 import { useAuth } from '../AuthContext';
+import { StudottIntro } from '../components/receipt/StudottIntro';
+import { StudottMark } from '../components/receipt/StudottMark';
 
 const getYouTubeId = (url: string) => {
   const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
@@ -338,9 +340,8 @@ const StudOTT: React.FC = () => {
   const [activeVideoUrl, setActiveVideoUrl] = useState<string | null>(null);
   const [activeMenu, setActiveMenu] = useState('home');
   const [categories, setCategories] = useState<Record<string, CategoryData>>(DEFAULT_CATEGORIES);
-  const [showIntro, setShowIntro] = useState(() => {
-    return sessionStorage.getItem('studott_intro_shown') !== 'true';
-  });
+  // The "Admit one" intro plays every time STUDOTT opens (it's ~2.6s and any click/key skips it).
+  const [showIntro, setShowIntro] = useState(true);
   const [heroVideo, setHeroVideo] = useState(FEATURED_VIDEOS[0]);
   
   const [searchQuery, setSearchQuery] = useState('');
@@ -350,7 +351,6 @@ const StudOTT: React.FC = () => {
   const [continueWatchingVideos, setContinueWatchingVideos] = useState<VideoItem[]>([]);
   const [savedVideos, setSavedVideos] = useState<VideoItem[]>([]);
   const [brokenVideoIds, setBrokenVideoIds] = useState<Set<string | number>>(new Set());
-  const introVideoRef = useRef<HTMLVideoElement>(null);
   const navigate = useNavigate();
 
   const userId = user?.user_id || user?.uid || user?.email || 'guest';
@@ -473,28 +473,7 @@ const StudOTT: React.FC = () => {
 
   const handleIntroEnd = () => {
     setShowIntro(false);
-    sessionStorage.setItem('studott_intro_shown', 'true');
   };
-
-  useEffect(() => {
-    let isMounted = true;
-    if (showIntro && introVideoRef.current) {
-      const el = introVideoRef.current;
-      const playPromise = el.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(e => {
-          if (!isMounted) return;
-          if (e.name === 'NotAllowedError') {
-            el.muted = true;
-            el.play().catch(() => {
-              if (isMounted) handleIntroEnd();
-            });
-          }
-        });
-      }
-    }
-    return () => { isMounted = false; };
-  }, [showIntro]);
 
   const heroThumb = getYouTubeThumbnail(heroVideo.url || '');
 
@@ -589,37 +568,7 @@ const StudOTT: React.FC = () => {
         `}</style>
       )}
       
-      <AnimatePresence>
-        {showIntro && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: "easeInOut" }}
-            className="fixed inset-0 z-[9999] bg-black flex items-center justify-center"
-          >
-            <motion.div
-              initial={{ scale: 1.05, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.5, ease: "easeOut" } }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-              className="w-full h-full relative overflow-hidden bg-black"
-            >
-              <video
-                className="w-full h-full object-contain bg-black"
-                src="/videos/studott-intro.mp4"
-                autoPlay
-                muted
-                playsInline
-                onEnded={handleIntroEnd}
-                onError={handleIntroEnd}
-                ref={introVideoRef}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-transparent to-transparent pointer-events-none" />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {showIntro && <StudottIntro onDone={handleIntroEnd} />}
 
       <div className="fixed inset-0 z-0 pointer-events-none">
         <div className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-[#1F8A4C]/[0.06] rounded-full blur-[150px]" />
@@ -671,8 +620,10 @@ const StudOTT: React.FC = () => {
       </AnimatePresence>
 
       <aside className="hidden md:flex flex-col w-20 xl:w-64 h-full border-r border-[#ECE7DC] bg-white/80 backdrop-blur-3xl z-40 pt-[104px] pb-8 shrink-0 transition-all duration-500">
-        <div className="px-6 mb-12 flex justify-center xl:justify-start cursor-pointer" onClick={() => navigate('/')}>
-          <img src="/images/studott.jpg" alt="STUDOTT" className="h-8 xl:h-9 w-auto object-contain drop-shadow-[0_0_15px_rgba(31, 138, 76,0.2)] rounded-sm" />
+        <div className="px-6 mb-12 flex justify-center xl:justify-start cursor-pointer" role="button" tabIndex={0} aria-label="STUDLYF home"
+          onClick={() => navigate('/')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate('/'); } }}>
+          <span className="xl:hidden"><StudottMark compact /></span>
+          <span className="hidden xl:inline-flex"><StudottMark /></span>
         </div>
         
         <nav className="flex-1 flex flex-col gap-2 px-3">
@@ -698,7 +649,7 @@ const StudOTT: React.FC = () => {
       <main className="flex-1 w-full relative z-10 overflow-y-auto h-full custom-scrollbar pt-[88px] sm:pt-[104px] pb-16">
         
         <div className="md:hidden flex items-center justify-between px-3 sm:px-6 py-4 sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-[#ECE7DC]">
-          <img src="/images/studott.jpg" alt="STUDOTT" className="h-6 w-auto object-contain drop-shadow-[0_0_10px_rgba(31, 138, 76,0.2)] rounded-sm" />
+          <StudottMark size="sm" />
           <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#1F8A4C] to-[#166B3A] p-[1.5px]">
             <div className="w-full h-full bg-white rounded-full flex items-center justify-center">
               <User className="w-4 h-4 text-[#1F8A4C]" />
@@ -817,7 +768,7 @@ const StudOTT: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
-                className="w-full lg:w-[45%] xl:w-[40%] relative z-10 flex flex-col items-start"
+                className="w-full lg:w-1/2 min-w-0 relative z-20 flex flex-col items-start"
               >
                 <div className="flex flex-wrap items-center gap-3 mb-6">
                   <span className="px-3 py-1.5 bg-gradient-to-r from-[#1F8A4C] to-[#1F8A4C] text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-md shadow-[0_0_20px_rgba(31, 138, 76,0.4)]">
@@ -825,7 +776,10 @@ const StudOTT: React.FC = () => {
                   </span>
                 </div>
                 
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-[#121212] leading-[1.05] tracking-tight mb-6">
+                {/* Page titles use the wide uppercase display face app-wide, so size this one to its
+                    half-width column and let an extra-long word wrap instead of running under the video. */}
+                <h1 className="font-black text-[#121212] mb-6 max-w-full [overflow-wrap:anywhere] [hyphens:auto]"
+                  style={{ fontSize: 'clamp(2rem, 3.6vw, 4rem)', lineHeight: 1, fontStretch: '105%' }}>
                   {heroVideo.title}
                 </h1>
                 
@@ -871,7 +825,7 @@ const StudOTT: React.FC = () => {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-                className="w-full lg:w-[55%] xl:w-[60%] relative z-10"
+                className="w-full lg:w-1/2 min-w-0 relative z-10"
               >
                 <div className="perspective-1000 w-full h-full">
                   <div 

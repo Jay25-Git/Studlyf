@@ -7,6 +7,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Lenis from 'lenis';
 import { useAuth } from '../../AuthContext';
 import { Burger, ChalkMenu, useChalkMenu } from './ChalkMenu';
+import { NavSlip, useNavSlip } from './NavSlip';
 
 /* ── Smooth scrolling (Lenis) ───────────────────────────── */
 
@@ -86,11 +87,12 @@ export function useIdlePrefetch(paths: string[]) {
 
 /* ── Sections of STUDLYF (shared by the bar, the bill and the footer) ── */
 
-export type Section = { id: string; no: string; label: string; to: string; hl: string; pitch: string; links: { label: string; to: string; note: string }[] };
+export type Section = { id: string; no: string; label: string; to: string; hl: string; pitch: string; scribble?: string; links: { label: string; to: string; note: string }[] };
 
 export const SECTIONS: Section[] = [
   { id: 'learn', no: '01', label: 'Learn', to: '/learn/courses-overview', hl: 'var(--r-hl-blue)',
     pitch: 'Courses built around real roles, roadmaps that say what to learn next, and modules from how real teams work.',
+    scribble: 'pick one. finish it.',
     links: [
       { label: 'Courses', to: '/learn/courses-overview', note: 'Role-focused tracks' },
       { label: 'Career roadmaps', to: '/roadmaps', note: 'Step-by-step role paths' },
@@ -101,6 +103,7 @@ export const SECTIONS: Section[] = [
     ] },
   { id: 'jobprep', no: '02', label: 'Job prep', to: '/job-prep/resume-builder', hl: 'var(--r-hl-orange)',
     pitch: 'A resume that reads well, a portfolio that shows the work, and interview practice before the real thing.',
+    scribble: 'proof > promises',
     links: [
       { label: 'Resume builder', to: '/job-prep/resume-builder', note: 'A clean PDF in minutes' },
       { label: 'Portfolio', to: '/job-prep/portfolio', note: 'Show the work, not claims' },
@@ -109,6 +112,7 @@ export const SECTIONS: Section[] = [
     ] },
   { id: 'hackathons', no: '03', label: 'Hackathons', to: '/h', hl: 'var(--r-hl-green)',
     pitch: 'Register, team up and submit before the deadline. Judges score the work and every result gets a certificate anyone can verify.',
+    scribble: 'where receipts get printed',
     links: [
       { label: 'Live hackathons', to: '/h', note: 'Register and team up' },
       { label: 'Host a hackathon', to: '/h/host', note: 'For colleges and companies' },
@@ -116,6 +120,7 @@ export const SECTIONS: Section[] = [
     ] },
   { id: 'opportunities', no: '04', label: 'Opportunities', to: '/opportunities', hl: 'var(--r-hl-pink)',
     pitch: 'Internships and jobs from companies that care what you have built. Track every application in one list.',
+    scribble: 'apply with proof',
     links: [
       { label: 'Jobs & internships', to: '/opportunities', note: 'Apply in a few clicks' },
       { label: 'My applications', to: '/opportunities/my-applications', note: 'Every status in one list' },
@@ -124,6 +129,7 @@ export const SECTIONS: Section[] = [
     ] },
   { id: 'community', no: '05', label: 'Community', to: '/community', hl: 'var(--r-hl-lilac)',
     pitch: 'Share what you are building, find teammates for the next hackathon, and see who is shipping the best work.',
+    scribble: 'find your team here',
     links: [
       { label: 'The feed', to: '/community', note: 'Projects, questions, wins' },
       { label: 'Top builders', to: '/community/top-builders', note: 'Ranked by the work' },
@@ -131,6 +137,7 @@ export const SECTIONS: Section[] = [
     ] },
   { id: 'studott', no: '06', label: 'STUDOTT', to: '/studott', hl: 'var(--r-hl-yellow)',
     pitch: 'Talks and explainers worth your evening, from people who have done the job.',
+    scribble: 'better than doomscrolling',
     links: [{ label: 'Watch now', to: '/studott', note: 'Talks and explainers' }] },
 ];
 
@@ -141,23 +148,30 @@ export function TopBar() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const menu = useChalkMenu();
+  const slip = useNavSlip();
+  useEffect(() => { slip.close(); }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+  const openSection = SECTIONS.find((s) => s.id === slip.openId) ?? null;
   return (
     <>
-      <header className="r-bar">
+      <header className={`r-bar ${openSection ? 'slip-open' : ''}`} onMouseLeave={slip.leave} onMouseEnter={slip.stay}
+        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) slip.close(); }}>
         <div className="r-wrap r-bar-in">
-          <Link to="/" className="r-logo" aria-label="STUDLYF home"><b>STUDLYF</b><small className="hidden 2xl:inline">Receipts, not resumes</small></Link>
-          {/* Default links on desktop; the hamburger opens the full chalkboard menu on every screen */}
+          <Link to="/" className="r-logo" aria-label="STUDLYF home" onMouseEnter={slip.leave}><b>STUDLYF</b><small className="hidden 2xl:inline">Receipts, not resumes</small></Link>
+          {/* Default links on desktop, each with a hover slip of its features; the hamburger opens the full chalkboard menu on every screen */}
           <div className="hidden lg:block">
             <nav className="r-nav" aria-label="Main">
               {SECTIONS.map((s) => (
-                <Link key={s.id} to={s.to} onMouseEnter={() => prefetch(s.to)}
-                  className={`${s.id === 'hackathons' ? 'feature' : ''} ${pathname.startsWith(s.to) || (s.id === 'learn' && pathname.startsWith('/learn')) || (s.id === 'jobprep' && pathname.startsWith('/job-prep')) ? 'on' : ''}`}>
+                <Link key={s.id} to={s.to}
+                  onMouseEnter={() => { prefetch(s.to); slip.hover(s.id); }}
+                  onFocus={() => slip.show(s.id)}
+                  aria-expanded={slip.openId === s.id} aria-controls="r-slip"
+                  className={`${s.id === 'hackathons' ? 'feature' : ''} ${slip.openId === s.id ? 'peek' : ''} ${pathname.startsWith(s.to) || (s.id === 'learn' && pathname.startsWith('/learn')) || (s.id === 'jobprep' && pathname.startsWith('/job-prep')) ? 'on' : ''}`}>
                   {s.label}
                 </Link>
               ))}
             </nav>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" onMouseEnter={slip.leave}>
             {!user && (
               <>
                 <Link to="/login" onMouseEnter={() => prefetch('/login')} className="hidden sm:inline-block whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-bold text-[#141414] hover:bg-[#FFE24D]">Log in</Link>
@@ -167,8 +181,11 @@ export function TopBar() {
             {user && (
               <span className="hidden sm:inline-block whitespace-nowrap r-mono text-[#4A4741]">Hi, {(user.full_name || user.email || '').split(' ')[0]}</span>
             )}
-            <Burger open={menu.phase === 'open'} onClick={menu.toggle} />
+            <Burger open={menu.phase === 'open'} onClick={() => { slip.close(); menu.toggle(); }} />
           </div>
+        </div>
+        <div className="hidden lg:block">
+          <NavSlip section={openSection} onClose={slip.close} onEnter={slip.stay} onLeave={slip.leave} prefetch={prefetch} />
         </div>
       </header>
       <ChalkMenu phase={menu.phase} onClose={menu.close} onClosed={menu.closed} />
