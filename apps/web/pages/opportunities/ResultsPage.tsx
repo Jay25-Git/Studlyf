@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { API_BASE_URL } from '../../apiConfig';
-import Navigation from '../../components/Navigation';
+import { TopBar } from '../../components/receipt';
 import { Search, ChevronDown, ChevronUp, Users, Trophy } from 'lucide-react';
 
 const imageUrl = (url: string | undefined) => {
@@ -81,7 +81,7 @@ const ResultsPage: React.FC = () => {
     if (loading) {
         return (
             <div className="min-h-screen bg-[#eef2f7]">
-                <Navigation />
+                <TopBar />
                 <div className="max-w-4xl mx-auto px-3 sm:px-4 py-20">
                     <div className="animate-pulse space-y-6">
                         <div className="h-48 bg-slate-200 rounded-2xl" />
@@ -97,7 +97,7 @@ const ResultsPage: React.FC = () => {
     if (!data) {
         return (
             <div className="min-h-screen bg-[#eef2f7]">
-                <Navigation />
+                <TopBar />
                 <div className="max-w-xl mx-auto px-4 pt-36 pb-20">
                     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 text-center">
                         <div className="w-12 h-12 mx-auto rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-4">
@@ -126,7 +126,7 @@ const ResultsPage: React.FC = () => {
 
     return (
         <div className="min-h-screen bg-[#eef2f7] font-sans">
-            <Navigation />
+            <TopBar />
 
             {/* Banner */}
             <div className="relative h-56 md:h-72 bg-gradient-to-br from-purple-700 via-purple-600 to-indigo-700 overflow-hidden">

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import Navigation from "../components/Navigation";
+import { TopBar } from '../components/receipt';
 
 const PURPLE = "#1F8A4C";
 const BG = "#F4F4F6";
@@ -314,7 +314,7 @@ export default function SkillAssessmentHistory() {
 
   return (
     <div style={{ minHeight: "100vh", background: BG, fontFamily: "'Manrope', sans-serif" }}>
-      <Navigation />
+      <TopBar />
       <div style={{ padding: "32px 40px", marginTop: 80, maxWidth: 900, margin: "80px auto 0" }}>
         {/* Page header */}
         <div style={{ marginBottom: 32 }}>

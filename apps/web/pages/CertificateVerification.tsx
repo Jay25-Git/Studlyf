@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ShieldCheck, User, Award, CheckCircle2, Download, Share2, X } from 'lucide-react';
 import { useParams } from 'react-router-dom';
-import Navigation from '../components/Navigation';
+import { TopBar } from '../components/receipt';
 
 const formatDate = (d: string | undefined) => {
   if (!d) return '-';
@@ -53,7 +53,7 @@ const CertificateVerification: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#fafafa]">
-      <Navigation />
+      <TopBar />
       <main className="max-w-2xl mx-auto px-4 py-20">
         <div className="bg-white p-8 md:p-12 rounded-[2rem] border-4 border-gray-100 shadow-2xl relative overflow-hidden group">
           <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform duration-700" />
