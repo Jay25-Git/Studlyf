@@ -983,6 +983,31 @@ const getRoleTasksAndSkills = (role: string) => {
 const CareerOnboarding: React.FC = () => {
     const navigate = useNavigate();
     const [step, setStep] = useState(1);
+
+    // Back button: remember the order of steps visited (the flow branches), so Back retraces it.
+    // On the first step, Back leaves Career Dreamer.
+    const stepHistory = useRef<number[]>([]);
+    const goingBack = useRef(false);
+    useEffect(() => {
+        if (goingBack.current) { goingBack.current = false; return; }
+        const h = stepHistory.current;
+        if (h[h.length - 1] !== step) h.push(step);
+    }, [step]);
+    const goBack = () => {
+        const h = stepHistory.current;
+        if (h.length > 1) {
+            h.pop();
+            goingBack.current = true;
+            const prev = h[h.length - 1];
+            if (prev === 3) setActiveTab('Identity');
+            if (prev === 4) setActiveTab('Paths');
+            setStep(prev);
+            window.scrollTo(0, 0);
+            return;
+        }
+        if (window.history.length > 1) navigate(-1);
+        else navigate('/dashboard/learner');
+    };
     const [activeTab, setActiveTab] = useState<'Identity' | 'Paths'>('Identity');
     const [selectedDetailMonth, setSelectedDetailMonth] = useState<any>(null);
     const [carouselIndex, setCarouselIndex] = useState(0);
@@ -1385,7 +1410,7 @@ const CareerOnboarding: React.FC = () => {
     };
 
     const renderHeaderTabs = () => (
-        <div className="fixed top-8 left-1/2 -translate-x-1/2 z-[100] w-full max-w-sm px-6">
+        <div className="fixed top-20 sm:top-8 left-1/2 -translate-x-1/2 z-[100] w-full max-w-sm px-6">
             <div className="relative p-1 bg-white/60 backdrop-blur-xl rounded-full border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.08)] flex items-center">
                 <button
                     onClick={() => { setActiveTab('Identity'); setStep(3); }}
@@ -2632,8 +2657,20 @@ const CareerOnboarding: React.FC = () => {
 
     return (
         <div className="min-h-screen bg-[#F8F9FA] flex flex-col items-center font-sans antialiased text-[#111] overflow-x-hidden">
+            {/* Always-visible way back / out */}
+            <div className="fixed top-4 left-4 z-[150] flex items-center gap-2">
+                <button
+                    type="button"
+                    onClick={goBack}
+                    aria-label={stepHistory.current.length > 1 ? 'Back to the previous step' : 'Leave Career Dreamer'}
+                    className="inline-flex items-center gap-2 rounded-xl border-2 border-[#141414] bg-[#FFFEFA] px-3.5 py-2 text-[15px] font-bold text-[#141414] transition-transform hover:-translate-y-0.5"
+                >
+                    <span aria-hidden="true">←</span> Back
+                </button>
+                <a href="#/" className="hidden sm:inline-block rounded-lg px-2 py-2 font-black tracking-tight text-[18px] text-[#141414] hover:bg-[#FFE24D]" style={{ fontFamily: 'Archivo, Arial Black, sans-serif', fontStretch: '125%' }}>STUDLYF</a>
+            </div>
             {step >= 3 && renderHeaderTabs()}
-            <main className={`w-full ${activeTab === 'Paths' ? 'block' : 'min-h-screen flex items-center justify-center p-4'}`}>
+            <main className={`w-full ${activeTab === 'Paths' ? 'block' : 'min-h-screen flex items-center justify-center p-4 pt-20'}`}>
                 {isAnalyzing ? (
                     <div className="fixed inset-0 bg-[#F8F9FA] flex flex-col items-center justify-center z-[200]">
                         <div className="w-16 h-16 mb-8 relative">
