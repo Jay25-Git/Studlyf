@@ -4,7 +4,9 @@ import { API_BASE_URL } from '../apiConfig';
 import { useAuth } from '../AuthContext';
 import { api, appUrl, readAsDataUrl, Stage, StageField, stageEnd, STAGE_TYPES } from './api';
 import {
-  Chip, CopyButton, Countdown, ErrorNote, Field, fmtDate, Label, Loading, Note, parseDate, Row, Shell, Stamp, useAction, useNow, parseStageDate, fmtStageDate } from './ui';
+  Chip, CopyButton, Countdown, ErrorNote, Field, fmtDate, Label, Loading, Note, parseDate, Row, Shell, useAction, useNow, parseStageDate, fmtStageDate } from './ui';
+import { Item, Stamp } from '../components/receipt';
+import { EventPass, Leaderboard, Podium, ProgressReceipt, ShareCert } from '../components/receipt/hack';
 
 type TeamMe = { participant?: any; team?: any } | null;
 type Sub = { status: string; data: Record<string, any> | null; submitted_at?: string; can_edit?: boolean } | null;
@@ -97,36 +99,35 @@ export default function BuilderHack() {
 
   return (
     <Shell>
-      <section className="hero">
-        <div className="stack lg fade-up">
-          <Label>Hackathon{event.organisation ? ` · ${event.organisation}` : ''}</Label>
-          <h1 className="h1">{event.title}</h1>
-          {event.description && <p className="lede" style={{ whiteSpace: 'pre-line' }}>{event.description}</p>}
-          <div className="hrow">
+      <section className="grid gap-8 pt-8 pb-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(300px,0.9fr)] lg:items-start lg:pt-12">
+        <div className="min-w-0">
+          <p className="r-eyebrow">Hackathon{event.organisation ? ` · ${event.organisation}` : ''}</p>
+          <h1 className="r-display mt-4 text-[clamp(2.4rem,6.4vw,5.4rem)] [overflow-wrap:anywhere]">{event.title}</h1>
+          {event.description && <p className="r-lede mt-5" style={{ whiteSpace: 'pre-line' }}>{event.description}</p>}
+          <div className="mt-5 flex flex-wrap items-center gap-2">
             {status}
             {results && <Chip kind="g">Results are out</Chip>}
-            {isOwner && <Link className="btn sm" to={`/h/host/${id}`}>Manage this hackathon</Link>}
+            {isOwner && <Link className="r-btn sm" to={`/h/host/${id}`}>Manage this hackathon</Link>}
+            {results && <Link className="r-btn sm" to={`/h/results/${id}`}>Full results</Link>}
           </div>
         </div>
-        <aside className="card fade-up" aria-label="Key dates">
-          <div className="stack">
-            <Label>{results ? 'Status' : 'Submissions close'}</Label>
-            {results ? <span className="h3" style={{ color: 'var(--green)' }}>Results are out</span>
-              : subEnd ? (subOpen ? <Countdown to={subEnd} label="until submissions close" /> : <span className="h3" style={{ color: 'var(--red)' }}>Closed</span>)
-              : <span className="soft">No deadline set</span>}
-            <div className="rows">
-              <Row k="Deadline" v={fmtStageDate(stageEnd(subStage))} tone={subOpen ? undefined : 'red'} />
-              <Row k="Registration closes" v={fmtStageDate(stageEnd(regStage) || event.registrationDeadline)} tone={regOpen ? undefined : 'red'} />
-              <Row k="Team size" v={teamSizeText(event)} />
-              {event.judging_criteria?.length ? <Row k="Judged on" v={event.judging_criteria.map((c: any) => c.name).join(', ')} /> : null}
-            </div>
+        <EventPass event={event} title={results ? 'Status' : subOpen ? 'Submissions close in' : 'Submissions'}>
+          {results ? <span className="r-h2 r-proof text-[2rem]">Results are out</span>
+            : subEnd ? (subOpen ? <Countdown to={subEnd} label="until submissions close" /> : <span className="r-h2 text-[2rem]" style={{ color: 'var(--r-claim)' }}>Closed</span>)
+            : <span className="r-lede">No deadline set</span>}
+          <div className="grid gap-1.5" style={{ fontFamily: 'var(--r-mono)', fontSize: 13.5 }}>
+            <Item k="Deadline" v={fmtStageDate(stageEnd(subStage))} />
+            <Item k="Registration closes" v={fmtStageDate(stageEnd(regStage) || event.registrationDeadline)} />
+            <Item k="Team size" v={teamSizeText(event)} />
+            {event.judging_criteria?.length ? <Item k="Judged on" v={event.judging_criteria.map((c: any) => c.name).join(', ')} /> : null}
           </div>
-        </aside>
+        </EventPass>
       </section>
 
       {results ? <ResultsBlock results={results} cert={cert} team={team} user={user} /> : null}
 
-      <section className="steps" aria-label="Your progress">
+      <div className="r-event-grid pb-16">
+      <section className="steps min-w-0" aria-label="Your progress">
         <Step n={1} title="Register" done={registered} >
           {!user ? (
             <SignInPrompt id={id} code={inviteCode} />
@@ -161,6 +162,18 @@ export default function BuilderHack() {
             : <p className="soft">Judges score every project against the rubric. Results and certificates appear here once the organizer publishes them.</p>}
         </Step>
       </section>
+      <div className="r-sticky hidden lg:block">
+        <ProgressReceipt
+          done={!!results && submitted}
+          items={[
+            { k: 'Registered', v: registered ? (approved ? '✓' : 'pending') : '—', ok: approved },
+            ...(event.participationType !== 'individual' ? [{ k: 'Team', v: team ? `${team.members?.length || 1}/${team.size_max ?? event.maxTeamSize ?? '?'}` : registered ? 'solo' : '—', ok: !!team || (registered && event.participationType !== 'team') }] : []),
+            { k: 'Project submitted', v: submitted ? '✓' : '—', ok: submitted },
+            { k: 'Result', v: results ? (cert ? 'certificate ✓' : '✓') : 'awaiting', ok: !!results },
+          ]}
+        />
+      </div>
+      </div>
     </Shell>
   );
 }
@@ -348,17 +361,22 @@ function SubmissionBlock({ id, stage, sub, team, open, deadline, onDone }: { id:
 
   if (submitted && !editing) {
     return (
-      <div className="card fade-up" aria-live="polite" ref={receiptRef}>
-        <div className="corner"><Stamp>Submitted</Stamp></div>
-        <Label>Receipt</Label>
-        <div className="rows" style={{ marginTop: 12, maxWidth: 560 }}>
-          <Row k="Submitted" v={fmtDate(sub?.submitted_at)} tone="green" />
-          {team && <Row k="Team" v={team.team_name} />}
-          {fields.map((f) => <Row key={fid(f)} k={f.label} v={display(existing[fid(f)])} />)}
+      <div className="max-w-lg" aria-live="polite" ref={receiptRef}>
+        <div className="r-receipt r-receipt-shadow">
+          <h4>Submission receipt</h4>
+          <p className="meta">{team ? team.team_name : 'Solo entry'} · {fmtDate(sub?.submitted_at)}</p>
+          <hr />
+          {fields.map((f) => <Item key={fid(f)} k={f.label} v={display(existing[fid(f)])} ok={!!existing[fid(f)]} />)}
+          <hr />
+          <div className="r-total"><span>Status</span><span className="r-proof">Received</span></div>
+          <div className="r-barcode" aria-hidden="true" />
+          <p className="meta">{String(sub?.submitted_at || '').replace(/\D/g, '').slice(0, 14)}</p>
+          <Stamp show className="right-6 top-[44%]">Submitted</Stamp>
         </div>
-        <div className="hrow" style={{ marginTop: 16 }}>
-          {open ? <button className="btn sm" onClick={() => setEditing(true)}>Update submission</button>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          {open ? <button className="r-btn sm" onClick={() => setEditing(true)}>Update submission</button>
             : <span className="soft small">Submissions closed {fmtStageDate(deadline)}. This is what the judges see.</span>}
+          {open && <span className="soft small">You can change it until {fmtStageDate(deadline)}.</span>}
         </div>
       </div>
     );
@@ -436,42 +454,30 @@ function ResultsBlock({ results, cert, team, user }: { results: any; cert: any; 
   const mine = (r: any) => (team && r.team_name === team.team_name) || (!team && r.team_name === user?.full_name);
   const myRow = rows.find(mine);
   return (
-    <section className="sec" aria-label="Results">
-      <div className="grid2" style={{ alignItems: 'start' }}>
-        <div className="stack">
-          <Label>Results · published {fmtDate(results.event?.published_at, false)}</Label>
-          <h2 className="h2">{myRow ? <>You placed <span style={{ color: 'var(--green)' }}>#{myRow.rank}</span></> : 'Final standings'}</h2>
-          <div className="scroll-x">
-            <table className="tbl">
-              <thead><tr><th>#</th><th>Team</th><th className="hide-sm">Project</th></tr></thead>
-              <tbody>
-                {rows.slice(0, 25).map((r) => (
-                  <tr key={r.team_id} className={mine(r) ? 'me' : ''}>
-                    <td className="rank">{r.rank}</td>
-                    <td><b>{r.team_name}</b>{r.organization && <div className="soft small">{r.organization}</div>}</td>
-                    <td className="hide-sm">{r.project_name || '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+    <section className="pb-12" aria-label="Results">
+      <p className="r-eyebrow">Results · published {fmtDate(results.event?.published_at, false)}</p>
+      <h2 className="r-h2 mt-3">{myRow ? <>You placed <span className="r-proof">#{myRow.rank}</span></> : 'Final standings'}</h2>
+      <Podium rows={rows} isMine={mine} />
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start">
+        <Leaderboard rows={rows} isMine={mine} limit={10} />
         {cert ? (
-          <div className="card green fade-up">
-            <div className="corner"><Stamp>Verified</Stamp></div>
-            <Label>Your certificate</Label>
-            <h3 className="h3" style={{ marginTop: 12 }}>{cert.achievement_type || 'Participation'}</h3>
-            <div className="rows" style={{ marginTop: 10 }}>
-              <Row k="Issued to" v={cert.participant_name} />
-              <Row k="Certificate" v={<span className="mono">{cert.certificate_id}</span>} />
-            </div>
-            <div className="hrow" style={{ marginTop: 16 }}>
-              <a className="btn ink sm" href={`${API_BASE_URL}/api/v1/institution/download-certificate/${cert.certificate_id}`} target="_blank" rel="noreferrer">Download PDF</a>
-              <Link className="btn sm" style={{ borderColor: 'var(--white)', color: 'var(--white)' }} to={`/verify/${cert.certificate_id}`}>Public verify link</Link>
+          <div className="r-receipt r-receipt-shadow r-cert">
+            <h4>Your certificate</h4>
+            <p className="meta">{cert.achievement_type || 'Participation'}</p>
+            <hr />
+            <p className="meta">Issued to</p>
+            <p className="r-cert-name">{cert.participant_name}</p>
+            <hr />
+            <Item k="Certificate" v={cert.certificate_id} ok />
+            <div className="r-barcode" aria-hidden="true" />
+            <Stamp show className="right-5 top-20">Verified</Stamp>
+            <div className="mt-5 grid gap-2">
+              <a className="r-btn proof sm justify-center" href={`${API_BASE_URL}/api/v1/institution/download-certificate/${cert.certificate_id}`} target="_blank" rel="noreferrer">Download PDF</a>
+              <ShareCert certId={cert.certificate_id} />
             </div>
           </div>
         ) : (
-          <div className="card dashed"><Label>Certificate</Label><p className="soft" style={{ marginTop: 10 }}>Certificates appear here once the organizer issues them.</p></div>
+          <div className="r-empty">Certificates appear here once the organizer issues them.</div>
         )}
       </div>
     </section>

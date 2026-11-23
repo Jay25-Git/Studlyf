@@ -125,7 +125,8 @@ body {
 .r-item { display: flex; align-items: baseline; gap: 8px; }
 .r-item .k { white-space: nowrap; }
 .r-item .dots { flex: 1; border-bottom: 2px dotted rgba(20, 20, 20, .35); transform: translateY(-4px); min-width: 16px; }
-.r-item .v { white-space: nowrap; font-weight: 700; }
+.r-item .v { font-weight: 700; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.r-item .k { flex: none; max-width: 55%; }
 .r-item .v.ok { color: var(--r-proof); }
 .r-total { display: flex; justify-content: space-between; gap: 12px; font-family: var(--r-display); font-weight: 900; font-stretch: 112%; font-size: 20px; text-transform: uppercase; }
 .r-barcode { height: 46px; margin-top: 16px; background: repeating-linear-gradient(90deg, var(--r-ink) 0 2px, transparent 2px 4px, var(--r-ink) 4px 7px, transparent 7px 9px, var(--r-ink) 9px 10px, transparent 10px 13px, var(--r-ink) 13px 16px, transparent 16px 17px); }
@@ -258,6 +259,7 @@ body {
 .r-hero-claims { font-stretch: 108%; font-size: clamp(1.6rem, 9.3cqi, 6.2rem); }
 @supports not (font-size: 1cqi) { .r-hero-claims { font-size: clamp(1.7rem, 5.4vw, 5rem); } }
 
+<<<<<<< Updated upstream
 /* ── Top-bar hover slip: a strip that tears off below the perforated line ─────────────
    Section features as sticker tiles (thick ink outline, hard offset shadow, a slight tilt
    that straightens on hover). Motion lives in the open/close only; tiles just lift. */
@@ -453,3 +455,79 @@ body {
 .r-ottmark.sm .tix svg { width: 15px; height: 15px; }
 .r-ottmark.sm .word b { font-size: 17px; }
 .r-ottmark.sm .word small { display: none; }
+=======
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   HACKATHON PAGES (components/receipt/hack.tsx)
+   ───────────────────────────────────────────────────────────────────────────── */
+.r-ticket.urgent { --c: var(--r-claim); }
+.r-ticket.urgent .stub { animation: r-pulse 2.4s ease-in-out infinite; }
+@keyframes r-pulse { 50% { filter: brightness(1.12); } }
+
+/* list toolbar */
+.r-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 26px 0 20px; }
+.r-search { flex: 1 1 260px; max-width: 420px; padding: 13px 16px; border: 2px solid var(--r-ink); border-radius: 12px; background: var(--r-slip); font: 500 16px var(--r-body); color: var(--r-ink); }
+.r-seg { display: inline-flex; border: 2px solid var(--r-ink); border-radius: 12px; overflow: hidden; background: var(--r-slip); }
+.r-seg button { padding: 10px 16px; font: 700 15px var(--r-body); color: var(--r-ink); background: none; border: 0; cursor: pointer; border-right: 2px solid var(--r-ink); }
+.r-seg button:last-child { border-right: 0; }
+.r-seg button[aria-pressed=true] { background: var(--r-ink); color: var(--r-slip); }
+.r-seg button span { font-family: var(--r-mono); font-size: 12px; opacity: .75; margin-left: 6px; }
+.r-empty { border: 2px dashed rgba(20,20,20,.3); border-radius: 16px; padding: 28px; text-align: center; color: var(--r-soft); font-size: 17px; }
+
+/* event pass */
+.r-pass { position: relative; background: var(--r-slip); border: 2px solid var(--r-ink); border-radius: 18px; overflow: hidden; }
+.r-pass-head { display: flex; justify-content: space-between; gap: 10px; padding: 12px 18px; background: var(--r-ink); color: var(--r-slip); }
+.r-pass-head .r-mono { font-size: 11.5px; }
+.r-pass-body { padding: 20px 20px 16px; display: grid; gap: 14px; }
+.r-pass-foot { position: relative; padding: 14px 20px 16px; border-top: 2px dashed rgba(20,20,20,.35); text-align: center; }
+.r-pass-foot::before, .r-pass-foot::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--r-paper); border: 2px solid var(--r-ink); }
+.r-pass-foot::before { left: -14px; } .r-pass-foot::after { right: -14px; }
+.r-pass-foot .r-barcode { height: 34px; margin: 0 0 6px; }
+.r-pass-foot .r-mono { font-size: 11px; letter-spacing: .3em; color: var(--r-soft); }
+
+/* event page layout: steps + sticky progress receipt */
+.r-event-grid { display: grid; gap: 34px; align-items: start; }
+@media (min-width: 1024px) { .r-event-grid { grid-template-columns: minmax(0, 1fr) 320px; } .r-event-grid .r-sticky { position: sticky; top: 96px; } }
+.r-progress { font-size: 13.5px; }
+.r-progress h4 { font-size: 19px; }
+
+/* podium */
+.r-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; margin: 26px 0 30px; }
+.r-place { display: flex; flex-direction: column; gap: 10px; text-align: center; }
+.r-place .who { position: relative; display: grid; gap: 4px; padding: 0 6px; }
+.r-place .who b { font-family: var(--r-display); font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(1rem, 2.2vw, 1.5rem); line-height: 1.05; }
+.r-place .who span { font-size: 14.5px; color: var(--r-soft); }
+.r-place .block { border: 2px solid var(--r-ink); border-bottom: 0; border-radius: 14px 14px 0 0; background: var(--r-slip); display: grid; place-items: center; }
+.r-place .n { font-family: var(--r-display); font-weight: 900; font-stretch: 125%; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; }
+.r-place.p1 .block { height: 190px; background: var(--r-proof); color: #fff; border-color: var(--r-proof); }
+.r-place.p2 .block { height: 140px; background: var(--r-hl-yellow); }
+.r-place.p3 .block { height: 104px; background: var(--r-hl-orange); }
+.r-place.mine .who b { box-shadow: inset 0 -.4em 0 var(--r-hl-green); }
+.r-place .r-stamp { font-size: 16px; }
+
+/* leaderboard receipt */
+.r-board ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.r-board li { display: flex; align-items: baseline; gap: 10px; padding: 7px 6px; border-radius: 6px; font-size: 14px; }
+.r-board li.mine { background: var(--r-hl-green); }
+.r-board .rk { width: 3.2em; font-weight: 700; flex: none; }
+.r-board .tm { display: flex; flex-direction: column; min-width: 0; }
+.r-board .tm b { font-weight: 700; } .r-board .tm i { font-style: normal; color: var(--r-soft); font-size: 12.5px; }
+.r-board .dots { flex: 1; border-bottom: 2px dotted rgba(20,20,20,.3); transform: translateY(-4px); min-width: 12px; }
+.r-board .org { color: var(--r-soft); font-size: 12.5px; text-align: right; max-width: 40%; }
+
+/* certificate receipt */
+.r-cert { position: relative; }
+.r-cert .r-cert-name { font-family: var(--r-display); font-weight: 900; font-stretch: 112%; font-size: clamp(1.6rem, 3.4vw, 2.4rem); text-transform: uppercase; letter-spacing: -.02em; text-align: center; margin: 6px 0 2px; line-height: 1; }
+.r-cert .r-cert-name.void { text-decoration: line-through; text-decoration-color: var(--r-claim); text-decoration-thickness: .12em; color: rgba(20,20,20,.5); }
+
+@media (max-width: 640px) {
+  .r-podium { gap: 6px; }
+  .r-place.p1 .block { height: 150px; } .r-place.p2 .block { height: 112px; } .r-place.p3 .block { height: 84px; }
+  .r-board .org { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .r-ticket.urgent .stub { animation: none; } }
+
+.r-progress .r-total { font-size: 15px; }
+
+.r-place .block { position: relative; overflow: hidden; }
+>>>>>>> Stashed changes

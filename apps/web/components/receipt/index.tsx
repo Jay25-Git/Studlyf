@@ -199,8 +199,8 @@ export const Item = ({ k, v, ok = false }: { k: React.ReactNode; v: React.ReactN
   <div className="r-item"><span className="k">{k}</span><span className="dots" /><span className={`v ${ok ? 'ok' : ''}`}>{v}</span></div>
 );
 
-export const Stamp = ({ children, claim = false, delay, className = '', style }: { children: React.ReactNode; claim?: boolean; delay?: number; className?: string; style?: React.CSSProperties }) => (
-  <span aria-hidden="true" className={`r-stamp ${claim ? 'claim' : ''} ${className}`} style={{ ...(delay !== undefined ? { ['--sd' as any]: `${delay}s` } : {}), ...style }}>{children}</span>
+export const Stamp = ({ children, claim = false, delay, className = '', style, show = false }: { children: React.ReactNode; claim?: boolean; delay?: number; className?: string; style?: React.CSSProperties; show?: boolean }) => (
+  <span aria-hidden="true" className={`r-stamp ${claim ? 'claim' : ''} ${show ? 'in' : ''} ${className}`} style={{ ...(delay !== undefined ? { ['--sd' as any]: `${delay}s` } : {}), ...style }}>{children}</span>
 );
 
 /* ── The bill: one line per section, opens to its features ── */
