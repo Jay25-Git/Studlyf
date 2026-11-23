@@ -8,6 +8,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api, Stage, stageEnd, STAGE_TYPES } from '../hack/api';
 import { fmtStageDate, parseStageDate } from '../hack/ui';
 import { Bill, Item, Reveal, Stamp, useIdlePrefetch, useInView } from '../components/receipt';
+import { ShredderStory } from '../components/stories/ShredderStory';
+import { BoardStory } from '../components/stories/BoardStory';
 
 type Ev = { _id: string; title: string; organisation?: string; stages?: Stage[]; created_at?: string; opportunityType?: string; category?: string };
 
@@ -144,6 +146,9 @@ const Front: React.FC = () => {
         </div>
       </section>
 
+      {/* ── Scroll story 1: the Claim Shredder ──────────── */}
+      <ShredderStory />
+
       {/* ── The bill: every feature ─────────────────────── */}
       <section className="r-wrap py-14 lg:py-20">
         <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6">
@@ -189,6 +194,9 @@ const Front: React.FC = () => {
           </div>
         </Reveal>
       </section>
+
+      {/* ── Scroll story 2: snakes & ladders ────────────── */}
+      <BoardStory />
 
       {/* ── Hackathons as admission tickets ─────────────── */}
       <section className="r-wrap py-14 lg:py-20">
