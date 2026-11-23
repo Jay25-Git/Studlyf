@@ -259,7 +259,6 @@ body {
 .r-hero-claims { font-stretch: 108%; font-size: clamp(1.6rem, 9.3cqi, 6.2rem); }
 @supports not (font-size: 1cqi) { .r-hero-claims { font-size: clamp(1.7rem, 5.4vw, 5rem); } }
 
-<<<<<<< Updated upstream
 /* ── Top-bar hover slip: a strip that tears off below the perforated line ─────────────
    Section features as sticker tiles (thick ink outline, hard offset shadow, a slight tilt
    that straightens on hover). Motion lives in the open/close only; tiles just lift. */
@@ -455,7 +454,6 @@ body {
 .r-ottmark.sm .tix svg { width: 15px; height: 15px; }
 .r-ottmark.sm .word b { font-size: 17px; }
 .r-ottmark.sm .word small { display: none; }
-=======
 
 /* ─────────────────────────────────────────────────────────────────────────────
    HACKATHON PAGES (components/receipt/hack.tsx)
@@ -530,4 +528,3 @@ body {
 .r-progress .r-total { font-size: 15px; }
 
 .r-place .block { position: relative; overflow: hidden; }
->>>>>>> Stashed changes
