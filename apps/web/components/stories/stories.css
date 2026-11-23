@@ -58,6 +58,8 @@
 .st-card h3 { font-family: var(--st-display); font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.02em;
   font-size: clamp(28px, 3.4vw, 44px); line-height: .98; margin: 16px 0 12px; }
 .st-card p { margin: 0 0 16px; font-size: 17px; line-height: 1.55; color: var(--st-soft); }
+.st-swap { animation: st-in .5s var(--st-ease) both; }
+@keyframes st-in { from { opacity: 0; transform: translateY(10px); } }
 .st-card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
 .st-card-foot .r-mono { color: var(--st-soft); }
 .st-pips { display: flex; gap: 6px; }
@@ -135,38 +137,86 @@
 .bars i b { position: absolute; inset: 0; border-radius: 5px; background: var(--st-ink); }
 
 /* ── Snakes & Ladders ── */
-.bd-board { position: relative; width: 100%; aspect-ratio: 6 / 5; max-height: 78vh; margin-left: auto; overflow: hidden; background: var(--st-paper);
-  border: var(--st-border); border-radius: var(--st-radius); box-shadow: var(--st-shadow); min-width: 0; }
-.bd-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(5, 1fr); }
-.bd-grid .sq { position: relative; padding: 5px 7px; border-right: var(--st-border); border-bottom: var(--st-border); }
-.bd-grid .sq .n { font-family: var(--st-mono); font-weight: 700; font-size: 13px; }
-.bd-grid .sq .lab { position: absolute; right: 6px; bottom: 4px; text-align: right; line-height: 1.1; font-family: var(--st-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; }
-.bd-grid .sq.goal { background: var(--st-ink); color: var(--st-yellow); }
-.bd-over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.bd-rail { stroke: var(--st-ink); stroke-width: 7; stroke-linecap: round; }
-.bd-rung { stroke: var(--st-proof); stroke-width: 6; }
-.bd-tag { stroke: var(--st-ink); stroke-width: 2.5; }
-.bd-tag.up { fill: var(--st-green); }
-.bd-tag.down { fill: var(--st-claim); }
-.bd-lbl { font-family: var(--st-mono); font-weight: 700; font-size: 13px; fill: var(--st-ink); }
-.bd-lbl.light { fill: #fff; }
-.bd-snake-out { fill: none; stroke: var(--st-ink); stroke-width: 22; stroke-linecap: round; }
-.bd-snake { fill: none; stroke-width: 15; stroke-linecap: round; }
-.bd-snake.red { stroke: var(--st-claim); }
-.bd-snake.pink { stroke: color-mix(in srgb, var(--st-pink) 55%, var(--st-claim)); }
-.bd-snake-dots { fill: none; stroke: var(--st-yellow); stroke-width: 4; stroke-dasharray: 2 16; stroke-linecap: round; }
-.bd-head { stroke: var(--st-ink); stroke-width: 4; }
-.bd-head.red { fill: var(--st-claim); }
-.bd-head.pink { fill: color-mix(in srgb, var(--st-pink) 55%, var(--st-claim)); }
-.bd-eye { fill: #fff; stroke: var(--st-ink); stroke-width: 2; }
-.bd-token { position: absolute; z-index: 4; width: 11%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; border: 3px solid var(--st-ink);
-  box-shadow: 3px 3px 0 var(--st-ink); transform: translate(-50%, -50%);
-  transition: left .55s cubic-bezier(.3, 1.3, .5, 1), top .55s cubic-bezier(.3, 1.3, .5, 1); }
-.bd-token.proof { background: color-mix(in srgb, var(--st-green) 40%, var(--st-proof)); }
-.bd-token.claims { background: color-mix(in srgb, var(--st-orange) 40%, #FF8A2B); }
-.bd-token::before { content: "••"; margin-top: -4px; font-size: clamp(14px, 2vw, 22px); letter-spacing: 2px; line-height: 1; color: var(--st-ink); }
-.bd-token em { position: absolute; bottom: -14px; padding: 0 4px; border: var(--st-border); border-radius: 5px; background: var(--st-paper);
-  font-family: var(--st-mono); font-size: 9px; font-weight: 700; font-style: normal; text-transform: uppercase; }
+.bd-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--st-ink); }
+.bd-dot.proof { background: var(--bd-proof); }
+.bd-dot.claims { background: var(--bd-claims); }
+.st-root { --bd-proof: color-mix(in srgb, var(--st-green) 35%, var(--st-proof)); --bd-claims: #FF9A3D; }
+
+/* the board keeps its 6:5 shape and shrinks to fit the pinned stage height */
+.bd-board { position: relative; aspect-ratio: 6 / 5; width: min(100%, calc((100dvh - var(--st-bar) - 56px) * 1.2)); margin-left: auto; min-width: 0;
+  container-type: inline-size; overflow: hidden; background: var(--st-paper); border: var(--st-border); border-radius: var(--st-radius); box-shadow: var(--st-shadow); }
+.bd-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.bd-cell.a { fill: var(--st-paper); }
+.bd-cell.b { fill: color-mix(in srgb, var(--st-cream) 75%, var(--st-yellow) 7%); }
+.bd-cell.t-yellow { fill: var(--st-yellow); }
+.bd-cell.t-green { fill: var(--st-green); }
+.bd-cell.t-pink { fill: var(--st-pink); }
+.bd-cell.t-blue { fill: var(--st-blue); }
+.bd-cell.t-goal { fill: var(--st-ink); }
+.bd-gridline { stroke: var(--st-ink); stroke-width: 1.5px; vector-effect: non-scaling-stroke; opacity: .9; }
+.bd-star { fill: var(--st-yellow); stroke: var(--st-yellow); stroke-width: 3; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; }
+
+/* hazards: everything shares one hard drop shadow */
+.bd-hz { transition: opacity .45s var(--st-ease); }
+.bd-hz.dim { opacity: .55; }
+.bd-drop line { stroke: var(--st-ink); stroke-width: 11; stroke-linecap: round; opacity: .16; transform: translate(4px, 5px); }
+.bd-drop-fill { fill: var(--st-ink); opacity: .16; }
+.bd-rail-o line, .bd-rung-o line { stroke: var(--st-ink); stroke-linecap: round; }
+.bd-rail-o line { stroke-width: 11; }
+.bd-rail line { stroke: var(--st-proof); stroke-width: 5; stroke-linecap: round; }
+.bd-rung-o line { stroke-width: 9; }
+.bd-rung line { stroke: var(--st-yellow); stroke-width: 4; stroke-linecap: round; transition: stroke .3s; }
+.bd-hz.on .bd-rung line { stroke: #fff; }
+.bd-snake { stroke: var(--st-ink); stroke-width: 2.5; stroke-linejoin: round; }
+.bd-snake.red { fill: var(--st-claim); }
+.bd-snake.coral { fill: color-mix(in srgb, var(--st-claim) 55%, var(--st-orange)); }
+.bd-snake.plum { fill: color-mix(in srgb, var(--st-claim) 45%, #6B3FA0); }
+.bd-spots circle { fill: var(--st-yellow); opacity: .9; }
+.bd-eye { fill: #fff; stroke: var(--st-ink); stroke-width: 1.8; }
+.bd-pupil { fill: var(--st-ink); }
+.bd-tongue { fill: none; stroke: var(--st-claim); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* HTML layer: numbers, square names and callouts stay crisp at any board size and sit above the art */
+.bd-marks { position: absolute; inset: 0; pointer-events: none; }
+.bd-n { position: absolute; font-family: var(--st-mono); font-weight: 700; font-size: clamp(9px, 2.1cqi, 14px); line-height: 1; color: var(--st-ink);
+  text-shadow: 0 0 2px var(--st-paper), 0 0 2px var(--st-paper); }
+.bd-n.goal { color: var(--st-yellow); text-shadow: none; }
+.bd-lab { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; padding: 2px 6px; border: 1.5px solid var(--st-ink); border-radius: 999px;
+  background: var(--st-paper); font-family: var(--st-mono); font-size: clamp(7px, 1.55cqi, 11px); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; }
+.bd-lab.t-goal { background: var(--st-yellow); }
+.bd-call { position: absolute; z-index: 3; transform: translate(-50%, -50%) scale(.85); opacity: 0; white-space: nowrap; padding: 5px 11px;
+  border: var(--st-border); border-radius: 8px; box-shadow: 3px 3px 0 var(--st-ink); font-family: var(--st-mono); font-weight: 700;
+  font-size: clamp(9px, 2cqi, 14px); transition: opacity .35s var(--st-ease), transform .45s var(--st-ease); }
+.bd-call.up { background: var(--st-green); color: var(--st-ink); }
+.bd-call.down { background: var(--st-claim); color: #fff; }
+.bd-call.on { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-2deg); }
+
+/* tokens: moved by transform from script; --lift / --tilt / --shade drive the hop */
+.bd-token { position: absolute; left: 0; top: 0; z-index: 4; width: 9%; aspect-ratio: 1; margin: -4.5% 0 0 -4.5%; will-change: transform; }
+.bd-token .sh { position: absolute; left: 10%; right: 10%; bottom: -6%; height: 22%; border-radius: 50%; background: var(--st-ink);
+  opacity: calc(.22 * var(--shade, 1)); transform: scale(var(--shade, 1)); }
+.bd-body { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; border: 3px solid var(--st-ink); box-shadow: 3px 3px 0 var(--st-ink);
+  transform: translateY(var(--lift, 0)) rotate(var(--tilt, 0deg)); }
+.proof .bd-body { background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--st-green) 70%, #fff), var(--bd-proof) 62%); }
+.claims .bd-body { background: radial-gradient(circle at 35% 30%, #FFD7A8, var(--bd-claims) 62%); }
+.bd-body::before { content: ""; width: 36%; height: 14%; margin-top: -12%;
+  background: radial-gradient(circle, var(--st-ink) 58%, transparent 62%) left / 40% 100% no-repeat, radial-gradient(circle, var(--st-ink) 58%, transparent 62%) right / 40% 100% no-repeat; }
+.bd-body em { position: absolute; bottom: 16%; font-family: var(--st-mono); font-size: clamp(6px, 1.25cqi, 9px); font-weight: 700; font-style: normal;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--st-ink); }
+
+/* square 30: star spins up and confetti pops when Proof lands */
+.bd-confetti { position: absolute; width: 0; height: 0; }
+.bd-confetti i { position: absolute; left: -4px; top: -7px; width: 8px; height: 14px; border: 1.5px solid var(--st-ink); border-radius: 2px; opacity: 0;
+  transform: rotate(var(--a)) translateY(0) scale(.4); }
+.bd-board.won .bd-confetti i { animation: bd-pop 1.1s var(--st-ease) calc(var(--k) * 18ms) forwards; }
+@keyframes bd-pop {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(0) scale(.4); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) rotate(200deg) scale(1); }
+}
+.bd-board.won .bd-star { animation: bd-star .9s var(--st-ease); }
+@keyframes bd-star { from { transform: scale(.4) rotate(-90deg); } to { transform: none; } }
 
 /* ── small screens: stage on top, card below ── */
 @media (max-width: 900px) {
@@ -178,9 +228,7 @@
   .st-card p { font-size: 15px; margin-bottom: 8px; }
   .st-lock { display: none; }
   .st-stage { order: 1; height: 46vh; }
-  .bd-board { order: 1; max-height: none; width: min(100%, 58vh); margin-inline: auto; }
-  .bd-grid .sq .lab { font-size: 8px; }
-  .bd-grid .sq .n { font-size: 10px; }
+  .bd-board { order: 1; width: min(100%, 60vh); width: min(100%, 60dvh); margin-inline: auto; box-shadow: 4px 4px 0 var(--st-ink); }
   .sh-build { padding: 12px; gap: 8px; }
   .pb { padding: 8px 10px; box-shadow: 3px 3px 0 var(--st-ink); }
   .pb.sk .skill { padding: 3px 7px; font-size: 12px; margin-top: 4px; }
@@ -202,4 +250,6 @@
 @media (prefers-reduced-motion: reduce) {
   .sh-machine.on, .sh-machine.on .lights i:first-child { animation: none; }
   .pb, .sh-stamp, .sh-layer, .sh-build, .sh-strips .s, .bd-token, .st-pips i, .lvl, .st-sticker { transition: none; }
+  .bd-call, .bd-hz, .st-swap { transition: none; animation: none; }
+  .bd-board.won .bd-confetti i, .bd-board.won .bd-star { animation: none; }
 }

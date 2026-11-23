@@ -54,9 +54,12 @@ export function StepCard({ label, step, tag, tone, title, text, lock, children }
         <span className="r-mono">{label} {step + 1} of {STEPS}</span>
         <span className={`st-sticker tone-${tone}`}>{tag}</span>
       </div>
-      <h3>{title}</h3>
-      <p>{text}</p>
-      {children}
+      {/* keyed by step so each move's copy slides in instead of snapping */}
+      <div key={step} className="st-swap">
+        <h3>{title}</h3>
+        <p>{text}</p>
+        {children}
+      </div>
       <div className="st-card-foot">
         <Pips step={step} />
         <span className="r-mono">Keep scrolling</span>
