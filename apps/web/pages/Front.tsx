@@ -64,10 +64,10 @@ function PrintedReceipt() {
             <p className="meta">PROOF OF WORK · RECEIPT #2026-0114</p>
             <p className="meta">Student: You · Bengaluru</p>
             <hr />
-            <Item k="Courses completed" v="4 ✓" ok />
+            <Item k="Skills with evidence" v="4 ✓" ok />
             <Item k="Projects shipped" v="3 ✓" ok />
             <Item k="Hackathon · rank" v="#2 ✓" ok />
-            <Item k="Mock interviews" v="6 ✓" ok />
+            <Item k="Verified certificates" v="2 ✓" ok />
             <Item k="Résumé buzzwords" v="0" />
             <hr />
             <div className="r-total"><span>Total</span><span>Hireable</span></div>
@@ -123,7 +123,7 @@ function VerifyBox() {
 }
 
 const Front: React.FC = () => {
-  useIdlePrefetch(['/h', '/signup', '/learn/courses-overview']);
+  useIdlePrefetch(['/h', '/signup', '/roadmaps']);
   return (
     <div className="overflow-x-clip">
       {/* ── Hero: claims vs proof ──────────────────────── */}
@@ -131,7 +131,7 @@ const Front: React.FC = () => {
         <div className="min-w-0 [container-type:inline-size]">
           <ClaimsHero />
           <p className="r-lede mt-7">
-            STUDLYF turns what you actually do into proof: courses you finish, projects you ship, hackathons judges score.
+            STUDLYF turns what you actually do into proof: projects you ship, hackathons judges score.
             Every piece lands on one profile a recruiter can <span className="r-hl in">check in seconds</span>.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">

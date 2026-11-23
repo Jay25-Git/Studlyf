@@ -56,11 +56,9 @@ export function Reveal({ children, className = '', delay = 0, as: Tag = 'div' }:
 /* ── Prefetch: load a section's code on hover / when idle ── */
 
 const PREFETCH: Record<string, () => Promise<unknown>> = {
-  '/learn/courses-overview': () => import('../../pages/CoursesOverview'),
   '/roadmaps': () => import('../../pages/RoadmapClone'),
   '/job-prep/resume-builder': () => import('../../pages/ResumeBuilder'),
   '/job-prep/portfolio': () => import('../../pages/PortfolioBuilder'),
-  '/job-prep/mock-interview': () => import('../../pages/MockInterview'),
   '/h': () => import('../../hack/Public'),
   '/opportunities': () => import('../../pages/opportunities/OpportunitiesList'),
   '/community': () => import('../../pages/community/CommunityFeed'),
@@ -90,25 +88,21 @@ export function useIdlePrefetch(paths: string[]) {
 export type Section = { id: string; no: string; label: string; to: string; hl: string; pitch: string; scribble?: string; links: { label: string; to: string; note: string }[] };
 
 export const SECTIONS: Section[] = [
-  { id: 'learn', no: '01', label: 'Learn', to: '/learn/courses-overview', hl: 'var(--r-hl-blue)',
-    pitch: 'Courses built around real roles, roadmaps that say what to learn next, and modules from how real teams work.',
+  { id: 'learn', no: '01', label: 'Learn', to: '/roadmaps', hl: 'var(--r-hl-blue)',
+    pitch: 'Roadmaps that say what to learn next for a real role, a skill check to see where you stand, and tools that save you time.',
     scribble: 'pick one. finish it.',
     links: [
-      { label: 'Courses', to: '/learn/courses-overview', note: 'Role-focused tracks' },
       { label: 'Career roadmaps', to: '/roadmaps', note: 'Step-by-step role paths' },
-      { label: 'Company modules', to: '/learn/company-modules', note: 'Train like the team' },
       { label: 'STUDHub', to: '/studhub', note: 'Your study base' },
       { label: 'Skill assessment', to: '/learn/assessment-intro', note: 'Find out where you stand' },
       { label: 'AI tools', to: '/ai-tools', note: 'Save hours every week' },
     ] },
   { id: 'jobprep', no: '02', label: 'Job prep', to: '/job-prep/resume-builder', hl: 'var(--r-hl-orange)',
-    pitch: 'A resume that reads well, a portfolio that shows the work, and interview practice before the real thing.',
+    pitch: 'A resume that reads well and a portfolio that shows the work, so your proof is ready when someone asks.',
     scribble: 'proof > promises',
     links: [
       { label: 'Resume builder', to: '/job-prep/resume-builder', note: 'A clean PDF in minutes' },
       { label: 'Portfolio', to: '/job-prep/portfolio', note: 'Show the work, not claims' },
-      { label: 'Mock interviews', to: '/job-prep/mock-interview', note: 'Practise before it counts' },
-      { label: 'Projects', to: '/job-prep/projects', note: 'Build things worth showing' },
     ] },
   { id: 'hackathons', no: '03', label: 'Hackathons', to: '/h', hl: 'var(--r-hl-green)',
     pitch: 'Register, team up and submit before the deadline. Judges score the work and every result gets a certificate anyone can verify.',

@@ -88,6 +88,13 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSwitchToLogin, transparent = 
 
     const isInstitution = selectedRole === 'institution';
 
+    // Builders and organizers share this form; the switch just sets ?role= (judges arrive by invite)
+    const setAccountType = (role: 'student' | 'institution') => {
+        const q = new URLSearchParams(location.search);
+        if (role === 'student') q.delete('role'); else q.set('role', role);
+        navigate({ pathname: location.pathname, search: q.toString() ? `?${q}` : '' }, { replace: true });
+    };
+
     const handleSignup = async (e: React.FormEvent) => {
         e.preventDefault();
 
@@ -178,6 +185,28 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSwitchToLogin, transparent = 
                             {error && (
                                 <div className="mb-4 p-3 bg-red-50 text-red-500 text-xs rounded-lg border border-red-100 leading-relaxed">
                                     {error}
+                                </div>
+                            )}
+
+                            {selectedRole !== 'judge' && (
+                                <div className="mb-5" role="radiogroup" aria-label="Account type">
+                                    <div className="grid grid-cols-2 gap-2 rounded-2xl border-[1.5px] border-[#121212] bg-white p-1">
+                                        {([['student', 'I build', 'Join hackathons, earn proof'], ['institution', 'I host', 'Run hackathons for a college or company']] as const).map(([role, label, note]) => {
+                                            const on = (role === 'institution') === isInstitution;
+                                            return (
+                                                <button key={role} type="button" role="radio" aria-checked={on} onClick={() => setAccountType(role)}
+                                                    className={`rounded-xl px-3 py-2.5 text-left transition-colors ${on ? 'bg-[#121212] text-white' : 'text-[#121212] hover:bg-[#F6F4EE]'}`}>
+                                                    <span className="block text-sm font-bold">{label}</span>
+                                                    <span className={`block text-[11.5px] leading-snug ${on ? 'text-white/70' : 'text-[#5E5B55]'}`}>{note}</span>
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                    {isInstitution && (
+                                        <p className="mt-2 text-[12.5px] leading-snug text-[#5E5B55]">
+                                            Organizer accounts create and run hackathons. To take part in one yourself, use a separate builder account.
+                                        </p>
+                                    )}
                                 </div>
                             )}
 

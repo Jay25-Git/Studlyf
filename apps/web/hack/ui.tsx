@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import './hack.css';
 
@@ -172,8 +172,9 @@ export function CopyButton({ text, label = 'Copy' }: { text: string; label?: str
 
 /** Role gate for the hackathon area: sends visitors to log in and come back. */
 export function NeedRole({ role: need, children }: { role: 'institution' | 'judge' | 'any'; children: React.ReactNode }) {
-  const { user, role, loading } = useAuth() as any;
+  const { user, role, loading, logout } = useAuth() as any;
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   if (loading) return <Shell><div className="sec"><Loading /></div></Shell>;
   if (!user) {
     return (
@@ -198,9 +199,19 @@ export function NeedRole({ role: need, children }: { role: 'institution' | 'judg
           <div className="stack" style={{ textAlign: 'center', justifyItems: 'center' }}>
             <h1 className="h2">Not for this account.</h1>
             <p className="lede">
-              {need === 'institution' ? 'Only organizer accounts can host hackathons.' : 'Only judge accounts can open the judging portal.'}
+              {need === 'institution'
+                ? 'Hosting needs an organizer account. Builder accounts take part in hackathons; organizer accounts create and run them.'
+                : 'The judging portal opens from the invite an organizer sends you.'}
               {' '}You're signed in as {user.email}.
             </p>
+            <div className="hrow" style={{ justifyContent: 'center' }}>
+              {need === 'institution' && (
+                <button className="btn g" type="button" onClick={async () => { await logout(); navigate('/signup?role=institution'); }}>
+                  Create an organizer account
+                </button>
+              )}
+              <Link className="btn" to="/h">See live hackathons</Link>
+            </div>
           </div>
         </div>
       </Shell>

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 const items = [
   { key: 'home', label: 'Home', route: '/', icon: '🏠' },
-  { key: 'learn', label: 'Learn', route: '/learn/courses-overview', icon: '📚' },
+  { key: 'learn', label: 'Learn', route: '/roadmaps', icon: '📚' },
   { key: 'jobs', label: 'Jobs', route: '/opportunities', icon: '💼' },
   { key: 'sign-in', label: 'Sign In', route: '/login', icon: '🔐' },
   { key: 'get', label: 'Get Studlyf', route: '/signup', icon: '✨' },
