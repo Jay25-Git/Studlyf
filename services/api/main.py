@@ -891,6 +891,7 @@ from routes import studott_routes
 from routes import talent_routes, hr_invitation_routes, builder_dashboard_routes
 from routes import project_contribution_routes
 from routes import organizer_approval_routes, organizer_results_routes
+from routes import proof_routes, hire_routes
 from routes.organizer_approval_routes import organizer_write_guard
 
 import hackathon_integration_routes
@@ -988,6 +989,9 @@ app.include_router(organizer_approval_routes.router)
 app.include_router(organizer_results_routes.router)
 from routes import student_host_routes
 app.include_router(student_host_routes.router)
+app.include_router(proof_routes.router)
+app.include_router(hire_routes.router)
+app.include_router(hire_routes.jobs_router)
 
 
 
@@ -6488,7 +6492,8 @@ class UserLogin(BaseModel):
 # Roles the public signup accepts: what SignupForm sends (?role=student|institution|judge) plus the model
 # default. Mapped case-insensitively to the stored spelling. Privileged roles (admin, super_admin, ...)
 # are only ever assigned out of band.
-SIGNUP_ROLES = {"student": "student", "institution": "institution", "judge": "judge", "participant": "Participant"}
+SIGNUP_ROLES = {"student": "student", "institution": "institution", "judge": "judge", "participant": "Participant",
+                "recruiter": "recruiter"}
 
 # In-memory stores for Reset Tokens
 reset_tokens = {} # email: {token, expiry}
@@ -7076,6 +7081,12 @@ async def signup(user_data: UserSignup, request: Request):
             "graduation_year": user_data.graduation_year,
             "created_at": datetime.now(timezone.utc).isoformat()
         }
+        if user_data.role == "recruiter":
+            # Hiring teams: the company name becomes their STUDLYF Hire org (routes/hire_routes.py)
+            company = (user_data.institution_name or "").strip()[:120]
+            if not company:
+                raise HTTPException(status_code=400, detail="Add your company name.")
+            user_doc.update({"company_name": company, "college_name": None, "graduation_year": None})
     await users_col.insert_one({**user_doc, "email_verified": False})
 
     verification_token = secrets.token_urlsafe(32)
