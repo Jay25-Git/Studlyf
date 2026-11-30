@@ -105,6 +105,21 @@ const HackHostManage = lazy(() => import('./hack/Host').then((m) => ({ default: 
 const HackEndorse = lazy(() => import('./hack/trust').then((m) => ({ default: m.EndorsePage })));
 const HackAdminReviews = lazy(() => import('./hack/trust').then((m) => ({ default: m.AdminReviews })));
 const HackJudge = lazy(() => import('./hack/Judge'));
+// Proof profiles, proof cards and the jobs board (builder side)
+const ProofPage = lazy(() => import('./proof/Proof').then((m) => ({ default: m.ProofPage })));
+const ProofCardPage = lazy(() => import('./proof/Proof').then((m) => ({ default: m.CardPage })));
+const JobsPage = lazy(() => import('./proof/Jobs').then((m) => ({ default: m.JobsPage })));
+const JobDetailPage = lazy(() => import('./proof/Jobs').then((m) => ({ default: m.JobDetailPage })));
+// STUDLYF Hire (recruiter side)
+const HireLanding = lazy(() => import('./hire/HireMore').then((m) => ({ default: m.HireLanding })));
+const HireHome = lazy(() => import('./hire/Hire').then((m) => ({ default: m.HireHome })));
+const HireJobs = lazy(() => import('./hire/Hire').then((m) => ({ default: m.HireJobs })));
+const HireJobForm = lazy(() => import('./hire/Hire').then((m) => ({ default: m.HireJobForm })));
+const HireJob = lazy(() => import('./hire/Hire').then((m) => ({ default: m.HireJob })));
+const HireTalent = lazy(() => import('./hire/HireMore').then((m) => ({ default: m.HireTalent })));
+const HireInbox = lazy(() => import('./hire/HireMore').then((m) => ({ default: m.HireInbox })));
+const HireBilling = lazy(() => import('./hire/HireMore').then((m) => ({ default: m.HireBilling })));
+const HireSettings = lazy(() => import('./hire/HireMore').then((m) => ({ default: m.HireSettings })));
 const EventPackagePage = lazy(() => import('./pages/events/EventPackagePage'));
 const EventQuizPage = lazy(() => import('./pages/events/EventQuizPage'));
 const ParticipantCardPage = lazy(() => import('./pages/events/ParticipantCardPage'));
@@ -180,6 +195,8 @@ const App: React.FC = () => {
   const isHome = pathname === '/classic';
   // The hackathon area (apps/web/hack) brings its own header and footer
   const isHackArea = pathname === '/h' || pathname.startsWith('/h/') || pathname.startsWith('/verify');
+  // STUDLYF Hire has its own app chrome (apps/web/hire)
+  const isHire = pathname === '/hire' || pathname.startsWith('/hire/');
   const isResume = pathname.startsWith('/job-prep/resume-builder') || pathname.startsWith('/resume-builder') || pathname.startsWith('/resume');
 
   const isVisualizer =
@@ -200,7 +217,13 @@ const App: React.FC = () => {
     if (!pathname) return;
 
     // Public evaluation + judge invitation + the hackathon area handle their own access (no role redirect)
-    if (pathname.startsWith('/evaluate/') || pathname.startsWith('/judge-invitation') || pathname === '/h' || pathname.startsWith('/h/') || pathname.startsWith('/verify')) {
+    if (pathname.startsWith('/evaluate/') || pathname.startsWith('/judge-invitation') || pathname === '/h' || pathname.startsWith('/h/') || pathname.startsWith('/verify')
+      || pathname.startsWith('/hire') || pathname.startsWith('/card/') || pathname.startsWith('/jobs')) {
+      return;
+    }
+    // Hiring teams live in STUDLYF Hire
+    if (user && role === 'recruiter' && pathname.startsWith('/dashboard')) {
+      navigate('/hire/app', { replace: true });
       return;
     }
 
@@ -321,7 +344,8 @@ const App: React.FC = () => {
           !isOpportunityDetail &&
           !pathname.startsWith('/evaluate/') &&
           !pathname.startsWith('/institution-dashboard') &&
-          !pathname.startsWith('/judge-portal');
+          !pathname.startsWith('/judge-portal') &&
+          !isHire;
 
         return showNav && <TopBar />;
       })()}
@@ -506,6 +530,21 @@ const App: React.FC = () => {
             <Route path="/h/admin/reviews" element={<HackAdminReviews />} />
             <Route path="/h/results/:id" element={<HackResults />} />
             <Route path="/h/:id" element={<HackBuilder />} />
+            <Route path="/proof" element={<ProofPage />} />
+            <Route path="/card/:id" element={<ProofCardPage />} />
+            <Route path="/jobs" element={<JobsPage />} />
+            <Route path="/jobs/:id" element={<JobDetailPage />} />
+            <Route path="/hire" element={<HireLanding />} />
+            <Route path="/hire/app" element={<HireHome />} />
+            <Route path="/hire/app/jobs" element={<HireJobs />} />
+            <Route path="/hire/app/jobs/new" element={<HireJobForm />} />
+            <Route path="/hire/app/jobs/:id" element={<HireJob />} />
+            <Route path="/hire/app/jobs/:id/edit" element={<HireJobForm />} />
+            <Route path="/hire/app/talent" element={<HireTalent />} />
+            <Route path="/hire/app/inbox" element={<HireInbox />} />
+            <Route path="/hire/app/inbox/:id" element={<HireInbox />} />
+            <Route path="/hire/app/billing" element={<HireBilling />} />
+            <Route path="/hire/app/settings" element={<HireSettings />} />
             <Route path="/verify" element={<HackVerify />} />
             <Route path="/verify/:id" element={<HackVerify />} />
             <Route path="/resume/:shareId" element={<PublicResumeView />} />
@@ -619,7 +658,7 @@ const App: React.FC = () => {
       </main>
 
       <SmoothScroll />
-      {!isHackArea && pathname !== '/' && <RightHoverPanel />}
+      {!isHackArea && !isHire && pathname !== '/' && <RightHoverPanel />}
 
       {(() => {
         const isOpportunityDetail =
@@ -634,7 +673,8 @@ const App: React.FC = () => {
           isAdmin ||
           pathname.startsWith('/evaluate/') ||
           pathname.startsWith('/institution-dashboard') ||
-          pathname.startsWith('/judge-portal');
+          pathname.startsWith('/judge-portal') ||
+          isHire;
 
         return !hideFooter && <ReceiptFooter />;
       })()}

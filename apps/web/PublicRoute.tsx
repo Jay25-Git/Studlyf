@@ -24,6 +24,9 @@ const PublicRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         if (role === 'super_admin' || role === 'admin') {
             return <Navigate to="/admin" replace />;
         }
+        if (role === 'recruiter') {
+            return <Navigate to="/hire/app" replace />;
+        }
         if (role === 'hiring_partner') {
             return <Navigate to="/dashboard/partner" replace />;
         }

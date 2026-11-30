@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { API_BASE_URL } from './apiConfig';
 
-export type UserRole = 'super_admin' | 'admin' | 'mentor' | 'hiring_partner' | 'student' | 'institution' | 'judge';
+export type UserRole = 'super_admin' | 'admin' | 'mentor' | 'hiring_partner' | 'student' | 'institution' | 'judge' | 'recruiter';
 
 interface User {
     email: string;
@@ -49,7 +49,7 @@ const USER_ROLES: readonly UserRole[] = [
     'hiring_partner',
     'student',
     'institution',
-    'judge'
+    'judge', 'recruiter'
 ];
 
 const validateRole = (role: unknown): UserRole | null => {

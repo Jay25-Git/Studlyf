@@ -47,6 +47,7 @@ export const api = {
   get: <T = any>(path: string) => request<T>('GET', path),
   post: <T = any>(path: string, body?: unknown) => request<T>('POST', path, body ?? {}),
   patch: <T = any>(path: string, body?: unknown) => request<T>('PATCH', path, body ?? {}),
+  put: <T = any>(path: string, body?: unknown) => request<T>('PUT', path, body ?? {}),
   del: <T = any>(path: string) => request<T>('DELETE', path),
   /** GET that resolves to null on 404 (resource not there yet), throws otherwise. */
   maybe: async <T = any>(path: string): Promise<T | null> => {

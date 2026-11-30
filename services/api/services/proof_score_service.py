@@ -210,7 +210,13 @@ STACK_ALIASES = {
     "django": "Django", "flask": "Flask", "fastapi": "FastAPI", "mongodb": "MongoDB", "postgresql": "PostgreSQL",
     "mysql": "MySQL", "docker": "Docker", "kubernetes": "Kubernetes", "aws": "AWS", "flutter": "Flutter",
     "tailwindcss": "Tailwind CSS", "tensorflow": "TensorFlow", "pytorch": "PyTorch", "solidity": "Solidity",
-    "jupyter notebook": "Python", "mysql/sql": "SQL", "sql": "SQL",
+    "jupyter notebook": "Python", "mysql/sql": "SQL", "sql": "SQL", "android": "Android", "ios": "iOS",
+    "express": "Express", "nestjs": "NestJS", "nuxt": "Nuxt", "svelte": "Svelte", "rails": "Rails", "laravel": "Laravel",
+    "spring boot": "Spring Boot", "react native": "React Native", "scikit-learn": "scikit-learn", "pandas": "pandas",
+    "opencv": "OpenCV", "langchain": "LangChain", "llm": "LLMs", "machine learning": "Machine learning",
+    "deep learning": "Deep learning", "redis": "Redis", "firebase": "Firebase", "supabase": "Supabase", "gcp": "GCP",
+    "azure": "Azure", "graphql": "GraphQL", "web3": "Web3", "ethereum": "Ethereum", "unity": "Unity", "threejs": "Three.js",
+    "electron": "Electron", "tauri": "Tauri", "fastapi": "FastAPI",
 }
 
 
@@ -223,7 +229,10 @@ def normalize_stack(name: str) -> str:
         return "Python"
     if low.startswith("java ") or low == "java":
         return "Java"
-    return STACK_ALIASES.get(low, n[:40])
+    if low in STACK_ALIASES:
+        return STACK_ALIASES[low]
+    # GitHub topics arrive lowercase; show unknown ones capitalised
+    return (n[:1].upper() + n[1:])[:40] if n.islower() else n[:40]
 
 
 def tech_stacks(gh: Optional[dict], lc: Optional[dict], cf: Optional[dict], skills_detailed: list) -> list:

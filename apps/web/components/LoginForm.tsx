@@ -94,6 +94,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSwitchToSignup, transparent = f
             if (data.user.role === 'super_admin' || data.user.role === 'admin') navigate('/admin');
             else if (data.user.role === 'institution') navigate('/institution-dashboard?post=true');
             else if (data.user.role === 'judge') navigate('/judge-portal');
+            else if (data.user.role === 'recruiter') navigate('/hire/app');
             else navigate('/'); // builders land on the home page
             } else {
                 const detail = data.detail || 'Login failed. Please check your credentials.';

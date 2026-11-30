@@ -112,6 +112,7 @@ export const SECTIONS: Section[] = [
     links: [
       { label: 'Resume builder', to: '/job-prep/resume-builder', note: 'A clean PDF in minutes' },
       { label: 'Portfolio', to: '/job-prep/portfolio', note: 'Show the work, not claims' },
+      { label: 'Proof & score', to: '/proof', note: 'GitHub, LeetCode, your proof card' },
     ] },
   { id: 'hackathons', no: '03', label: 'Hackathons', to: '/h', hl: 'var(--r-hl-green)',
     pitch: 'Register, team up and submit before the deadline. Judges score the work and every result gets a certificate anyone can verify.',
@@ -125,6 +126,7 @@ export const SECTIONS: Section[] = [
     pitch: 'Internships and jobs from companies that care what you have built. Track every application in one list.',
     scribble: 'apply with proof',
     links: [
+      { label: 'Jobs on STUDLYF Hire', to: '/jobs', note: 'Apply with your proof card' },
       { label: 'Jobs & internships', to: '/opportunities', note: 'Apply in a few clicks' },
       { label: 'My applications', to: '/opportunities/my-applications', note: 'Every status in one list' },
       { label: 'Scholarships', to: '/scholarships', note: 'Funding with clear deadlines' },
@@ -136,6 +138,7 @@ export const SECTIONS: Section[] = [
     links: [
       { label: 'The feed', to: '/community', note: 'Projects, questions, wins' },
       { label: 'Top builders', to: '/community/top-builders', note: 'Ranked by the work' },
+      { label: 'For hiring teams', to: '/hire', note: 'Hire builders by their proof' },
       { label: 'Blog', to: '/blog', note: 'Guides for your first role' },
     ] },
   { id: 'studott', no: '06', label: 'STUDOTT', to: '/studott', hl: 'var(--r-hl-yellow)',

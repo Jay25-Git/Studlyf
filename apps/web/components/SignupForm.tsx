@@ -87,9 +87,11 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSwitchToLogin, transparent = 
     }
 
     const isInstitution = selectedRole === 'institution';
+    const isRecruiter = selectedRole === 'recruiter';
+    const hasOrg = isInstitution || isRecruiter;
 
-    // Builders and organizers share this form; the switch just sets ?role= (judges arrive by invite)
-    const setAccountType = (role: 'student' | 'institution') => {
+    // Builders, organizers and hiring teams share this form; the switch just sets ?role= (judges arrive by invite)
+    const setAccountType = (role: 'student' | 'institution' | 'recruiter') => {
         const q = new URLSearchParams(location.search);
         if (role === 'student') q.delete('role'); else q.set('role', role);
         navigate({ pathname: location.pathname, search: q.toString() ? `?${q}` : '' }, { replace: true });
@@ -124,7 +126,7 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSwitchToLogin, transparent = 
                      full_name: fullName,
                      phone,
                      role: selectedRole,
-                     institution_name: isInstitution ? institutionName : undefined,
+                     institution_name: hasOrg ? institutionName : undefined,
                  }),
             });
 
@@ -190,9 +192,9 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSwitchToLogin, transparent = 
 
                             {selectedRole !== 'judge' && (
                                 <div className="mb-5" role="radiogroup" aria-label="Account type">
-                                    <div className="grid grid-cols-2 gap-2 rounded-2xl border-[1.5px] border-[#121212] bg-white p-1">
-                                        {([['student', 'I build', 'Join hackathons, earn proof'], ['institution', 'I host', 'Run hackathons for a college or company']] as const).map(([role, label, note]) => {
-                                            const on = (role === 'institution') === isInstitution;
+                                    <div className="grid grid-cols-3 gap-2 rounded-2xl border-[1.5px] border-[#121212] bg-white p-1">
+                                        {([['student', 'I build', 'Join hackathons, earn proof'], ['institution', 'I host', 'Run hackathons for a college or company'], ['recruiter', 'I hire', 'Find builders by their proof']] as const).map(([role, label, note]) => {
+                                            const on = role === 'student' ? !hasOrg : role === selectedRole;
                                             return (
                                                 <button key={role} type="button" role="radio" aria-checked={on} onClick={() => setAccountType(role)}
                                                     className={`rounded-xl px-3 py-2.5 text-left transition-colors ${on ? 'bg-[#121212] text-white' : 'text-[#121212] hover:bg-[#F6F4EE]'}`}>
@@ -207,19 +209,24 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSwitchToLogin, transparent = 
                                             Organizer accounts create and run hackathons. To take part in one yourself, use a separate builder account.
                                         </p>
                                     )}
+                                    {isRecruiter && (
+                                        <p className="mt-2 text-[12.5px] leading-snug text-[#5E5B55]">
+                                            Hiring accounts post jobs and search builders by verified work. Your company name becomes your hiring team.
+                                        </p>
+                                    )}
                                 </div>
                             )}
 
                             {/* ── Fields grid ── */}
                             <div className={fieldGrid}>
-                                {isInstitution && (
+                                {hasOrg && (
                                     <div className="md:col-span-2">
-                                        <label className={labelClasses}>Institution Name</label>
+                                        <label className={labelClasses}>{isRecruiter ? 'Company Name' : 'Institution Name'}</label>
                                         <div className="relative">
                                             <Building2 className="absolute left-3 top-3.5 text-gray-300" size={18} />
                                             <input
                                                 type="text"
-                                                placeholder="e.g. IIT Delhi"
+                                                placeholder={isRecruiter ? 'e.g. Acme Robotics' : 'e.g. IIT Delhi'}
                                                 className={`${inputBase} pl-10`}
                                                 value={institutionName}
                                                 onChange={(e) => setInstitutionName(e.target.value)}
