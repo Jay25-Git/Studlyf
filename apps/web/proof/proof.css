@@ -58,8 +58,8 @@
 }
 .pc-stamp.claim { color: #D13B29; }
 @media (max-width: 460px) {
-  .pc-wrap { padding: 10px 0; transform-origin: top left; }
-  .pc { width: calc(100vw - 36px); max-width: 400px; padding: 22px 18px 18px; }
+  .pc-wrap { display: block; padding: 10px 0; }
+  .pc { width: 100%; max-width: 400px; padding: 22px 16px 18px; }
   .pc-stack { grid-template-columns: 84px 1fr 52px; }
 }
 
