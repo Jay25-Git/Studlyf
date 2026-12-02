@@ -20,14 +20,23 @@ export function SmoothScroll() {
   const lenis = useRef<Lenis | null>(null);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const l = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 0.95 });
+    // allowNestedScroll: drawers, modals and other inner scroll areas scroll themselves instead of the page
+    const l = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 0.95, allowNestedScroll: true });
     lenis.current = l;
     activeLenis = l;
     if (import.meta.env.DEV) (window as any).__lenis = l; // lets dev tooling drive the scroll
     let raf = 0;
     const loop = (t: number) => { l.raf(t); raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); l.destroy(); lenis.current = null; activeLenis = null; };
+    // Modals lock the page with body { overflow: hidden }, which Lenis ignores: pause it while they do
+    const syncLock = () => {
+      const locked = document.body.style.overflow === 'hidden' || document.documentElement.style.overflow === 'hidden';
+      if (locked) l.stop(); else l.start();
+    };
+    const mo = new MutationObserver(syncLock);
+    mo.observe(document.body, { attributes: true, attributeFilter: ['style'] });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+    return () => { mo.disconnect(); cancelAnimationFrame(raf); l.destroy(); lenis.current = null; activeLenis = null; };
   }, []);
   useEffect(() => { lenis.current?.scrollTo(0, { immediate: true }); }, [pathname]);
   return null;

@@ -35,6 +35,9 @@
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+/* A modal is open (Lenis stopped): freeze the page so a panel that hits its end can't chain-scroll it */
+html.lenis.lenis-stopped { overflow: clip; overscroll-behavior: none; }
+html.lenis.lenis-stopped * { overscroll-behavior: contain; }
 
 body {
   /* faint ruled-notebook lines: calm enough to read on */
