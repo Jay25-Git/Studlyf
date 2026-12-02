@@ -1,9 +1,10 @@
 /**
  * Login intro, "send your proof": a proof card prints as you type, folds into a paper plane,
  * circles a dotted globe on a glowing trail and lands with a hiring team, where a pin pops up.
- * Then "Explore STUDLYF" scrolls into the product story. It plays by itself on arrival; people
- * can also edit the note and send it again, and drag the globe to turn it.
- * Reduced motion: no fold or flight, the globe stands still with the pin already shown.
+ * Then "Explore STUDLYF" scrolls into the product story. The whole thing is scroll-driven: the frame
+ * pins, and scrolling types the note, folds the card, flies the plane and turns the globe; scrolling
+ * back rewinds it. The buttons just move the scroll. The globe can also be dragged.
+ * Reduced motion: no pin, the finished state shows still.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -14,7 +15,6 @@ type Phase = 'typing' | 'ready' | 'folding' | 'flying' | 'landed';
 
 const NOTE = 'Shipped a campus food-waste tracker in React + FastAPI. Ranked #2 of 214 teams at Code for Campus. Judged on the work, not the résumé.';
 const DEST = { city: 'Bengaluru', lat: 12.97, lon: 77.59 };
-const FLIGHT_MS = 4300;
 const R = 1.6;
 
 /* rough continent outlines (lon, lat) for the dot globe */
@@ -53,17 +53,24 @@ const Sparkle = ({ className = '' }: { className?: string }) => (
   <svg className={className} viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0c1.6 10.4 9.6 18.4 20 20-10.4 1.6-18.4 9.6-20 20-1.6-10.4-9.6-18.4-20-20C10.4 18.4 18.4 10.4 20 0z" fill="currentColor" /></svg>
 );
 
+/* scroll map, as fractions of the pinned section */
+const P_TYPE: [number, number] = [0.02, 0.2];
+const P_FOLD: [number, number] = [0.22, 0.34];
+const P_LAUNCH: [number, number] = [0.33, 0.4];
+const P_FLY: [number, number] = [0.38, 0.85];
+const P_LAND = 0.86;
+const span = (p: number, [a, b]: [number, number]) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+const easeIO = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
 export function ProofFlight({ onExplore }: { onExplore?: () => void }) {
   const wrap = useRef<HTMLElement>(null);
   const mount = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
-  const api = useRef<{ fly: () => void; reset: () => void } | null>(null);
-  const touched = useRef(false);
-  const [text, setText] = useState('');
+  const [typed, setTyped] = useState(0);
   const [phase, setPhase] = useState<Phase>('typing');
   const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* the three.js globe, plane and trail */
+  /* the three.js globe, plane and trail, all driven by scroll progress */
   useEffect(() => {
     const host = mount.current, sec = wrap.current;
     if (!host || !sec) return;
@@ -75,17 +82,15 @@ export function ProofFlight({ onExplore }: { onExplore?: () => void }) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-    camera.position.set(0, 0, 7.4);
     const globe = new THREE.Group();
     scene.add(globe);
 
     globe.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.995, 64, 64), new THREE.MeshBasicMaterial({ color: 0x07100b })));
-    const atmos = new THREE.Mesh(new THREE.SphereGeometry(R * 1.1, 64, 64), new THREE.ShaderMaterial({
+    scene.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.1, 64, 64), new THREE.ShaderMaterial({
       uniforms: { c: { value: glow } }, side: THREE.BackSide, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false,
       vertexShader: 'varying vec3 n; void main(){ n = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
       fragmentShader: 'uniform vec3 c; varying vec3 n; void main(){ float i = pow(max(0.0, 0.62 - dot(n, vec3(0.0,0.0,1.0))), 4.0); gl_FragColor = vec4(c, 1.0) * i * 0.9; }',
-    }));
-    scene.add(atmos);
+    })));
 
     // land as dots on a Fibonacci sphere
     const pts: number[] = [];
@@ -93,7 +98,7 @@ export function ProofFlight({ onExplore }: { onExplore?: () => void }) {
     for (let i = 0; i < N; i++) {
       const y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y * y), th = i * 2.399963;
       const lat = (Math.asin(y) * 180) / Math.PI;
-      let lon = ((Math.atan2(Math.sin(th) * rad, Math.cos(th) * rad) * 180) / Math.PI);
+      const lon = (Math.atan2(Math.sin(th) * rad, Math.cos(th) * rad) * 180) / Math.PI;
       if (!isLand(lon, lat)) continue;
       const v = toVec(lat, lon, R * 1.002);
       pts.push(v.x, v.y, v.z);
@@ -110,8 +115,7 @@ export function ProofFlight({ onExplore }: { onExplore?: () => void }) {
     // yaw that puts the destination in front, and a tilt that lifts it above the composer
     const yawTo = Math.atan2(-destLocal.x, destLocal.z);
     const TILT = -0.36;
-    let yaw = yawTo + 1.4, drag = 0;
-    globe.rotation.set(TILT, yaw, 0);
+    const yawIdle = (p: number) => yawTo + 1.7 - p * 1.6; // the globe turns as you scroll in
 
     // paper plane
     const planeGeo = new THREE.BufferGeometry();
@@ -124,68 +128,42 @@ export function ProofFlight({ onExplore }: { onExplore?: () => void }) {
       1, 1, 1, .86, .85, .82, .95, .94, .9, 1, 1, 1, .95, .94, .9, .86, .85, .82, .8, .79, .76, .7, .69, .66, .62, .61, .58,
     ], 3));
     const plane = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
-    plane.scale.setScalar(1.5);
     plane.visible = false;
     scene.add(plane);
 
-    // flight path (world space), built from where the destination will be when we land
-    let curve: THREE.CatmullRomCurve3 | null = null;
-    let trail: THREE.Mesh | null = null, halo: THREE.Mesh | null = null;
+    // flight path in world space, ending where the destination sits once the globe has turned to it
+    const m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(TILT, yawTo, 0));
+    const u = destLocal.clone().applyMatrix4(m).normalize();
+    const n = new THREE.Vector3().crossVectors(u, new THREE.Vector3(0.9, 0.5, 0.15).normalize()).normalize();
+    const w = new THREE.Vector3().crossVectors(n, u).normalize();
+    const list: THREE.Vector3[] = [];
+    const T0 = -Math.PI * 2.3;
+    for (let i = 0; i <= 160; i++) {
+      const f = i / 160, th = T0 * (1 - f);
+      const r = R * (1.42 - 0.42 * smooth(Math.max(0, (f - 0.78) / 0.22)));
+      list.push(u.clone().multiplyScalar(Math.cos(th)).add(w.clone().multiplyScalar(Math.sin(th))).multiplyScalar(r));
+    }
+    const curve = new THREE.CatmullRomCurve3(list);
     const SEG = 420;
-    const buildPath = () => {
-      const m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(TILT, yawTo, 0));
-      const u = destLocal.clone().applyMatrix4(m).normalize();
-      const n = new THREE.Vector3().crossVectors(u, new THREE.Vector3(0.9, 0.5, 0.15).normalize()).normalize();
-      const w = new THREE.Vector3().crossVectors(n, u).normalize();
-      const list: THREE.Vector3[] = [];
-      const T0 = -Math.PI * 2.3;
-      for (let i = 0; i <= 160; i++) {
-        const f = i / 160, th = T0 * (1 - f);
-        const r = R * (1.42 - 0.42 * smooth(Math.max(0, (f - 0.78) / 0.22)));
-        list.push(u.clone().multiplyScalar(Math.cos(th)).add(w.clone().multiplyScalar(Math.sin(th))).multiplyScalar(r));
-      }
-      curve = new THREE.CatmullRomCurve3(list);
-      [trail, halo].forEach((m2) => { if (m2) { scene.remove(m2); m2.geometry.dispose(); } });
-      trail = new THREE.Mesh(new THREE.TubeGeometry(curve, SEG, 0.011, 6, false), new THREE.MeshBasicMaterial({ color: glow, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
-      halo = new THREE.Mesh(new THREE.TubeGeometry(curve, SEG, 0.04, 8, false), new THREE.MeshBasicMaterial({ color: glow, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false }));
-      trail.geometry.setDrawRange(0, 0); halo.geometry.setDrawRange(0, 0);
-      scene.add(trail, halo);
-    };
+    const trailMat = new THREE.MeshBasicMaterial({ color: glow, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+    const haloMat = new THREE.MeshBasicMaterial({ color: glow, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false });
+    const trail = new THREE.Mesh(new THREE.TubeGeometry(curve, SEG, 0.011, 6, false), trailMat);
+    const halo = new THREE.Mesh(new THREE.TubeGeometry(curve, SEG, 0.04, 8, false), haloMat);
+    scene.add(trail, halo);
 
-    let mode: 'idle' | 'fly' | 'landed' = reduce ? 'landed' : 'idle';
-    let flyStart = 0, yawFrom = yaw, landedAt = 0, reveal = reduce ? 1 : 0.45;
-    if (reduce) { yaw = yawTo; }
-
-    api.current = {
-      fly: () => {
-        buildPath();
-        mode = 'fly'; flyStart = performance.now(); yawFrom = yaw + drag; drag = 0;
-        // turn the short way round to the destination
-        while (yawFrom - yawTo > Math.PI) yawFrom -= Math.PI * 2;
-        while (yawTo - yawFrom > Math.PI) yawFrom += Math.PI * 2;
-        plane.visible = true;
-      },
-      reset: () => {
-        mode = 'idle'; plane.visible = false;
-        [trail, halo].forEach((m2) => m2 && (m2.visible = false));
-        pinRef.current?.classList.remove('show');
-      },
-    };
-
-    // drag to turn the globe
-    let down: number | null = null, base = 0;
+    // drag to turn the globe (adds to the scroll-driven turn)
+    let down: number | null = null, base = 0, drag = 0;
     const el = renderer.domElement;
     const onDown = (e: PointerEvent) => { down = e.clientX; base = drag; el.setPointerCapture(e.pointerId); };
-    const onMove = (e: PointerEvent) => { if (down !== null && mode !== 'fly') drag = base + (e.clientX - down) * 0.006; };
+    const onMove = (e: PointerEvent) => { if (down !== null) drag = base + (e.clientX - down) * 0.006; };
     const onUp = () => { down = null; };
     el.addEventListener('pointerdown', onDown); el.addEventListener('pointermove', onMove); el.addEventListener('pointerup', onUp); el.addEventListener('pointercancel', onUp);
 
     const size = () => {
-      const w = host.clientWidth, h = host.clientHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.position.z = w < 640 ? 11.5 : 9.4;
-      camera.position.y = w < 640 ? 0.55 : -0.1;
+      const cw = host.clientWidth, ch = host.clientHeight;
+      renderer.setSize(cw, ch, false);
+      camera.aspect = cw / ch;
+      camera.position.set(0, cw < 640 ? 0.55 : -0.1, cw < 640 ? 11.5 : 9.4);
       camera.updateProjectionMatrix();
     };
     size();
@@ -196,143 +174,148 @@ export function ProofFlight({ onExplore }: { onExplore?: () => void }) {
     io.observe(sec);
 
     const tmp = new THREE.Vector3(), next = new THREE.Vector3();
-    let raf = 0, last = performance.now();
+    let raf = 0, last = performance.now(), sp = -1, lastTyped = -1, lastPhase = '';
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
       const dt = Math.min(64, now - last); last = now;
       if (!visible) return;
-      reveal += ((mode === 'idle' ? 0.55 : 1) - reveal) * Math.min(1, dt * 0.004);
-      host.style.setProperty('--reveal', reveal.toFixed(3));
 
-      if (mode === 'idle' && !reduce) yaw += dt * 0.00012;
-      if (mode === 'fly' && curve && trail && halo) {
-        const f = Math.min(1, (now - flyStart) / FLIGHT_MS);
-        const e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
-        yaw = yawFrom + (yawTo - yawFrom) * smooth(Math.min(1, f / 0.7));
+      // scroll progress through the pinned section, eased so wheel steps glide
+      let target = 1;
+      if (!reduce) {
+        const r = sec.getBoundingClientRect();
+        const run = sec.offsetHeight - window.innerHeight;
+        target = run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0;
+      }
+      sp = sp < 0 ? target : sp + (target - sp) * Math.min(1, dt * 0.01);
+      const p = sp;
+
+      // DOM side: typing, fold, launch, status
+      const t = Math.round(span(p, P_TYPE) * NOTE.length);
+      if (t !== lastTyped) { lastTyped = t; setTyped(t); }
+      const ph: Phase = p >= P_LAND ? 'landed' : p >= P_FLY[0] ? 'flying' : p >= P_FOLD[0] ? 'folding' : p >= P_TYPE[1] ? 'ready' : 'typing';
+      if (ph !== lastPhase) { lastPhase = ph; setPhase(ph); }
+      sec.style.setProperty('--fold', easeIO(span(p, P_FOLD)).toFixed(3));
+      sec.style.setProperty('--launch', easeIO(span(p, P_LAUNCH)).toFixed(3));
+      sec.style.setProperty('--reveal', (0.45 + 0.55 * span(p, [0.16, 0.38])).toFixed(3));
+      sec.style.setProperty('--prog', p.toFixed(4));
+
+      // globe turns with scroll; during the flight it swings round to the destination
+      const e = easeIO(span(p, P_FLY));
+      let yaw: number;
+      if (p < P_FLY[0]) yaw = yawIdle(p);
+      else if (p < P_LAND) {
+        let from = yawIdle(P_FLY[0]);
+        while (from - yawTo > Math.PI) from -= Math.PI * 2;
+        while (yawTo - from > Math.PI) from += Math.PI * 2;
+        yaw = from + (yawTo - from) * smooth(Math.min(1, e / 0.7));
+      } else yaw = yawTo - (p - P_LAND) * 0.9;
+      globe.rotation.set(TILT, yaw + drag, 0);
+
+      // plane and trail
+      const flying = p > P_FLY[0] && p < P_FLY[1] + 0.01;
+      plane.visible = flying;
+      if (flying) {
         curve.getPointAt(Math.min(0.999, e), tmp);
         curve.getPointAt(Math.min(1, e + 0.004), next);
         plane.position.copy(tmp);
         plane.up.copy(tmp).normalize();
         plane.lookAt(next);
-        plane.scale.setScalar(1.5 * (1 - smooth(Math.max(0, (f - 0.9) / 0.1)) * 0.9));
-        const cnt = Math.floor(e * SEG) * 6 * 6;
-        trail.geometry.setDrawRange(0, cnt); halo.geometry.setDrawRange(0, Math.floor(e * SEG) * 8 * 6);
-        trail.visible = halo.visible = true;
-        if (f >= 1) { mode = 'landed'; landedAt = now; plane.visible = false; setPhase('landed'); pinRef.current?.classList.add('show'); }
+        plane.scale.setScalar(1.5 * (1 - smooth(Math.max(0, (e - 0.9) / 0.1)) * 0.9) * Math.min(1, span(p, [P_FLY[0], P_FLY[0] + 0.03]) * 1.4 + 0.2));
       }
-      if (mode === 'landed' && trail && halo) {
-        const k = Math.max(0, 1 - (now - landedAt) / 1800);
-        (trail.material as THREE.MeshBasicMaterial).opacity = k;
-        (halo.material as THREE.MeshBasicMaterial).opacity = 0.22 * k;
-      } else if (trail && halo) {
-        (trail.material as THREE.MeshBasicMaterial).opacity = 1;
-        (halo.material as THREE.MeshBasicMaterial).opacity = 0.22;
-      }
-      globe.rotation.set(TILT, yaw + drag, 0);
+      const segs = Math.floor(e * SEG);
+      trail.geometry.setDrawRange(0, segs * 36); halo.geometry.setDrawRange(0, segs * 48);
+      trail.visible = halo.visible = p > P_FLY[0];
+      const fade = 1 - span(p, [0.88, 0.97]);
+      trailMat.opacity = fade; haloMat.opacity = 0.22 * fade;
       destDot.scale.setScalar(1 + Math.sin(now / 260) * 0.25);
       renderer.render(scene, camera);
 
       // pin follows the destination on screen
       const pin = pinRef.current;
       if (pin) {
+        pin.classList.toggle('show', p >= P_LAND);
         globe.updateMatrixWorld();
         tmp.copy(destLocal).applyMatrix4(globe.matrixWorld);
-        const front = tmp.clone().sub(camera.position).dot(tmp.clone().normalize()) < 0;
+        const facing = tmp.clone().normalize().dot(camera.position.clone().sub(tmp).normalize()) > 0;
         tmp.project(camera);
         pin.style.transform = `translate(${((tmp.x + 1) / 2) * host.clientWidth}px, ${((1 - tmp.y) / 2) * host.clientHeight}px)`;
-        pin.style.opacity = front ? '' : '0';
+        pin.style.opacity = facing ? '' : '0';
       }
     };
     raf = requestAnimationFrame(loop);
-    if (reduce) pinRef.current?.classList.add('show');
 
     return () => {
       cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
       el.removeEventListener('pointerdown', onDown); el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerup', onUp); el.removeEventListener('pointercancel', onUp);
       scene.traverse((o: any) => { o.geometry?.dispose?.(); o.material?.dispose?.(); });
-      renderer.dispose(); el.remove(); api.current = null;
+      renderer.dispose(); el.remove();
     };
   }, [reduce]);
 
-  /* type the sample note, then send it by itself unless someone starts typing */
-  useEffect(() => {
-    if (reduce) { setText(NOTE); setPhase('landed'); return; }
-    let i = 0;
-    const id = window.setInterval(() => {
-      if (touched.current) { window.clearInterval(id); setPhase('ready'); return; }
-      i += 2; setText(NOTE.slice(0, i));
-      if (i >= NOTE.length) { window.clearInterval(id); setPhase('ready'); }
-    }, 26);
-    return () => window.clearInterval(id);
-  }, [reduce]);
-
-  const send = useCallback(() => {
-    if (phase === 'folding' || phase === 'flying' || !text.trim()) return;
-    setPhase('folding');
-    window.setTimeout(() => { setPhase('flying'); api.current?.fly(); }, 1500);
-  }, [phase, text]);
-
-  useEffect(() => {
-    if (phase !== 'ready' || touched.current) return;
-    const id = window.setTimeout(send, 900);
-    return () => window.clearTimeout(id);
-  }, [phase, send]);
-
-  const again = () => { api.current?.reset(); touched.current = true; setPhase('ready'); };
+  /* buttons move the scroll, so the story plays forward (or rewinds) */
+  const scrollToProgress = useCallback((p: number, duration = 2.6) => {
+    const sec = wrap.current;
+    if (!sec) return;
+    const y = sec.getBoundingClientRect().top + window.scrollY + p * (sec.offsetHeight - window.innerHeight);
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(y, { duration }); else window.scrollTo({ top: y, behavior: 'smooth' });
+  }, []);
   const explore = () => {
     if (onExplore) return onExplore();
     const nextEl = wrap.current?.nextElementSibling as HTMLElement | null;
     if (!nextEl) return;
     const lenis = getLenis();
-    if (lenis) lenis.scrollTo(nextEl); else nextEl.scrollIntoView({ behavior: 'smooth' });
+    if (lenis) lenis.scrollTo(nextEl, { duration: 1.6 }); else nextEl.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const text = NOTE.slice(0, typed);
   const status = phase === 'landed' ? `Landed in ${DEST.city} · 3 hiring teams opened it`
     : phase === 'flying' ? `On its way to hiring teams in ${DEST.city}`
-      : phase === 'folding' ? 'Folding your proof…' : 'Your proof, printed and checked';
+      : phase === 'folding' ? 'Folding your proof…'
+        : phase === 'ready' ? 'Your proof, printed and checked' : 'Keep scrolling to write it';
 
   return (
-    <section ref={wrap} className={`pf phase-${phase}`} aria-labelledby="pf-title">
-      <div className="pf-stage" ref={mount}>
-        <div className="pf-pin" ref={pinRef} aria-hidden="true"><span className="stem" /><span className="tag"><Sparkle className="s" />Landed in {DEST.city}</span></div>
-      </div>
+    <section ref={wrap} className={`pf phase-${phase}${reduce ? '' : ' pf-live'}`} aria-labelledby="pf-title">
+      <div className="pf-frame">
+        <div className="pf-stage" ref={mount}>
+          <div className="pf-pin" ref={pinRef} aria-hidden="true"><span className="stem" /><span className="tag"><Sparkle className="s" />Landed in {DEST.city}</span></div>
+        </div>
 
-      <div className="pf-head">
-        <h2 id="pf-title" className="pf-h">Send your proof<br /><span>around the world.</span></h2>
-        <p>Write what you built. STUDLYF checks it, signs it and puts it in front of hiring teams, wherever they are.</p>
-      </div>
+        <div className="pf-head">
+          <h2 id="pf-title" className="pf-h">Send your proof<br /><span>around the world.</span></h2>
+          <p>Write what you built. STUDLYF checks it, signs it and puts it in front of hiring teams, wherever they are.</p>
+        </div>
 
-      <div className="pf-card" aria-hidden="true">
-        <div className="pf-paper">
-          <div className="pf-paper-top">
-            <span className="date">{today()}</span>
-            <span className="stampbox"><Sparkle className="s" /></span>
-            <svg className="mark" viewBox="0 0 90 40" aria-hidden="true">{[8, 16, 24, 32].map((y) => <path key={y} d={`M0 ${y} q 11 -6 22 0 t 22 0 t 22 0 t 22 0`} fill="none" stroke="currentColor" strokeWidth="1.2" />)}<circle cx="62" cy="20" r="15" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
+        <div className="pf-card" aria-hidden="true">
+          <div className="pf-paper">
+            <div className="pf-paper-top">
+              <span className="date">{today()}</span>
+              <span className="stampbox"><Sparkle className="s" /></span>
+              <svg className="mark" viewBox="0 0 90 40" aria-hidden="true">{[8, 16, 24, 32].map((y) => <path key={y} d={`M0 ${y} q 11 -6 22 0 t 22 0 t 22 0 t 22 0`} fill="none" stroke="currentColor" strokeWidth="1.2" />)}<circle cx="62" cy="20" r="15" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
+            </div>
+            <p className="pf-note">{text}<span className="caret" /></p>
+            <p className="pf-sign">— You, builder · STUD-HACK-2026-0114</p>
           </div>
-          <p className="pf-note">{text}<span className="caret" /></p>
-          <p className="pf-sign">— You, builder · STUD-HACK-2026-0114</p>
+          <span className="flap l" /><span className="flap r" />
         </div>
-        <span className="flap l" /><span className="flap r" />
-      </div>
 
-      <div className="pf-compose">
-        <div className="pf-to"><span>To</span><span className="chip"><span className="dots"><i /><i /><i /></span>Hiring teams · {DEST.city}</span></div>
-        <label className="sr-only" htmlFor="pf-note">Your proof note</label>
-        <textarea id="pf-note" rows={2} value={text} maxLength={220}
-          onFocus={() => { touched.current = true; }}
-          onChange={(e) => { touched.current = true; setText(e.target.value); if (phase === 'typing' || phase === 'landed') setPhase('ready'); }}
-          placeholder="What did you build?" disabled={phase === 'folding' || phase === 'flying'} />
-        <div className="pf-row">
-          <span className="pf-status" aria-live="polite">{status}</span>
-          {phase === 'landed'
-            ? <button type="button" className="pf-send done" onClick={again}>Send again</button>
-            : <button type="button" className="pf-send" onClick={() => { touched.current = true; send(); }} disabled={phase === 'folding' || phase === 'flying' || !text.trim()}>
-              {phase === 'folding' || phase === 'flying' ? <>Sending<span className="spin" /></> : <>Send my proof<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg></>}
-            </button>}
+        <div className="pf-compose">
+          <div className="pf-to"><span>To</span><span className="chip"><span className="dots"><i /><i /><i /></span>Hiring teams · {DEST.city}</span></div>
+          <p className="pf-typed" aria-live="off">{text || <span className="ph">What did you build?</span>}</p>
+          <div className="pf-row">
+            <span className="pf-status" aria-live="polite">{status}</span>
+            {phase === 'landed'
+              ? <button type="button" className="pf-send done" onClick={() => scrollToProgress(0, 2)}>Send again</button>
+              : <button type="button" className="pf-send" onClick={() => scrollToProgress(P_LAND + 0.01, 4.2)} disabled={phase === 'folding' || phase === 'flying'}>
+                {phase === 'folding' || phase === 'flying' ? <>Sending<span className="spin" /></> : <>Send my proof<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg></>}
+              </button>}
+          </div>
         </div>
-      </div>
 
-      <button type="button" className="pf-explore" onClick={explore}>Explore STUDLYF <span aria-hidden="true">↓</span></button>
+        <button type="button" className="pf-explore" onClick={explore}>Explore STUDLYF <span aria-hidden="true">↓</span></button>
+        <div className="pf-progress" aria-hidden="true"><span /></div>
+      </div>
     </section>
   );
 }
