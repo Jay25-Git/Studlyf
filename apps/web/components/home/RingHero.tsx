@@ -1,8 +1,8 @@
 /**
  * Home hero: a ring of STUDLYF receipts turning in 3D around a giant running headline.
  * The headline sits inside the 3D stage at depth 0, so cards on the far side of the ring pass
- * behind the words and cards on the near side pass in front. The ring drifts on its own and
- * scrolling turns it faster. With reduced motion it stands still, front card facing you.
+ * behind the words and cards on the near side pass in front. The ring is pinned while you scroll
+ * past it and makes one full turn, so every receipt gets its moment in front. With reduced motion it stands still, front card facing you.
  */
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
@@ -28,33 +28,53 @@ export function RingHero() {
   const ringRef = useRef<HTMLDivElement>(null);
   const rowA = useRef<HTMLDivElement>(null);
   const rowB = useRef<HTMLDivElement>(null);
+  const secRef = useRef<HTMLElement>(null);
+  const countRef = useRef<HTMLSpanElement>(null);
+  const pipsRef = useRef<HTMLSpanElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const ring = ringRef.current;
-    if (!ring) return;
+    const ring = ringRef.current, sec = secRef.current;
+    if (!ring || !sec) return;
     const cards = Array.from(ring.children) as HTMLElement[];
-    const step = 360 / cards.length;
+    const n = cards.length, step = 360 / n;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let raf = 0, last = performance.now(), drift = 0;
+    let raf = 0, last = performance.now(), drift = 0, angle = 0, shown = -1;
 
-    const paint = (angle: number) => {
-      ring.style.transform = `rotateY(${-angle}deg)`;
+    const paint = (a: number, p: number) => {
+      ring.style.transform = `rotateY(${-a}deg)`;
       cards.forEach((c, i) => {
         // facing = 1 when the card looks straight at you, -1 when it is at the back
-        const facing = Math.cos(((i * step - angle) * Math.PI) / 180);
-        c.style.setProperty('--face', facing.toFixed(3));
+        c.style.setProperty('--face', Math.cos(((i * step - a) * Math.PI) / 180).toFixed(3));
       });
+      const front = ((Math.round(a / step) % n) + n) % n;
+      if (front !== shown) {
+        shown = front;
+        if (countRef.current) countRef.current.textContent = `${String(front + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+        pipsRef.current?.querySelectorAll('i').forEach((el, i) => el.classList.toggle('on', i <= front));
+      }
+      if (barRef.current) barRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
     };
 
-    if (reduce) { paint(0); return; }
+    // scroll progress through the pinned hero, 0 at the top, 1 when it lets go
+    const progress = () => {
+      const r = sec.getBoundingClientRect();
+      const run = sec.offsetHeight - window.innerHeight;
+      return run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0;
+    };
+
+    if (reduce) { paint(0, 0); return; }
 
     const tick = (now: number) => {
       const dt = Math.min(64, now - last); last = now;
-      drift += dt * 0.006; // ~6deg a second
-      const y = window.scrollY;
-      paint(drift + y * 0.09);
-      if (rowA.current) rowA.current.style.transform = `translateX(${-((drift * 2.2 + y * 0.35) % 50)}%)`;
-      if (rowB.current) rowB.current.style.transform = `translateX(${-50 + ((drift * 1.6 + y * 0.25) % 50)}%)`;
+      drift += dt * 0.001;
+      const p = progress();
+      // one turn across the pin, landing on the last receipt; ease toward it so wheel steps glide
+      const target = p * (360 - step) + Math.sin(drift * 0.8) * 4;
+      angle += (target - angle) * Math.min(1, dt * 0.009);
+      paint(angle, p);
+      if (rowA.current) rowA.current.style.transform = `translateX(${-((drift * 1.2 + p * 60) % 50)}%)`;
+      if (rowB.current) rowB.current.style.transform = `translateX(${-50 + ((drift * 0.9 + p * 45) % 50)}%)`;
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -77,7 +97,8 @@ export function RingHero() {
   );
 
   return (
-    <section className="rg-hero" aria-labelledby="rg-title">
+    <section ref={secRef} className="rg-hero" aria-labelledby="rg-title">
+      <div className="rg-pin">
       <h1 id="rg-title" className="sr-only">Your résumé says team player, passionate learner, strong communicator. Show the receipt.</h1>
       <p className="r-eyebrow rg-eyebrow">Your résumé says</p>
 
@@ -113,7 +134,15 @@ export function RingHero() {
           <Link to="/signup" className="r-btn proof">Start my receipt <span className="arr">→</span></Link>
           <Link to="/h" className="r-btn">See live hackathons</Link>
         </div>
-        <p className="r-mono text-[#4A4741]">Free for students · No credit card · Scroll to spin</p>
+        <p className="r-mono text-[#4A4741]">Free for students · No credit card</p>
+      </div>
+
+      <div className="rg-meter" aria-hidden="true">
+        <span className="r-mono">Receipt <span ref={countRef}>01 / 08</span></span>
+        <span className="rg-pips" ref={pipsRef}>{CARDS.map((c, i) => <i key={c.tag} className={i === 0 ? 'on' : ''} />)}</span>
+        <span className="rg-bar"><span ref={barRef} /></span>
+        <span className="r-mono">Keep scrolling</span>
+      </div>
       </div>
     </section>
   );

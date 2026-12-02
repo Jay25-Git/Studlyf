@@ -1,8 +1,10 @@
 /* Home ring hero. Colours come from the Receipt tokens in receipt.css. */
-.rg-hero { --ring-r: 430px; --card-w: 236px; --card-h: 330px; position: relative; padding: 112px 0 56px; overflow-x: clip; }
+.rg-hero { --ring-r: 430px; --card-w: 236px; --card-h: 330px; position: relative; height: 340vh; }
+/* pinned frame; needs overflow-x: clip (not hidden) on its ancestors, already set in styles.css */
+.rg-pin { position: sticky; top: 0; height: 100vh; min-height: 640px; display: flex; flex-direction: column; justify-content: center; padding: 78px 0 18px; overflow-x: clip; }
 .rg-eyebrow { display: flex; justify-content: center; }
 
-.rg-stage { position: relative; height: calc(var(--card-h) + 170px); margin-top: 8px; perspective: 1900px; perspective-origin: 50% 42%; }
+.rg-stage { position: relative; flex-shrink: 0; height: calc(var(--card-h) + 150px); margin-top: 8px; perspective: 1900px; perspective-origin: 50% 42%; }
 .rg-scene { position: absolute; inset: 0; transform-style: preserve-3d; }
 
 /* the running headline, at the ring's centre depth */
@@ -43,6 +45,13 @@
 .rg-copy { position: relative; z-index: 2; display: grid; justify-items: center; gap: 18px; text-align: center; margin-top: 4px; }
 .rg-copy .r-lede { max-width: 38em; }
 
-@media (max-width: 900px) { .rg-hero { --ring-r: 300px; --card-w: 190px; --card-h: 270px; padding-top: 96px; } }
+/* progress meter, same language as the story pips */
+.rg-meter { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 22px; color: var(--r-soft); }
+.rg-pips { display: flex; gap: 5px; }
+.rg-pips i { width: 11px; height: 11px; border: 1.5px solid var(--r-ink); border-radius: 3px; transition: background .2s; }
+.rg-pips i.on { background: var(--r-ink); }
+.rg-bar { width: 140px; height: 8px; border: 1.5px solid var(--r-ink); border-radius: 99px; overflow: hidden; }
+.rg-bar span { display: block; height: 100%; background: var(--r-claim); transform-origin: left; transform: scaleX(0); }
+@media (max-width: 900px) { .rg-hero { --ring-r: 300px; --card-w: 190px; --card-h: 270px; } .rg-bar, .rg-meter > .r-mono:last-child { display: none; } }
 @media (max-width: 560px) { .rg-hero { --ring-r: 210px; --card-w: 150px; --card-h: 216px; } .rg-card { padding: 12px 13px 10px; border-radius: 14px; } .rg-card .line { font-size: 11.5px; } .rg-card .tag { margin-top: 12px; } }
-@media (prefers-reduced-motion: reduce) { .rg-row.b { transform: translateX(-25%); } }
+@media (prefers-reduced-motion: reduce) { .rg-hero { height: auto; } .rg-pin { position: relative; height: auto; min-height: 0; padding-top: 112px; } .rg-meter { display: none; } .rg-row.b { transform: translateX(-25%); } }
