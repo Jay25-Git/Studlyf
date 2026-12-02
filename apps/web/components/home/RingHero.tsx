@@ -1,148 +1,143 @@
 /**
- * Home hero: a ring of STUDLYF receipts turning in 3D around a giant running headline.
- * The headline sits inside the 3D stage at depth 0, so cards on the far side of the ring pass
- * behind the words and cards on the near side pass in front. The ring is pinned while you scroll
- * past it and makes one full turn, so every receipt gets its moment in front. With reduced motion it stands still, front card facing you.
+ * Home hero, scroll-driven in two acts while the frame stays pinned:
+ *  1. A full-width hero panel (headline + buttons) tilts and shrinks into the front card of a prism.
+ *  2. The prism of tall feature cards turns, one card at a time, while a single line of large text
+ *     runs behind it. The text sits at the prism's centre depth, so side cards pass behind the words
+ *     and the front card covers them.
+ * Reduced motion: no pin, the hero panel shows as a plain section.
  */
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import './ring.css';
 
-type Tone = 'yellow' | 'green' | 'blue' | 'pink' | 'orange' | 'lilac' | 'ink' | 'slip';
-interface Card { tone: Tone; tag: string; big: string; line: string; foot: string }
+type Tone = 'ink' | 'yellow' | 'green' | 'blue' | 'pink' | 'lilac';
+interface Card { tone: Tone; tag: string; visual: React.ReactNode; lead: string; bold: string }
+
+const Arrow = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
 
 const CARDS: Card[] = [
-  { tone: 'slip', tag: 'Receipt #2026-0114', big: 'Hireable', line: '4 skills with evidence · 3 projects shipped', foot: 'Total' },
-  { tone: 'yellow', tag: 'Hackathon · Rank', big: '#2', line: 'Code for Campus 2026 · 214 teams', foot: 'Scored by 3 judges' },
-  { tone: 'green', tag: 'Skill · Python', big: 'Evaluated', line: 'Moved up from self-reported', foot: 'Proof attached' },
-  { tone: 'ink', tag: 'Résumé buzzwords', big: '0', line: '"Team player" "Passionate" shredded', foot: 'Claims removed' },
-  { tone: 'blue', tag: 'Certificate', big: 'Verified', line: 'STUD-HACK-2026-0114', foot: 'Anyone can check' },
-  { tone: 'pink', tag: 'Judge score', big: '92', line: 'Weighted rubric · out of 100', foot: 'Not your résumé' },
-  { tone: 'orange', tag: 'Project shipped', big: 'Live', line: 'Repo + demo + your role', foot: 'Evidence for 3 skills' },
-  { tone: 'lilac', tag: 'Hiring team', big: 'Invited', line: 'Matched on skills and evidence', foot: 'Found, not applied' },
+  { tone: 'ink', tag: 'Receipt', visual: <span className="rg-stamp">Hireable</span>, lead: 'Proof of work —', bold: 'not a list of claims.' },
+  { tone: 'yellow', tag: 'Hackathons', visual: <span className="rg-num">#2</span>, lead: 'Ranked by real judges —', bold: '214 teams, one rubric.' },
+  { tone: 'green', tag: 'Skills', visual: <span className="rg-num">✓</span>, lead: 'Python moves from self-reported —', bold: 'to evaluated.' },
+  { tone: 'blue', tag: 'Verify', visual: <span className="rg-field"><span className="plus">+</span><span className="ph">STUD-HACK-2026-0114</span><span className="go"><Arrow /></span></span>, lead: 'Paste a certificate ID —', bold: 'see who earned it.' },
+  { tone: 'pink', tag: 'Judges', visual: <span className="rg-num">92<small>/100</small></span>, lead: 'Scored on the work —', bold: 'not your résumé.' },
+  { tone: 'lilac', tag: 'Hiring teams', visual: <span className="rg-stamp alt">Invited</span>, lead: 'Found by recruiters —', bold: 'for what you built.' },
 ];
 
-const CLAIMS = ['Team player.', 'Passionate learner.', 'Strong communicator.', 'Quick learner.'];
+const WORDS = ['Receipts, not résumés', 'Claim less', 'Prove more', 'Scored by real judges'];
+
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const span = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 
 export function RingHero() {
-  const ringRef = useRef<HTMLDivElement>(null);
-  const rowA = useRef<HTMLDivElement>(null);
-  const rowB = useRef<HTMLDivElement>(null);
   const secRef = useRef<HTMLElement>(null);
-  const countRef = useRef<HTMLSpanElement>(null);
-  const pipsRef = useRef<HTMLSpanElement>(null);
-  const barRef = useRef<HTMLSpanElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const wordsRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const hintRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
-    const ring = ringRef.current, sec = secRef.current;
-    if (!ring || !sec) return;
+    const sec = secRef.current, stage = stageRef.current, panel = panelRef.current, ring = ringRef.current;
+    if (!sec || !stage || !panel || !ring) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    sec.classList.add('rg-live');
     const cards = Array.from(ring.children) as HTMLElement[];
     const n = cards.length, step = 360 / n;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let raf = 0, last = performance.now(), drift = 0, angle = 0, shown = -1;
-
-    const paint = (a: number, p: number) => {
-      ring.style.transform = `rotateY(${-a}deg)`;
-      cards.forEach((c, i) => {
-        // facing = 1 when the card looks straight at you, -1 when it is at the back
-        c.style.setProperty('--face', Math.cos(((i * step - a) * Math.PI) / 180).toFixed(3));
-      });
-      const front = ((Math.round(a / step) % n) + n) % n;
-      if (front !== shown) {
-        shown = front;
-        if (countRef.current) countRef.current.textContent = `${String(front + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
-        pipsRef.current?.querySelectorAll('i').forEach((el, i) => el.classList.toggle('on', i <= front));
-      }
-      if (barRef.current) barRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
-    };
-
-    // scroll progress through the pinned hero, 0 at the top, 1 when it lets go
-    const progress = () => {
-      const r = sec.getBoundingClientRect();
-      const run = sec.offsetHeight - window.innerHeight;
-      return run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0;
-    };
-
-    if (reduce) { paint(0, 0); return; }
+    let raf = 0, last = performance.now(), t = 0, sp = -1;
 
     const tick = (now: number) => {
-      const dt = Math.min(64, now - last); last = now;
-      drift += dt * 0.001;
-      const p = progress();
-      // one turn across the pin, landing on the last receipt; ease toward it so wheel steps glide
-      const target = p * (360 - step) + Math.sin(drift * 0.8) * 4;
-      angle += (target - angle) * Math.min(1, dt * 0.009);
-      paint(angle, p);
-      if (rowA.current) rowA.current.style.transform = `translateX(${-((drift * 1.2 + p * 60) % 50)}%)`;
-      if (rowB.current) rowB.current.style.transform = `translateX(${-50 + ((drift * 0.9 + p * 45) % 50)}%)`;
+      const dt = Math.min(64, now - last); last = now; t += dt / 1000;
+      const r = sec.getBoundingClientRect();
+      const run = sec.offsetHeight - window.innerHeight;
+      const target = run > 0 ? clamp(-r.top / run) : 0;
+      sp = sp < 0 ? target : sp + (target - sp) * Math.min(1, dt * 0.012); // glide between wheel steps
+      const p = sp;
+
+      const cs = getComputedStyle(stage);
+      const cw = parseFloat(cs.getPropertyValue('--card-w')), ch = parseFloat(cs.getPropertyValue('--card-h'));
+      const persp = parseFloat(cs.perspective) || 1600;
+      const R = cw / (2 * Math.tan(Math.PI / n));
+      ring.style.setProperty('--ring-r', `${R}px`);
+      const front = persp / (persp - R); // how much bigger the front card looks
+      const sw = stage.clientWidth, sh = stage.clientHeight;
+
+      // act 1: panel shrinks and tilts into the front card
+      const a = ease(span(p, 0.02, 0.24));
+      const w0 = Math.min(1280, sw - 32), h0 = Math.min(sh - 24, 700);
+      const w = w0 + (cw * front - w0) * a, h = h0 + (ch * front - h0) * a;
+      const tilt = Math.sin(a * Math.PI);
+      panel.style.width = `${w}px`; panel.style.height = `${h}px`;
+      panel.style.transform = `translate(-50%, -50%) rotateX(${tilt * 16}deg) rotateZ(${-tilt * 7}deg)`;
+      panel.style.setProperty('--copy', String(1 - span(p, 0.03, 0.12)));
+      panel.style.opacity = String(1 - span(p, 0.22, 0.26));
+      panel.style.pointerEvents = p < 0.08 ? 'auto' : 'none';
+      if (hintRef.current) hintRef.current.style.opacity = String(1 - span(p, 0, 0.05));
+
+      // act 2: the prism turns, ending on the last card
+      const angle = ease(span(p, 0.27, 0.98)) * (360 - step);
+      ring.style.transform = `rotateY(${-angle}deg)`;
+      const reveal = span(p, 0.16, 0.26);
+      cards.forEach((c, i) => {
+        c.style.setProperty('--face', Math.cos(((i * step - angle) * Math.PI) / 180).toFixed(3));
+        c.style.opacity = String(i === 0 ? span(p, 0.21, 0.25) : reveal);
+      });
+      if (wordsRef.current) wordsRef.current.style.opacity = String(span(p, 0.14, 0.26));
+      if (rowRef.current) rowRef.current.style.transform = `translateX(${-((t * 1.1 + p * 70) % 50)}%)`;
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); sec.classList.remove('rg-live'); };
   }, []);
 
-  const claimsRow = (
-    <>{[0, 1].map((k) => (
-      <span key={k} className="rg-run" aria-hidden={k === 1}>
-        {CLAIMS.map((c) => <span key={c} className="rg-claim">{c}</span>)}
-      </span>
-    ))}</>
-  );
-  const proofRow = (
-    <>{[0, 1].map((k) => (
-      <span key={k} className="rg-run" aria-hidden="true">
-        {['Show the receipt.', 'Claim less.', 'Prove more.'].map((c) => <span key={c} className="rg-proof">{c}</span>)}
-      </span>
-    ))}</>
+  const run = (k: number) => (
+    <span key={k} className="rg-run" aria-hidden={k === 1}>
+      {WORDS.map((w) => <span key={w} className="rg-word">{w}<i className="rg-sep" /></span>)}
+    </span>
   );
 
   return (
     <section ref={secRef} className="rg-hero" aria-labelledby="rg-title">
       <div className="rg-pin">
-      <h1 id="rg-title" className="sr-only">Your résumé says team player, passionate learner, strong communicator. Show the receipt.</h1>
-      <p className="r-eyebrow rg-eyebrow">Your résumé says</p>
-
-      <div className="rg-stage">
-        <div className="rg-scene">
-          {/* the headline lives at depth 0 inside the scene */}
-          <div className="rg-words" aria-hidden="true">
-            <div className="rg-row" ref={rowA}>{claimsRow}</div>
-            <div className="rg-row b" ref={rowB}>{proofRow}</div>
+        <div className="rg-stage" ref={stageRef}>
+          <div className="rg-scene">
+            <div className="rg-words" ref={wordsRef} aria-hidden="true">
+              <div className="rg-row" ref={rowRef}>{run(0)}{run(1)}</div>
+            </div>
+            <div className="rg-ring" ref={ringRef}>
+              {CARDS.map((c, i) => (
+                <article key={c.tag} className={`rg-card tone-${c.tone}`} style={{ ['--i' as any]: i, ['--n' as any]: CARDS.length }}>
+                  <header><span className="pill">{c.tag}</span><span className="site">studlyf.in</span></header>
+                  <div className="visual">{c.visual}</div>
+                  <p className="say">{c.lead} <b>{c.bold}</b></p>
+                </article>
+              ))}
+            </div>
           </div>
-          <div className="rg-ring" ref={ringRef}>
-            {CARDS.map((c, i) => (
-              <article key={c.tag} className={`rg-card tone-${c.tone}`} style={{ ['--i' as any]: i, ['--n' as any]: CARDS.length, ['--len' as any]: Math.max(3, c.big.length) }}>
-                <header><span>STUDLYF</span><span>{String(i + 1).padStart(2, '0')}/{CARDS.length}</span></header>
-                <p className="tag">{c.tag}</p>
-                <p className="big">{c.big}</p>
-                <p className="line">{c.line}</p>
-                <div className="perf" />
-                <footer><span>{c.foot}</span><span className="ok">✓</span></footer>
-                <div className="bars" aria-hidden="true" />
-              </article>
-            ))}
+
+          {/* act 1: the hero panel, which becomes the front card */}
+          <div className="rg-panel" ref={panelRef}>
+            <div className="rg-panel-copy">
+              <p className="r-eyebrow">Your résumé says team player</p>
+              <h1 id="rg-title" className="rg-h1 no-display">Receipts,<br /><span>not résumés.</span></h1>
+              <p className="rg-lede">
+                STUDLYF turns what you actually do into proof: projects you ship, hackathons judges score.
+                Every piece lands on one profile a recruiter can check in seconds.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link to="/signup" className="r-btn proof">Start my receipt <span className="arr">→</span></Link>
+                <Link to="/h" className="r-btn rg-ghost">See live hackathons</Link>
+              </div>
+              <p className="rg-fine">Free for students · No credit card</p>
+            </div>
+            <div className="rg-panel-art" aria-hidden="true"><span className="rg-stamp">Hireable</span></div>
           </div>
         </div>
-      </div>
-
-      <div className="r-wrap rg-copy">
-        <p className="r-lede">
-          STUDLYF turns what you actually do into proof: projects you ship, hackathons judges score.
-          Every piece lands on one profile a recruiter can <span className="r-hl in">check in seconds</span>.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <Link to="/signup" className="r-btn proof">Start my receipt <span className="arr">→</span></Link>
-          <Link to="/h" className="r-btn">See live hackathons</Link>
-        </div>
-        <p className="r-mono text-[#4A4741]">Free for students · No credit card</p>
-      </div>
-
-      <div className="rg-meter" aria-hidden="true">
-        <span className="r-mono">Receipt <span ref={countRef}>01 / 08</span></span>
-        <span className="rg-pips" ref={pipsRef}>{CARDS.map((c, i) => <i key={c.tag} className={i === 0 ? 'on' : ''} />)}</span>
-        <span className="rg-bar"><span ref={barRef} /></span>
-        <span className="r-mono">Keep scrolling</span>
-      </div>
+        <p className="rg-hint r-mono" ref={hintRef} aria-hidden="true">Scroll ↓</p>
       </div>
     </section>
   );
