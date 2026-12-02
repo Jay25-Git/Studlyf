@@ -1,0 +1,48 @@
+/* Home ring hero. Colours come from the Receipt tokens in receipt.css. */
+.rg-hero { --ring-r: 430px; --card-w: 236px; --card-h: 330px; position: relative; padding: 112px 0 56px; overflow-x: clip; }
+.rg-eyebrow { display: flex; justify-content: center; }
+
+.rg-stage { position: relative; height: calc(var(--card-h) + 170px); margin-top: 8px; perspective: 1900px; perspective-origin: 50% 42%; }
+.rg-scene { position: absolute; inset: 0; transform-style: preserve-3d; }
+
+/* the running headline, at the ring's centre depth */
+.rg-words { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%) translateZ(0); display: grid; gap: .02em; pointer-events: none; }
+.rg-row { display: flex; width: max-content; will-change: transform; }
+.rg-run { display: flex; flex-shrink: 0; }
+.rg-claim, .rg-proof { font-family: var(--r-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.03em; line-height: .92;
+  font-size: clamp(3.4rem, 10.5vw, 9.5rem); white-space: nowrap; padding-right: .45em; }
+.rg-claim { color: var(--r-ink); text-decoration: line-through; text-decoration-color: var(--r-claim); text-decoration-thickness: .1em; }
+.rg-proof { color: var(--r-proof); }
+.rg-proof:nth-child(2) { color: transparent; -webkit-text-stroke: 2px var(--r-ink); }
+
+/* the ring */
+.rg-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.rg-card { --face: 1; position: absolute; left: calc(var(--card-w) / -2); top: calc(var(--card-h) / -2); width: var(--card-w); height: var(--card-h);
+  transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--ring-r));
+  display: flex; flex-direction: column; padding: 16px 18px 14px; border: 2px solid var(--r-ink); border-radius: 18px;
+  background: var(--r-slip); color: var(--r-ink); box-shadow: 6px 6px 0 var(--r-ink);
+  opacity: calc(.38 + .62 * (var(--face) + 1) / 2); }
+.rg-card header, .rg-card footer { display: flex; justify-content: space-between; font-family: var(--r-mono); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.rg-card .tag { margin-top: 22px; font-family: var(--r-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.rg-card .big { margin-top: 6px; font-family: var(--r-display); font-weight: 900; font-stretch: 118%; text-transform: uppercase; letter-spacing: -.03em; line-height: .9;
+  white-space: nowrap; font-size: min(4rem, calc((var(--card-w) - 40px) / (var(--len) * .78))); }
+.rg-card .line { margin-top: 10px; font-size: 13.5px; line-height: 1.35; opacity: .85; }
+.rg-card .perf { margin-top: auto; border-top: 2px dashed currentColor; opacity: .35; }
+.rg-card footer { margin-top: 10px; }
+.rg-card .ok { color: var(--r-proof); font-size: 14px; }
+.rg-card .bars { height: 26px; margin-top: 10px; opacity: .85; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 7px, transparent 7px 9px, currentColor 9px 10px, transparent 10px 13px); }
+.rg-card.tone-yellow { background: var(--r-hl-yellow); }
+.rg-card.tone-green { background: var(--r-hl-green); }
+.rg-card.tone-blue { background: var(--r-hl-blue); }
+.rg-card.tone-pink { background: var(--r-hl-pink); }
+.rg-card.tone-orange { background: var(--r-hl-orange); }
+.rg-card.tone-lilac { background: var(--r-hl-lilac); }
+.rg-card.tone-ink { background: var(--r-ink); color: var(--r-slip); box-shadow: 6px 6px 0 var(--r-proof); }
+.rg-card.tone-ink .ok { color: var(--r-hl-yellow); }
+
+.rg-copy { position: relative; z-index: 2; display: grid; justify-items: center; gap: 18px; text-align: center; margin-top: 4px; }
+.rg-copy .r-lede { max-width: 38em; }
+
+@media (max-width: 900px) { .rg-hero { --ring-r: 300px; --card-w: 190px; --card-h: 270px; padding-top: 96px; } }
+@media (max-width: 560px) { .rg-hero { --ring-r: 210px; --card-w: 150px; --card-h: 216px; } .rg-card { padding: 12px 13px 10px; border-radius: 14px; } .rg-card .line { font-size: 11.5px; } .rg-card .tag { margin-top: 12px; } }
+@media (prefers-reduced-motion: reduce) { .rg-row.b { transform: translateX(-25%); } }

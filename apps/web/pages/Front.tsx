@@ -1,13 +1,14 @@
 /**
  * STUDLYF front page, in the "Receipt" language: résumé claims get struck through, a printed
- * receipt of real work feeds out, every feature is a line on the bill, hackathons are admission
+ * ring of receipts turns around the struck-through claims, every feature is a line on the bill, hackathons are admission
  * tickets, and anyone can verify a certificate. Readability first: decoration stays in headlines.
  */
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, Stage, stageEnd, STAGE_TYPES } from '../hack/api';
 import { fmtStageDate, parseStageDate } from '../hack/ui';
-import { Bill, Item, Reveal, Stamp, useIdlePrefetch, useInView } from '../components/receipt';
+import { Bill, Reveal, Stamp, useIdlePrefetch } from '../components/receipt';
+import { RingHero } from '../components/home/RingHero';
 import { ShredderStory } from '../components/stories/ShredderStory';
 import { BoardStory } from '../components/stories/BoardStory';
 
@@ -24,61 +25,6 @@ function useLiveHackathons() {
       .catch(() => setEvents([]));
   }, []);
   return events;
-}
-
-const CLAIMS = ['Team player.', 'Passionate learner.', 'Strong communicator.'];
-
-/** Claims get struck through one after another, then the proof line lands. */
-function ClaimsHero() {
-  const [ref, inView] = useInView<HTMLDivElement>(0.3);
-  const [struck, setStruck] = useState(0);
-  useEffect(() => {
-    if (!inView) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setStruck(CLAIMS.length + 1); return; }
-    const t = setInterval(() => setStruck((n) => (n > CLAIMS.length ? n : n + 1)), 650);
-    return () => clearInterval(t);
-  }, [inView]);
-  return (
-    <div ref={ref}>
-      <p className="r-eyebrow">Your résumé says</p>
-      <h1 className="r-display r-hero-claims mt-4">
-        {CLAIMS.map((c, i) => (
-          <span key={c} className="block"><span className={`r-claim ${struck > i ? 'struck' : ''}`}>{c}</span></span>
-        ))}
-        <span className={`block r-proof transition-all duration-700 ${struck > CLAIMS.length ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-          Show the receipt.
-        </span>
-      </h1>
-    </div>
-  );
-}
-
-function PrintedReceipt() {
-  const [ref, inView] = useInView<HTMLDivElement>(0.25);
-  return (
-    <div ref={ref} className={`r-printer ${inView ? 'in' : ''} mx-auto w-full max-w-[390px]`}>
-      <div className="r-feed">
-        <div className="r-receipt-shadow">
-          <div className="r-receipt">
-            <h4>STUDLYF</h4>
-            <p className="meta">PROOF OF WORK · RECEIPT #2026-0114</p>
-            <p className="meta">Student: You · Bengaluru</p>
-            <hr />
-            <Item k="Skills with evidence" v="4 ✓" ok />
-            <Item k="Projects shipped" v="3 ✓" ok />
-            <Item k="Hackathon · rank" v="#2 ✓" ok />
-            <Item k="Verified certificates" v="2 ✓" ok />
-            <Item k="Résumé buzzwords" v="0" />
-            <hr />
-            <div className="r-total"><span>Total</span><span>Hireable</span></div>
-            <div className="r-barcode" aria-hidden="true" />
-            <p className="meta">STUD-HACK-2026-0114</p>
-            <Stamp className="right-6 top-[46%]" delay={1.9}>Verified</Stamp>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
 }
 
 function Tickets() {
@@ -126,25 +72,8 @@ const Front: React.FC = () => {
   useIdlePrefetch(['/h', '/signup', '/roadmaps']);
   return (
     <div className="overflow-x-clip">
-      {/* ── Hero: claims vs proof ──────────────────────── */}
-      <section className="r-wrap r-hero relative grid items-center gap-10 pt-12 pb-16 xl:grid-cols-[1.75fr_1fr] lg:pt-20 lg:pb-24">
-        <div className="min-w-0 [container-type:inline-size]">
-          <ClaimsHero />
-          <p className="r-lede mt-7">
-            STUDLYF turns what you actually do into proof: projects you ship, hackathons judges score.
-            Every piece lands on one profile a recruiter can <span className="r-hl in">check in seconds</span>.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/signup" className="r-btn proof">Start my receipt <span className="arr">→</span></Link>
-            <Link to="/h" className="r-btn">See live hackathons</Link>
-          </div>
-          <p className="r-mono mt-6 text-[#4A4741]">Free for students · No credit card</p>
-        </div>
-        <div className="relative min-w-0">
-          <span className="r-note left-4 -top-10 hidden xl:block">this could be yours ↓</span>
-          <PrintedReceipt />
-        </div>
-      </section>
+      {/* ── Hero: a ring of receipts around the running claims ── */}
+      <RingHero />
 
       {/* ── Scroll story 1: the Claim Shredder ──────────── */}
       <ShredderStory />
