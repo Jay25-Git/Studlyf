@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getLenis } from '../components/receipt';
 import { RingHero } from '../components/home/RingHero';
+import { ProofFlight } from '../components/login/ProofFlight';
 import { BeyondScene, ProofTiles, FoundGallery } from '../components/home/AfterScenes';
 import './unified-auth.css';
 const LoginForm = lazy(() => import('../components/LoginForm'));
@@ -59,6 +60,7 @@ const UnifiedAuth: React.FC = () => {
             </header>
 
             <main>
+                <ProofFlight />
                 <RingHero onStart={show} />
                 <BeyondScene />
                 <ProofTiles />
