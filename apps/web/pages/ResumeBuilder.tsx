@@ -334,22 +334,84 @@ const styles = `
   }
 `;
 
+// --- Editor styles: the Receipt look (tokens from receipt.css) ---
+const editorStyles = `
+  .rx-editor { background: var(--r-paper); color: var(--r-ink); font-family: var(--r-body); padding-top: 72px; }
+
+  /* header strip */
+  .rx-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-shrink: 0;
+    padding: 14px 28px 16px; background: var(--r-paper); border-bottom: 2px solid var(--r-ink); }
+  .rx-crumbs { display: flex; align-items: center; gap: 8px; font-family: var(--r-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--r-soft); }
+  .rx-crumbs button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+  .rx-crumbs button:hover { color: var(--r-proof); text-decoration: underline; text-underline-offset: 3px; }
+  .rx-crumbs .on { color: var(--r-ink); font-weight: 700; }
+  .rx-title { display: flex; align-items: center; gap: 8px; max-width: min(46vw, 560px); margin-top: 4px;
+    font-family: var(--r-display); font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.01em;
+    font-size: clamp(1.25rem, 2.1vw, 1.7rem); line-height: 1.05; color: var(--r-ink); text-align: left; }
+  button.rx-title:hover { color: var(--r-proof); }
+  .rx-title-input { width: min(46vw, 560px); background: var(--r-slip); border: 2px solid var(--r-ink); border-radius: 8px; padding: 2px 8px; outline: none; }
+  .rx-stamp { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; transform: rotate(-3deg);
+    font-family: var(--r-mono); font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--r-proof); border: 2px solid var(--r-proof); border-radius: 6px; background: color-mix(in srgb, var(--r-hl-green) 35%, transparent);
+    transition: transform .2s var(--r-ease); }
+  .rx-stamp:hover { transform: rotate(0deg) scale(1.04); }
+  .rx-stamp .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--r-proof); }
+  .rx-stamp.busy { color: var(--r-soft); border-color: var(--r-soft); background: transparent; }
+  .rx-stamp.busy .dot { background: var(--r-soft); animation: pulse-ring 1s ease-in-out infinite; }
+  .rx-ai { background: var(--r-hl-yellow); }
+  .rx-head .r-btn:disabled { opacity: .6; transform: none; cursor: progress; }
+
+  /* left: the form slip */
+  .rx-form { background: var(--r-slip); border-right: 2px solid var(--r-ink); counter-reset: rxsec; }
+  .rx-acc { border-bottom: 1.5px dashed var(--r-line); }
+  .rx-acc-btn { counter-increment: rxsec; width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px 20px; text-align: left; transition: background .15s; }
+  .rx-acc-btn:hover { background: color-mix(in srgb, var(--r-hl-yellow) 28%, transparent); }
+  .rx-acc.open .rx-acc-btn { background: color-mix(in srgb, var(--r-hl-yellow) 45%, transparent); }
+  .rx-acc-n::before { content: counter(rxsec, decimal-leading-zero); font-family: var(--r-mono); font-size: 12px; font-weight: 700; color: var(--r-proof); }
+  .rx-acc-ic { color: var(--r-soft); flex-shrink: 0; }
+  .rx-acc-t { font-family: var(--r-display); font-weight: 800; font-stretch: 108%; text-transform: uppercase; font-size: 14.5px; letter-spacing: .01em; white-space: nowrap; }
+  .rx-acc-dots { flex: 1; min-width: 12px; height: 0; border-bottom: 2px dotted color-mix(in srgb, var(--r-ink) 30%, transparent); margin-top: 6px; }
+  .rx-acc-chev { color: var(--r-ink); flex-shrink: 0; }
+
+  .rx-editor .v-label { font-family: var(--r-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--r-soft); margin-bottom: 6px; }
+  .rx-editor .v-input { font-family: var(--r-body); background: #fff; border: 1.5px solid color-mix(in srgb, var(--r-ink) 28%, transparent); border-radius: 10px; color: var(--r-ink); font-size: 14px; padding: 10px 12px; }
+  .rx-editor .v-input:hover { border-color: color-mix(in srgb, var(--r-ink) 55%, transparent); }
+  .rx-editor .v-input:focus { border-color: var(--r-ink); box-shadow: 3px 3px 0 var(--r-ink); }
+  .rx-editor .v-input::placeholder { color: color-mix(in srgb, var(--r-soft) 70%, transparent); }
+  .rx-editor .v-entry-card { background: var(--r-paper); border: 1.5px solid var(--r-ink); border-radius: 12px; box-shadow: 4px 4px 0 color-mix(in srgb, var(--r-ink) 14%, transparent); }
+  .rx-editor .v-chip { background: var(--r-hl-green); border: 1.5px solid var(--r-ink); border-radius: 999px; color: var(--r-ink); font-weight: 600; font-size: 12.5px; padding: 3px 6px 3px 11px; }
+  .rx-editor .v-chip:hover { border-color: var(--r-claim); }
+  .rx-editor .v-chip button { color: var(--r-ink); }
+  .rx-editor .v-chip button:hover { color: var(--r-claim); }
+  .rx-add { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border: 1.5px dashed var(--r-ink); border-radius: 10px;
+    font-family: var(--r-mono); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--r-ink); transition: background .15s, transform .15s; }
+  .rx-add:hover { background: var(--r-hl-yellow); border-style: solid; transform: translateY(-1px); }
+  .rx-add-solid { border-style: solid; }
+  .rx-plus { flex-shrink: 0; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--r-ink); border-radius: 10px; background: var(--r-ink); color: var(--r-slip); transition: transform .15s; }
+  .rx-plus:hover { transform: translateY(-1px); background: var(--r-proof); border-color: var(--r-proof); }
+  .rx-line { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; background: var(--r-paper); border: 1.5px solid color-mix(in srgb, var(--r-ink) 22%, transparent); border-radius: 10px; font-size: 14px; color: var(--r-ink); }
+  .rx-link { display: inline-flex; align-items: center; gap: 4px; font-family: var(--r-mono); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--r-proof); }
+  .rx-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* right: the printed page */
+  .rx-preview { background-color: var(--r-paper); background-image: radial-gradient(color-mix(in srgb, var(--r-ink) 13%, transparent) 1px, transparent 1px); background-size: 18px 18px; padding: 0 24px 64px; }
+  .rx-cap { display: flex; align-items: center; gap: 8px; margin: 22px 0 -14px; align-self: center; font-family: var(--r-mono); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--r-soft); }
+  .rx-cap .live { width: 7px; height: 7px; border-radius: 50%; background: var(--r-claim); animation: pulse-ring 1.6s ease-in-out infinite; }
+  .rx-editor .resume-paper { flex-shrink: 0; border: 2px solid var(--r-ink); border-radius: 4px; box-shadow: 8px 8px 0 var(--r-ink); }
+  .rx-float { box-shadow: 4px 4px 0 var(--r-proof); }
+
+  @media (max-width: 1100px) { .rx-head { flex-wrap: wrap; } .rx-head .r-btn { padding: 8px 11px; font-size: 13.5px; } }
+`;
+
 // ─── AccordionItem ────────────────────────────────────────────────────────────
 const AccordionItem = ({ title, icon: Icon, children, isOpen, onClick }: any) => (
-    <div className="border-b border-gray-100 last:border-0">
-        <button
-            onClick={onClick}
-            className="w-full flex items-center justify-between py-3.5 px-5 hover:bg-gray-50/70 transition-colors text-left"
-        >
-            <div className="flex items-center gap-3">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gray-100 text-gray-500">
-                    <Icon size={14} />
-                </div>
-                <span className="text-[13.5px] font-semibold text-gray-700">{title}</span>
-            </div>
-            <div className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}>
-                <ChevronDown size={15} className="text-gray-400" />
-            </div>
+    <div className={`rx-acc ${isOpen ? 'open' : ''}`}>
+        <button onClick={onClick} aria-expanded={isOpen} className="rx-acc-btn">
+            <span className="rx-acc-n" aria-hidden="true" />
+            <Icon size={15} className="rx-acc-ic" />
+            <span className="rx-acc-t">{title}</span>
+            <span className="rx-acc-dots" aria-hidden="true" />
+            <ChevronDown size={16} className={`rx-acc-chev transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
         </button>
         <AnimatePresence initial={false}>
             {isOpen && (
@@ -360,7 +422,7 @@ const AccordionItem = ({ title, icon: Icon, children, isOpen, onClick }: any) =>
                     transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
                     className="overflow-hidden"
                 >
-                    <div className="px-5 pb-5 pt-1">{children}</div>
+                    <div className="px-5 pb-6 pt-1">{children}</div>
                 </motion.div>
             )}
         </AnimatePresence>
@@ -1521,85 +1583,65 @@ export default function ResumeBuilder() {
     };
 
     return (
-        <div className="flex flex-col h-screen overflow-hidden" style={{ background: '#f9fafb' }}>
+        <div className="rx-editor flex flex-col h-screen overflow-hidden">
             <style>{styles}</style>
+            <style>{editorStyles}</style>
 
-            {/* ── Editor top bar ── */}
-            <nav className="h-16 bg-white border-b border-slate-100 flex items-center justify-between px-8 shrink-0">
-                <div className="flex items-center gap-6">
-                    <div className="flex items-center cursor-pointer hover:opacity-80 transition-opacity" onClick={() => setStep(hasExistingData ? 'dashboard' : 'create_new')}>
-                        <img src="/images/studlyf_secondary.png" alt="STUDLYF Logo" className="h-7 sm:h-8 w-auto object-contain" />
-                    </div>
-                    <div className="h-4 border-l border-slate-200 mx-2"></div>
-                    <button onClick={() => setStep(hasExistingData ? 'dashboard' : 'create_new')} className="text-slate-500 font-bold text-sm hover:text-slate-900 transition-colors">
-                        Home
-                    </button>
-                </div>
-                <div className="flex items-center gap-4">
-                    <button onClick={() => setIsShareModalOpen(true)} className="px-4 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-lg text-sm font-bold transition-all flex items-center gap-2 shadow-sm">
-                        <Share2 size={16} />
-                        Share
-                    </button>
-                    <div className="h-9 w-9 rounded-full bg-purple-50 flex items-center justify-center text-purple-600 border border-purple-200">
-                        <User size={18} />
-                    </div>
-                </div>
-            </nav>
+            {/* ── Site top bar (same as every other page) ── */}
+            <TopBar />
 
-            {/* ── Editor sub-header ── */}
-            <header className="editor-header bg-white">
-                <div className="flex items-center gap-3">
-                    {/* Breadcrumb */}
-                    <div className="flex items-center gap-1.5 text-xs text-gray-400 mr-2">
-                        <button onClick={() => setStep(hasExistingData ? 'dashboard' : 'create_new')} className="hover:text-violet-600 transition-colors font-medium">Home</button>
-                        <ChevronRight size={11} />
-                        <span className="text-gray-500 font-medium">Editor</span>
+            {/* ── Editor sub-header: the receipt's header strip ── */}
+            <header className="rx-head">
+                <div className="flex min-w-0 items-center gap-4">
+                    <div className="min-w-0">
+                        <nav className="rx-crumbs" aria-label="Breadcrumb">
+                            <button onClick={() => setStep(hasExistingData ? 'dashboard' : 'create_new')}>Job prep</button>
+                            <span aria-hidden="true">/</span>
+                            <button onClick={() => setStep('dashboard')}>My resumes</button>
+                            <span aria-hidden="true">/</span>
+                            <span className="on">Editor</span>
+                        </nav>
+                        {isEditingName ? (
+                            <input
+                                autoFocus
+                                aria-label="Resume name"
+                                value={resumeData.name ? resumeData.name : getResumeDisplayTitle(resumeData)}
+                                onBlur={() => setIsEditingName(false)}
+                                onKeyDown={(e) => e.key === 'Enter' && setIsEditingName(false)}
+                                onChange={(e) => setResumeData({ ...resumeData, name: e.target.value })}
+                                className="rx-title rx-title-input"
+                            />
+                        ) : (
+                            <button onClick={() => setIsEditingName(true)} className="rx-title" title="Rename this resume">
+                                <span className="truncate">{getResumeDisplayTitle(resumeData)}</span>
+                                <Edit3 size={15} className="shrink-0 opacity-50" />
+                            </button>
+                        )}
                     </div>
-                    <div className="h-4 w-px bg-gray-200" />
-                    {isEditingName ? (
-                        <input
-                            autoFocus
-                            value={resumeData.name ? resumeData.name : getResumeDisplayTitle(resumeData)}
-                            onBlur={() => setIsEditingName(false)}
-                            onKeyDown={(e) => e.key === 'Enter' && setIsEditingName(false)}
-                            onChange={(e) => setResumeData({ ...resumeData, name: e.target.value })}
-                            className="text-sm font-semibold text-gray-900 outline-none bg-transparent border-b border-violet-400 w-64"
-                        />
-                    ) : (
-                        <button onClick={() => setIsEditingName(true)} className="flex items-center gap-1.5 text-sm font-semibold text-gray-800 hover:text-violet-600 transition-colors">
-                            {getResumeDisplayTitle(resumeData)}
-                            <Edit3 size={13} className="text-gray-400" />
-                        </button>
-                    )}
                     <button
                         onClick={() => setStep('dashboard')}
-                        title="Click to view saved resumes in your Cloud Synced Workspace"
-                        className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-full border border-emerald-200 transition-colors cursor-pointer"
+                        title="See all your saved resumes"
+                        className={`rx-stamp ${isSaving ? 'busy' : ''}`}
                     >
-                        <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                        <span>Saved to Cloud</span>
+                        <span className="dot" />
+                        {isSaving ? 'Saving' : 'Saved'}
                     </button>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex shrink-0 items-center gap-2">
+                    <button onClick={() => setIsShareModalOpen(true)} className="r-btn sm">
+                        <Share2 size={15} /> Share
+                    </button>
+                    <button onClick={() => setShowAiPanel(true)} className="r-btn sm rx-ai">
+                        <Sparkles size={15} /> AI review
+                    </button>
                     <button
                         onClick={() => handleSave(false, true)}
                         disabled={isSaving}
-                        className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-sm cursor-pointer ${saveStatus === 'saved'
-                            ? 'bg-emerald-600 text-white shadow-emerald-200'
-                            : 'bg-violet-600 text-white hover:bg-violet-700 shadow-violet-200'
-                            }`}
+                        className="r-btn sm proof"
                     >
-                        {isSaving ? <Loader2 size={13} className="animate-spin" /> : saveStatus === 'saved' ? <CheckCircle size={13} /> : <Save size={13} />}
-                        {isSaving ? 'Saving…' : saveStatus === 'saved' ? 'Saved to Cloud ✓' : 'Save Resume'}
-                    </button>
-
-                    <button
-                        onClick={() => setShowAiPanel(true)}
-                        className="v-btn-primary !py-2 !px-4 !text-xs"
-                    >
-                        <Sparkles size={13} />
-                        AI Review
+                        {isSaving ? <Loader2 size={15} className="animate-spin" /> : saveStatus === 'saved' ? <CheckCircle size={15} /> : <Save size={15} />}
+                        {isSaving ? 'Saving…' : saveStatus === 'saved' ? 'Saved ✓' : 'Save & close'}
                     </button>
                 </div>
             </header>
@@ -1608,8 +1650,8 @@ export default function ResumeBuilder() {
             <main className="flex-1 flex overflow-hidden">
 
                 {/* Left panel */}
-                <div className="w-[380px] shrink-0 bg-white border-r border-gray-100 flex flex-col overflow-hidden shadow-[1px_0_0_0_#f0f0f0]">
-                    <div className="flex-1 overflow-y-auto v-scroll">
+                <div className="rx-form w-[400px] max-w-[46vw] shrink-0 flex flex-col overflow-hidden">
+                    <div className="flex-1 overflow-y-auto v-scroll" data-lenis-prevent>
                         <AccordionItem title="Personal Information" icon={User} isOpen={openSections.personalInfo} onClick={() => toggleSection('personalInfo')}>
                             <div className="space-y-3">
                                 <div className="grid grid-cols-2 gap-3">
@@ -1643,7 +1685,7 @@ export default function ResumeBuilder() {
                                 <div className="pt-2">
                                     <div className="flex items-center justify-between mb-2">
                                         <label className="v-label !mb-0">Links & Social</label>
-                                        <button onClick={addLink} className="text-violet-600 hover:text-violet-700 text-xs font-semibold flex items-center gap-1">
+                                        <button onClick={addLink} className="rx-link">
                                             <Plus size={12} /> Add link
                                         </button>
                                     </div>
@@ -1689,7 +1731,7 @@ export default function ResumeBuilder() {
                                         </div>
                                     </div>
                                 ))}
-                                <button onClick={addEducation} className="w-full py-2.5 border border-dashed border-gray-200 rounded-lg text-xs font-semibold text-gray-500 hover:border-violet-300 hover:text-violet-600 hover:bg-violet-50/30 transition-all flex items-center justify-center gap-1.5">
+                                <button onClick={addEducation} className="rx-add w-full">
                                     <Plus size={14} /> Add Education
                                 </button>
                             </div>
@@ -1733,7 +1775,7 @@ export default function ResumeBuilder() {
                                         </div>
                                     </div>
                                 ))}
-                                <button onClick={addExperience} className="w-full py-2.5 border border-dashed border-gray-200 rounded-lg text-xs font-semibold text-gray-500 hover:border-violet-300 hover:text-violet-600 hover:bg-violet-50/30 transition-all flex items-center justify-center gap-1.5">
+                                <button onClick={addExperience} className="rx-add w-full">
                                     <Plus size={14} /> Add Experience
                                 </button>
                             </div>
@@ -1767,7 +1809,7 @@ export default function ResumeBuilder() {
                                                     addSkill(group.key as any, el.value);
                                                     el.value = '';
                                                 }}
-                                                className="shrink-0 h-9 w-9 border border-gray-200 rounded-lg flex items-center justify-center text-gray-500 hover:border-violet-300 hover:text-violet-600 hover:bg-violet-50 transition-all"
+                                                className="rx-plus" aria-label="Add"
                                             >
                                                 <Plus size={15} />
                                             </button>
@@ -1813,10 +1855,10 @@ export default function ResumeBuilder() {
                                     </div>
                                 ))}
                                 <div className="flex gap-2">
-                                    <button onClick={addProject} className="flex-1 py-2.5 border border-dashed border-gray-200 rounded-lg text-xs font-semibold text-gray-500 hover:border-violet-300 hover:text-violet-600 hover:bg-violet-50/30 transition-all flex items-center justify-center gap-1.5">
+                                    <button onClick={addProject} className="rx-add flex-1">
                                         <Plus size={14} /> Add Project
                                     </button>
-                                    <button className="px-4 py-2.5 border border-gray-200 rounded-lg text-xs font-semibold text-gray-500 hover:border-gray-300 hover:bg-gray-50 transition-all flex items-center gap-1.5">
+                                    <button className="rx-add rx-add-solid">
                                         <Github size={13} /> Import
                                     </button>
                                 </div>
@@ -1837,13 +1879,13 @@ export default function ResumeBuilder() {
                                     }}
                                 />
                                 <button onClick={() => { const el = document.getElementById('input-cert') as HTMLInputElement; addCertification(el.value); el.value = ''; }}
-                                    className="shrink-0 h-9 w-9 border border-gray-200 rounded-lg flex items-center justify-center text-gray-500 hover:border-violet-300 hover:text-violet-600 hover:bg-violet-50 transition-all">
+                                    className="rx-plus" aria-label="Add">
                                     <Plus size={15} />
                                 </button>
                             </div>
                             <div className="space-y-1.5">
                                 {resumeData.certifications.map((c, i) => (
-                                    <div key={i} className="flex items-center justify-between px-3 py-2 bg-gray-50 rounded-lg border border-gray-100 text-sm text-gray-700">
+                                    <div key={i} className="rx-line">
                                         <span>{c}</span>
                                         <button onClick={() => removeCertification(i)} className="text-gray-300 hover:text-red-400 transition-colors ml-2"><Trash2 size={13} /></button>
                                     </div>
@@ -1865,13 +1907,13 @@ export default function ResumeBuilder() {
                                     }}
                                 />
                                 <button onClick={() => { const el = document.getElementById('input-honor') as HTMLInputElement; addHonor(el.value); el.value = ''; }}
-                                    className="shrink-0 h-9 w-9 border border-gray-200 rounded-lg flex items-center justify-center text-gray-500 hover:border-violet-300 hover:text-violet-600 hover:bg-violet-50 transition-all">
+                                    className="rx-plus" aria-label="Add">
                                     <Plus size={15} />
                                 </button>
                             </div>
                             <div className="space-y-1.5">
                                 {resumeData.additional.honorsAndAwards.map((h, i) => (
-                                    <div key={i} className="flex items-center justify-between px-3 py-2 bg-gray-50 rounded-lg border border-gray-100 text-sm text-gray-700">
+                                    <div key={i} className="rx-line">
                                         <span>{h}</span>
                                         <button onClick={() => removeHonor(i)} className="text-gray-300 hover:text-red-400 transition-colors ml-2"><Trash2 size={13} /></button>
                                     </div>
@@ -1882,25 +1924,19 @@ export default function ResumeBuilder() {
                 </div>
 
                 {/* Right preview panel */}
-                <div className="flex-1 overflow-y-auto v-scroll flex flex-col items-center" style={{ background: '#f1f3f5' }}>
+                <div className="rx-preview flex-1 overflow-y-auto v-scroll flex flex-col items-center" data-lenis-prevent>
+                    <p className="rx-cap"><span className="live" /> Live preview · A4 · {selectedTemplate === 'classic' ? 'Classic' : 'Modern'} template</p>
                     <div className="resume-paper">
                         {selectedTemplate === 'classic' ? renderClassicPreview() : renderModernPreview()}
                     </div>
                 </div>
             </main>
 
-            {/* Floating Save Quick Action (Positioned away from GUIDE pill) */}
+            {/* Floating quick save (keeps you in the editor) */}
             <div className="fixed bottom-6 right-24 z-40">
-                <button
-                    onClick={() => handleSave()}
-                    disabled={isSaving}
-                    className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold shadow-xl backdrop-blur-md transition-all border border-white/20 ${saveStatus === 'saved'
-                        ? 'bg-emerald-600 text-white shadow-emerald-200'
-                        : 'bg-gray-900/90 text-white hover:bg-violet-700 shadow-gray-400'
-                        }`}
-                >
+                <button onClick={() => handleSave()} disabled={isSaving} className="r-btn sm ink rx-float">
                     {isSaving ? <Loader2 size={14} className="animate-spin" /> : saveStatus === 'saved' ? <CheckCircle size={14} /> : <Save size={14} />}
-                    {isSaving ? 'Saving…' : saveStatus === 'saved' ? 'Saved to Cloud ✓' : 'Save Resume'}
+                    {isSaving ? 'Saving…' : saveStatus === 'saved' ? 'Saved ✓' : 'Quick save'}
                 </button>
             </div>
 
