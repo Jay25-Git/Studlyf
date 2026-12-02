@@ -30,11 +30,15 @@
 .rg-card .say { font-family: var(--r-body); font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.18; letter-spacing: -.02em; font-weight: 400; }
 .rg-card .say b { font-weight: 800; }
 
-.rg-num { font-family: var(--r-display); font-weight: 900; font-stretch: 118%; letter-spacing: -.04em; line-height: .9; font-size: calc(var(--card-w) * .4); }
-.rg-num small { font-size: .28em; letter-spacing: 0; opacity: .7; }
-.rg-stamp { display: inline-block; padding: .2em .5em; transform: rotate(-8deg); border: 4px solid currentColor; border-radius: 12px;
-  font-family: var(--r-display); font-weight: 900; font-stretch: 118%; text-transform: uppercase; letter-spacing: -.02em; font-size: calc(var(--card-w) * .14); }
-.rg-stamp.alt { transform: rotate(6deg); }
+.rg-num { display: grid; justify-items: center; gap: 10px; text-align: center; font-family: var(--r-body); font-weight: 300; letter-spacing: -.06em; line-height: .9; font-size: calc(var(--card-w) * .3); }
+.rg-num small { font-size: 13px; font-weight: 500; letter-spacing: 0; opacity: .7; }
+.rg-star { width: calc(var(--card-w) * .42); height: calc(var(--card-w) * .42); color: var(--r-slip); filter: drop-shadow(0 0 28px color-mix(in srgb, var(--r-proof) 80%, transparent)); }
+.rg-star.big { width: min(300px, 26vw); height: min(300px, 26vw); }
+.rg-kicker { font-size: 14px; font-weight: 500; letter-spacing: -.01em; color: color-mix(in srgb, var(--r-slip) 70%, transparent); }
+.rg-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 99px; background: var(--r-slip); color: var(--r-ink); font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .2s var(--r-ease), background .2s; }
+.rg-btn:hover { transform: translateY(-1px); background: #fff; }
+.rg-btn.ghost { background: transparent; color: var(--r-slip); border: 1.5px solid color-mix(in srgb, var(--r-slip) 45%, transparent); }
+.rg-btn.ghost:hover { background: color-mix(in srgb, var(--r-slip) 10%, transparent); }
 .rg-field { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 9px 9px 14px; border-radius: 99px; background: var(--r-ink); color: var(--r-slip); font-size: 13.5px; }
 .rg-field .plus { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--r-slip) 18%, transparent); }
 .rg-field .ph { flex: 1; font-family: var(--r-mono); font-size: 12px; letter-spacing: .04em; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -60,11 +64,10 @@
 .rg-h1 span { color: color-mix(in srgb, var(--r-slip) 45%, transparent); }
 .rg-lede { font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.55; max-width: 34em; color: color-mix(in srgb, var(--r-slip) 78%, transparent); }
 .rg-ghost { background: transparent; color: var(--r-slip); border-color: color-mix(in srgb, var(--r-slip) 60%, transparent); }
-.rg-fine { font-family: var(--r-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--r-slip) 60%, transparent); }
+.rg-fine { font-size: 13px; font-weight: 500; color: color-mix(in srgb, var(--r-slip) 60%, transparent); }
 .rg-panel-art { display: flex; justify-content: center; }
-.rg-panel-art .rg-stamp { --card-w: 360px; color: var(--r-hl-green); }
 
-.rg-hint { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); color: var(--r-soft); }
+.rg-hint { font-family: var(--r-body) !important; font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); color: var(--r-soft); }
 
 @media (max-width: 900px) {
   .rg-stage { --card-w: 250px; --card-h: 370px; perspective: 1100px; }

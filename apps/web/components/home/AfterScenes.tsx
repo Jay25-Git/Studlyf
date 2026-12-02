@@ -186,7 +186,7 @@ const PEOPLE = [
   { n: 'Zara K.', s: 'Solo build · Shipped', x: 88, y: 80, w: 9, z: 0.7, h: 165 },
 ];
 
-export function FoundGallery() {
+export function FoundGallery({ onStart }: { onStart?: () => void } = {}) {
   const sec = useRef<HTMLElement>(null);
   const items = useRef<(HTMLDivElement | null)[]>([]);
   useEffect(() => { if (!reduced()) sec.current?.classList.add('af-live'); }, []);
@@ -214,7 +214,9 @@ export function FoundGallery() {
           <Sparkle className="af-spark sm" />
           <h2 id="af-found-t" className="af-mid no-display">Found for what<br />you <span>built.</span></h2>
           <p>Verified hiring teams search by skills and evidence, see exactly why you matched, and invite you to talk.</p>
-          <Link to="/signup" className="af-cta">Start my receipt <span aria-hidden="true">→</span></Link>
+          {onStart
+            ? <button type="button" onClick={onStart} className="af-cta">Create free account <span aria-hidden="true">→</span></button>
+            : <Link to="/signup" className="af-cta">Create free account <span aria-hidden="true">→</span></Link>}
         </div>
       </div>
     </section>

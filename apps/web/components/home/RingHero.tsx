@@ -17,13 +17,17 @@ const Arrow = () => (
   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 
+const Sparkle = ({ className = '' }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0c1.6 10.4 9.6 18.4 20 20-10.4 1.6-18.4 9.6-20 20-1.6-10.4-9.6-18.4-20-20C10.4 18.4 18.4 10.4 20 0z" fill="currentColor" /></svg>
+);
+
 const CARDS: Card[] = [
-  { tone: 'ink', tag: 'Receipt', visual: <span className="rg-stamp">Hireable</span>, lead: 'Proof of work —', bold: 'not a list of claims.' },
+  { tone: 'ink', tag: 'Receipt', visual: <Sparkle className="rg-star" />, lead: 'Proof of work —', bold: 'not a list of claims.' },
   { tone: 'yellow', tag: 'Hackathons', visual: <span className="rg-num">#2</span>, lead: 'Ranked by real judges —', bold: '214 teams, one rubric.' },
-  { tone: 'green', tag: 'Skills', visual: <span className="rg-num">✓</span>, lead: 'Python moves from self-reported —', bold: 'to evaluated.' },
+  { tone: 'green', tag: 'Skills', visual: <span className="rg-num">Python<small>self-reported → evaluated</small></span>, lead: 'Python moves from self-reported —', bold: 'to evaluated.' },
   { tone: 'blue', tag: 'Verify', visual: <span className="rg-field"><span className="plus">+</span><span className="ph">STUD-HACK-2026-0114</span><span className="go"><Arrow /></span></span>, lead: 'Paste a certificate ID —', bold: 'see who earned it.' },
   { tone: 'pink', tag: 'Judges', visual: <span className="rg-num">92<small>/100</small></span>, lead: 'Scored on the work —', bold: 'not your résumé.' },
-  { tone: 'lilac', tag: 'Hiring teams', visual: <span className="rg-stamp alt">Invited</span>, lead: 'Found by recruiters —', bold: 'for what you built.' },
+  { tone: 'lilac', tag: 'Hiring teams', visual: <span className="rg-num">Invited<small>matched on evidence</small></span>, lead: 'Found by recruiters —', bold: 'for what you built.' },
 ];
 
 const WORDS = ['Receipts, not résumés', 'Claim less', 'Prove more', 'Scored by real judges'];
@@ -32,7 +36,7 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const span = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 
-export function RingHero() {
+export function RingHero({ onStart }: { onStart?: (mode: 'login' | 'signup') => void } = {}) {
   const secRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -122,19 +126,21 @@ export function RingHero() {
           {/* act 1: the hero panel, which becomes the front card */}
           <div className="rg-panel" ref={panelRef}>
             <div className="rg-panel-copy">
-              <p className="r-eyebrow">Your résumé says team player</p>
+              <p className="rg-kicker">STUDLYF · proof of work for students</p>
               <h1 id="rg-title" className="rg-h1 no-display">Receipts,<br /><span>not résumés.</span></h1>
               <p className="rg-lede">
                 STUDLYF turns what you actually do into proof: projects you ship, hackathons judges score.
                 Every piece lands on one profile a recruiter can check in seconds.
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link to="/signup" className="r-btn proof">Start my receipt <span className="arr">→</span></Link>
-                <Link to="/h" className="r-btn rg-ghost">See live hackathons</Link>
+                {onStart
+                  ? <button type="button" onClick={() => onStart('signup')} className="rg-btn">Create free account</button>
+                  : <Link to="/signup" className="rg-btn">Create free account</Link>}
+                <Link to="/h" className="rg-btn ghost">See live hackathons</Link>
               </div>
               <p className="rg-fine">Free for students · No credit card</p>
             </div>
-            <div className="rg-panel-art" aria-hidden="true"><span className="rg-stamp">Hireable</span></div>
+            <div className="rg-panel-art" aria-hidden="true"><Sparkle className="rg-star big" /></div>
           </div>
         </div>
         <p className="rg-hint r-mono" ref={hintRef} aria-hidden="true">Scroll ↓</p>
