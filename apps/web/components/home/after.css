@@ -1,0 +1,64 @@
+/* Dark scroll scenes after the home hero. One glow token so the palette can change later. */
+.af { --af-bg: #050505; --af-glow: #2fd47a; --af-claim: #ff6b57; --af-text: #f4f1ea;
+  position: relative; background: var(--af-bg); color: var(--af-text); }
+.af-pin { position: relative; overflow: hidden; }
+.af.af-live .af-pin { position: sticky; top: 0; height: 100vh; min-height: 600px; }
+
+/* 1. Beyond */
+.af-beyond.af-live { height: 280vh; }
+.af-beyond .af-pin { min-height: 100vh; background: radial-gradient(60% 50% at 8% 0%, color-mix(in srgb, var(--af-glow) 30%, transparent), transparent 60%), var(--af-bg); }
+.af-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.af-spark { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; transform: translate(-50%, -50%) scale(calc(.6 + var(--a, 1) * .4)); color: var(--af-text); filter: drop-shadow(0 0 14px var(--af-glow)); }
+.af-giant { position: absolute; inset: 0; pointer-events: none; font-family: var(--r-body); font-weight: 300; letter-spacing: -.06em; line-height: .9; font-size: clamp(4.5rem, 15vw, 15rem); }
+.af-giant .w1 { position: absolute; left: 4vw; top: 12vh; opacity: var(--a, 1); transform: translateX(calc((1 - var(--a, 1)) * -30vw)) translateY(calc(var(--b, 0) * -30vh)); }
+.af-giant .w2 { position: absolute; right: 4vw; bottom: 6vh; color: color-mix(in srgb, var(--af-text) 55%, transparent); opacity: var(--a, 1); transform: translateX(calc((1 - var(--a, 1)) * 30vw)) translateY(calc(var(--b, 0) * -30vh)); }
+.af-copy { position: absolute; left: 4vw; bottom: 22vh; max-width: 26rem; display: grid; gap: 14px; font-size: 15.5px; line-height: 1.5;
+  opacity: calc(var(--a, 1) - var(--b, 0)); transform: translateY(calc((1 - var(--a, 1)) * 40px)); }
+.af-copy .mute { color: color-mix(in srgb, var(--af-text) 50%, transparent); }
+
+/* 2. Proof tiles */
+.af-tiles.af-live { height: 360vh; }
+.af-tiles .af-pin { display: flex; align-items: center; }
+.af-track { display: flex; gap: 22px; padding: 0 16px; will-change: transform; }
+.af:not(.af-live) .af-track { overflow-x: auto; padding: 48px 16px; scroll-snap-type: x mandatory; }
+.af-tile { position: relative; flex: 0 0 min(64vw, 900px); height: min(76vh, 640px); border-radius: 22px; overflow: hidden; scroll-snap-align: center;
+  display: block; color: var(--af-text); text-decoration: none; isolation: isolate; }
+.af-tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tile-bg); }
+.af-tile.art-rings { --tile-bg: radial-gradient(70% 70% at 55% 60%, #10324f, #04101c 75%); color: #7fb6ff; }
+.af-tile.art-stack { --tile-bg: radial-gradient(70% 70% at 50% 40%, #173d2a, #050d08 75%); color: var(--af-glow); }
+.af-tile.art-seal { --tile-bg: radial-gradient(70% 70% at 50% 50%, #3a2a0a, #0d0903 75%); color: #ffd25a; }
+.af-tile.art-path { --tile-bg: radial-gradient(70% 70% at 60% 40%, #2a1640, #0a0512 75%); color: #c6a8ff; }
+.af-tile > * { color: var(--af-text); }
+.af-tile .af-art { position: absolute; inset: 8% 10% 14% 30%; width: 60%; height: 78%; color: inherit; }
+.af-tile.art-rings .af-art { color: #7fb6ff; } .af-tile.art-stack .af-art { color: var(--af-glow); } .af-tile.art-seal .af-art { color: #ffd25a; } .af-tile.art-path .af-art { color: #c6a8ff; }
+.af-meta { position: absolute; left: 24px; top: 20px; display: flex; gap: 14px; font-size: 13px; color: color-mix(in srgb, var(--af-text) 75%, transparent); }
+.af-meta span + span::before { content: "·"; margin-right: 14px; opacity: .6; }
+.af-tile-t { position: absolute; left: 24px; bottom: 18px; font-family: var(--r-body); font-weight: 400; letter-spacing: -.05em; line-height: .9; font-size: clamp(3rem, 7vw, 6.5rem); }
+.af-tile-n { position: absolute; right: 24px; bottom: 26px; font-family: var(--r-mono); font-size: 12px; letter-spacing: .12em; opacity: .6; }
+.af-tile:hover .af-art { transform: scale(1.04); transition: transform .6s var(--r-ease); }
+
+/* 3. Found gallery */
+.af-found.af-live { height: 260vh; }
+.af-found .af-pin { min-height: 100vh; }
+.af-person { position: absolute; will-change: transform; }
+.af-person .ph { aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; display: grid; place-items: center;
+  background: radial-gradient(80% 60% at 50% 30%, hsl(var(--hue) 70% 62%), hsl(var(--hue) 55% 22%) 60%, #050505 100%); }
+.af-person .ph span { font-family: var(--r-body); font-weight: 300; letter-spacing: -.06em; font-size: clamp(2.2rem, 4vw, 4rem); color: rgba(255, 255, 255, .92); }
+.af-person p { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; font-size: 12.5px; }
+.af-person p span { color: color-mix(in srgb, var(--af-text) 55%, transparent); }
+.af-found-copy { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(92vw, 640px); text-align: center; display: grid; justify-items: center; gap: 18px; z-index: 2;
+  opacity: var(--t, 1); }
+.af-found-copy::before { content: ""; position: absolute; inset: -18% -22%; z-index: -1; background: radial-gradient(closest-side, rgba(5,5,5,.92), rgba(5,5,5,.75) 55%, transparent); }
+.af-spark.sm { position: static; transform: none; width: 26px; height: 26px; }
+.af-mid { font-family: var(--r-body); font-weight: 300; letter-spacing: -.055em; line-height: .95; font-size: clamp(2.8rem, 7vw, 6.4rem); }
+.af-mid span { color: var(--af-glow); }
+.af-found-copy p { max-width: 30rem; font-size: 15.5px; line-height: 1.5; color: color-mix(in srgb, var(--af-text) 70%, transparent); }
+.af-cta { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 99px; background: var(--af-text); color: var(--af-bg); font-weight: 700; text-decoration: none; }
+.af-cta:hover { background: var(--af-glow); }
+
+@media (max-width: 760px) {
+  .af-copy { bottom: 16vh; right: 4vw; font-size: 14px; }
+  .af-tile { flex-basis: 84vw; height: 68vh; }
+  .af-tile .af-art { inset: 14% 6% 22% 6%; width: 88%; height: 64%; }
+  .af-meta { flex-wrap: wrap; gap: 8px; } .af-meta span + span::before { margin-right: 8px; }
+}

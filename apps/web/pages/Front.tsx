@@ -9,6 +9,7 @@ import { api, Stage, stageEnd, STAGE_TYPES } from '../hack/api';
 import { fmtStageDate, parseStageDate } from '../hack/ui';
 import { Bill, Reveal, Stamp, useIdlePrefetch } from '../components/receipt';
 import { RingHero } from '../components/home/RingHero';
+import { BeyondScene, ProofTiles, FoundGallery } from '../components/home/AfterScenes';
 import { ShredderStory } from '../components/stories/ShredderStory';
 import { BoardStory } from '../components/stories/BoardStory';
 
@@ -75,6 +76,10 @@ const Front: React.FC = () => {
       {/* ── Hero: a ring of receipts around the running claims ── */}
       <RingHero />
 
+      {/* ── Dark scenes: beyond résumés, then the kinds of proof ── */}
+      <BeyondScene />
+      <ProofTiles />
+
       {/* ── Scroll story 1: the Claim Shredder ──────────── */}
       <ShredderStory />
 
@@ -126,6 +131,9 @@ const Front: React.FC = () => {
 
       {/* ── Scroll story 2: snakes & ladders ────────────── */}
       <BoardStory />
+
+      {/* ── Dark scene: builders found for what they built ── */}
+      <FoundGallery />
 
       {/* ── Hackathons as admission tickets ─────────────── */}
       <section className="r-wrap py-14 lg:py-20">
