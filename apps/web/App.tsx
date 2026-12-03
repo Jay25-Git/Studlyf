@@ -148,7 +148,10 @@ const App: React.FC = () => {
 
 
 
+  // Visitors who are not signed in get the product story (login/signup page) at the root
+  const isLandingGate = pathname === '/' && !user;
   const isLoginPage =
+    isLandingGate ||
     pathname === '/login' ||
     pathname === '/signup' ||
     pathname === '/forgot-password' ||
@@ -320,7 +323,8 @@ const App: React.FC = () => {
           <ErrorBoundary key={pathname}>
             <Routes>
               {/* The home page is the new STUDLYF hackathon home; the previous landing page lives at /classic */}
-              <Route path="/" element={<div className="r-under-bar"><Front /></div>} />
+              {/* Signed out: the story page with Sign up / Log in. Signed in: the home page. */}
+              <Route path="/" element={loading ? <div className="h-screen" aria-busy="true" /> : user ? <div className="r-under-bar"><Front /></div> : <UnifiedAuth />} />
               <Route
                 path="/classic"
                 element={

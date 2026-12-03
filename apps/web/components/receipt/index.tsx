@@ -175,12 +175,7 @@ export function TopBar() {
             </nav>
           </div>
           <div className="flex items-center gap-2" onMouseEnter={slip.leave}>
-            {!user && (
-              <>
-                <Link to="/login" onMouseEnter={() => prefetch('/login')} className="hidden sm:inline-block whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-bold text-[#141414] hover:bg-[#FFE24D]">Log in</Link>
-                <button type="button" className="r-btn proof sm" onMouseEnter={() => prefetch('/signup')} onClick={() => navigate('/signup')}>Join free</button>
-              </>
-            )}
+            {/* Signing in lives on the story page at / (visitors land there), so the bar carries no Log in / Join free */}
             {user && (
               <span className="hidden sm:inline-block whitespace-nowrap r-mono text-[#4A4741]">Hi, {(user.full_name || user.email || '').split(' ')[0]}</span>
             )}
