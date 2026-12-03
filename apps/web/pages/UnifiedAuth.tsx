@@ -24,11 +24,12 @@ const UnifiedAuth: React.FC = () => {
 
     const show = useCallback((mode: Mode) => {
         setOpen(mode);
-        if (mode !== routeMode) navigate({ pathname: `/${mode}`, search: location.search }, { replace: true });
-    }, [routeMode, navigate, location.search]);
+        // on /login and /signup the address follows the tab; on the root it stays "/"
+        if (location.pathname !== '/' && mode !== routeMode) navigate({ pathname: `/${mode}`, search: location.search }, { replace: true });
+    }, [routeMode, navigate, location.search, location.pathname]);
 
     // keep the popup in step when something else changes the route between /login and /signup
-    useEffect(() => { setOpen((cur) => (cur ? routeMode : cur)); }, [routeMode]);
+    useEffect(() => { if (location.pathname !== '/') setOpen((cur) => (cur ? routeMode : cur)); }, [routeMode, location.pathname]);
 
     // page behind the popup stays still; Escape closes it
     useEffect(() => {

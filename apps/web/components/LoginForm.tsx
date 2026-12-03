@@ -79,9 +79,9 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSwitchToSignup, transparent = f
 
                 // If we were deep-linked into a page, return there after auth.
                 if (next && next.startsWith('/')) {
-                    // Ignore opportunity deep-links for post-login landing and prefer dashboard
+                    // Ignore opportunity deep-links for post-login landing and go home
                     if (next.startsWith('/opportunities')) {
-                        navigate('/dashboard');
+                        navigate('/');
                     } else {
                         navigate(next);
                     }
@@ -92,7 +92,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSwitchToSignup, transparent = f
             if (data.user.role === 'super_admin' || data.user.role === 'admin') navigate('/admin');
             else if (data.user.role === 'institution') navigate('/institution-dashboard?post=true');
             else if (data.user.role === 'judge') navigate('/judge-portal');
-            else navigate('/dashboard');
+            else navigate('/'); // builders land on the home page
             } else {
                 const detail = data.detail || 'Login failed. Please check your credentials.';
                 setError(detail);
