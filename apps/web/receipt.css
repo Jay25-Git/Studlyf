@@ -40,13 +40,18 @@ html.lenis.lenis-stopped { overflow: clip; overscroll-behavior: none; }
 html.lenis.lenis-stopped * { overscroll-behavior: contain; }
 
 body {
-  /* faint ruled-notebook lines: calm enough to read on */
-  background:
-    linear-gradient(rgba(20, 20, 20, .045) 1px, transparent 1px) 0 0 / 100% 32px,
-    var(--r-paper) !important;
-  background-attachment: fixed !important;
+  background: var(--r-paper) !important;
+  /* not "fixed": a fixed page background forces a full repaint on every scroll step */
+  background-attachment: scroll !important;
   color: var(--r-ink);
   font-family: var(--r-body);
+}
+/* Faint ruled-notebook lines, calm enough to read on. They stay put while the page scrolls, as
+   before, but on their own fixed layer, so the browser composites them instead of repainting. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(20, 20, 20, .045) 1px, transparent 1px) 0 0 / 100% 32px;
+  transform: translateZ(0);
 }
 ::selection { background: var(--r-hl-yellow); color: var(--r-ink); }
 :where(a, button, input, [tabindex]):focus-visible { outline: 3px solid var(--r-proof); outline-offset: 3px; border-radius: 6px; }
