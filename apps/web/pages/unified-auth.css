@@ -4,7 +4,7 @@
 .la-bar { position: fixed; inset: 0 0 auto 0; z-index: 150; background: color-mix(in srgb, var(--r-paper) 86%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--r-line); }
 .la-bar-in { display: flex; align-items: center; gap: 22px; height: 68px; padding: 0 clamp(16px, 3vw, 36px); }
 .la-logo { font-family: var(--r-body); font-weight: 800; font-size: 22px; letter-spacing: -.04em; color: var(--r-ink); text-decoration: none; }
-.la-actions { display: flex; gap: 8px; }
+.la-actions { display: flex; gap: 8px; margin-left: auto; }
 .la-btn { padding: 9px 18px; border-radius: 99px; font-size: 14.5px; font-weight: 600; color: var(--r-ink); border: 1.5px solid color-mix(in srgb, var(--r-ink) 30%, transparent); transition: background .2s, border-color .2s, transform .2s var(--r-ease); }
 .la-btn:hover { border-color: var(--r-ink); transform: translateY(-1px); }
 .la-btn.solid { background: var(--r-ink); color: var(--r-slip); border-color: var(--r-ink); }

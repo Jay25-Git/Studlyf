@@ -51,11 +51,6 @@ const UnifiedAuth: React.FC = () => {
                         <button type="button" className="la-btn solid" onClick={() => show('signup')}>Sign up</button>
                         <button type="button" className="la-btn" onClick={() => show('login')}>Log in</button>
                     </div>
-                    <nav className="la-links" aria-label="Explore">
-                        <Link to="/h">Hackathons</Link>
-                        <Link to="/roadmaps">Roadmaps</Link>
-                        <Link to="/">Home</Link>
-                    </nav>
                 </div>
             </header>
 
