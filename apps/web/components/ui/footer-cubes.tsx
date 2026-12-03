@@ -1,10 +1,12 @@
 /**
  * Rippling isometric cubes behind a footer. The WebGL scene mounts only once the footer comes
- * near the screen, so pages don't pay for it until someone scrolls down.
+ * near the screen and stops again once it's well out of view, so pages only pay for it at the bottom.
  * Put it inside a footer that is `relative isolate`; it sits behind the content (-z-10).
  */
-import React, { useEffect, useRef, useState } from 'react';
-import { BackgroundCubesGrid, type IsometricCubesProps } from './background-cubes-grid';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import type { IsometricCubesProps } from './background-cubes-grid';
+// Loaded on demand: three.js stays out of the start-up bundle (the footer is on every page)
+const BackgroundCubesGrid = lazy(() => import('./background-cubes-grid').then((m) => ({ default: m.BackgroundCubesGrid })));
 import { cn } from '@/lib/utils';
 
 /* Dark footers (ink): cubes a shade above ink so text stays readable; the ripple glows yellow. */
@@ -22,13 +24,14 @@ export function FooterCubes({ tone = 'dark', className, ...rest }: { tone?: 'dar
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: '400px 0px' });
+    // mount while the footer is near the screen, unmount once it is well out of view (frees the WebGL work)
+    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: '300px 0px' });
     io.observe(el);
     return () => io.disconnect();
   }, []);
   return (
     <div ref={ref} aria-hidden className={cn('pointer-events-none absolute inset-0 -z-10 overflow-hidden', className)}>
-      {near && <BackgroundCubesGrid {...(tone === 'dark' ? DARK : LIGHT)} {...rest} />}
+      {near && <Suspense fallback={null}><BackgroundCubesGrid {...(tone === 'dark' ? DARK : LIGHT)} {...rest} /></Suspense>}
     </div>
   );
 }

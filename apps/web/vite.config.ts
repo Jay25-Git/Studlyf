@@ -28,7 +28,9 @@ export default defineConfig(({ mode }) => {
           manualChunks(id: string) {
             if (!id.includes('node_modules')) return;
             if (/[\/]node_modules[\/](react|react-dom|react-router|react-router-dom|scheduler)[\/]/.test(id)) return 'react';
-            if (/[\/]node_modules[\/](three|@react-three)[\/]/.test(id)) return 'three';
+            // @react-three needs React initialised first; keep it out of the plain three chunk
+            if (/[\/]node_modules[\/]@react-three[\/]/.test(id)) return 'react-three';
+            if (/[\/]node_modules[\/]three[\/]/.test(id)) return 'three';
             if (/[\/]node_modules[\/]fabric[\/]/.test(id)) return 'fabric';
             if (/[\/]node_modules[\/](jspdf|html2canvas|pdfjs-dist)[\/]/.test(id)) return 'pdf';
           },
