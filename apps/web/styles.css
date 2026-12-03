@@ -587,3 +587,14 @@ h1:not(.no-display) {
   letter-spacing: -.02em;
   line-height: 1;
 }
+
+/* ── Performance: soft glow blobs ────────────────────────────────────────────
+   Decorative glows (empty divs with a big blur) are among the most expensive things to paint
+   while scrolling. Draw the same soft circle with a radial mask instead of a blur filter.
+   The mask stays inside the box, so it is scaled up a little to keep the glow's reach. */
+:is(.blur-3xl, .blur-\[64px\], .blur-\[80px\], .blur-\[100px\], .blur-\[120px\], .blur-\[140px\], .blur-\[150px\]):empty {
+  filter: none !important;
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, .6) 45%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, .6) 45%, transparent 100%);
+  scale: 1.35;
+}

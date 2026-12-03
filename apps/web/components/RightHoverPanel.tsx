@@ -34,7 +34,12 @@ const RightHoverPanel: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => {
+    // The rotation only shows while the guide menu is open, so don't re-render on every scroll otherwise
+    if (!menuMounted) return;
+    let raf = 0;
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const update = () => {
+      raf = 0;
       const doc = document.documentElement;
       const scrollTop = window.scrollY || doc.scrollTop || document.body.scrollTop || 0;
       const scrollHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight;
@@ -50,10 +55,10 @@ const RightHoverPanel: React.FC = () => {
     };
 
     // Run once to initialize
-    onScroll();
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+  }, [menuMounted]);
 
   useEffect(() => {
     console.log('RightHoverPanel open state:', open);

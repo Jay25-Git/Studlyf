@@ -16,6 +16,15 @@ export function ShredderStory() {
   const strips = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
   const [score, setScore] = useState(0);
+  const stageH = useRef(0);      // measured on resize, not on every scroll frame
+  const stripsDone = useRef(false);
+  useEffect(() => {
+    const st = stage.current;
+    if (!st) return;
+    const ro = new ResizeObserver(() => { stageH.current = st.clientHeight; stripsDone.current = false; });
+    ro.observe(st);
+    return () => ro.disconnect();
+  }, []);
 
   useScrollProgress(story, (p) => {
     const f = p * STEPS;
@@ -33,10 +42,12 @@ export function ShredderStory() {
       resume.current.style.clipPath = `inset(0 0 ${clamp(s * 100, 0, 100)}% 0)`;
       resume.current.style.opacity = s >= 1 ? '0' : '1';
     }
-    const st = stage.current;
     const kids = strips.current?.children;
-    if (st && kids) {
-      const maxH = st.clientHeight * 0.42;
+    // once the strips have fallen away (step 4+), they stay put: skip the per-frame writes
+    const settled = k >= 3;
+    if (kids && !(settled && stripsDone.current)) {
+      stripsDone.current = settled;
+      const maxH = (stageH.current || stage.current?.clientHeight || 0) * 0.42;
       Array.from(kids).forEach((node, i) => {
         const el = node as HTMLElement;
         el.style.height = `${k <= 1 ? s * maxH * (0.75 + 0.25 * ((i * 37) % 10) / 10) : maxH * 0.85}px`;

@@ -76,7 +76,7 @@ export function ProofFlight({ onExplore }: { onExplore?: () => void }) {
     if (!host || !sec) return;
     let renderer: THREE.WebGLRenderer;
     try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { return; }
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
     host.appendChild(renderer.domElement);
     const glow = new THREE.Color(getComputedStyle(sec).getPropertyValue('--pf-glow').trim() || '#2fd47a');
 
@@ -94,7 +94,7 @@ export function ProofFlight({ onExplore }: { onExplore?: () => void }) {
 
     // land as dots on a Fibonacci sphere
     const pts: number[] = [];
-    const N = window.innerWidth < 700 ? 16000 : 30000;
+    const N = window.innerWidth < 700 ? 12000 : 20000;
     for (let i = 0; i < N; i++) {
       const y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y * y), th = i * 2.399963;
       const lat = (Math.asin(y) * 180) / Math.PI;

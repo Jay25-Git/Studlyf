@@ -53,22 +53,34 @@ export function RingHero({ onStart }: { onStart?: (mode: 'login' | 'signup') => 
     const cards = Array.from(ring.children) as HTMLElement[];
     const n = cards.length, step = 360 / n;
     let raf = 0, last = performance.now(), t = 0, sp = -1;
+    // measured once per resize, not on every frame
+    let cw = 0, ch = 0, persp = 1600, sw = 0, sh = 0, R = 0;
+    const measure = () => {
+      const cs = getComputedStyle(stage);
+      cw = parseFloat(cs.getPropertyValue('--card-w')); ch = parseFloat(cs.getPropertyValue('--card-h'));
+      persp = parseFloat(cs.perspective) || 1600;
+      R = cw / (2 * Math.tan(Math.PI / n));
+      ring.style.setProperty('--ring-r', `${R}px`);
+      sw = stage.clientWidth; sh = stage.clientHeight;
+    };
+    measure();
+    const ro = new ResizeObserver(measure); ro.observe(stage);
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '200px 0px' });
+    io.observe(sec);
 
     const tick = (now: number) => {
-      const dt = Math.min(64, now - last); last = now; t += dt / 1000;
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(64, now - last); last = now;
+      if (!visible) return; // nothing to draw while the hero is off screen
+      t += dt / 1000;
       const r = sec.getBoundingClientRect();
       const run = sec.offsetHeight - window.innerHeight;
       const target = run > 0 ? clamp(-r.top / run) : 0;
       sp = sp < 0 ? target : sp + (target - sp) * Math.min(1, dt * 0.012); // glide between wheel steps
       const p = sp;
 
-      const cs = getComputedStyle(stage);
-      const cw = parseFloat(cs.getPropertyValue('--card-w')), ch = parseFloat(cs.getPropertyValue('--card-h'));
-      const persp = parseFloat(cs.perspective) || 1600;
-      const R = cw / (2 * Math.tan(Math.PI / n));
-      ring.style.setProperty('--ring-r', `${R}px`);
       const front = persp / (persp - R); // how much bigger the front card looks
-      const sw = stage.clientWidth, sh = stage.clientHeight;
 
       // act 1: panel shrinks and tilts into the front card
       const a = ease(span(p, 0.02, 0.24));
@@ -93,10 +105,9 @@ export function RingHero({ onStart }: { onStart?: (mode: 'login' | 'signup') => 
       });
       if (wordsRef.current) wordsRef.current.style.opacity = String(span(p, 0.14, 0.26));
       if (rowRef.current) rowRef.current.style.transform = `translateX(${-((t * 1.1 + p * 70) % 50)}%)`;
-      raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(raf); sec.classList.remove('rg-live'); };
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); sec.classList.remove('rg-live'); };
   }, []);
 
   const run = (k: number) => (

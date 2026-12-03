@@ -18,20 +18,25 @@ export function useScrollProgress(ref: React.RefObject<HTMLElement | null>, onFr
   const cb = useRef(onFrame);
   cb.current = onFrame;
   useEffect(() => {
-    let raf = 0;
+    let raf = 0, last = -1;
     const run = () => {
       raf = 0;
       const el = ref.current;
       if (!el) return;
       const r = el.getBoundingClientRect();
       const total = el.offsetHeight - window.innerHeight;
-      cb.current(total > 0 ? clamp(-r.top / total, 0, 1) : 0);
+      const p = total > 0 ? clamp(-r.top / total, 0, 1) : 0;
+      // an off-screen story sits at 0 or 1: don't redo its DOM work on every scroll event
+      if (p === last) return;
+      last = p;
+      cb.current(p);
     };
     const tick = () => { if (!raf) raf = requestAnimationFrame(run); };
     window.addEventListener('scroll', tick, { passive: true });
-    window.addEventListener('resize', tick);
+    const onResize = () => { last = -1; tick(); };
+    window.addEventListener('resize', onResize);
     run();
-    return () => { window.removeEventListener('scroll', tick); window.removeEventListener('resize', tick); cancelAnimationFrame(raf); };
+    return () => { window.removeEventListener('scroll', tick); window.removeEventListener('resize', onResize); cancelAnimationFrame(raf); };
   }, [ref]);
 }
 

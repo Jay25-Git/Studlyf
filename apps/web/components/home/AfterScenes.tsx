@@ -42,7 +42,7 @@ export function BeyondScene() {
     if (!still) { el.classList.add('af-live'); live.current = true; }
     const ctx = cv.getContext('2d');
     if (!ctx) return;
-    const N = window.innerWidth < 700 ? 1400 : 5200;
+    const N = window.innerWidth < 700 ? 1200 : 3600;
     // torus coordinates + a scattered start position for each particle
     const pts = Array.from({ length: N }, () => ({
       u: Math.random() * Math.PI * 2,
@@ -56,9 +56,18 @@ export function BeyondScene() {
     const glow = css.getPropertyValue('--af-glow').trim() || '#3ddc84';
     const claim = css.getPropertyValue('--af-claim').trim() || '#ff6b57';
     let raf = 0, t = 0, last = performance.now();
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '150px 0px' });
+    io.observe(el);
+    // dots are grouped by colour and by one of 4 brightness levels, then each group is filled in one go
+    const COLORS = [claim, glow, '#f4f1ea'], LEVELS = 4;
+    const groups: number[][] = Array.from({ length: COLORS.length * LEVELS }, () => []);
     const draw = (now: number) => {
-      const dt = Math.min(64, now - last); last = now; t += still ? 0 : dt / 1000;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (!still) raf = requestAnimationFrame(draw);
+      const dt = Math.min(64, now - last); last = now;
+      if (!still && !visible) return; // off screen: skip the work
+      t += still ? 0 : dt / 1000;
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
       const w = cv.clientWidth, h = cv.clientHeight;
       if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -69,6 +78,8 @@ export function BeyondScene() {
       const R = Math.min(w, h) * 0.32, r = R * 0.5;
       const rotY = t * 0.25 + p * 2.2, tiltX = 1.05;
       const cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(tiltX), sx = Math.sin(tiltX);
+      for (const g of groups) g.length = 0;
+      const fade = 1 - burst * 0.85;
       for (const q of pts) {
         const rr = r * (1 + q.j);
         let x = (R + rr * Math.cos(q.v)) * Math.cos(q.u);
@@ -81,16 +92,23 @@ export function BeyondScene() {
         const fx = w / 2 + q.sx * w * 0.5, fy = h / 2 + q.sy * h * 0.5;
         const px = fx + (tx - fx) * gather, py = fy + (ty - fy) * gather;
         const depth = clamp((z2 + R * 1.4) / (R * 2.8));
-        ctx.globalAlpha = (0.25 + 0.75 * (1 - depth)) * (1 - burst * 0.85);
-        ctx.fillStyle = gather < 0.6 && q.c < 0.35 ? claim : q.c < 0.55 ? glow : '#f4f1ea';
-        const s = q.s * k;
-        ctx.fillRect(px, py, s, s);
+        const level = Math.min(LEVELS - 1, Math.floor((1 - depth) * LEVELS));
+        const color = gather < 0.6 && q.c < 0.35 ? 0 : q.c < 0.55 ? 1 : 2;
+        groups[color * LEVELS + level].push(px, py, q.s * k);
       }
+      groups.forEach((g, gi) => {
+        if (!g.length) return;
+        const level = gi % LEVELS;
+        ctx.globalAlpha = (0.25 + 0.75 * ((level + 0.5) / LEVELS)) * fade;
+        ctx.fillStyle = COLORS[Math.floor(gi / LEVELS)];
+        ctx.beginPath();
+        for (let i = 0; i < g.length; i += 3) ctx.rect(g[i], g[i + 1], g[i + 2], g[i + 2]);
+        ctx.fill();
+      });
       ctx.globalAlpha = 1;
-      if (!still) raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
-    return () => { cancelAnimationFrame(raf); el.classList.remove('af-live'); };
+    return () => { cancelAnimationFrame(raf); io.disconnect(); el.classList.remove('af-live'); };
   }, []);
 
   return (
