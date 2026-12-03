@@ -159,7 +159,7 @@ export function TopBar() {
       <header className={`r-bar ${openSection ? 'slip-open' : ''}`} onMouseLeave={slip.leave} onMouseEnter={slip.stay}
         onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) slip.close(); }}>
         <div className="r-wrap r-bar-in">
-          <Link to="/" className="r-logo" aria-label="STUDLYF home" onMouseEnter={slip.leave}><b>STUDLYF</b><small className="hidden 2xl:inline">Receipts, not resumes</small></Link>
+          <Link to="/" className="r-logo" aria-label="STUDLYF home" onMouseEnter={slip.leave}><b>STUDLYF</b></Link>
           {/* Default links on desktop, each with a hover slip of its features; the hamburger opens the full chalkboard menu on every screen */}
           <div className="hidden lg:block">
             <nav className="r-nav" aria-label="Main">
