@@ -99,7 +99,7 @@ body {
 /* ── top bar ─────────────────────────────────────────── */
 .r-under-bar { padding-top: 72px; }
 .r-bar { position: fixed; inset: 0 0 auto 0; z-index: 120; background: color-mix(in srgb, var(--r-paper) 94%, transparent); backdrop-filter: blur(10px); }
-.r-bar::after { /* perforated tear line */ content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: repeating-linear-gradient(90deg, var(--r-ink) 0 10px, transparent 10px 16px); opacity: .55; }
+/* (no perforated line under the bar) */
 .r-bar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 70px; }
 .r-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--r-ink); text-decoration: none; }
 .r-logo b { font-family: var(--r-display); font-weight: 900; font-stretch: 125%; font-size: 26px; letter-spacing: -.03em; line-height: 1; }
@@ -222,7 +222,7 @@ body {
 
 /* ── footer ──────────────────────────────────────────── */
 .r-foot { position: relative; background: var(--r-ink); color: var(--r-slip); padding: 64px 0 28px; margin-top: 40px; }
-.r-foot::before { content: ""; position: absolute; top: -12px; left: 0; right: 0; height: 12px; background: conic-gradient(from -45deg at bottom, #0000, var(--r-ink) 1deg 89deg, #0000 90deg) bottom / 18px 100% repeat-x; }
+/* (no zigzag edge on top of the footer) */
 .r-foot-word { font-family: var(--r-display); font-weight: 900; font-stretch: 125%; font-size: clamp(3.6rem, 13vw, 11rem); letter-spacing: -.04em; line-height: .85; margin: 0; text-transform: uppercase; color: var(--r-hl-yellow); }
 .r-foot-thanks { font-family: var(--r-mono); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--r-hl-yellow); margin-top: 18px; }
 .r-foot-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 26px; margin-top: 44px; padding-top: 28px; border-top: 2px dashed rgba(255, 254, 250, .3); }
