@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { FooterCubes } from './ui/footer-cubes';
 import {
     Mail,
     MessageCircle,
@@ -70,7 +71,8 @@ const DashboardFooter: React.FC<DashboardFooterProps> = ({ variant = 'student' }
     const links = isInstitution ? institutionLinks : studentLinks;
 
     return (
-        <section className="relative w-full bg-[#F4F1EA] border-t border-[#ECE7DC] py-12 px-4 md:px-10 font-poppins font-medium overflow-hidden">
+        <section className="relative isolate w-full bg-[#F4F1EA] border-t border-[#ECE7DC] py-12 px-4 md:px-10 font-poppins font-medium overflow-hidden">
+            <FooterCubes tone="light" />
             {/* Animated Purple Gradient Overlay */}
             <motion.div
                 className="absolute inset-0 pointer-events-none opacity-[0.07]"

@@ -12,7 +12,7 @@
 .la-links a { color: var(--r-soft); text-decoration: none; }
 .la-links a:hover { color: var(--r-ink); }
 
-.la-foot { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; padding: 28px clamp(16px, 3vw, 36px); background: #050505; color: color-mix(in srgb, #f4f1ea 60%, transparent); font-size: 13.5px; }
+.la-foot { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; padding: 28px clamp(16px, 3vw, 36px); background: #050505; color: color-mix(in srgb, #f4f1ea 60%, transparent); font-size: 13.5px; }
 .la-foot-links { display: flex; gap: 18px; }
 .la-foot a { color: inherit; } .la-foot a:hover { color: #f4f1ea; }
 

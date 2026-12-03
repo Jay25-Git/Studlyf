@@ -7,6 +7,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Lenis from 'lenis';
 import { useAuth } from '../../AuthContext';
 import { Burger, ChalkMenu, useChalkMenu } from './ChalkMenu';
+import { FooterCubes } from '../ui/footer-cubes';
 import { NavSlip, useNavSlip } from './NavSlip';
 
 /* ── Smooth scrolling (Lenis) ───────────────────────────── */
@@ -239,7 +240,8 @@ export function Bill({ sections = SECTIONS }: { sections?: Section[] }) {
 
 export function ReceiptFooter() {
   return (
-    <footer className="r-foot">
+    <footer className="r-foot isolate">
+      <FooterCubes tone="dark" />
       <div className="r-wrap">
         <p className="r-foot-word">Studlyf</p>
         <p className="r-foot-thanks">Thank you for building with us · Keep your receipts</p>

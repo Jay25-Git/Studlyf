@@ -4,6 +4,7 @@ import { getLenis } from '../components/receipt';
 import { RingHero } from '../components/home/RingHero';
 import { ProofFlight } from '../components/login/ProofFlight';
 import { BeyondScene, ProofTiles, FoundGallery } from '../components/home/AfterScenes';
+import { FooterCubes } from '../components/ui/footer-cubes';
 import './unified-auth.css';
 const LoginForm = lazy(() => import('../components/LoginForm'));
 const SignupForm = lazy(() => import('../components/SignupForm'));
@@ -62,6 +63,7 @@ const UnifiedAuth: React.FC = () => {
                 <ProofTiles />
                 <FoundGallery onStart={() => show('signup')} />
                 <footer className="la-foot">
+                    <FooterCubes tone="dark" topColor="#0b0b0b" leftColor="#151515" rightColor="#050505" cellSize={90} />
                     <span>© {new Date().getFullYear()} STUDLYF</span>
                     <span>Receipts, not résumés</span>
                     <span className="la-foot-links"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></span>
