@@ -10,6 +10,7 @@ import { fmtStageDate, parseStageDate } from '../hack/ui';
 import { Bill, Item, Reveal, Stamp, useIdlePrefetch, useInView } from '../components/receipt';
 import { ShredderStory } from '../components/stories/ShredderStory';
 import { BoardStory } from '../components/stories/BoardStory';
+import { useAuth } from '../AuthContext';
 
 type Ev = { _id: string; title: string; organisation?: string; stages?: Stage[]; created_at?: string; opportunityType?: string; category?: string };
 
@@ -123,28 +124,33 @@ function VerifyBox() {
 }
 
 const Front: React.FC = () => {
-  useIdlePrefetch(['/h', '/signup', '/roadmaps']);
+  useIdlePrefetch(['/h', '/dashboard/profile', '/roadmaps']);
+  const { user } = useAuth() as any;
+  const firstName = String(user?.full_name || user?.displayName || user?.email?.split('@')[0] || '').trim().split(/\s+/)[0];
   return (
     <div className="overflow-x-clip">
-      {/* ── Hero: claims vs proof ──────────────────────── */}
+      {/* ── Hero: claims vs proof, on the landing page's dark background ── */}
+      <div className="fh-band">
       <section className="r-wrap r-hero relative grid items-center gap-10 pt-12 pb-16 xl:grid-cols-[1.75fr_1fr] lg:pt-20 lg:pb-24">
         <div className="min-w-0 [container-type:inline-size]">
+          {firstName && <p className="fh-welcome">Welcome back, <span>{firstName}.</span></p>}
           <ClaimsHero />
           <p className="r-lede mt-7">
             STUDLYF turns what you actually do into proof: projects you ship, hackathons judges score.
             Every piece lands on one profile a recruiter can <span className="r-hl in">check in seconds</span>.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/signup" className="r-btn proof">Start my receipt <span className="arr">→</span></Link>
+            <Link to="/dashboard/profile" className="r-btn proof">Complete your profile to get your STUDLYF card <span className="arr">→</span></Link>
             <Link to="/h" className="r-btn">See live hackathons</Link>
           </div>
-          <p className="r-mono mt-6 text-[#4A4741]">Free for students · No credit card</p>
+          <p className="fh-note mt-6">Takes about 2 minutes · Your card fills in as you build</p>
         </div>
         <div className="relative min-w-0">
           <span className="r-note left-4 -top-10 hidden xl:block">this could be yours ↓</span>
           <PrintedReceipt />
         </div>
       </section>
+      </div>
 
       {/* ── Scroll story 1: the Claim Shredder ──────────── */}
       <ShredderStory />

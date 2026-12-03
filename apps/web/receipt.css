@@ -261,6 +261,29 @@ body {
 /* Hero claims: sized from their own column so the longest word ("COMMUNICATOR.") always fits */
 .r-hero { width: min(1360px, 100% - 32px); }
 .r-hero-claims { font-stretch: 108%; font-size: clamp(1.6rem, 9.3cqi, 6.2rem); }
+
+/* ── Signed-in home hero on the landing page's dark background ─────────────
+   Same layout and type as before; only the backdrop and text colours change. It runs under the
+   top bar (pulls up over .r-under-bar's padding) so it starts edge to edge like the landing page. */
+.fh-band { --fh-text: #f4f1ea; --fh-glow: #2fd47a; position: relative; margin-top: -72px; padding-top: 72px; color: var(--fh-text);
+  background: radial-gradient(70% 55% at 30% 0%, color-mix(in srgb, var(--fh-glow) 24%, transparent), transparent 62%),
+              radial-gradient(50% 60% at 85% 70%, color-mix(in srgb, var(--fh-glow) 11%, transparent), transparent 65%), #050505; }
+.fh-welcome { font-family: var(--r-body); font-weight: 300; letter-spacing: -.05em; line-height: 1; font-size: clamp(2rem, 4.2vw, 3.6rem); margin-bottom: 26px; color: var(--fh-text); }
+.fh-welcome span { color: var(--fh-glow); font-weight: 500; }
+.fh-band .r-eyebrow { color: color-mix(in srgb, var(--fh-text) 62%, transparent); }
+.fh-band .r-eyebrow::before { color: var(--fh-glow); }
+.fh-band .r-claim { color: var(--fh-text); }
+.fh-band .r-claim.struck { color: color-mix(in srgb, var(--fh-text) 34%, transparent); }
+.fh-band .r-proof { color: var(--fh-glow); }
+.fh-band .r-lede { color: color-mix(in srgb, var(--fh-text) 78%, transparent); }
+.fh-band .r-hl { color: #141414; }
+.fh-band .r-btn:not(.proof) { background: transparent; color: var(--fh-text); border-color: color-mix(in srgb, var(--fh-text) 55%, transparent); }
+.fh-band .r-btn:not(.proof):hover { background: color-mix(in srgb, var(--fh-text) 10%, transparent); }
+.fh-band .r-note { color: var(--fh-glow); }
+.fh-band .r-printer::before { background: #2a2a2a; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.fh-band .r-receipt-shadow { filter: drop-shadow(0 24px 40px rgba(0, 0, 0, .55)); }
+.fh-band .r-btn { max-width: 100%; white-space: normal; text-align: left; line-height: 1.25; }
+.fh-note { font-family: var(--r-body); font-size: 14px; color: color-mix(in srgb, var(--fh-text) 60%, transparent); }
 @supports not (font-size: 1cqi) { .r-hero-claims { font-size: clamp(1.7rem, 5.4vw, 5rem); } }
 
 /* ── Top-bar hover slip: a strip that tears off below the perforated line ─────────────
