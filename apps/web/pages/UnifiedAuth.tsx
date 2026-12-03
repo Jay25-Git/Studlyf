@@ -6,6 +6,7 @@ import { ProofFlight } from '../components/login/ProofFlight';
 import { BeyondScene, ProofTiles, FoundGallery } from '../components/home/AfterScenes';
 import { FooterCubes } from '../components/ui/footer-cubes';
 import './unified-auth.css';
+import { Wordmark } from '../components/brand/Wordmark';
 const LoginForm = lazy(() => import('../components/LoginForm'));
 const SignupForm = lazy(() => import('../components/SignupForm'));
 
@@ -48,7 +49,7 @@ const UnifiedAuth: React.FC = () => {
         <div className="la">
             <header className="la-bar">
                 <div className="la-bar-in">
-                    <Link to="/" className="la-logo">STUDLYF</Link>
+                    <Link to="/" className="la-logo" aria-label="STUDLYF home"><Wordmark /></Link>
                     <div className="la-actions">
                         <button type="button" className="la-btn solid" onClick={() => show('signup')}>Sign up</button>
                         <button type="button" className="la-btn" onClick={() => show('login')}>Log in</button>

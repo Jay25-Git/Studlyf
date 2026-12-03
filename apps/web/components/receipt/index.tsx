@@ -9,6 +9,7 @@ import { useAuth } from '../../AuthContext';
 import { Burger, ChalkMenu, useChalkMenu } from './ChalkMenu';
 import { FooterCubes } from '../ui/footer-cubes';
 import { NavSlip, useNavSlip } from './NavSlip';
+import { Wordmark } from '../brand/Wordmark';
 
 /* ── Smooth scrolling (Lenis) ───────────────────────────── */
 
@@ -160,7 +161,7 @@ export function TopBar() {
       <header className={`r-bar ${openSection ? 'slip-open' : ''}`} onMouseLeave={slip.leave} onMouseEnter={slip.stay}
         onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) slip.close(); }}>
         <div className="r-wrap r-bar-in">
-          <Link to="/" className="r-logo" aria-label="STUDLYF home" onMouseEnter={slip.leave}><b>STUDLYF</b></Link>
+          <Link to="/" className="r-logo" aria-label="STUDLYF home" onMouseEnter={slip.leave}><Wordmark /></Link>
           {/* Default links on desktop, each with a hover slip of its features; the hamburger opens the full chalkboard menu on every screen */}
           <div className="hidden lg:block">
             <nav className="r-nav" aria-label="Main">
@@ -243,7 +244,7 @@ export function ReceiptFooter() {
     <footer className="r-foot isolate">
       <FooterCubes tone="dark" />
       <div className="r-wrap">
-        <p className="r-foot-word">Studlyf</p>
+        <p className="r-foot-word"><Wordmark /></p>
         <p className="r-foot-thanks">Thank you for building with us · Keep your receipts</p>
         <div className="r-foot-cols">
           {SECTIONS.slice(0, 4).map((s) => (

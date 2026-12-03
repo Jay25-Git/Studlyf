@@ -5,9 +5,10 @@ import { useAuth } from '../AuthContext';
 import { API_BASE_URL, authHeaders } from '../apiConfig';
 import { ShoppingCart, User, BookOpen, Briefcase, LogOut, ChevronDown, Sparkles, Compass, Layers, Code, FileText, Bot } from 'lucide-react';
 import AvatarImage from './AvatarImage';
+import { Wordmark } from './brand/Wordmark';
 
 const StudlyfLogo = ({ className = "" }: { className?: string }) => (
-  <span className={`font-display text-[24px] sm:text-[28px] leading-none tracking-wide text-[#121212] ${className}`}>STUDLYF</span>
+  <span className={`text-[24px] sm:text-[28px] leading-none text-[#121212] ${className}`}><Wordmark /></span>
 );
 
 interface BentoCardProps {

@@ -103,6 +103,7 @@ body {
 .r-bar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 70px; }
 .r-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--r-ink); text-decoration: none; }
 .r-logo b { font-family: var(--r-display); font-weight: 900; font-stretch: 125%; font-size: 26px; letter-spacing: -.03em; line-height: 1; }
+.r-logo .sl-mark { font-size: 31px; }
 .r-logo small { white-space: nowrap; font-family: var(--r-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 7px; border: 1.5px solid var(--r-ink); border-radius: 6px; }
 .r-nav { display: flex; align-items: center; gap: 2px; }
 .r-nav a, .r-nav button.r-navbtn {

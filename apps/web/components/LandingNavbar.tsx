@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { Wordmark } from './brand/Wordmark';
 
 const sections = [
     { href: '#platform', label: 'Platform' },
@@ -18,13 +19,7 @@ const LandingNavbar: React.FC = () => {
                 to="/"
                 className="pointer-events-auto rounded-ds-control outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ds-ring"
             >
-                <img
-                    src="/images-optimized/studlyf_secondary.webp"
-                    alt="STUDLYF home"
-                    width={133}
-                    height={44}
-                    className="h-9 w-auto md:h-11"
-                />
+                <span className="text-[26px] md:text-[30px] text-[#121212]" aria-label="STUDLYF home"><Wordmark /></span>
             </Link>
 
             <nav aria-label="Page sections" className="pointer-events-auto hidden items-center gap-1 rounded-full border border-ds-border bg-white/80 p-1 backdrop-blur-sm lg:flex">

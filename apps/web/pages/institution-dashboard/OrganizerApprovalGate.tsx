@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Clock, LogOut, RefreshCw, XCircle } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { API_BASE_URL, authHeaders } from '../../apiConfig';
 import { useAuth } from '../../AuthContext';
 import { Button } from '../../components/ui/button';
 import { Badge } from '../../components/ui/badge';
 import { Alert, AlertDescription, AlertTitle } from '../../components/ui/alert';
+import { Wordmark } from '../../components/brand/Wordmark';
 
 /**
  * P3-O1: while REQUIRE_ORGANIZER_APPROVAL is on, a pending or rejected organizer sees this screen
@@ -101,7 +102,7 @@ const OrganizerApprovalGate: React.FC<{ children: React.ReactNode }> = ({ childr
     return (
         <div className="studlyf-ds min-h-screen bg-ds-muted/60 flex flex-col">
             <header className="h-16 shrink-0 border-b border-ds-border bg-ds-background px-8 flex items-center justify-between">
-                <img src="/images-optimized/studlyf_secondary.webp" alt="Studlyf" className="h-7" />
+                <Link to="/" aria-label="STUDLYF home" className="text-[24px] text-[#121212]"><Wordmark /></Link>
                 <Button variant="ghost" size="sm" onClick={signOut}>
                     <LogOut /> Sign out
                 </Button>

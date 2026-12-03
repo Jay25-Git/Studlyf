@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Instagram, Mail } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { Wordmark } from './brand/Wordmark';
 
 const WhatsAppIcon = ({ size = 22 }: { size?: number }) => (
     <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -67,7 +68,7 @@ const Footer: React.FC = () => {
                 <div className="grid grid-cols-2 gap-8 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
                     <div className="col-span-2 flex flex-col gap-3 md:col-span-1">
                         <Link to="/" className="flex w-fit items-center gap-2 rounded-ds-control focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F8A4C]">
-                            <span className="font-display text-[40px] leading-none tracking-wide">STUDLYF</span>
+                            <span className="text-[40px] leading-none"><Wordmark /></span>
                         </Link>
                         <p className="max-w-[280px] text-sm leading-relaxed text-[#5E5B55]">
                             Receipts, not resumes. Build real things, get them checked, and keep the proof.

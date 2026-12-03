@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 
 
 import { API_BASE_URL as API_BASE } from '../apiConfig';
+import { Wordmark } from '../components/brand/Wordmark';
 
 const DEFAULT_PATHS = [
     { name: "Cloud Solutions Architect", group: "Cloud", color: "#0EA5E9", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300&h=300&fit=crop", desc: "Design secure, scalable cloud architectures." },
@@ -2667,7 +2668,7 @@ const CareerOnboarding: React.FC = () => {
                 >
                     <span aria-hidden="true">←</span> Back
                 </button>
-                <a href="#/" className="hidden sm:inline-block rounded-lg px-2 py-2 font-black tracking-tight text-[18px] text-[#141414] hover:bg-[#FFE24D]" style={{ fontFamily: 'Archivo, Arial Black, sans-serif', fontStretch: '125%' }}>STUDLYF</a>
+                <a href="#/" aria-label="STUDLYF home" className="hidden sm:inline-block rounded-lg px-2 py-2 text-[20px] text-[#141414] hover:bg-[#FFE24D]"><Wordmark /></a>
             </div>
             {step >= 3 && renderHeaderTabs()}
             <main className={`w-full ${activeTab === 'Paths' ? 'block' : 'min-h-screen flex items-center justify-center p-4 pt-20'}`}>

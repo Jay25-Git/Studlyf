@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Wordmark } from './brand/Wordmark';
 
 interface AuthLayoutProps {
     children: React.ReactNode;
@@ -26,7 +27,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
 }) => (
     <div className="rcpt rcpt-grid min-h-screen">
         <header className="mx-auto flex max-w-[1180px] items-center justify-between px-5 py-5">
-            <Link to="/" className="font-display text-[28px] leading-none tracking-wide text-[#121212]">STUDLYF</Link>
+            <Link to="/" className="text-[28px] leading-none text-[#121212]" aria-label="STUDLYF home"><Wordmark /></Link>
             <Link to="/h" className="text-sm font-bold text-[#121212] hover:text-[#1F8A4C]">Hackathons</Link>
         </header>
 

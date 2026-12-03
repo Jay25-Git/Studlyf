@@ -8,6 +8,7 @@ import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../AuthContext';
 import { SECTIONS, prefetch, getLenis } from './index';
+import { Wordmark } from '../brand/Wordmark';
 
 const ROLES = [
   { no: '01', title: 'I build', text: 'Students who join hackathons and want proof of their work', to: '/h' },
@@ -131,7 +132,7 @@ export function ChalkMenu({ phase, onClose, onClosed }: { phase: Phase; onClose:
   return createPortal(
     <div id="chalk-menu" ref={boardRef} className={`ch-board ${cls}`} role="dialog" aria-modal="true" aria-label="Menu">
       <div className="r-wrap ch-top">
-        <Link to="/" className="ch-logo">STUDLYF</Link>
+        <Link to="/" className="ch-logo" aria-label="STUDLYF home"><Wordmark /></Link>
         <button type="button" className="ch-close" aria-label="Close menu" onClick={onClose}>✕</button>
       </div>
 

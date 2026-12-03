@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../AuthContext';
 
 interface SidebarProps {
@@ -28,6 +28,7 @@ import {
     Award,
     Target
 } from 'lucide-react';
+import { Wordmark } from '../brand/Wordmark';
 
 const sidebarItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -60,9 +61,9 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange, onPost, mobil
 
     const sidebarContent = (
         <div className="w-60 h-full bg-white border-r border-gray-100 flex flex-col shrink-0 overflow-hidden">
-            <div className="p-6 pb-2 flex items-center gap-2 cursor-pointer" onClick={() => { navigate('/'); onCloseMobile?.(); }}>
-                <img src="/images-optimized/studlyf_secondary.webp" alt="Studlyf" className="h-8" />
-            </div>
+            <Link to="/" aria-label="STUDLYF home" className="p-6 pb-2 flex items-center gap-2 text-[26px] text-[#121212]" onClick={() => onCloseMobile?.()}>
+                <Wordmark />
+            </Link>
 
             <div className="px-4 mb-4">
                 <button 
