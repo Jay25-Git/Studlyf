@@ -72,10 +72,11 @@ export function RingHero({ onStart }: { onStart?: (mode: 'login' | 'signup') => 
 
       // act 1: panel shrinks and tilts into the front card
       const a = ease(span(p, 0.02, 0.24));
-      const w0 = Math.min(1280, sw - 32), h0 = Math.min(sh - 24, 700);
+      const w0 = sw, h0 = sh; // starts edge to edge, filling the screen
       const w = w0 + (cw * front - w0) * a, h = h0 + (ch * front - h0) * a;
       const tilt = Math.sin(a * Math.PI);
       panel.style.width = `${w}px`; panel.style.height = `${h}px`;
+      panel.style.borderRadius = `${a * 30}px`;
       panel.style.transform = `translate(-50%, -50%) rotateX(${tilt * 16}deg) rotateZ(${-tilt * 7}deg)`;
       panel.style.setProperty('--copy', String(1 - span(p, 0.03, 0.12)));
       panel.style.opacity = String(1 - span(p, 0.22, 0.26));
