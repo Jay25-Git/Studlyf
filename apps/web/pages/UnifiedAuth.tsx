@@ -63,7 +63,7 @@ const UnifiedAuth: React.FC = () => {
                 <ProofTiles />
                 <FoundGallery onStart={() => show('signup')} />
                 <footer className="la-foot">
-                    <FooterCubes tone="dark" topColor="#0b0b0b" leftColor="#151515" rightColor="#050505" cellSize={90} />
+                    <FooterCubes tone="dark" topColor="#0e0e0e" leftColor="#242424" rightColor="#030303" cellSize={64} amplitude={1.3} glow={0.3} />
                     <span>© {new Date().getFullYear()} STUDLYF</span>
                     <span>Receipts, not résumés</span>
                     <span className="la-foot-links"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></span>

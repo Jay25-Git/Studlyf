@@ -9,13 +9,16 @@ import type { IsometricCubesProps } from './background-cubes-grid';
 const BackgroundCubesGrid = lazy(() => import('./background-cubes-grid').then((m) => ({ default: m.BackgroundCubesGrid })));
 import { cn } from '@/lib/utils';
 
-/* Dark footers (ink): cubes a shade above ink so text stays readable; the ripple glows yellow. */
+/* Dark footers (ink): cubes a shade above ink so text stays readable. Taller waves, stronger
+   side contrast and a yellow glow that follows the cursor make the reaction easy to see. */
 const DARK: IsometricCubesProps = {
-  topColor: '#161616', leftColor: '#222222', rightColor: '#0d0d0d', glowColor: '#FFE24D', glow: 0.12,
+  topColor: '#161616', leftColor: '#2c2c2c', rightColor: '#080808', glowColor: '#FFE24D', glow: 0.2,
+  amplitude: 0.95, speed: 8,
 };
-/* Light footers: the source's stone look, pulled toward the paper colour so text stays readable. */
+/* Light footers: paper tones, with enough side contrast for the ripple to read. */
 const LIGHT: IsometricCubesProps = {
-  topColor: '#F4F1EA', leftColor: '#ECE8DF', rightColor: '#E3DED3', glowColor: '#cfc8b8', glow: 0.35,
+  topColor: '#F4F1EA', leftColor: '#E4DFD3', rightColor: '#D6CFBF', glowColor: '#1F8A4C', glow: 0.3,
+  amplitude: 1.1, speed: 8,
 };
 
 export function FooterCubes({ tone = 'dark', className, ...rest }: { tone?: 'dark' | 'light' } & IsometricCubesProps) {
