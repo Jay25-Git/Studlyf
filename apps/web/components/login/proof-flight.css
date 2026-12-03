@@ -20,12 +20,12 @@
 .pf-pin.show .tag { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
 /* headline */
-.pf-head { position: absolute; left: clamp(16px, 4vw, 56px); top: 104px; width: min(28rem, calc(100vw - 32px)); z-index: 3; }
-.pf .pf-head { display: block !important; }
-.pf-head > * { display: block; }
+.pf-headline { position: absolute; left: clamp(16px, 4vw, 56px); top: 104px; width: min(28rem, calc(100vw - 32px)); z-index: 3; }
+.pf .pf-headline { display: block !important; }
+.pf-headline > * { display: block; }
 .pf-h { width: auto; max-width: none; white-space: normal; font-family: var(--r-body); font-weight: 300; letter-spacing: -.055em; line-height: .95; font-size: clamp(2.2rem, 4vw, 3.8rem); }
 .pf-h span { color: color-mix(in srgb, var(--pf-text) 50%, transparent); }
-.pf-head p { margin-top: 16px; max-width: 24rem; font-size: 15px; line-height: 1.5; color: color-mix(in srgb, var(--pf-text) 68%, transparent); }
+.pf-headline p { margin-top: 16px; max-width: 24rem; font-size: 15px; line-height: 1.5; color: color-mix(in srgb, var(--pf-text) 68%, transparent); }
 
 /* proof card (paper) that folds into a plane */
 .pf-card { position: absolute; left: 50%; bottom: calc(clamp(16px, 4vh, 40px) + 150px); width: min(320px, 76vw); z-index: 2; perspective: 900px; transform-origin: 50% 100%; }
@@ -87,7 +87,7 @@
 @keyframes pf-nudge { 50% { transform: translateY(4px); } }
 
 @media (max-width: 760px) {
-  .pf-head { top: 88px; } .pf-head p { display: none; }
+  .pf-headline { top: 88px; } .pf-headline p { display: none; }
   .pf-explore { top: 190px; right: auto; left: 16px; padding: 9px 15px; font-size: 13.5px; }
   .phase-landed .pf-explore { animation: none; }
   .pf-card { bottom: calc(clamp(16px, 4vh, 40px) + 140px); width: min(270px, 72vw); }

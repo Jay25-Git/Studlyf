@@ -282,7 +282,7 @@ export function ProofFlight({ onExplore }: { onExplore?: () => void }) {
           <div className="pf-pin" ref={pinRef} aria-hidden="true"><span className="stem" /><span className="tag"><Sparkle className="s" />Landed in {DEST.city}</span></div>
         </div>
 
-        <div className="pf-head">
+        <div className="pf-headline">
           <h2 id="pf-title" className="pf-h">Send your proof<br /><span>around the world.</span></h2>
           <p>Write what you built. STUDLYF checks it, signs it and puts it in front of hiring teams, wherever they are.</p>
         </div>
