@@ -1,15 +1,16 @@
 
-import React, { useState } from 'react';
-import { Outlet, Navigate, useNavigate, useLocation } from 'react-router-dom';
+import React from 'react';
+import { Outlet, Navigate } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useAuth } from '../../../AuthContext';
 import { PageLoader } from '../../../components/PageLoader';
+import { usePortalTheme } from '../../../components/portal/portalTheme';
+import '../../../components/portal/portal-theme.css';
 
 const AdminLayout: React.FC = () => {
     const { user, loading } = useAuth();
-    const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-    const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+    const [theme] = usePortalTheme();
 
     if (loading) return <PageLoader />;
 
@@ -18,7 +19,7 @@ const AdminLayout: React.FC = () => {
     }
 
     return (
-        <div className="flex min-h-screen bg-transparent text-[#121212] font-sans overflow-hidden">
+        <div data-portal-theme={theme} className="flex min-h-screen bg-transparent text-[#121212] font-sans overflow-hidden transition-colors duration-200">
             <style>
                 {`
                     .custom-scrollbar::-webkit-scrollbar {
@@ -37,46 +38,10 @@ const AdminLayout: React.FC = () => {
                 `}
             </style>
 
-            {/* Mobile Hamburger */}
-            <button
-                onClick={() => setIsMobileSidebarOpen(true)}
-                className="fixed top-4 left-4 z-[60] md:hidden p-2 bg-white border border-[#ECE7DC] rounded-xl text-[#121212] shadow-lg"
-            >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="3" y1="12" x2="21" y2="12" />
-                    <line x1="3" y1="6" x2="21" y2="6" />
-                    <line x1="3" y1="18" x2="21" y2="18" />
-                </svg>
-            </button>
-
-            {/* Mobile Overlay */}
-            {isMobileSidebarOpen && (
-                <div
-                    className="fixed inset-0 bg-[#121212]/40 backdrop-blur-sm z-[55] md:hidden"
-                    onClick={() => setIsMobileSidebarOpen(false)}
-                />
-            )}
-
-            {/* Sidebar */}
-            <div className={`hidden md:block`}>
-                <Sidebar
-                    isCollapsed={isSidebarCollapsed}
-                    toggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-                />
-            </div>
-            <div className={`fixed inset-y-0 left-0 z-[59] md:hidden transition-transform duration-300 ${isMobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-                <Sidebar
-                    isCollapsed={false}
-                    toggleCollapse={() => setIsMobileSidebarOpen(false)}
-                />
-            </div>
+            <Sidebar />
 
             {/* Main Content Area */}
             <main className="flex-grow flex flex-col relative overflow-hidden h-screen">
-                {/* Background Glow */}
-                <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-purple-600/10 blur-[120px] rounded-full -mr-64 -mt-64 z-0 pointer-events-none" />
-                <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-600/5 blur-[100px] rounded-full -ml-32 -mb-32 z-0 pointer-events-none" />
-
                 {/* Content */}
                 <div className="relative z-10 flex-grow overflow-y-auto p-4 md:p-8 custom-scrollbar">
                     <motion.div
@@ -114,7 +79,7 @@ class AdminContentWrapper extends React.Component<{ children: React.ReactNode },
                             this.setState({ hasError: false, errorKey: this.state.errorKey + 1 });
                             window.location.hash = '#/admin/dashboard';
                         }}
-                        className="px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg text-sm font-medium text-white transition-colors"
+                        className="px-4 py-2 bg-[#1F8A4C] hover:bg-[#166B3A] rounded-lg text-sm font-medium text-white transition-colors"
                     >
                         Go to Dashboard
                     </button>

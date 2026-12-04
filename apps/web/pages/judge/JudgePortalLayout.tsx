@@ -2,8 +2,8 @@ import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import JudgeSidebar from '../../components/judge/JudgeSidebar';
 import JudgeDashboard from '../institution-dashboard/judge/JudgeDashboard';
-import { useJudgeTheme } from '../../components/judge/judgeTheme';
-import '../../components/judge/judge-theme.css';
+import { usePortalTheme } from '../../components/portal/portalTheme';
+import '../../components/portal/portal-theme.css';
 
 const Placeholder: React.FC<{ title: string; desc: string }> = ({ title, desc }) => (
     <div className="h-full flex items-center justify-center p-8">
@@ -18,9 +18,9 @@ const Placeholder: React.FC<{ title: string; desc: string }> = ({ title, desc })
 );
 
 const JudgePortalLayout: React.FC = () => {
-    const [theme] = useJudgeTheme();
+    const [theme] = usePortalTheme();
     return (
-        <div data-judge-theme={theme} className="h-screen bg-[#F4F1EA] flex overflow-hidden transition-colors duration-200">
+        <div data-portal-theme={theme} className="h-screen bg-[#F4F1EA] flex overflow-hidden transition-colors duration-200">
             <JudgeSidebar />
             <div className="flex-1 min-w-0 h-full overflow-y-auto custom-scrollbar">
                 <Routes>

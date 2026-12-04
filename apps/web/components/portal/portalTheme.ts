@@ -1,24 +1,24 @@
-/** Light / dark mode for the judge portal, remembered on this device. */
+/** Light / dark mode for the portals (judge, admin), remembered on this device. */
 import { useSyncExternalStore } from 'react';
 
-export type JudgeTheme = 'light' | 'dark';
-const KEY = 'studlyf_judge_theme';
+export type PortalTheme = 'light' | 'dark';
+const KEY = 'studlyf_portal_theme';
 const listeners = new Set<() => void>();
 
-function read(): JudgeTheme {
+function read(): PortalTheme {
     try { return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'; } catch { return 'light'; }
 }
 
-export function setJudgeTheme(theme: JudgeTheme) {
+export function setPortalTheme(theme: PortalTheme) {
     try { localStorage.setItem(KEY, theme); } catch { /* private mode */ }
     listeners.forEach((l) => l());
 }
 
-export function useJudgeTheme(): [JudgeTheme, (t: JudgeTheme) => void] {
+export function usePortalTheme(): [PortalTheme, (t: PortalTheme) => void] {
     const theme = useSyncExternalStore(
         (l) => { listeners.add(l); return () => { listeners.delete(l); }; },
         read,
-        () => 'light' as JudgeTheme,
+        () => 'light' as PortalTheme,
     );
-    return [theme, setJudgeTheme];
+    return [theme, setPortalTheme];
 }
