@@ -4,13 +4,14 @@ import { Outlet, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../../AuthContext';
+import { PageLoader } from '../../../components/PageLoader';
 
 const AdminLayout: React.FC = () => {
     const { user, loading } = useAuth();
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
-    if (loading) return <div className="h-screen w-full bg-[#F4F1EA] flex items-center justify-center text-purple-500 font-bold">Initializing Admin Space...</div>;
+    if (loading) return <PageLoader />;
 
     if (!user || !['super_admin', 'admin', 'institution'].includes(user.role)) {
         return <Navigate to="/login" replace />;

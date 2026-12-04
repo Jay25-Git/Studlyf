@@ -553,7 +553,7 @@ const SystemDeconstructionLab: React.FC = () => {
         {loading ? (
           <div className="flex items-center justify-center py-32">
             <div className="text-white/30 text-xs uppercase tracking-[0.3em] font-bold animate-pulse">
-              Initializing Lab Protocol...
+              Loading the lab…
             </div>
           </div>
         ) : (

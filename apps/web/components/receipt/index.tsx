@@ -3,6 +3,7 @@
  * admission tickets, footer — plus smooth scrolling, scroll reveals and route prefetching.
  */
 import React, { useEffect, useRef, useState } from 'react';
+import { afterFirstInteraction } from '../../lib/defer';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Lenis from 'lenis';
 import { useAuth } from '../../AuthContext';
@@ -86,12 +87,8 @@ export function prefetch(to: string) {
   PREFETCH[path]().catch(() => prefetched.delete(path));
 }
 export function useIdlePrefetch(paths: string[]) {
-  useEffect(() => {
-    const run = () => paths.forEach(prefetch);
-    const w = window as any;
-    const id = w.requestIdleCallback ? w.requestIdleCallback(run, { timeout: 4000 }) : setTimeout(run, 2500);
-    return () => (w.cancelIdleCallback ? w.cancelIdleCallback(id) : clearTimeout(id));
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // after the page has painted and the visitor starts moving, so it never slows the first load
+  useEffect(() => afterFirstInteraction(() => paths.forEach(prefetch)), []); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /* ── Sections of STUDLYF (shared by the bar, the bill and the footer) ── */

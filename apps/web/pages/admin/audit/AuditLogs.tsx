@@ -97,7 +97,7 @@ const AuditLogs: React.FC = () => {
                                     <tr>
                                         <td colSpan={5} className="px-8 py-24 text-center">
                                             <div className="w-10 h-10 border-2 border-blue-500/20 border-t-blue-500 rounded-full animate-spin mx-auto mb-4" />
-                                            <span className="text-slate-500 text-sm font-black uppercase tracking-tighter">Initializing Audit Trace...</span>
+                                            <span className="text-slate-500 text-sm font-black uppercase tracking-tighter">Loading the audit log…</span>
                                         </td>
                                     </tr>
                                 ) : filteredLogs.length === 0 ? (

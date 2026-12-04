@@ -414,7 +414,7 @@ const Scholarships: React.FC = () => {
 
         {/* Scholarship Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 min-h-[300px]">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="popLayout">
             {filteredScholarships.map((sch) => (
               <motion.div 
                 key={sch.id}

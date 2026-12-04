@@ -97,7 +97,7 @@ const ReportsPage: React.FC<ReportsPageProps> = ({ institutionId }) => {
         return (
             <div className="h-96 flex flex-col items-center justify-center gap-4">
                 <div className="w-12 h-12 border-4 border-purple-100 border-t-purple-600 rounded-full animate-spin" />
-                <p className="text-gray-400 font-bold uppercase tracking-widest text-[10px]">Synchronizing Institutional Data...</p>
+                <p className="text-gray-400 font-bold uppercase tracking-widest text-[10px]">Loading reports…</p>
             </div>
         );
     }

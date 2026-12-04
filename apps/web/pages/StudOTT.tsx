@@ -30,6 +30,9 @@ const HighlightText = ({ text, highlight }: { text: string, highlight: string })
   );
 };
 
+/** YouTube serves a 120x90 grey placeholder (with a 404) when a video no longer exists. */
+const isYouTubeStandIn = (img: HTMLImageElement) => /img\.youtube\.com|ytimg\.com/.test(img.src) && img.naturalWidth > 0 && img.naturalWidth <= 120;
+
 const getYouTubeThumbnail = (url: string) => {
   const id = getYouTubeId(url);
   return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : '';
@@ -156,6 +159,8 @@ const VideoCard = ({ vid, onPlay, isHistory, onVideoError, highlight = '' }: { v
               setTitle(data.title || 'StudOTT Video');
               setAuthor(data.author_name || 'Content');
             } else {
+              // The lookup answered \"not found\": the video is gone, so hide its card
+              if (data?.error && onVideoError) onVideoError(vid.id);
               setTitle('StudOTT Video');
               setAuthor('Content');
             }
@@ -183,8 +188,13 @@ const VideoCard = ({ vid, onPlay, isHistory, onVideoError, highlight = '' }: { v
         <img 
           src={getYouTubeThumbnail(vid.url)} 
           onError={(e) => {
-            const hqUrl = `https://img.youtube.com/vi/${getYouTubeId(vid.url!)}/hqdefault.jpg`;
-            if (e.currentTarget.src !== hqUrl) e.currentTarget.src = hqUrl;
+            // No thumbnail means the video was removed or made private: hide the card instead of a broken image
+            e.currentTarget.style.visibility = 'hidden';
+            if (onVideoError) onVideoError(vid.id);
+          }}
+          onLoad={(e) => {
+            // For a removed video YouTube answers with a 120x90 grey stand-in instead of an error
+            if (isYouTubeStandIn(e.currentTarget)) { e.currentTarget.style.visibility = 'hidden'; if (onVideoError) onVideoError(vid.id); }
           }}
           className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105" 
           alt={title || 'Video Thumbnail'} 
@@ -263,6 +273,8 @@ const ShortCard = ({ vid, onPlay, onVideoError, highlight = '' }: { vid: VideoIt
               setTitle(data.title || 'StudOTT Short');
               setAuthor(data.author_name || 'Content');
             } else {
+              // The lookup answered \"not found\": the video is gone, so hide its card
+              if (data?.error && onVideoError) onVideoError(vid.id);
               setTitle('StudOTT Short');
               setAuthor('Content');
             }
@@ -290,8 +302,13 @@ const ShortCard = ({ vid, onPlay, onVideoError, highlight = '' }: { vid: VideoIt
         <img 
           src={getYouTubeThumbnail(vid.url)} 
           onError={(e) => {
-            const hqUrl = `https://img.youtube.com/vi/${getYouTubeId(vid.url!)}/hqdefault.jpg`;
-            if (e.currentTarget.src !== hqUrl) e.currentTarget.src = hqUrl;
+            // No thumbnail means the video was removed or made private: hide the card instead of a broken image
+            e.currentTarget.style.visibility = 'hidden';
+            if (onVideoError) onVideoError(vid.id);
+          }}
+          onLoad={(e) => {
+            // For a removed video YouTube answers with a 120x90 grey stand-in instead of an error
+            if (isYouTubeStandIn(e.currentTarget)) { e.currentTarget.style.visibility = 'hidden'; if (onVideoError) onVideoError(vid.id); }
           }}
           className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-700 group-hover:scale-110" 
           alt={title || 'Short Thumbnail'} 
@@ -835,9 +852,10 @@ const StudOTT: React.FC = () => {
                     <img 
                       src={heroThumb} 
                       onError={(e) => {
-                        const hqUrl = `https://img.youtube.com/vi/${getYouTubeId(heroVideo.url!)}/hqdefault.jpg`;
-                        if (e.currentTarget.src !== hqUrl) e.currentTarget.src = hqUrl;
+                        // Removed or private video: show the dark card behind it instead of a broken image
+                        e.currentTarget.style.visibility = 'hidden';
                       }}
+                      onLoad={(e) => { if (isYouTubeStandIn(e.currentTarget)) e.currentTarget.style.visibility = 'hidden'; }}
                       className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-1000" 
                       alt="Hero" 
                     />
@@ -895,7 +913,7 @@ const StudOTT: React.FC = () => {
                       id="row-shorts"
                       className="flex overflow-x-auto gap-4 md:gap-5 pb-6 pt-2 snap-x snap-mandatory pr-12 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
                     >
-                      {SHORTS_VIDEOS.map((vid: VideoItem) => (
+                      {SHORTS_VIDEOS.filter(v => !brokenVideoIds.has(v.id)).map((vid: VideoItem) => (
                         <div key={vid.id} className="w-[140px] sm:w-[180px] md:w-[200px] lg:w-[220px] xl:w-[240px] snap-center shrink-0">
                           <ShortCard vid={vid} onPlay={handleVideoOpen} onVideoError={(id) => setBrokenVideoIds(p => new Set(p).add(id))} />
                         </div>
@@ -950,7 +968,7 @@ const StudOTT: React.FC = () => {
                       className="flex overflow-x-auto gap-3 md:gap-4 pb-6 pt-2 snap-x snap-mandatory pr-12 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
                     >
                       {row.videos && row.videos.length > 0 ? (
-                        row.videos.map((vid: VideoItem) => (
+                        row.videos.filter((v: VideoItem) => !brokenVideoIds.has(v.id)).map((vid: VideoItem) => (
                           <div key={vid.id} className="w-[160px] sm:w-[200px] lg:w-[240px] xl:w-[260px] snap-center shrink-0">
                             <VideoCard vid={vid} onPlay={handleVideoOpen} onVideoError={(id) => setBrokenVideoIds(p => new Set(p).add(id))} />
                           </div>
@@ -1089,7 +1107,7 @@ const StudOTT: React.FC = () => {
             {activeMenu === 'history' ? (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6">
                 {continueWatchingVideos.length > 0 ? (
-                  continueWatchingVideos.map((vid: VideoItem, idx: number) => (
+                  continueWatchingVideos.filter(v => !brokenVideoIds.has(v.id)).map((vid: VideoItem, idx: number) => (
                     <motion.div 
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
@@ -1111,7 +1129,7 @@ const StudOTT: React.FC = () => {
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6">
                 {categories[activeMenu]?.videos && categories[activeMenu].videos.length > 0 ? (
-                  categories[activeMenu].videos.map((vid: VideoItem, idx: number) => (
+                  categories[activeMenu].videos.filter((v: VideoItem) => !brokenVideoIds.has(v.id)).map((vid: VideoItem, idx: number) => (
                     <motion.div 
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}

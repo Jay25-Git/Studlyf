@@ -5464,7 +5464,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
             case 'email-templates':
                 return <EmailTemplatesManager eventId={eventId} institutionId={institutionIdProp || ''} />;
             default:
-                return <div className="py-32 text-center text-slate-300 font-black text-xs uppercase tracking-[0.3em] opacity-40">Section Initializing...</div>;
+                return <div className="py-32 text-center text-slate-300 font-black text-xs uppercase tracking-[0.3em] opacity-40">Loading this section…</div>;
         }
     };
 

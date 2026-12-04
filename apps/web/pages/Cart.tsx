@@ -77,7 +77,7 @@ const Cart: React.FC = () => {
   if (loading) {
     return (
       <div className="pt-40 pb-32 px-3 sm:px-6 bg-white min-h-screen flex items-center justify-center">
-        <div className="font-mono text-xs tracking-widest uppercase text-[#1F8A4C]">Synchronizing Cart...</div>
+        <div className="font-mono text-xs tracking-widest uppercase text-[#1F8A4C]">Loading your cart…</div>
       </div>
     );
   }
