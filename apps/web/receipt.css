@@ -561,3 +561,42 @@ body::before {
 .r-progress .r-total { font-size: 15px; }
 
 .r-place .block { position: relative; overflow: hidden; }
+
+/* ── Profile menu (avatar in the top bar) ───────────────────────────────── */
+.pm { position: relative; }
+.pm-btn { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; padding: 0; cursor: pointer;
+  border: 2px solid var(--r-ink); background: var(--r-slip); transition: transform .2s var(--r-ease), box-shadow .2s; }
+.pm-btn:hover, .pm-btn.on { transform: translateY(-1px); box-shadow: 0 0 0 4px color-mix(in srgb, var(--r-proof) 22%, transparent); }
+.pm-avatar { display: grid; place-items: center; border-radius: 50%; overflow: hidden; flex-shrink: 0; font-family: var(--r-body); font-weight: 800;
+  letter-spacing: -.02em; color: #fff; background: radial-gradient(120% 120% at 20% 0%, #2fd47a, #157A45 55%, #0b3d22); }
+.pm-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.pm-avatar.sm { width: 36px; height: 36px; font-size: 14px; }
+.pm-avatar.lg { width: 56px; height: 56px; font-size: 20px; }
+.pm-card { position: absolute; right: 0; top: calc(100% + 12px); z-index: 130; width: min(340px, calc(100vw - 24px)); max-height: calc(100vh - 96px); overflow: auto;
+  background: var(--r-slip); color: var(--r-ink); border: 2px solid var(--r-ink); border-radius: 20px; padding: 18px;
+  box-shadow: 6px 6px 0 var(--r-ink); animation: pm-in .22s var(--r-ease); transform-origin: top right; }
+@keyframes pm-in { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pm-card { animation: none; } }
+.pm-head { display: flex; gap: 14px; align-items: center; padding-bottom: 14px; border-bottom: 1.5px dashed var(--r-line); }
+.pm-name { font-weight: 800; font-size: 17px; letter-spacing: -.01em; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pm-mail { font-size: 13px; color: var(--r-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
+.pm-role { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--r-hl-green); border: 1.5px solid var(--r-ink); }
+.pm-role.soft { background: transparent; border-color: var(--r-line); color: var(--r-soft); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pm-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 10px; }
+.pm-stats div { border: 1.5px solid var(--r-line); border-radius: 12px; padding: 10px 6px 8px; text-align: center; background: var(--r-paper); }
+.pm-stats dt { font-size: 11.5px; line-height: 1.2; color: var(--r-soft); }
+.pm-stats dd { margin: 4px 0 0; font-weight: 300; font-size: 26px; letter-spacing: -.04em; line-height: 1; }
+.pm-strength { display: grid; gap: 7px; padding: 10px 12px; border-radius: 12px; text-decoration: none; color: var(--r-ink); font-size: 14px; font-weight: 600; }
+.pm-strength:hover { background: color-mix(in srgb, var(--r-hl-yellow) 45%, transparent); }
+.pm-strength b { font-weight: 800; }
+.pm-bar { height: 6px; border-radius: 999px; background: rgba(20, 20, 20, .09); overflow: hidden; }
+.pm-bar i { display: block; height: 100%; border-radius: inherit; background: var(--r-proof); transition: width .5s var(--r-ease); }
+.pm-list { display: grid; margin-top: 8px; padding-top: 8px; border-top: 1.5px dashed var(--r-line); }
+.pm-item { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 10px;
+  color: var(--r-ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.pm-item:hover, .pm-item:focus-visible { background: color-mix(in srgb, var(--r-hl-yellow) 45%, transparent); }
+.pm-note { font-size: 12.5px; font-weight: 500; color: var(--r-soft); }
+.pm-out { width: 100%; margin-top: 8px; padding: 11px 12px; border-radius: 12px; border: 2px solid var(--r-ink); background: transparent; color: var(--r-ink);
+  font: 700 15px var(--r-body); cursor: pointer; text-align: left; }
+.pm-out:hover { background: var(--r-ink); color: var(--r-slip); }
+@media (max-width: 640px) { .pm-card { position: fixed; left: 12px; right: 12px; top: 76px; width: auto; transform-origin: top center; } }
