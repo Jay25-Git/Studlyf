@@ -1,6 +1,7 @@
 /* Portal (judge, admin) dark mode: ink background, paper text, same green / yellow / red accents.
    The pages use fixed paper-theme utility classes, so dark mode remaps them here. */
-[data-portal-theme="dark"] { color-scheme: dark; background-color: #0B0B0B !important; color: #F4F1EA; }
+[data-portal-theme="dark"] { color-scheme: dark; color: #F4F1EA; }
+[data-portal-theme="dark"] body, div[data-portal-theme="dark"] { background: #0B0B0B !important; }
 
 /* surfaces */
 [data-portal-theme="dark"] [class~="bg-[#F4F1EA]"] { background-color: #0B0B0B; }
@@ -53,3 +54,31 @@
 [data-portal-theme="dark"] .text-gray-400 { color: #8F887C; }
 [data-portal-theme="dark"] .text-black { color: #F4F1EA; }
 [data-portal-theme="dark"] select option { background-color: #161616; color: #F4F1EA; }
+
+/* inline-styled pages read these (light values are the fallbacks in the code) */
+[data-portal-theme="dark"] {
+  --pt-card: #161616;
+  --pt-soft: rgba(255, 255, 255, 0.05);
+  --pt-line: rgba(255, 255, 255, 0.12);
+  --pt-ink: #F4F1EA;
+  --pt-muted: #C3BCB0;
+}
+
+/* shadcn-style ds-* components (Organizers, Published Results). Those pages set ds-* values inline,
+   so dark values are !important here. */
+[data-portal-theme="dark"],
+[data-portal-theme="dark"] [style*="--ds-"] {
+  --ds-background: #161616 !important;
+  --ds-foreground: #F4F1EA !important;
+  --ds-card: #161616 !important;
+  --ds-card-foreground: #F4F1EA !important;
+  --ds-muted: rgba(255, 255, 255, 0.06) !important;
+  --ds-muted-foreground: #A9A296 !important;
+  --ds-subtle-foreground: #A9A296 !important;
+  --ds-border: rgba(255, 255, 255, 0.1) !important;
+  --ds-input: rgba(255, 255, 255, 0.14) !important;
+  --ds-lavender: rgba(255, 255, 255, 0.05) !important;
+  --ds-lavender-strong: rgba(255, 255, 255, 0.08) !important;
+  --ds-ink: #F4F1EA !important;
+  --ds-ink-foreground: #121212 !important;
+}

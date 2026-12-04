@@ -93,8 +93,8 @@ function MediaDropper({ preview, mediaType, onFile, onClear }:
             onDrop={e => { e.preventDefault(); setDragging(false); const f = e.dataTransfer.files[0]; if (f) handle(f); }}
             onClick={() => inputRef.current?.click()}
             style={{
-                width: '100%', height: 200, border: `2px dashed ${dragging ? '#1F8A4C' : '#ece7dc'}`,
-                borderRadius: 12, background: dragging ? '#F4F1EA' : '#faf8f3',
+                width: '100%', height: 200, border: `2px dashed ${dragging ? '#1F8A4C' : 'var(--pt-line, #ece7dc)'}`,
+                borderRadius: 12, background: dragging ? 'var(--pt-soft, #F4F1EA)' : 'var(--pt-soft, #faf8f3)',
                 display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
                 cursor: 'pointer', transition: 'all .2s', overflow: 'hidden', position: 'relative'
             }}>
@@ -122,7 +122,7 @@ function MediaDropper({ preview, mediaType, onFile, onClear }:
             ) : (
                 <>
                     <Upload size={32} color="#a9a296" style={{ marginBottom: 12 }} />
-                    <div style={{ fontSize: 13, fontWeight: 600, color: '#5e5b55' }}>Click or Drop Media</div>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--pt-muted, #5e5b55)' }}>Click or Drop Media</div>
                     <div style={{ fontSize: 11, color: '#a9a296', marginTop: 4 }}>Image or Video</div>
                 </>
             )}
@@ -135,7 +135,7 @@ function MediaDropper({ preview, mediaType, onFile, onClear }:
 const F = ({ label, children }: { label: string; children: React.ReactNode }) => (
     <div style={{ marginBottom: 16 }}>
         <label style={{
-            display: 'block', fontSize: 12, fontWeight: 600, color: '#45423D',
+            display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--pt-muted, #45423D)',
             marginBottom: 5, textTransform: 'uppercase', letterSpacing: '.05em'
         }}>{label}</label>
         {children}
@@ -223,7 +223,7 @@ function AdForm({ initial, onSave, onCancel, saving }:
         <input type={type} placeholder={ph} value={String(form[k] ?? '')}
             onChange={e => set(k, type === 'number' ? Number(e.target.value) : e.target.value)}
             style={{
-                width: '100%', padding: '8px 12px', border: '1px solid #ddd6c8',
+                width: '100%', padding: '8px 12px', border: '1px solid var(--pt-line, #ddd6c8)',
                 borderRadius: 6, fontSize: 13, outline: 'none', boxSizing: 'border-box'
             }} />
     );
@@ -231,8 +231,8 @@ function AdForm({ initial, onSave, onCancel, saving }:
     const select = (k: keyof AdItem, options: string[]) => (
         <select value={String(form[k] ?? '')} onChange={e => set(k, e.target.value)}
             style={{
-                width: '100%', padding: '8px 12px', border: '1px solid #ddd6c8',
-                borderRadius: 6, fontSize: 13, outline: 'none', boxSizing: 'border-box', background: '#fff'
+                width: '100%', padding: '8px 12px', border: '1px solid var(--pt-line, #ddd6c8)',
+                borderRadius: 6, fontSize: 13, outline: 'none', boxSizing: 'border-box', background: 'var(--pt-card, #fff)'
             }}>
             {options.map(o => <option key={o} value={o}>{o}</option>)}
         </select>
@@ -242,7 +242,7 @@ function AdForm({ initial, onSave, onCancel, saving }:
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32, alignItems: 'start' }}>
             {/* LEFT: Media upload */}
             <div>
-                <h3 style={{ fontWeight: 700, marginBottom: 16, color: '#111' }}>Media Assets</h3>
+                <h3 style={{ fontWeight: 700, marginBottom: 16, color: 'var(--pt-ink, #111)' }}>Media Assets</h3>
                 
                 <div style={{ marginBottom: 24 }}>
                     <F label="Select Your Style">
@@ -251,9 +251,9 @@ function AdForm({ initial, onSave, onCancel, saving }:
                                 <button key={ct.value}
                                     onClick={() => set('card_type', ct.value)}
                                     style={{
-                                        padding: '8px 16px', background: form.card_type === ct.value ? '#1F8A4C' : '#fff',
-                                        color: form.card_type === ct.value ? '#fff' : '#111',
-                                        border: `1px solid ${form.card_type === ct.value ? '#1F8A4C' : '#ddd6c8'}`,
+                                        padding: '8px 16px', background: form.card_type === ct.value ? '#1F8A4C' : 'var(--pt-card, #fff)',
+                                        color: form.card_type === ct.value ? '#fff' : 'var(--pt-ink, #111)',
+                                        border: `1px solid ${form.card_type === ct.value ? '#1F8A4C' : 'var(--pt-line, #ddd6c8)'}`,
                                         borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer', transition: 'all .2s'
                                     }}>
                                     {ct.label}
@@ -270,7 +270,7 @@ function AdForm({ initial, onSave, onCancel, saving }:
                             onFile={handleFile} onClear={() => { setFile(null); setPreview(null); set('media_url', ''); }} />
                         <div style={{ marginTop: 10 }}>
                             <input placeholder="Or absolute URL (optional)..." value={String(form.media_url ?? '')} onChange={e => set('media_url', e.target.value)}
-                                style={{ width: '100%', padding: '8px 12px', border: '1px solid #ddd6c8', borderRadius: 6, fontSize: 12 }} />
+                                style={{ width: '100%', padding: '8px 12px', border: '1px solid var(--pt-line, #ddd6c8)', borderRadius: 6, fontSize: 12 }} />
                         </div>
                     </F>
                 </div>
@@ -283,7 +283,7 @@ function AdForm({ initial, onSave, onCancel, saving }:
                                 onFile={handleSecFile} onClear={() => { setSecFile(null); setSecPreview(null); set('secondary_media_url', ''); }} />
                             <div style={{ marginTop: 10 }}>
                                 <input placeholder="Or secondary URL (optional)..." value={String(form.secondary_media_url ?? '')} onChange={e => set('secondary_media_url', e.target.value)}
-                                    style={{ width: '100%', padding: '8px 12px', border: '1px solid #ddd6c8', borderRadius: 6, fontSize: 12 }} />
+                                    style={{ width: '100%', padding: '8px 12px', border: '1px solid var(--pt-line, #ddd6c8)', borderRadius: 6, fontSize: 12 }} />
                             </div>
                         </F>
                     </div>
@@ -292,7 +292,7 @@ function AdForm({ initial, onSave, onCancel, saving }:
 
             {/* RIGHT: Form fields */}
             <div>
-                <h3 style={{ fontWeight: 700, marginBottom: 16, color: '#111' }}>Content Details</h3>
+                <h3 style={{ fontWeight: 700, marginBottom: 16, color: 'var(--pt-ink, #111)' }}>Content Details</h3>
 
                 {form.card_type !== 'video_image' && (
                     <F label="Category / Eyebrow">{input('eyebrow', 'e.g. DATA SCIENCE')}</F>
@@ -304,7 +304,7 @@ function AdForm({ initial, onSave, onCancel, saving }:
                     <textarea value={String(form.description ?? '')} placeholder="Compelling copy starts here..."
                         onChange={e => set('description', e.target.value)} rows={3}
                         style={{
-                            width: '100%', padding: '8px 12px', border: '1px solid #ddd6c8',
+                            width: '100%', padding: '8px 12px', border: '1px solid var(--pt-line, #ddd6c8)',
                             borderRadius: 6, fontSize: 13, resize: 'vertical', boxSizing: 'border-box'
                         }} />
                 </F>
@@ -344,7 +344,7 @@ function AdForm({ initial, onSave, onCancel, saving }:
                             {(form.pills || []).map((p, i) => (
                                 <span key={i} style={{
                                     display: 'flex', alignItems: 'center', gap: 4, padding: '3px 10px',
-                                    background: '#f4f1ea', borderRadius: 20, fontSize: 12
+                                    background: 'var(--pt-soft, #f4f1ea)', borderRadius: 20, fontSize: 12
                                 }}>
                                     {p}
                                     <X size={10} style={{ cursor: 'pointer' }} onClick={() => removePill(i)} />
@@ -354,7 +354,7 @@ function AdForm({ initial, onSave, onCancel, saving }:
                         <div style={{ display: 'flex', gap: 6 }}>
                             <input placeholder="Add skill tag..." value={pillInput} onChange={e => setPillInput(e.target.value)}
                                 onKeyDown={e => e.key === 'Enter' && addPill()}
-                                style={{ flex: 1, padding: '6px 10px', border: '1px solid #ddd6c8', borderRadius: 6, fontSize: 12 }} />
+                                style={{ flex: 1, padding: '6px 10px', border: '1px solid var(--pt-line, #ddd6c8)', borderRadius: 6, fontSize: 12 }} />
                             <button onClick={addPill} style={{
                                 padding: '6px 14px', background: '#45423D', color: '#fff',
                                 border: 'none', borderRadius: 6, cursor: 'pointer', fontSize: 13
@@ -374,7 +374,7 @@ function AdForm({ initial, onSave, onCancel, saving }:
                     </button>
                     <button onClick={onCancel}
                         style={{
-                            padding: '12px 20px', background: '#f4f1ea', color: '#45423D',
+                            padding: '12px 20px', background: 'var(--pt-soft, #f4f1ea)', color: 'var(--pt-muted, #45423D)',
                             border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 500, fontSize: 14
                         }}>
                         Cancel
@@ -395,19 +395,19 @@ function AdRow({ ad, onEdit, onDelete, onToggle, onPreview }:
         <div style={{
             display: 'grid', gridTemplateColumns: '40px 100px 1fr 100px 80px 100px',
             alignItems: 'center', gap: 12, padding: '14px 20px',
-            borderBottom: '1px solid #f4f1ea', background: '#fff',
+            borderBottom: '1px solid #f4f1ea', background: 'var(--pt-card, #fff)',
             transition: 'background .15s'
         }}
-            onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#faf8f3'}
-            onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = '#fff'}>
-            <GripVertical size={16} color="#ddd6c8" />
+            onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = 'var(--pt-soft, #faf8f3)'}
+            onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'var(--pt-card, #fff)'}>
+            <GripVertical size={16} color="var(--pt-line, #ddd6c8)" />
             <div style={{
                 padding: '3px 8px', borderRadius: 20, fontSize: 11, fontWeight: 600,
                 textTransform: 'uppercase', letterSpacing: '.05em', textAlign: 'center',
-                background: TYPE_COLORS[ad.card_type] || '#f4f1ea'
+                background: TYPE_COLORS[ad.card_type] || 'var(--pt-soft, #f4f1ea)'
             }}>{ad.card_type}</div>
             <div>
-                <div style={{ fontWeight: 600, fontSize: 14, color: '#111', marginBottom: 2 }}>{ad.title}</div>
+                <div style={{ fontWeight: 600, fontSize: 14, color: 'var(--pt-ink, #111)', marginBottom: 2 }}>{ad.title}</div>
                 <div style={{ fontSize: 12, color: '#a9a296' }}>{ad.eyebrow}</div>
             </div>
             <button 
@@ -416,18 +416,18 @@ function AdRow({ ad, onEdit, onDelete, onToggle, onPreview }:
                 style={{
                     display: 'flex', alignItems: 'center', gap: 6, fontSize: 12,
                     color: ad.active ? '#16a34a' : '#a9a296', fontWeight: 600,
-                    background: ad.active ? '#d1fae5' : '#f4f1ea',
+                    background: ad.active ? '#d1fae5' : 'var(--pt-soft, #f4f1ea)',
                     border: 'none', padding: '4px 10px', borderRadius: 20, cursor: 'pointer',
                     transition: 'all .2s'
                 }}>
                 {ad.active ? <Check size={13} /> : <EyeOff size={13} />}
                 {ad.active ? 'Live' : 'Hidden'}
             </button>
-            <div style={{ fontSize: 12, color: '#6b665d', fontWeight: 500 }}>#{ad.order}</div>
+            <div style={{ fontSize: 12, color: 'var(--pt-muted, #6b665d)', fontWeight: 500 }}>#{ad.order}</div>
             <div style={{ display: 'flex', gap: 6 }}>
                 <button onClick={onPreview} title="Instant Preview"
                     style={{
-                        padding: '5px 8px', background: '#F4F1EA', border: '1px solid #DCEFE2',
+                        padding: '5px 8px', background: 'var(--pt-soft, #F4F1EA)', border: '1px solid #DCEFE2',
                         borderRadius: 6, cursor: 'pointer', color: '#1F8A4C'
                     }}>
                     <Eye size={13} />
@@ -512,7 +512,7 @@ export default function AdsManagement() {
     return (
         <div style={{
             fontFamily: 'Manrope, sans-serif', minHeight: '100vh',
-            background: '#faf8f3', color: '#111'
+            background: 'var(--pt-soft, #faf8f3)', color: 'var(--pt-ink, #111)'
         }}>
 
             {/* Toast */}
@@ -528,7 +528,7 @@ export default function AdsManagement() {
 
             {/* Header */}
             <div style={{
-                background: '#fff', borderBottom: '1px solid #ece7dc',
+                background: 'var(--pt-card, #fff)', borderBottom: '1px solid var(--pt-line, #ece7dc)',
                 padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between'
             }}>
                 <div>
@@ -551,7 +551,7 @@ export default function AdsManagement() {
             {/* Create/Edit form panel */}
             {panel !== 'closed' && (
                 <div style={{
-                    margin: '24px 32px', background: '#fff', border: '1px solid #ece7dc',
+                    margin: '24px 32px', background: 'var(--pt-card, #fff)', border: '1px solid var(--pt-line, #ece7dc)',
                     borderRadius: 12, padding: '28px 32px', boxShadow: '0 1px 8px rgba(0,0,0,.06)'
                 }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
@@ -585,7 +585,7 @@ export default function AdsManagement() {
                     <div 
                         onClick={e => e.stopPropagation()}
                         style={{
-                            background: '#fff', borderRadius: 16, padding: '48px',
+                            background: 'var(--pt-card, #fff)', borderRadius: 16, padding: '48px',
                             boxShadow: '0 24px 64px rgba(0,0,0,.3)', position: 'relative'
                         }}
                     >
@@ -607,15 +607,15 @@ export default function AdsManagement() {
 
             {/* Ads table */}
             <div style={{
-                margin: '32px', background: '#fff', border: '1px solid #ece7dc',
+                margin: '32px', background: 'var(--pt-card, #fff)', border: '1px solid var(--pt-line, #ece7dc)',
                 borderRadius: 12, overflow: 'hidden', boxShadow: '0 1px 4px rgba(0,0,0,.04)'
             }}>
                 {/* Table header */}
                 <div style={{
                     display: 'grid', gridTemplateColumns: '40px 100px 1fr 100px 80px 100px',
-                    gap: 12, padding: '12px 20px', background: '#faf8f3',
-                    borderBottom: '1px solid #ece7dc', fontSize: 11, fontWeight: 700,
-                    textTransform: 'uppercase', letterSpacing: '.06em', color: '#6b665d'
+                    gap: 12, padding: '12px 20px', background: 'var(--pt-soft, #faf8f3)',
+                    borderBottom: '1px solid var(--pt-line, #ece7dc)', fontSize: 11, fontWeight: 700,
+                    textTransform: 'uppercase', letterSpacing: '.06em', color: 'var(--pt-muted, #6b665d)'
                 }}>
                     <div></div><div>Type</div><div>Title</div>
                     <div>Status</div><div>Order</div><div>Actions</div>

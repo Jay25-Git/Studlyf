@@ -1,16 +1,17 @@
 
-import React from 'react';
-import { Outlet, Navigate } from 'react-router-dom';
+import React, { Suspense } from 'react';
+import { Outlet, Navigate, useLocation } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import { motion } from 'framer-motion';
 import { useAuth } from '../../../AuthContext';
 import { PageLoader } from '../../../components/PageLoader';
-import { usePortalTheme } from '../../../components/portal/portalTheme';
+import { usePortalThemeRoot } from '../../../components/portal/portalTheme';
 import '../../../components/portal/portal-theme.css';
 
 const AdminLayout: React.FC = () => {
     const { user, loading } = useAuth();
-    const [theme] = usePortalTheme();
+    const theme = usePortalThemeRoot();
+    const { pathname } = useLocation();
 
     if (loading) return <PageLoader />;
 
@@ -50,8 +51,12 @@ const AdminLayout: React.FC = () => {
                         transition={{ duration: 0.5 }}
                         className="max-w-[1600px] mx-auto"
                     >
-                        <AdminContentWrapper>
-                            <Outlet />
+                        <AdminContentWrapper key={pathname}>
+                            {/* Pages load lazily: keep the loader inside the content area so the
+                                sidebar stays mounted while switching pages. */}
+                            <Suspense fallback={<ContentLoader />}>
+                                <Outlet />
+                            </Suspense>
                         </AdminContentWrapper>
                     </motion.div>
                 </div>
@@ -61,6 +66,12 @@ const AdminLayout: React.FC = () => {
 };
 
 export default AdminLayout;
+
+const ContentLoader: React.FC = () => (
+    <div role="status" aria-label="Loading" className="flex min-h-[50vh] items-center justify-center">
+        <span className="size-6 animate-spin rounded-full border-2 border-[#1F8A4C]/25 border-t-[#1F8A4C]" />
+    </div>
+);
 
 class AdminContentWrapper extends React.Component<{ children: React.ReactNode }, { hasError: boolean; errorKey: number }> {
     state = { hasError: false, errorKey: 0 };

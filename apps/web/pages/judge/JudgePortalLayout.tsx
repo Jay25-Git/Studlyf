@@ -2,7 +2,7 @@ import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import JudgeSidebar from '../../components/judge/JudgeSidebar';
 import JudgeDashboard from '../institution-dashboard/judge/JudgeDashboard';
-import { usePortalTheme } from '../../components/portal/portalTheme';
+import { usePortalThemeRoot } from '../../components/portal/portalTheme';
 import '../../components/portal/portal-theme.css';
 
 const Placeholder: React.FC<{ title: string; desc: string }> = ({ title, desc }) => (
@@ -18,7 +18,7 @@ const Placeholder: React.FC<{ title: string; desc: string }> = ({ title, desc })
 );
 
 const JudgePortalLayout: React.FC = () => {
-    const [theme] = usePortalTheme();
+    const theme = usePortalThemeRoot();
     return (
         <div data-portal-theme={theme} className="h-screen bg-[#F4F1EA] flex overflow-hidden transition-colors duration-200">
             <JudgeSidebar />

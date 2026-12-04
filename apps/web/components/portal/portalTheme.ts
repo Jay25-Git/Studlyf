@@ -1,5 +1,5 @@
 /** Light / dark mode for the portals (judge, admin), remembered on this device. */
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 
 export type PortalTheme = 'light' | 'dark';
 const KEY = 'studlyf_portal_theme';
@@ -21,4 +21,18 @@ export function usePortalTheme(): [PortalTheme, (t: PortalTheme) => void] {
         () => 'light' as PortalTheme,
     );
     return [theme, setPortalTheme];
+}
+
+/**
+ * For portal layouts: reads the theme and mirrors it onto <html> while the layout is mounted, so
+ * pop-ups that render outside the layout (dialogs, toasts) follow dark mode too.
+ */
+export function usePortalThemeRoot(): PortalTheme {
+    const [theme] = usePortalTheme();
+    useEffect(() => {
+        const root = document.documentElement;
+        root.dataset.portalTheme = theme;
+        return () => { delete root.dataset.portalTheme; };
+    }, [theme]);
+    return theme;
 }
