@@ -266,7 +266,7 @@ const StudentSchemes: React.FC = () => {
 
         {/* Schemes Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 min-h-[300px]">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="popLayout">
             {filteredSchemes.map((scheme) => (
               <motion.div 
                 key={scheme.id}
