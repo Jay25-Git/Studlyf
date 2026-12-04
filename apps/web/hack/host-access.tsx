@@ -9,7 +9,7 @@ import { useAuth } from '../AuthContext';
 import { api } from './api';
 import { ErrorNote, Field, Label, Loading, NeedRole, Note, Shell, useAction } from './ui';
 
-export type HostLimits = { tier: 'unverified' | 'verified' | 'organizer'; max_participants: number | null; cash_prizes: boolean };
+export type HostLimits = { tier: 'student' | 'verified' | 'backed' | 'organisation'; max_participants: number | null; cash_prizes: boolean };
 export type HostInfo = {
   workspaceId: string;
   workspaceName: string;
@@ -17,6 +17,9 @@ export type HostInfo = {
   verified: boolean;
   limits: HostLimits | null;
   howToVerify?: string | null;
+  /** full /api/v1/host/me answer (trust level, badge, record, backing, review rules) */
+  me: any;
+  refresh: () => Promise<void>;
 };
 
 const HostCtx = createContext<HostInfo | null>(null);
@@ -36,13 +39,11 @@ function HostGate({ children }: { children: React.ReactNode }) {
   const [me, setMe] = useState<any>(null);
   const [failed, setFailed] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (organizer) return;
-    api.get('/api/v1/host/me').then(setMe).catch((e: any) => setFailed(e?.message || 'Could not load your hosting status.'));
-  }, [organizer]);
+  const refresh = async () => { try { setMe(await api.get('/api/v1/host/me')); } catch (e: any) { setFailed(e?.message || 'Could not load your hosting status.'); } };
+  useEffect(() => { if (!organizer) refresh(); }, [organizer]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (organizer) {
-    const info: HostInfo = { workspaceId: user.institution_id, workspaceName: user.institution_name || '', student: false, verified: true, limits: null };
+    const info: HostInfo = { workspaceId: user.institution_id, workspaceName: user.institution_name || '', student: false, verified: true, limits: null, me: null, refresh: async () => {} };
     return <HostCtx.Provider value={info}>{children}</HostCtx.Provider>;
   }
   if (failed) return <Shell wide={false}><div className="sec"><ErrorNote error={failed} /></div></Shell>;
@@ -51,7 +52,7 @@ function HostGate({ children }: { children: React.ReactNode }) {
 
   const info: HostInfo = {
     workspaceId: me.workspace_id, workspaceName: me.workspace_name || user.full_name || '', student: true,
-    verified: !!me.verified, limits: me.limits, howToVerify: me.how_to_verify,
+    verified: !!me.verified, limits: me.limits, howToVerify: me.how_to_verify, me, refresh,
   };
   return <HostCtx.Provider value={info}>{children}</HostCtx.Provider>;
 }
@@ -95,11 +96,12 @@ function StartHosting({ defaultName, limits, howToVerify, onDone }: { defaultNam
 export function HostLimitsNote() {
   const host = useHost();
   if (!host.student || !host.limits) return null;
+  const reviewFirst = host.me?.level !== 'backed' && host.me?.review_rules?.first_hackathon;
   return (
     <Note kind={host.verified ? 'g' : undefined}>
-      {host.verified
-        ? `Verified host · up to ${host.limits.max_participants} participants per hackathon.`
-        : `Student host · up to ${host.limits.max_participants} participants per hackathon, no cash prizes. ${host.howToVerify || ''}`}
+      {host.me?.badge?.label || 'Student host'} · up to {host.limits.max_participants} participants per hackathon
+      {host.limits.cash_prizes ? ', cash prizes allowed.' : ', no cash prizes.'}
+      {host.me?.level !== 'backed' && <> {reviewFirst ? 'Your first hackathon is checked by our team before it goes live, usually within a day.' : 'Cash prizes or more than 500 participants are checked by our team before going live.'}</>}
     </Note>
   );
 }

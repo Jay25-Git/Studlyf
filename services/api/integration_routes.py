@@ -7265,7 +7265,7 @@ async def update_pro_event(event_id: str, request: Request, user: dict = Depends
 
     # Student hosts: keep edits within their tier
     from routes.student_host_routes import apply_student_host_limits
-    await apply_student_host_limits(event_data, user, institution_id=(existing_event or {}).get("institution_id"))
+    await apply_student_host_limits(event_data, user, institution_id=(existing_event or {}).get("institution_id"), existing=existing_event)
 
     # Perform update in events collection
     await events_col.update_one({"_id": ObjectId(event_id)}, {"$set": event_data})

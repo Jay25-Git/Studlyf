@@ -5,6 +5,7 @@ import { api, ApiError, appUrl, Criterion, openFile, Stage, stageEnd, STAGE_TYPE
 import {
   Chip, CopyButton, ErrorNote, Field, fmtDate, Label, Loading, Note, parseDate, Row, Shell, Toggle, useAction, useNow, parseStageDate, fmtStageDate } from './ui';
 import { HostLimitsNote, NeedHost, useHost } from './host-access';
+import { HostTrustPanel, ReviewBanner } from './trust';
 
 /* ═══════════════ My hackathons ═══════════════ */
 
@@ -28,7 +29,7 @@ function HostHomeInner() {
           <div className="stack"><Label>Host</Label><h1 className="h1">Your hackathons</h1></div>
           <Link className="btn g" to="/h/host/new">New hackathon</Link>
         </div>
-        <HostLimitsNote />
+        <HostTrustPanel />
       </section>
       <section className="sec">
         <ErrorNote error={error} />
@@ -55,7 +56,7 @@ function EventCard({ e }: { e: any }) {
   return (
     <Link to={`/h/host/${e._id}`} className="card" style={{ textDecoration: 'none', display: 'grid', gap: 12 }}>
       <div className="spread">
-        <Chip kind={status === 'LIVE' ? 'g' : status === 'ENDED' ? 'o' : 'd'}>{status || 'DRAFT'}</Chip>
+        <Chip kind={status === 'LIVE' ? 'g' : status === 'ENDED' ? 'o' : 'd'}>{status === 'IN_REVIEW' ? 'In review' : status || 'DRAFT'}</Chip>
         <span className="mono soft">{e.participant_count ?? 0} registered</span>
       </div>
       <h2 className="h3">{e.title}</h2>
@@ -245,6 +246,7 @@ function HostManageInner() {
       <section className="sec stack">
         <Link to="/h/host" className="soft small">← Your hackathons</Link>
         <div className="spread"><h1 className="h1">{ev.title}</h1><Link className="btn sm" to={`/h/${id}`}>View as builder</Link></div>
+        <ReviewBanner ev={ev} />
         <div className="tabs" role="tablist">
           {tabs.map(([k, t, n]) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{t}{n !== null && <span className="count">{n}</span>}</button>
