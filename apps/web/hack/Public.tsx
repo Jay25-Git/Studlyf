@@ -50,7 +50,7 @@ export function HackIndex() {
             <h1 className="r-display text-[clamp(2.6rem,7vw,5.6rem)]">Grab a ticket.<br /><span className="r-proof">Ship the proof.</span></h1>
             <p className="r-lede mt-5">Register, team up and submit before the deadline. Judges score the work, not the résumé, and every result comes with a certificate anyone can verify.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              {role === 'institution' && <Link className="r-btn proof" to="/h/host">Host a hackathon <span className="arr">→</span></Link>}
+              {role && <Link className="r-btn proof" to="/h/host">Host a hackathon <span className="arr">→</span></Link>}
               {role === 'judge' && <Link className="r-btn proof" to="/h/judge">Open judging <span className="arr">→</span></Link>}
               <Link className="r-btn" to="/verify">Verify a certificate</Link>
             </div>

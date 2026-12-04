@@ -1060,6 +1060,16 @@ async def submit_event_registration(event_id: str, request: ApplyRegistrationReq
         # 4. Check for existing registration
         existing_reg = await registrations_col.find_one({"event_id": str(event_id), "user_id": user["user_id"]})
         is_update = existing_reg is not None
+
+        # Participant cap (set by the host, and always set for student hosts' events)
+        try:
+            cap = int(event.get("max_participants") or 0)
+        except (TypeError, ValueError):
+            cap = 0
+        if cap > 0 and not is_update:
+            taken = await registrations_col.count_documents({"event_id": str(event_id), "status": {"$nin": ["REJECTED", "WITHDRAWN", "CANCELLED"]}})
+            if taken >= cap:
+                raise HTTPException(status_code=400, detail=f"This hackathon is full ({cap} participant{'' if cap == 1 else 's'}).")
         existing_status = str(existing_reg.get("status") or "").strip().upper() if existing_reg else ""
         existing_participant = await participants_col.find_one({"event_id": str(event_id), "user_id": user["user_id"]})
         existing_participant_status = str(existing_participant.get("status") or "").strip().lower() if existing_participant else ""

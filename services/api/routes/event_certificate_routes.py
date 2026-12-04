@@ -20,13 +20,14 @@ async def generate_event_certificates(
     template_id: Optional[str] = None,
     user: dict = Depends(get_auth_user),
 ):
+    from auth_institution import is_student_host_of
     role = str(user.get("role") or "").lower()
-    if role not in ("institution", "admin", "super_admin"):
-        raise HTTPException(status_code=403, detail="Institution access required")
-
     event = await events_col.find_one({"_id": ObjectId(event_id)})
     if not event:
         raise HTTPException(status_code=404, detail="Event not found")
+    student_host = is_student_host_of(user, event.get("institution_id"))
+    if role not in ("institution", "admin", "super_admin") and not student_host:
+        raise HTTPException(status_code=403, detail="Institution access required")
 
     if role == "institution":
         inst_id = user.get("institution_id")
@@ -63,7 +64,11 @@ async def list_event_certificates(
     role = str(user.get("role") or "").lower()
     query = {"event_id": event_id}
     if role in ("student", "learner"):
-        query["user_id"] = user.get("user_id")
+        # A student who hosts this event sees every certificate; other students see their own
+        from auth_institution import is_student_host_of
+        ev = await events_col.find_one({"_id": ObjectId(event_id)}) if ObjectId.is_valid(event_id) else None
+        if not (ev and is_student_host_of(user, ev.get("institution_id"))):
+            query["user_id"] = user.get("user_id")
     elif role not in ("institution", "admin", "super_admin"):
         raise HTTPException(status_code=403, detail="Not authorized")
 

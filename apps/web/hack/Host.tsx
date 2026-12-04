@@ -3,23 +3,24 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { api, ApiError, appUrl, Criterion, openFile, Stage, stageEnd, STAGE_TYPES } from './api';
 import {
-  Chip, CopyButton, ErrorNote, Field, fmtDate, Label, Loading, NeedRole, Note, parseDate, Row, Shell, Toggle, useAction, useNow, parseStageDate, fmtStageDate } from './ui';
+  Chip, CopyButton, ErrorNote, Field, fmtDate, Label, Loading, Note, parseDate, Row, Shell, Toggle, useAction, useNow, parseStageDate, fmtStageDate } from './ui';
+import { HostLimitsNote, NeedHost, useHost } from './host-access';
 
 /* ═══════════════ My hackathons ═══════════════ */
 
 export function HostHome() {
-  return <NeedRole role="institution"><HostHomeInner /></NeedRole>;
+  return <NeedHost><HostHomeInner /></NeedHost>;
 }
 
 function HostHomeInner() {
-  const { user } = useAuth() as any;
+  const host = useHost();
   const [events, setEvents] = useState<any[] | null>(null);
   const [error, setError] = useState<unknown>(null);
   useEffect(() => {
-    api.get(`/api/v1/institution/events/${user.institution_id}`)
+    api.get(`/api/v1/institution/events/${host.workspaceId}`)
       .then((list) => setEvents((Array.isArray(list) ? list : []).filter((e) => /hackathon/i.test(e.opportunityType || e.category || 'hackathon'))))
       .catch(setError);
-  }, [user.institution_id]);
+  }, [host.workspaceId]);
   return (
     <Shell>
       <section className="sec">
@@ -27,6 +28,7 @@ function HostHomeInner() {
           <div className="stack"><Label>Host</Label><h1 className="h1">Your hackathons</h1></div>
           <Link className="btn g" to="/h/host/new">New hackathon</Link>
         </div>
+        <HostLimitsNote />
       </section>
       <section className="sec">
         <ErrorNote error={error} />
@@ -65,7 +67,7 @@ function EventCard({ e }: { e: any }) {
 /* ═══════════════ Create ═══════════════ */
 
 export function HostNew() {
-  return <NeedRole role="institution"><HostNewInner /></NeedRole>;
+  return <NeedHost><HostNewInner /></NeedHost>;
 }
 
 const toLocalInput = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
@@ -80,11 +82,11 @@ const SUBMISSION_FIELDS = [
 ];
 
 function HostNewInner() {
-  const { user } = useAuth() as any;
+  const host = useHost();
   const nav = useNavigate();
   const inDays = (n: number, h = 23, m = 59) => { const d = new Date(); d.setDate(d.getDate() + n); d.setHours(h, m, 0, 0); return d; };
   const [f, setF] = useState({
-    title: '', description: '', organisation: user.institution_name || '',
+    title: '', description: '', organisation: host.workspaceName || '',
     regOpens: toLocalInput(new Date()), regCloses: toLocalInput(inDays(5)), deadline: toLocalInput(inDays(6, 18, 0)),
     participation: 'both', minTeam: 1, maxTeam: 4, autoApprove: true, publish: true,
   });
@@ -118,7 +120,7 @@ function HostNewInner() {
       const fd = new FormData();
       const fields: Record<string, string> = {
         title: f.title.trim(), description: f.description.trim(), organisation: f.organisation.trim(), opportunityType: 'Hackathon',
-        institution_id: user.institution_id, status: f.publish ? 'LIVE' : 'DRAFT', participationType: f.participation,
+        institution_id: host.workspaceId, status: f.publish ? 'LIVE' : 'DRAFT', participationType: f.participation,
         minTeamSize: String(f.participation === 'individual' ? 1 : f.minTeam), maxTeamSize: String(f.participation === 'individual' ? 1 : f.maxTeam),
         registrationStartDate: localToIso(f.regOpens), registrationDeadline: localToIso(f.regCloses),
         start_date: localToIso(f.regOpens), end_date: localToIso(f.deadline), stages: JSON.stringify(stages),
@@ -136,6 +138,7 @@ function HostNewInner() {
     <Shell wide={false}>
       <form className="stack lg sec" onSubmit={submit} noValidate>
         <div className="stack"><Label>New hackathon</Label><h1 className="h1">Set it up.</h1><p className="lede">Builders register, form teams and submit one project before your deadline. Judges score against your rubric.</p></div>
+        <HostLimitsNote />
 
         <fieldset className="card stack" style={{ margin: 0 }}>
           <legend className="sr-only">Basics</legend>
@@ -200,7 +203,7 @@ function HostNewInner() {
 /* ═══════════════ Manage ═══════════════ */
 
 export function HostManage() {
-  return <NeedRole role="institution"><HostManageInner /></NeedRole>;
+  return <NeedHost><HostManageInner /></NeedHost>;
 }
 
 type Tab = 'overview' | 'registrations' | 'submissions' | 'judges' | 'results';

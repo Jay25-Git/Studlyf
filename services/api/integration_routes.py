@@ -6944,6 +6944,9 @@ async def create_pro_event(request: Request, user: dict = Depends(get_auth_user)
     if not iid:
         raise HTTPException(status_code=400, detail="institution_id is required")
     assert_institution_scope(str(iid), user)
+    # Student hosts: tag the event and clamp it to their tier (participant cap, cash prizes)
+    from routes.student_host_routes import apply_student_host_limits
+    await apply_student_host_limits(event_data, user)
 
     if _is_live_like_status(event_data.get("status")):
         try:
@@ -7259,6 +7262,10 @@ async def update_pro_event(event_id: str, request: Request, user: dict = Depends
                 )
             except ValueError as ve:
                 raise HTTPException(status_code=400, detail=str(ve))
+
+    # Student hosts: keep edits within their tier
+    from routes.student_host_routes import apply_student_host_limits
+    await apply_student_host_limits(event_data, user, institution_id=(existing_event or {}).get("institution_id"))
 
     # Perform update in events collection
     await events_col.update_one({"_id": ObjectId(event_id)}, {"$set": event_data})

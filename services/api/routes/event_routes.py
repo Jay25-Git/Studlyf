@@ -205,7 +205,8 @@ async def view_event(event_id: str, user: Optional[dict] = Depends(get_auth_user
     # sets ENDED, and builders still need the page for their results and certificates.
     if str(event.get("status") or "").upper() not in ("LIVE", "PUBLISHED", "ACTIVE", "UPCOMING", "ENDED", "COMPLETED", "CLOSED", "FINALIZED"):
         owner_inst = str(event.get("institution_id") or "")
-        if role not in ("admin", "super_admin") and (not owner_inst or str((user or {}).get("institution_id") or "") != owner_inst):
+        from auth_institution import is_student_host_of
+        if role not in ("admin", "super_admin") and (not owner_inst or str((user or {}).get("institution_id") or "") != owner_inst)                 and not is_student_host_of(user or {}, owner_inst):
             raise HTTPException(status_code=404, detail="Event not found")
     return event
 
