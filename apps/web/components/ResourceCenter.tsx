@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import '../pages/CoursePlayerStyles.css';
 import { ArrowRight, CheckCircle2, ChevronDown, Instagram, Linkedin, Share2, Check } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';

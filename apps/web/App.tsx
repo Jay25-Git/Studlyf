@@ -1,5 +1,6 @@
 // Studlyf Engineering Protocol - Core Routing Engine
 import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { PageLoader } from './components/PageLoader';
 import { HashRouter as Router, Routes, Route, useLocation, Navigate, useNavigate } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 
@@ -20,7 +21,8 @@ import { HeroUIProvider } from "@heroui/react";
 
 // Lazy-loaded pages (code-split per route)
 const Home = lazy(() => import('./pages/Home'));
-const Front = lazy(() => import('./pages/Front'));
+const loadFront = () => import('./pages/Front');
+const Front = lazy(loadFront);
 const CourseDetail = lazy(() => import('./pages/CourseDetail'));
 const CareerFit = lazy(() => import('./pages/CareerFit'));
 const Assessment = lazy(() => import('./pages/Assessment'));
@@ -39,7 +41,14 @@ const GoalSelector = lazy(() => import('./pages/GoalSelector'));
 const About = lazy(() => import('./pages/About'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'));
-const UnifiedAuth = lazy(() => import('./pages/UnifiedAuth'));
+const loadUnifiedAuth = () => import('./pages/UnifiedAuth');
+const UnifiedAuth = lazy(loadUnifiedAuth);
+// On the front door (/) start downloading the right page straight away, alongside the login check,
+// instead of waiting for it: the home page for a saved login, the story page for visitors.
+try {
+  const h = window.location.hash;
+  if (!h || h === '#/' || h.startsWith('#/?')) (localStorage.getItem('auth_token') ? loadFront : loadUnifiedAuth)().catch(() => {});
+} catch { /* storage blocked */ }
 const JudgeInvitation = lazy(() => import('./pages/JudgeInvitation'));
 const LearnerDashboard = lazy(() => import('./pages/LearnerDashboard'));
 const JoinTeamPage = lazy(() => import('./pages/events/JoinTeam'));
@@ -314,19 +323,14 @@ const App: React.FC = () => {
         return showNav && <TopBar />;
       })()}
 
-      <main className="flex-grow">
-        <Suspense
-          fallback={
-            <div className="h-screen flex items-center justify-center font-mono text-xs tracking-widest uppercase text-[#1F8A4C]">
-              Synchronizing Protocol...
-            </div>
-          }
-        >
+      {/* at least a screen tall, so the footer never starts on screen and jumps down as a page loads */}
+      <main className="flex-grow min-h-[100svh]">
+        <Suspense fallback={<PageLoader />}>
           <ErrorBoundary key={pathname}>
             <Routes>
               {/* The home page is the new STUDLYF hackathon home; the previous landing page lives at /classic */}
               {/* Signed out: the story page with Sign up / Log in. Signed in: the home page. */}
-              <Route path="/" element={loading ? <div className="h-screen" aria-busy="true" /> : user ? <div className="r-under-bar"><Front /></div> : <UnifiedAuth />} />
+              <Route path="/" element={loading ? <PageLoader /> : user ? <div className="r-under-bar"><Front /></div> : <UnifiedAuth />} />
               <Route
                 path="/classic"
                 element={

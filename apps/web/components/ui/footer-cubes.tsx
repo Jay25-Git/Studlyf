@@ -8,6 +8,7 @@ import type { IsometricCubesProps } from './background-cubes-grid';
 // Loaded on demand: three.js stays out of the start-up bundle (the footer is on every page)
 const BackgroundCubesGrid = lazy(() => import('./background-cubes-grid').then((m) => ({ default: m.BackgroundCubesGrid })));
 import { cn } from '@/lib/utils';
+import { afterFirstInteraction } from '@/lib/defer';
 
 /* Dark footers (ink): cubes a shade above ink so text stays readable. Taller waves, stronger
    side contrast and a yellow glow that follows the cursor make the reaction easy to see. */
@@ -24,6 +25,9 @@ const LIGHT: IsometricCubesProps = {
 export function FooterCubes({ tone = 'dark', className, ...rest }: { tone?: 'dark' | 'light' } & IsometricCubesProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
+  const [ready, setReady] = useState(false);
+  // the cubes are decoration: wait until the page has painted and the visitor starts moving
+  useEffect(() => afterFirstInteraction(() => setReady(true)), []);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -34,7 +38,7 @@ export function FooterCubes({ tone = 'dark', className, ...rest }: { tone?: 'dar
   }, []);
   return (
     <div ref={ref} aria-hidden className={cn('pointer-events-none absolute inset-0 -z-10 overflow-hidden', className)}>
-      {near && <Suspense fallback={null}><BackgroundCubesGrid {...(tone === 'dark' ? DARK : LIGHT)} {...rest} /></Suspense>}
+      {near && ready && <Suspense fallback={null}><BackgroundCubesGrid {...(tone === 'dark' ? DARK : LIGHT)} {...rest} /></Suspense>}
     </div>
   );
 }

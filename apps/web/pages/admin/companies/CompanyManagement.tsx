@@ -229,7 +229,7 @@ const CompanyManagement: React.FC = () => {
                                     <tr>
                                         <td colSpan={5} className="px-8 py-32 text-center">
                                             <div className="w-14 h-14 border-4 border-indigo-500/10 border-t-indigo-500 rounded-full animate-spin mx-auto mb-6 shadow-2xl shadow-indigo-500/20" />
-                                            <span className="text-slate-500 text-sm font-black uppercase tracking-tighter animate-pulse italic">Synchronizing Ecosystem...</span>
+                                            <span className="text-slate-500 text-sm font-black uppercase tracking-tighter animate-pulse italic">Loading companies…</span>
                                         </td>
                                     </tr>
                                 ) : filteredCompanies.length === 0 ? (

@@ -383,7 +383,7 @@ const SubmissionList: React.FC<SubmissionListProps> = ({ institutionId }) => {
     if (loading) return (
         <div className="h-96 flex flex-col items-center justify-center gap-4">
             <div className="w-12 h-12 border-4 border-purple-100 border-t-[#1F8A4C] rounded-full animate-spin"></div>
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Synchronizing Intelligence...</p>
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Loading submissions…</p>
         </div>
     );
 

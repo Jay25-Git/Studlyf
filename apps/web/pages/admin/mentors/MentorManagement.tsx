@@ -208,7 +208,7 @@ const MentorManagement: React.FC = () => {
                                     <tr>
                                         <td colSpan={5} className="px-8 py-20 text-center">
                                             <div className="w-8 h-8 border-2 border-purple-500/20 border-t-purple-500 rounded-full animate-spin mx-auto mb-4" />
-                                            <span className="text-slate-500 text-sm font-medium">Synchronizing mentor database...</span>
+                                            <span className="text-slate-500 text-sm font-medium">Loading mentors…</span>
                                         </td>
                                     </tr>
                                 ) : filteredMentors.length === 0 ? (

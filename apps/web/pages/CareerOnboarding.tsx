@@ -151,7 +151,7 @@ const CareerNetwork: React.FC<{ paths: any[]; onPathClick: (p: any) => void; isG
             {isGenerating && (
                 <div className="absolute top-10 z-[100] flex items-center gap-2 px-5 py-2 bg-white/90 backdrop-blur-md rounded-full shadow-lg border border-purple-100 text-[#1F8A4C] font-black text-[10px] uppercase tracking-widest">
                     <div className="w-4 h-4 border-2 border-[#1F8A4C] border-t-transparent rounded-full animate-spin" />
-                    <span>Synchronizing Network...</span>
+                    <span>Loading…</span>
                 </div>
             )}
 
@@ -597,7 +597,7 @@ const RoadmapSection: React.FC<{
                             <div className="absolute inset-0 border-4 border-[#1F8A4C] border-t-transparent rounded-full animate-spin" />
                         </div>
                         <h3 className="text-xl font-bold text-slate-900 uppercase tracking-tight">Compiling System Architecture</h3>
-                        <p className="text-sm text-slate-500 mt-2 font-medium">Synchronizing with industry standard technical vectors...</p>
+                        <p className="text-sm text-slate-500 mt-2 font-medium">Matching your skills to industry roles…</p>
                     </div>
                 ) : roadmapData && roadmapData.length > 0 ? (
                     <div className="space-y-0 relative">
@@ -618,7 +618,7 @@ const RoadmapSection: React.FC<{
                             <div className="absolute inset-0 border-4 border-[#1F8A4C] border-t-transparent rounded-full animate-spin" />
                         </div>
                         <h3 className="text-xl font-bold text-slate-900 uppercase tracking-tight">Compiling System Architecture</h3>
-                        <p className="text-sm text-slate-500 mt-2 font-medium">Synchronizing with industry standard technical vectors...</p>
+                        <p className="text-sm text-slate-500 mt-2 font-medium">Matching your skills to industry roles…</p>
                     </div>
                 ) : (
                     <div className="py-32 text-center bg-white border border-slate-200/80 rounded-[2.5rem] border-dashed">

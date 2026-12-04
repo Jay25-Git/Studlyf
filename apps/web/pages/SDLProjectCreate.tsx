@@ -506,7 +506,7 @@ const SDLProjectCreate: React.FC = () => {
                   {submitting ? (
                     <span className="flex items-center justify-center gap-3">
                       <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      Initializing Project Lab...
+                      Setting up your project…
                     </span>
                   ) : (
                     '◆ Launch Project'

@@ -1,5 +1,6 @@
 // CourseContent component – extracted from CoursePlayer for lazy loading
 import React, { useMemo } from 'react';
+import '../pages/CoursePlayerStyles.css';
 import { motion } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';

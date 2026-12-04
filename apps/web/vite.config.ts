@@ -26,6 +26,9 @@ export default defineConfig(({ mode }) => {
         output: {
           // Long-lived vendor chunks: cached across deploys, and the heavy ones only load on pages that use them
           manualChunks(id: string) {
+            // Vite/Rollup helpers are used everywhere; keep them in the start-up chunk, otherwise
+            // Rollup may park them in a heavy lazy chunk (pdf) and drag it onto every page.
+            if (id.includes('vite/preload-helper') || id.includes('commonjsHelpers') || id.includes('vite/modulepreload-polyfill')) return 'react';
             if (!id.includes('node_modules')) return;
             if (/[\/]node_modules[\/](react|react-dom|react-router|react-router-dom|scheduler)[\/]/.test(id)) return 'react';
             // @react-three needs React initialised first; keep it out of the plain three chunk
