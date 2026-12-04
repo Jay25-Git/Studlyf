@@ -11,6 +11,7 @@ import { Burger, ChalkMenu, useChalkMenu } from './ChalkMenu';
 import { FooterCubes } from '../ui/footer-cubes';
 import { NavSlip, useNavSlip } from './NavSlip';
 import { Wordmark } from '../brand/Wordmark';
+import { ProfileMenu } from './ProfileMenu';
 
 /* ── Smooth scrolling (Lenis) ───────────────────────────── */
 
@@ -178,6 +179,7 @@ export function TopBar() {
             {user && (
               <span className="hidden sm:inline-block whitespace-nowrap r-mono text-[#4A4741]">Hi, {(user.full_name || user.email || '').split(' ')[0]}</span>
             )}
+            {user && <ProfileMenu />}
             <Burger open={menu.phase === 'open'} onClick={() => { slip.close(); menu.toggle(); }} />
           </div>
         </div>
