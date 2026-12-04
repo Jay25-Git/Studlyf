@@ -28,7 +28,7 @@
   --r-display: "Archivo", "Arial Black", system-ui, sans-serif;  /* used wide + heavy */
   --r-body: "Manrope", "Segoe UI", system-ui, sans-serif;
   --r-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --r-hand: "Caveat", "Kalam", cursive;
+  --r-hand: var(--r-body); /* was a handwritten face; clean type everywhere now */
   --r-ease: cubic-bezier(.22, 1, .36, 1);
 }
 
@@ -220,7 +220,8 @@ body::before {
 .r-coupon .valid { font-family: var(--r-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
 
 /* ── handwritten note ────────────────────────────────── */
-.r-note { position: absolute; font-family: var(--r-hand); font-weight: 700; font-size: 26px; line-height: 1.1; color: var(--r-proof); transform: rotate(-4deg); pointer-events: none; }
+.r-note { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-family: var(--r-body); font-weight: 600; font-size: 13px; letter-spacing: .01em; line-height: 1; color: var(--r-proof); background: color-mix(in srgb, var(--r-proof) 10%, transparent); border: 1px solid color-mix(in srgb, var(--r-proof) 35%, transparent); pointer-events: none; }
+.r-note::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
 /* ── reveal ──────────────────────────────────────────── */
 .r-reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--r-ease), transform .8s var(--r-ease); }
@@ -332,8 +333,8 @@ body::before {
 .r-slip-go:hover, .r-slip-go:focus-visible { background: var(--r-ink); color: var(--r-slip); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--hl); }
 .r-slip-go i { font-style: normal; transition: transform .18s var(--r-ease); }
 .r-slip-go:hover i { transform: translateX(4px); }
-.r-slip-scribble { position: absolute; right: 0; top: 2px; font-family: var(--r-hand); font-weight: 700; font-size: 25px; line-height: 1; color: var(--r-proof);
-  transform: rotate(-5deg); white-space: nowrap; }
+.r-slip-scribble { position: absolute; right: 0; top: 6px; font-family: var(--r-body); font-weight: 600; font-size: 13px; line-height: 1; color: var(--r-proof);
+  white-space: nowrap; }
 .r-slip-scribble::after { content: ""; display: block; height: 6px; margin-top: 2px;
   background: radial-gradient(circle at 50% -2px, transparent 5px, var(--r-proof) 5.5px 7px, transparent 7.5px) 0 0 / 12px 6px repeat-x; opacity: .7; }
 
@@ -423,7 +424,7 @@ body::before {
 .r-ott-ticket .main > * { animation: r-ott-print .4s var(--r-ease) both; }
 .r-ott-ticket .pre { color: var(--r-soft); animation-delay: .45s !important; }
 .r-ott-ticket .name { font-family: var(--r-display); font-weight: 900; font-stretch: 125%; font-size: clamp(2.8rem, 10vw, 4.8rem); line-height: .9; letter-spacing: -.03em; animation-delay: .55s !important; }
-.r-ott-ticket .tag { font-family: var(--r-hand); font-weight: 700; font-size: 27px; line-height: 1; color: var(--r-proof); transform: rotate(-2deg); animation-delay: .7s !important; }
+.r-ott-ticket .tag { font-family: var(--r-body); font-weight: 600; font-size: 15px; line-height: 1; color: var(--r-proof); animation-delay: .7s !important; }
 .r-ott-ticket .row { display: flex; gap: 18px; padding-top: 10px; border-top: 2px dotted rgba(20, 20, 20, .3); animation-delay: .8s !important; }
 .r-ott-ticket .code { height: 34px; width: 70%; background: repeating-linear-gradient(90deg, var(--r-ink) 0 2px, transparent 2px 4px, var(--r-ink) 4px 7px, transparent 7px 9px, var(--r-ink) 9px 10px, transparent 10px 13px); animation-delay: .9s !important; }
 

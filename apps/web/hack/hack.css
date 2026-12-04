@@ -9,7 +9,7 @@
   --display: "Archivo", "Arial Black", system-ui, sans-serif;
   --body: "Manrope", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --chalkd: "Cabin Sketch", "Kalam", cursive;
+  --chalkd: "Manrope", system-ui, sans-serif;
   --grid: linear-gradient(rgba(18,18,18,.055) 1px, transparent 1px) 0 0/34px 34px,
           linear-gradient(90deg, rgba(18,18,18,.055) 1px, transparent 1px) 0 0/34px 34px;
 

@@ -12,8 +12,9 @@
   --ch-green: #7FD3A0;
   --ch-yellow: #F4D35E;
   --ch-wood: #6B4A2E;
-  --ch-sketch: "Cabin Sketch", "Kalam", cursive;
-  --ch-hand: "Kalam", "Caveat", cursive;
+  /* clean type on the chalkboard (was Cabin Sketch / Kalam handwriting) */
+  --ch-sketch: "Manrope", system-ui, sans-serif;
+  --ch-hand: "Manrope", system-ui, sans-serif;
 }
 
 /* the burger: three chalk strokes that become an ✕ */
@@ -116,3 +117,7 @@
 .ch-body::-webkit-scrollbar-track { background: transparent; }
 .ch-body { overflow-x: hidden; }
 .ch-links { padding-right: 14px; }
+
+/* Manrope reads larger than the old handwriting: tighten the big lines, calm the small ones */
+.ch-title, .ch-link .t, .ch-role b { letter-spacing: -.035em; font-weight: 600; }
+.ch-kicker, .ch-role .n, .ch-role .d, .ch-link .no, .ch-subs a, .ch-foot a { font-size: 15px; font-weight: 500; }
