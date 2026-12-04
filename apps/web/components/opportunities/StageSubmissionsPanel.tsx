@@ -173,7 +173,7 @@ const StageSubmissionsPanel: React.FC<Props> = ({ eventId, participationType, st
                             {active.submission.total_score !== undefined && active.submission.total_score !== null && (
                                 <div className="mb-5 flex items-baseline gap-2 bg-white px-4 py-3 rounded-xl border border-purple-100 shadow-sm w-fit">
                                     <span className="text-sm font-bold text-slate-500 uppercase tracking-wider">Overall Score</span>
-                                    <span className="font-black text-3xl text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600">
+                                    <span className="font-black text-3xl text-[#1F8A4C]">
                                         {active.submission.total_score}
                                     </span>
                                 </div>

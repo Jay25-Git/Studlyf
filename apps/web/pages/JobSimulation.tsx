@@ -31,9 +31,9 @@ const JobSimulation: React.FC = () => {
         <header className="mb-12 sm:mb-20 flex flex-col sm:flex-row sm:items-end gap-4">
           <div>
             <span className="text-[#1F8A4C] font-bold uppercase tracking-[0.5em] text-[10px] mb-4 block">Scenario Sandbox</span>
-            <h1 className="text-3xl sm:text-5xl md:text-7xl font-black text-[#111827] mb-4 sm:mb-8 uppercase tracking-tighter leading-[0.9]">Job <br/><span className="text-[#1F8A4C]">Simulation.</span></h1>
+            <h1 className="text-3xl sm:text-5xl md:text-7xl font-black text-[#121212] mb-4 sm:mb-8 uppercase tracking-tighter leading-[0.9]">Job <br/><span className="text-[#1F8A4C]">Simulation.</span></h1>
           </div>
-          <p className="text-base sm:text-xl text-[#475569] max-w-2xl leading-relaxed font-medium">Test your authority in high-stakes engineering environments. No risk to production, total risk to your clinical score.</p>
+          <p className="text-base sm:text-xl text-[#45423D] max-w-2xl leading-relaxed font-medium">Test your authority in high-stakes engineering environments. No risk to production, total risk to your clinical score.</p>
         </header>
 
         {loading ? (
@@ -53,8 +53,8 @@ const JobSimulation: React.FC = () => {
                 </div>
                 <div className="flex-grow">
                   <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 block">{mission.company} Mission</span>
-                  <h3 className="text-3xl font-bold text-[#111827] mb-6 uppercase tracking-tight leading-tight">{mission.title}</h3>
-                  <p className="text-[#6B7280] leading-relaxed text-sm font-medium">{mission.description}</p>
+                  <h3 className="text-3xl font-bold text-[#121212] mb-6 uppercase tracking-tight leading-tight">{mission.title}</h3>
+                  <p className="text-[#6B665D] leading-relaxed text-sm font-medium">{mission.description}</p>
                 </div>
                 <div className="space-y-4">
                   <div className="flex gap-2">{[1,2,3].map(dot => <div key={dot} className="w-2 h-2 rounded-full bg-gray-100 group-hover:bg-[#1F8A4C]/20" />)}</div>
@@ -74,7 +74,7 @@ const JobSimulation: React.FC = () => {
               { value: "94%", label: "Avg Completion" },
               { value: "4.9", label: "Clinical Rating" }
             ].map((stat, i) => (
-              <div key={i}><p className="text-2xl sm:text-4xl font-black text-[#111827]">{stat.value}</p><p className="text-[9px] text-gray-400 font-bold uppercase tracking-[0.3em] mt-2">{stat.label}</p></div>
+              <div key={i}><p className="text-2xl sm:text-4xl font-black text-[#121212]">{stat.value}</p><p className="text-[9px] text-gray-400 font-bold uppercase tracking-[0.3em] mt-2">{stat.label}</p></div>
             ))}
           </div>
         </footer>

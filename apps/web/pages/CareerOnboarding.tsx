@@ -8,20 +8,20 @@ import { API_BASE_URL as API_BASE } from '../apiConfig';
 import { Wordmark } from '../components/brand/Wordmark';
 
 const DEFAULT_PATHS = [
-    { name: "Cloud Solutions Architect", group: "Cloud", color: "#0EA5E9", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300&h=300&fit=crop", desc: "Design secure, scalable cloud architectures." },
-    { name: "Mobile App Developer", group: "App", color: "#3B82F6", image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=300&h=300&fit=crop", desc: "Build native and hybrid mobile experiences." },
-    { name: "Cyber Security Lead", group: "Security", color: "#EF4444", image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=300&h=300&fit=crop", desc: "Protect systems and data from digital threats." },
+    { name: "Cloud Solutions Architect", group: "Cloud", color: "#1F8A4C", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300&h=300&fit=crop", desc: "Design secure, scalable cloud architectures." },
+    { name: "Mobile App Developer", group: "App", color: "#1F8A4C", image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=300&h=300&fit=crop", desc: "Build native and hybrid mobile experiences." },
+    { name: "Cyber Security Lead", group: "Security", color: "#D13B29", image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=300&h=300&fit=crop", desc: "Protect systems and data from digital threats." },
     { name: "AI Research Scientist", group: "AI", color: "#1F8A4C", image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&h=300&fit=crop", desc: "Advance the future with machine learning." },
-    { name: "Data Science Manager", group: "Maths", color: "#10B981", image: "https://images.unsplash.com/photo-1551288049-bbda38a10ad1?w=300&h=300&fit=crop", desc: "Extract insights and drive data decisions." },
-    { name: "Product Development", group: "Business", color: "#F59E0B", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=300&h=300&fit=crop", desc: "Turn ideas into scalable, impactful products." },
+    { name: "Data Science Manager", group: "Maths", color: "#1F8A4C", image: "https://images.unsplash.com/photo-1551288049-bbda38a10ad1?w=300&h=300&fit=crop", desc: "Extract insights and drive data decisions." },
+    { name: "Product Development", group: "Business", color: "#E0AE14", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=300&h=300&fit=crop", desc: "Turn ideas into scalable, impactful products." },
     { name: "UX Design Architect", group: "Design", color: "#166B3A", image: "https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?w=300&h=300&fit=crop", desc: "Design meaningful experiences users love." },
     { name: "Full Stack Engineer", group: "Dev", color: "#F97316", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=300&h=300&fit=crop", desc: "Build end-to-end web applications." },
-    { name: "Robotics Lead Eng", group: "Robotics", color: "#06B6D4", image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=300&h=300&fit=crop", desc: "Build intelligent robots for the real world." },
+    { name: "Robotics Lead Eng", group: "Robotics", color: "#1F8A4C", image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=300&h=300&fit=crop", desc: "Build intelligent robots for the real world." },
     { name: "Blockchain Strategist", group: "Web3", color: "#F43F5E", image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=300&h=300&fit=crop", desc: "Design secure, transparent ledger solutions." },
-    { name: "Quantum Computing Dev", group: "Future", color: "#14B8A6", image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=300&h=300&fit=crop", desc: "Work on next-gen computing systems." },
-    { name: "Big Data Engineer", group: "Data", color: "#F59E0B", image: "https://images.unsplash.com/photo-1558494949-ef01091244ea?w=300&h=300&fit=crop", desc: "Process and scale massive data streams." },
-    { name: "Systems Integrator", group: "Ops", color: "#10B981", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300&h=300&fit=crop", desc: "Unify complex technical subsystems." },
-    { name: "IoT Platform Eng", group: "Tech", color: "#3B82F6", image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=300&h=300&fit=crop", desc: "Connect devices for smarter ecosystems." },
+    { name: "Quantum Computing Dev", group: "Future", color: "#1F8A4C", image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=300&h=300&fit=crop", desc: "Work on next-gen computing systems." },
+    { name: "Big Data Engineer", group: "Data", color: "#E0AE14", image: "https://images.unsplash.com/photo-1558494949-ef01091244ea?w=300&h=300&fit=crop", desc: "Process and scale massive data streams." },
+    { name: "Systems Integrator", group: "Ops", color: "#1F8A4C", image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300&h=300&fit=crop", desc: "Unify complex technical subsystems." },
+    { name: "IoT Platform Eng", group: "Tech", color: "#1F8A4C", image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=300&h=300&fit=crop", desc: "Connect devices for smarter ecosystems." },
 ];
 
 const FALLBACK_ROADMAP = [
@@ -146,7 +146,7 @@ const CareerNetwork: React.FC<{ paths: any[]; onPathClick: (p: any) => void; isG
     return (
         <div className="w-full relative flex items-center justify-center overflow-hidden bg-white" style={{ height: dimensions.containerSize }}>
             {/* Background Grid */}
-            <div className="absolute inset-0 opacity-[0.2]" style={{ backgroundImage: 'radial-gradient(#d1d5db 1px, transparent 0)', backgroundSize: '32px 32px' }} />
+            <div className="absolute inset-0 opacity-[0.2]" style={{ backgroundImage: 'radial-gradient(#ddd6c8 1px, transparent 0)', backgroundSize: '32px 32px' }} />
 
             {isGenerating && (
                 <div className="absolute top-10 z-[100] flex items-center gap-2 px-5 py-2 bg-white/90 backdrop-blur-md rounded-full shadow-lg border border-purple-100 text-[#1F8A4C] font-black text-[10px] uppercase tracking-widest">
@@ -1492,7 +1492,7 @@ const CareerOnboarding: React.FC = () => {
                             {titleWords.map((word, idx) => (
                                 <motion.span key={idx} variants={wordVariants} className="inline-block">
                                     {word === 'role:' ? (
-                                        <span className="bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent font-bold">{word}</span>
+                                        <span className="font-bold text-[#1F8A4C]">{word}</span>
                                     ) : word === 'current' || word === 'previous' ? (
                                         <span className="text-slate-900 font-semibold">{word}</span>
                                     ) : word}
@@ -1617,7 +1617,7 @@ const CareerOnboarding: React.FC = () => {
                                 }
                             }}
                             className={`w-full text-3xl sm:text-4xl font-light border-b-2 outline-none pb-3 pt-1 bg-transparent transition-all placeholder:text-slate-300 ${isOrganizationValid ? 'text-slate-900 border-gray-200 focus:border-[#1F8A4C]' : 'text-red-500 border-red-400 focus:border-red-500'}`}
-                            style={{ caretColor: isOrganizationValid ? '#1F8A4C' : '#ef4444' }}
+                            style={{ caretColor: isOrganizationValid ? '#1F8A4C' : '#d13b29' }}
                         />
                         <datalist id="organizations">
                             {predefinedOrgs.map(org => (
@@ -2537,7 +2537,7 @@ const CareerOnboarding: React.FC = () => {
                         <div className="text-center mb-12">
                             <span className="text-xs font-bold text-[#1F8A4C] uppercase tracking-[0.25em] mb-3 block">Match Results</span>
                             <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-none uppercase">
-                                Recommended <span className="bg-gradient-to-r from-[#1F8A4C] to-[#166B3A] bg-clip-text text-transparent">Career Paths</span>
+                                Recommended <span className="text-[#1F8A4C]">Career Paths</span>
                             </h1>
                             <p className="text-sm text-slate-500 font-medium mt-3 max-w-xl mx-auto">
                                 Sorted by matching score computed from your baseline credentials, explicit skills, and inferred transferable activities.
@@ -2657,7 +2657,7 @@ const CareerOnboarding: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#F8F9FA] flex flex-col items-center font-sans antialiased text-[#111] overflow-x-hidden">
+        <div className="min-h-screen bg-[#FAF8F3] flex flex-col items-center font-sans antialiased text-[#111] overflow-x-hidden">
             {/* Always-visible way back / out */}
             <div className="fixed top-4 left-4 z-[150] flex items-center gap-2">
                 <button
@@ -2673,7 +2673,7 @@ const CareerOnboarding: React.FC = () => {
             {step >= 3 && renderHeaderTabs()}
             <main className={`w-full ${activeTab === 'Paths' ? 'block' : 'min-h-screen flex items-center justify-center p-4 pt-20'}`}>
                 {isAnalyzing ? (
-                    <div className="fixed inset-0 bg-[#F8F9FA] flex flex-col items-center justify-center z-[200]">
+                    <div className="fixed inset-0 bg-[#FAF8F3] flex flex-col items-center justify-center z-[200]">
                         <div className="w-16 h-16 mb-8 relative">
                             <div className="absolute inset-0 border-[6px] border-blue-50 rounded-full" />
                             <div className="absolute inset-0 border-[6px] border-blue-600 border-t-transparent rounded-full animate-spin" />
@@ -2709,7 +2709,7 @@ const CareerOnboarding: React.FC = () => {
                         animate={{ y: 0 }}
                         exit={{ y: "100%" }}
                         transition={{ type: "spring", damping: 30, stiffness: 200 }}
-                        className="fixed inset-0 z-[1500] bg-[#F8F9FA] overflow-y-auto flex flex-col items-center"
+                        className="fixed inset-0 z-[1500] bg-[#FAF8F3] overflow-y-auto flex flex-col items-center"
                     >
                         {/* Loading State Overlay */}
                         <AnimatePresence>
@@ -2718,13 +2718,13 @@ const CareerOnboarding: React.FC = () => {
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     exit={{ opacity: 0 }}
-                                    className="absolute inset-0 bg-[#F8F9FA]/90 backdrop-blur-md z-[1600] flex flex-col items-center justify-center gap-4"
+                                    className="absolute inset-0 bg-[#FAF8F3]/90 backdrop-blur-md z-[1600] flex flex-col items-center justify-center gap-4"
                                 >
                                     <div className="relative w-16 h-16">
                                         <div className="absolute inset-0 border-4 border-slate-100 rounded-full" />
-                                        <div className="absolute inset-0 border-4 border-[#1B66EC] border-t-transparent rounded-full animate-spin" />
+                                        <div className="absolute inset-0 border-4 border-[#1F8A4C] border-t-transparent rounded-full animate-spin" />
                                     </div>
-                                    <span className="text-[#1B66EC] font-black uppercase text-[10px] tracking-widest italic animate-pulse">Syncing Pathway Blueprints...</span>
+                                    <span className="text-[#1F8A4C] font-black uppercase text-[10px] tracking-widest italic animate-pulse">Syncing Pathway Blueprints...</span>
                                 </motion.div>
                             )}
                         </AnimatePresence>
@@ -2751,7 +2751,7 @@ const CareerOnboarding: React.FC = () => {
 
                             {/* Title styled with gorgeous blue/green gradient */}
                             <h1 className="text-4xl sm:text-6xl font-black tracking-tight mb-8">
-                                <span className="bg-gradient-to-r from-[#1F8A4C] to-[#166B3A] bg-clip-text text-transparent capitalize">
+                                <span className="capitalize text-[#1F8A4C]">
                                     {selectedPath?.name}
                                 </span>
                             </h1>
@@ -2829,7 +2829,7 @@ const CareerOnboarding: React.FC = () => {
                                     </div>
 
                                     {/* Right column: Customized green bordered card */}
-                                    <div className="bg-[#10B981]/5 border-2 border-[#10B981]/25 rounded-[2.5rem] p-8 sm:p-10 shadow-[0_15px_40px_rgba(16,185,129,0.04)] relative overflow-hidden text-left">
+                                    <div className="bg-[#1F8A4C]/5 border-2 border-[#1F8A4C]/25 rounded-[2.5rem] p-8 sm:p-10 shadow-[0_15px_40px_rgba(16,185,129,0.04)] relative overflow-hidden text-left">
                                         <div className="absolute top-0 right-0 p-8 opacity-[0.03] pointer-events-none">
 
                                         </div>
@@ -2843,7 +2843,7 @@ const CareerOnboarding: React.FC = () => {
                                 {/* Comparison Columns */}
                                 <div className="grid md:grid-cols-2 gap-8 mt-12 text-left">
                                     {/* Strengths */}
-                                    <div className="bg-[#10B981]/5 border border-[#10B981]/20 rounded-[2rem] p-6 sm:p-8 flex flex-col gap-4">
+                                    <div className="bg-[#1F8A4C]/5 border border-[#1F8A4C]/20 rounded-[2rem] p-6 sm:p-8 flex flex-col gap-4">
                                         <h3 className="text-sm font-black text-emerald-700 uppercase tracking-wider flex items-center gap-2 mb-2">
                                             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Matched Strengths ({selectedPath?.matched_strengths?.length || 0})
                                         </h3>
@@ -2880,7 +2880,7 @@ const CareerOnboarding: React.FC = () => {
                                     </div>
 
                                     {/* Gaps */}
-                                    <div className="bg-[#F59E0B]/5 border border-[#F59E0B]/20 rounded-[2rem] p-6 sm:p-8 flex flex-col gap-4">
+                                    <div className="bg-[#E0AE14]/5 border border-[#E0AE14]/20 rounded-[2rem] p-6 sm:p-8 flex flex-col gap-4">
                                         <h3 className="text-sm font-black text-[#B45309] uppercase tracking-wider flex items-center gap-2 mb-2">
                                             <span className="w-2.5 h-2.5 rounded-full bg-amber-500" /> Key Skill Gaps ({selectedPath?.skill_gaps?.length || 0})
                                         </h3>
@@ -2899,7 +2899,7 @@ const CareerOnboarding: React.FC = () => {
                                                                     {gap.display_name}
 
                                                                 </span>
-                                                                <span className="text-xs font-extrabold text-[#D97706] shrink-0">Required: {gap.required.toFixed(1)} (You: {gap.current.toFixed(1)})</span>
+                                                                <span className="text-xs font-extrabold text-[#B8890B] shrink-0">Required: {gap.required.toFixed(1)} (You: {gap.current.toFixed(1)})</span>
                                                             </div>
                                                             <div className="bg-amber-50/30 border border-amber-100 rounded-xl p-2.5 mt-1 text-left w-full">
                                                                 <p className="text-xs text-slate-600 leading-relaxed font-semibold">
@@ -2943,7 +2943,7 @@ const CareerOnboarding: React.FC = () => {
 
                                 <div className="relative space-y-4 max-w-3xl mx-auto min-h-[120px]">
                                     {isRegeneratingDay && (
-                                        <div className="absolute inset-0 bg-[#F8F9FA]/70 backdrop-blur-[1px] rounded-2xl z-20 flex flex-col items-center justify-center gap-2">
+                                        <div className="absolute inset-0 bg-[#FAF8F3]/70 backdrop-blur-[1px] rounded-2xl z-20 flex flex-col items-center justify-center gap-2">
                                             <div className="w-8 h-8 border-4 border-slate-200 border-t-emerald-600 rounded-full animate-spin" />
                                             <span className="text-[10px] font-black text-emerald-700 tracking-widest uppercase italic animate-pulse">Varying Daily Routine...</span>
                                         </div>
@@ -2993,7 +2993,7 @@ const CareerOnboarding: React.FC = () => {
                                             className="p-6 bg-slate-50 border border-slate-200/60 rounded-[1.75rem] flex flex-col gap-3 hover:shadow-md hover:border-blue-200/80 transition-all"
                                         >
                                             <div className="w-9 h-9 rounded-xl bg-[#1F8A4C]/10 flex items-center justify-center shrink-0">
-                                                <span className="text-[#1B66EC] font-black text-base">{rIdx + 1}</span>
+                                                <span className="text-[#1F8A4C] font-black text-base">{rIdx + 1}</span>
                                             </div>
                                             <p className="text-slate-700 text-sm font-semibold leading-relaxed">{req}</p>
                                         </motion.div>
@@ -3058,13 +3058,13 @@ const CareerOnboarding: React.FC = () => {
 
                                     {/* Entry level card */}
                                     <div className="bg-slate-50/50 border border-slate-200/60 rounded-3xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center relative z-10 hover:border-blue-400/80 bg-white">
-                                        <span className="px-3 py-1 bg-purple-50 text-[#1B66EC] text-[10px] font-black rounded-full uppercase tracking-wider mb-3">Entry-Level</span>
+                                        <span className="px-3 py-1 bg-purple-50 text-[#1F8A4C] text-[10px] font-black rounded-full uppercase tracking-wider mb-3">Entry-Level</span>
                                         <div className="text-2xl font-black text-slate-800 mb-1">{pathDetails?.salary?.entry || (selectedPath?.salary?.entry) || "$70,000"}</div>
                                         <p className="text-slate-400 text-xs font-semibold">0-2 years experience</p>
                                     </div>
 
                                     {/* Mid level card */}
-                                    <div className="bg-slate-50/50 border-2 border-[#1B66EC]/40 rounded-3xl p-6 shadow-md hover:shadow-lg transition-all flex flex-col items-center text-center relative z-10 hover:border-[#1B66EC] bg-white">
+                                    <div className="bg-slate-50/50 border-2 border-[#1F8A4C]/40 rounded-3xl p-6 shadow-md hover:shadow-lg transition-all flex flex-col items-center text-center relative z-10 hover:border-[#1F8A4C] bg-white">
                                         <div className="absolute -top-3 px-3 py-0.5 bg-[#1F8A4C] text-white text-[9px] font-black rounded-full uppercase tracking-widest">Typical Mid</div>
                                         <span className="px-3 py-1 bg-green-50 text-green-600 text-[10px] font-black rounded-full uppercase tracking-wider mb-3 mt-1">Mid-Career</span>
                                         <div className="text-3xl font-black text-slate-800 mb-1">{pathDetails?.salary?.mid || (selectedPath?.salary?.mid) || "$115,000"}</div>
@@ -3082,7 +3082,7 @@ const CareerOnboarding: React.FC = () => {
                         </div>
 
                         {/* Section 5: Upskilling Resources Carousel */}
-                        <div className="w-full bg-[#F8F9FA] border-t border-slate-100 py-20 px-6 pb-48 text-center">
+                        <div className="w-full bg-[#FAF8F3] border-t border-slate-100 py-20 px-6 pb-48 text-center">
                             <div className="w-full max-w-3xl mx-auto">
                                 <div className="mb-10">
                                     <h2 className="text-3xl font-extrabold text-slate-800 tracking-tight flex items-center justify-center gap-2">
@@ -3090,7 +3090,7 @@ const CareerOnboarding: React.FC = () => {
                                     </h2>
                                     <p className="text-slate-500 text-sm font-medium mt-3 max-w-xl mx-auto leading-relaxed">
                                         The below resources might help you develop some of the knowledge and skills you'd need as a(n){" "}
-                                        <span className="font-bold" style={{ color: selectedPath?.color || "#1B66EC" }}>{selectedPath?.name}</span>.
+                                        <span className="font-bold" style={{ color: selectedPath?.color || "#1F8A4C" }}>{selectedPath?.name}</span>.
                                     </p>
                                 </div>
 

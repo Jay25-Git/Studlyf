@@ -336,7 +336,7 @@ const EventHub: React.FC = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#F8FAFC] pb-32">
+            <div className="min-h-screen bg-[#FAF8F3] pb-32">
                 <div className="bg-slate-900 pt-32 pb-20 px-3 sm:px-6 border-b border-slate-800">
                     <div className="max-w-6xl mx-auto">
                         <div className="w-48 h-6 bg-slate-800 rounded animate-pulse mb-6"></div>

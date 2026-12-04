@@ -149,7 +149,7 @@ const SDLProjectCreate: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] pt-32 pb-24 px-4 sm:px-6">
+    <div className="min-h-screen bg-[#FAF8F3] pt-32 pb-24 px-4 sm:px-6">
       <div className="max-w-3xl mx-auto">
         <style>{`
             @keyframes cont-shimmer {
@@ -247,8 +247,8 @@ const SDLProjectCreate: React.FC = () => {
             <div className="w-2 h-2 rounded-full bg-violet-500 animate-pulse" />
             <span className="text-[10px] font-bold text-violet-400 uppercase tracking-[0.4em]">Project Creation Protocol</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-[#111827] tracking-tighter leading-tight">
-            Launch Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">Project</span>
+          <h1 className="text-3xl sm:text-5xl font-black text-[#121212] tracking-tighter leading-tight">
+            Launch Your <span className="text-[#1F8A4C]">Project</span>
           </h1>
         </motion.div>
 
@@ -258,7 +258,7 @@ const SDLProjectCreate: React.FC = () => {
           {/* ═══ STEP 1: Choose Project Type ═══ */}
           {step === 1 && (
             <motion.div key="step1" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}>
-              <h2 className="text-lg font-bold text-[#111827] mb-6">Choose Project Type</h2>
+              <h2 className="text-lg font-bold text-[#121212] mb-6">Choose Project Type</h2>
               <div className="grid gap-4">
                 {PROJECT_TYPES.map((type) => (
                   <button
@@ -272,7 +272,7 @@ const SDLProjectCreate: React.FC = () => {
                     <div className="flex items-start gap-4">
                       <span className={`text-2xl ${projectType === type.id ? 'opacity-100' : 'opacity-30'}`}>{type.icon}</span>
                       <div>
-                        <h3 className={`font-bold text-lg mb-1 ${projectType === type.id ? 'text-[#111827]' : 'text-gray-500'}`}>
+                        <h3 className={`font-bold text-lg mb-1 ${projectType === type.id ? 'text-[#121212]' : 'text-gray-500'}`}>
                           {type.title}
                         </h3>
                         <p className="text-sm text-gray-400">{type.desc}</p>
@@ -307,7 +307,7 @@ const SDLProjectCreate: React.FC = () => {
           {/* ═══ STEP 2: Define Project ═══ */}
           {step === 2 && (
             <motion.div key="step2" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}>
-              <h2 className="text-lg font-bold text-[#111827] mb-6">Define Your Project</h2>
+              <h2 className="text-lg font-bold text-[#121212] mb-6">Define Your Project</h2>
               <div className="space-y-6">
                 {/* Title */}
                 <div>
@@ -316,7 +316,7 @@ const SDLProjectCreate: React.FC = () => {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g., Netflix Streaming Engine Replica"
-                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#111827] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all shadow-sm"
+                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#121212] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all shadow-sm"
                   />
                 </div>
 
@@ -328,7 +328,7 @@ const SDLProjectCreate: React.FC = () => {
                     onChange={(e) => setProblemStatement(e.target.value)}
                     placeholder="What system are you deconstructing? What engineering challenge does it solve?"
                     rows={4}
-                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#111827] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all resize-none shadow-sm"
+                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#121212] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all resize-none shadow-sm"
                   />
                 </div>
 
@@ -339,7 +339,7 @@ const SDLProjectCreate: React.FC = () => {
                     value={architectureFocus}
                     onChange={(e) => setArchitectureFocus(e.target.value)}
                     placeholder="e.g., Microservices + Event-Driven, CQRS, Serverless"
-                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#111827] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all shadow-sm"
+                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#121212] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all shadow-sm"
                   />
                 </div>
 
@@ -350,7 +350,7 @@ const SDLProjectCreate: React.FC = () => {
                     value={skillsRequired}
                     onChange={(e) => setSkillsRequired(e.target.value)}
                     placeholder="e.g., React, Node.js, Redis, Kafka, Docker"
-                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#111827] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all shadow-sm"
+                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#121212] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all shadow-sm"
                   />
                 </div>
 
@@ -363,7 +363,7 @@ const SDLProjectCreate: React.FC = () => {
                         onClick={() => setTeamSize(Math.max(1, teamSize - 1))}
                         className="w-10 h-10 rounded-lg bg-white border border-gray-200 text-gray-400 hover:text-violet-600 hover:border-violet-200 transition-all flex items-center justify-center shadow-sm"
                       >−</button>
-                      <span className="text-xl font-black text-[#111827] w-8 text-center">{teamSize}</span>
+                      <span className="text-xl font-black text-[#121212] w-8 text-center">{teamSize}</span>
                       <button
                         onClick={() => setTeamSize(Math.min(10, teamSize + 1))}
                         className="w-10 h-10 rounded-lg bg-white border border-gray-200 text-gray-400 hover:text-violet-600 hover:border-violet-200 transition-all flex items-center justify-center shadow-sm"
@@ -375,7 +375,7 @@ const SDLProjectCreate: React.FC = () => {
                     <select
                       value={timeline}
                       onChange={(e) => setTimeline(e.target.value)}
-                      className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#111827] text-sm focus:outline-none focus:border-violet-500/40 transition-all appearance-none shadow-sm"
+                      className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#121212] text-sm focus:outline-none focus:border-violet-500/40 transition-all appearance-none shadow-sm"
                     >
                       {TIMELINE_OPTIONS.map((t) => (
                         <option key={t} value={t} className="bg-[#121212] text-white">{t}</option>
@@ -452,7 +452,7 @@ const SDLProjectCreate: React.FC = () => {
                     value={githubLink}
                     onChange={(e) => setGithubLink(e.target.value)}
                     placeholder="https://github.com/username/repo"
-                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#111827] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all shadow-sm"
+                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#121212] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all shadow-sm"
                   />
                 </div>
 
@@ -464,7 +464,7 @@ const SDLProjectCreate: React.FC = () => {
                     onChange={(e) => setOverview(e.target.value)}
                     placeholder="High-level overview of what you're building and why..."
                     rows={3}
-                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#111827] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all resize-none shadow-sm"
+                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#121212] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all resize-none shadow-sm"
                   />
                 </div>
 
@@ -476,7 +476,7 @@ const SDLProjectCreate: React.FC = () => {
                     onChange={(e) => setArchitectureBreakdown(e.target.value)}
                     placeholder="Describe the system layers, services, data flow..."
                     rows={4}
-                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#111827] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all resize-none shadow-sm"
+                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#121212] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all resize-none shadow-sm"
                   />
                 </div>
 
@@ -488,7 +488,7 @@ const SDLProjectCreate: React.FC = () => {
                     onChange={(e) => setFeatureChecklist(e.target.value)}
                     placeholder={"User authentication\nReal-time messaging\nVideo streaming pipeline\nRecommendation engine\nAdmin dashboard"}
                     rows={5}
-                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#111827] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all resize-none font-mono shadow-sm"
+                    className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-[#121212] text-sm placeholder:text-gray-300 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all resize-none font-mono shadow-sm"
                   />
                 </div>
               </div>

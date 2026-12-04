@@ -39,8 +39,8 @@ const QUOTES_DATABASE: QuoteItem[] = [
     title: "Co-Founder, Apple",
     category: "Innovation",
     theme: {
-      gradient: "from-[#eff6ff] via-[#f5f8ff] to-[#F4F1EA]",
-      accent: "#3B82F6",
+      gradient: "from-[#eef7f1] via-[#f5f8ff] to-[#F4F1EA]",
+      accent: "#1F8A4C",
       badgeBg: "bg-blue-500/10",
       badgeText: "text-blue-700 border-blue-500/30",
       glow: "from-blue-400/25 to-indigo-400/25"
@@ -53,8 +53,8 @@ const QUOTES_DATABASE: QuoteItem[] = [
     title: "Visionary & Leader",
     category: "Mindset",
     theme: {
-      gradient: "from-[#ecfdf5] via-[#f3fbf7] to-[#f0fdfa]",
-      accent: "#10B981",
+      gradient: "from-[#eef7f1] via-[#f3fbf7] to-[#f0fdfa]",
+      accent: "#1F8A4C",
       badgeBg: "bg-emerald-500/10",
       badgeText: "text-emerald-700 border-emerald-500/30",
       glow: "from-emerald-400/25 to-teal-400/25"
@@ -96,7 +96,7 @@ const QUOTES_DATABASE: QuoteItem[] = [
     category: "Perseverance",
     theme: {
       gradient: "from-[#fffbeb] via-[#fff8ee] to-[#fff7ed]",
-      accent: "#F59E0B",
+      accent: "#E0AE14",
       badgeBg: "bg-amber-500/10",
       badgeText: "text-amber-700 border-amber-500/30",
       glow: "from-amber-400/25 to-orange-400/25"
@@ -109,8 +109,8 @@ const QUOTES_DATABASE: QuoteItem[] = [
     title: "32nd U.S. President",
     category: "Mindset",
     theme: {
-      gradient: "from-[#ecfeff] via-[#f0fbff] to-[#eff6ff]",
-      accent: "#06B6D4",
+      gradient: "from-[#ecfeff] via-[#f0fbff] to-[#eef7f1]",
+      accent: "#1F8A4C",
       badgeBg: "bg-cyan-500/10",
       badgeText: "text-cyan-700 border-cyan-500/30",
       glow: "from-cyan-400/25 to-blue-400/25"
@@ -151,7 +151,7 @@ const QUOTES_DATABASE: QuoteItem[] = [
     title: "Leadership Specialist",
     category: "Mastery",
     theme: {
-      gradient: "from-[#f8fafc] via-[#F4F1EA] to-[#F4F1EA]",
+      gradient: "from-[#faf8f3] via-[#F4F1EA] to-[#F4F1EA]",
       accent: "#1F8A4C",
       badgeBg: "bg-indigo-500/10",
       badgeText: "text-indigo-700 border-indigo-500/30",

@@ -302,7 +302,7 @@ const AssessmentManagement: React.FC = () => {
                                             <td className="px-6 py-4 text-center font-bold text-[#121212]">{test.passRate}%</td>
                                             <td className="px-6 py-4">
                                                 <div className="flex items-center gap-2">
-                                                    <div className={`w-1.5 h-1.5 rounded-full ${test.status === 'Active' ? 'bg-green-500 shadow-[0_0_8px_#22c55e]' : 'bg-[#F4F1EA]'}`} />
+                                                    <div className={`w-1.5 h-1.5 rounded-full ${test.status === 'Active' ? 'bg-green-500 shadow-[0_0_8px_#1f8a4c]' : 'bg-[#F4F1EA]'}`} />
                                                     <span className="text-xs text-slate-600">{test.status}</span>
                                                 </div>
                                             </td>

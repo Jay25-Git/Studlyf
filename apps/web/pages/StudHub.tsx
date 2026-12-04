@@ -29,7 +29,7 @@ const StudHub: React.FC = () => {
       color: "text-blue-500",
       bg: "bg-blue-500/10",
       border: "hover:border-blue-500/30",
-      shadow: "hover:shadow-[0_15px_30px_rgba(59,130,246,0.15)]"
+      shadow: "hover:shadow-[0_15px_30px_rgba(31, 138, 76,0.15)]"
     },
     {
       title: "Student Discounts",
@@ -67,7 +67,7 @@ const StudHub: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC] text-gray-800 pt-28 font-sans selection:bg-[#1F8A4C]/20 flex flex-col">
+    <div className="min-h-screen bg-[#FAF8F3] text-gray-800 pt-28 font-sans selection:bg-[#1F8A4C]/20 flex flex-col">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 pb-24 flex-grow w-full">
 
         {/* HERO SECTION (Two-column layout) */}
@@ -80,7 +80,7 @@ const StudHub: React.FC = () => {
             <div className="relative z-10">
               <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[5rem] font-black mb-6 tracking-tight text-[#1A1A1A] leading-[1.05]">
                 Everything You Need.<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">All In One Place.</span>
+                <span className="text-[#1F8A4C]">All In One Place.</span>
               </h1>
 
               <p className="text-xl text-gray-500 font-medium mb-10 max-w-xl leading-relaxed">
@@ -159,7 +159,7 @@ const StudHub: React.FC = () => {
 
         {/* MID VISUAL SECTION */}
         <div className="mb-24 relative rounded-[3rem] overflow-hidden border border-gray-200 bg-white shadow-sm h-[300px] md:h-[500px] flex items-center justify-center">
-          <div className="absolute inset-0 bg-gradient-to-t from-[#F8F9FC] via-transparent to-transparent z-10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#FAF8F3] via-transparent to-transparent z-10" />
           <img
             src="/student-growth-ecosystem.png"
             alt="Student Growth Ecosystem"

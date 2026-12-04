@@ -1804,7 +1804,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                                 <button
                                                     onClick={() => handleSelectPlan(plan)}
                                                     disabled={isCurrent || isPending || selectingPlanId === plan.id}
-                                                    className={`w-full py-4 rounded-full font-black text-sm uppercase tracking-widest mb-10 transition-all ${isCurrent || isPending ? 'bg-slate-100 text-slate-400 cursor-default' : 'bg-[#2563EB] text-white hover:bg-[#1E40AF] shadow-lg shadow-blue-100 cursor-pointer'} ${selectingPlanId === plan.id ? 'opacity-90 cursor-wait' : ''}`}
+                                                    className={`w-full py-4 rounded-full font-black text-sm uppercase tracking-widest mb-10 transition-all ${isCurrent || isPending ? 'bg-slate-100 text-slate-400 cursor-default' : 'bg-[#1F8A4C] text-white hover:bg-[#166B3A] shadow-lg shadow-blue-100 cursor-pointer'} ${selectingPlanId === plan.id ? 'opacity-90 cursor-wait' : ''}`}
                                                 >
                                                     {isCurrent ? (
                                                         'Current Plan'
@@ -1919,7 +1919,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ institutionId, onProfileUpd
                                                             type="button"
                                                             onClick={handleConfirmPlanChange}
                                                             disabled={planModalLoading}
-                                                            className="px-5 py-3 rounded-full bg-[#2563EB] text-white font-black uppercase tracking-widest text-xs hover:bg-[#1E40AF] disabled:opacity-60 flex items-center justify-center gap-2"
+                                                            className="px-5 py-3 rounded-full bg-[#1F8A4C] text-white font-black uppercase tracking-widest text-xs hover:bg-[#166B3A] disabled:opacity-60 flex items-center justify-center gap-2"
                                                         >
                                                             {planModalLoading ? <Loader2 size={16} className="animate-spin" /> : <ArrowRight size={16} />}
                                                             <span>Continue to Payment</span>

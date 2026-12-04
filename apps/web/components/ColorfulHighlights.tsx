@@ -18,8 +18,8 @@ const highlights = [
     title: 'Career Opportunities', 
     desc: 'Discover internships, hackathons, startup roles, workshops, and real exposure.', 
     icon: Calendar, 
-    color: 'from-[#06B6D4] to-[#166B3A]',
-    glow: 'bg-[#06B6D4]',
+    color: 'from-[#1F8A4C] to-[#166B3A]',
+    glow: 'bg-[#1F8A4C]',
     action: 'learnHub' as const,
     label: 'Opportunities',
     btnText: 'Explore now'
@@ -28,8 +28,8 @@ const highlights = [
     title: 'Build & Showcase', 
     desc: 'Build projects, create proof of work, and showcase your growth journey.', 
     icon: Trophy, 
-    color: 'from-[#F59E0B] to-[#EF4444]',
-    glow: 'bg-[#F59E0B]',
+    color: 'from-[#E0AE14] to-[#D13B29]',
+    glow: 'bg-[#E0AE14]',
     action: 'testimonials' as const,
     label: 'Growth',
     btnText: 'Explore work'
@@ -38,7 +38,7 @@ const highlights = [
     title: 'Mentors & Network', 
     desc: 'Connect with founders, mentors, creators, and ambitious student communities.', 
     icon: Sparkles, 
-    color: 'from-[#34D399] to-[#06B6D4]',
+    color: 'from-[#34D399] to-[#1F8A4C]',
     glow: 'bg-[#34D399]',
     action: 'aiTools' as const,
     label: 'Ecosystem',
@@ -96,12 +96,12 @@ const ColorfulHighlights: React.FC = () => {
         >
           <div className="max-w-2xl">
             <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#1F8A4C] mb-3">Explore Studlyf</h3>
-            <p className="text-3xl sm:text-5xl font-black text-[#0F172A] tracking-tight">
-              Everything you need to <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-800 to-gray-400">build your future.</span>
+            <p className="text-3xl sm:text-5xl font-black text-[#121212] tracking-tight">
+              Everything you need to <span className="text-[#121212]">build your future.</span>
             </p>
           </div>
           <div className="hidden md:block">
-            <p className="text-[#64748B] text-sm max-w-xs font-medium leading-relaxed">
+            <p className="text-[#5E5B55] text-sm max-w-xs font-medium leading-relaxed">
               Explore opportunities, mentorship, projects, communities, and tools built for ambitious students.
             </p>
           </div>
@@ -142,12 +142,12 @@ const ColorfulHighlights: React.FC = () => {
                   </div>
                   
                   <div className="flex-grow">
-                    <h4 className="font-bold text-xl text-[#0F172A] mb-3 tracking-tight group-hover:text-[#1F8A4C] transition-colors duration-300">{h.title}</h4>
-                    <p className="text-[14px] text-[#64748B] leading-relaxed font-medium">{h.desc}</p>
+                    <h4 className="font-bold text-xl text-[#121212] mb-3 tracking-tight group-hover:text-[#1F8A4C] transition-colors duration-300">{h.title}</h4>
+                    <p className="text-[14px] text-[#5E5B55] leading-relaxed font-medium">{h.desc}</p>
                   </div>
                   
                   <div className="mt-8 pt-4 border-t border-gray-50 flex items-center justify-between">
-                    <span className="text-[12px] font-bold text-[#0F172A] group-hover:text-[#1F8A4C] transition-colors duration-300">
+                    <span className="text-[12px] font-bold text-[#121212] group-hover:text-[#1F8A4C] transition-colors duration-300">
                       {h.btnText}
                     </span>
                     <div className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-[#1F8A4C]/10 transition-colors duration-300">

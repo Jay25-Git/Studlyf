@@ -33,7 +33,7 @@ const TrackDetail: React.FC = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#FAFAFA] pt-32 px-6">
+            <div className="min-h-screen bg-[#FAF8F3] pt-32 px-6">
                 <div className="max-w-5xl mx-auto space-y-8">
                     <div className="w-64 h-12 bg-slate-200 rounded-2xl animate-pulse"></div>
                     <div className="w-full h-64 bg-slate-100 rounded-[3rem] animate-pulse"></div>
@@ -197,7 +197,7 @@ const TrackDetail: React.FC = () => {
                                 </div>
                             ))}
                         </div>
-                        <div className="mt-16 bg-[#111827] rounded-3xl p-10 relative overflow-hidden">
+                        <div className="mt-16 bg-[#121212] rounded-3xl p-10 relative overflow-hidden">
                             <div className="relative z-10">
                                 <h3 className="text-white text-2xl font-black uppercase tracking-tighter mb-4">Outcome Roles</h3>
                                 <div className="flex flex-wrap gap-3">

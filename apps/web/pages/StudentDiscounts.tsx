@@ -480,7 +480,7 @@ const StudentDiscounts: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC] text-gray-800 pt-28 font-sans selection:bg-[#1F8A4C]/20 flex flex-col">
+    <div className="min-h-screen bg-[#FAF8F3] text-gray-800 pt-28 font-sans selection:bg-[#1F8A4C]/20 flex flex-col">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 pb-24 flex-grow w-full relative z-10">
         
         {/* Navigation */}
@@ -499,7 +499,7 @@ const StudentDiscounts: React.FC = () => {
             <Tag className="w-4 h-4" /> Real Leverage
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black mb-6 tracking-tight text-[#1A1A1A] relative z-10 leading-[1.1]">
-            Student <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">Discounts</span>
+            Student <span className="text-[#1F8A4C]">Discounts</span>
           </h1>
           <p className="text-base sm:text-lg text-gray-500 font-medium relative z-10">
             Your `.edu` email is powerful. Unlock thousands of dollars in premium software, AI tools, and cloud credits for free.
@@ -562,14 +562,14 @@ const StudentDiscounts: React.FC = () => {
                         e.stopPropagation();
                         handleToggleBookmark(discount.id);
                       }}
-                      className="p-1.5 bg-[#F8F9FC] hover:bg-gray-100 text-gray-400 hover:text-amber-500 rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
+                      className="p-1.5 bg-[#FAF8F3] hover:bg-gray-100 text-gray-400 hover:text-amber-500 rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
                       title={bookmarkedDiscountIds.includes(discount.id) ? "Remove Bookmark" : "Bookmark Discount"}
                     >
                       <Bookmark className={`w-3.5 h-3.5 ${bookmarkedDiscountIds.includes(discount.id) ? "fill-amber-400 text-amber-400" : ""}`} />
                     </button>
                     <button
                       onClick={(e) => handleShare(e, discount.link, discount.id)}
-                      className="p-1.5 bg-[#F8F9FC] hover:bg-gray-100 text-gray-400 hover:text-[#1F8A4C] rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
+                      className="p-1.5 bg-[#FAF8F3] hover:bg-gray-100 text-gray-400 hover:text-[#1F8A4C] rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
                       title="Share Discount"
                     >
                       {copiedDiscountId === discount.id ? (
@@ -589,7 +589,7 @@ const StudentDiscounts: React.FC = () => {
                   <p className="text-sm text-gray-500 font-medium leading-relaxed">{discount.benefit}</p>
                 </div>
 
-                <div className="bg-[#F8F9FC] rounded-2xl p-4 border border-gray-100 mb-6">
+                <div className="bg-[#FAF8F3] rounded-2xl p-4 border border-gray-100 mb-6">
                   <div className="mb-2">
                     <span className="text-[9px] font-bold uppercase tracking-widest text-gray-400 block mb-0.5">Eligibility</span>
                     <p className="text-xs text-gray-700 font-semibold truncate">{discount.eligibility}</p>

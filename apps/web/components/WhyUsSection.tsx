@@ -28,11 +28,11 @@ interface StripeBurstProps {
 
 const themes: Record<string, string[]> = {
     'Pre-dawn': ['#121212', '#166B3A', '#166B3A', '#5850EC'],
-    'Sunrise': ['#F59E0B', '#EF4444', '#1F8A4C', '#7FD3A0'],
-    'Daytime': ['#3B82F6', '#60A5FA', '#93C5FD', '#BFDBFE'],
+    'Sunrise': ['#E0AE14', '#D13B29', '#1F8A4C', '#7FD3A0'],
+    'Daytime': ['#1F8A4C', '#60A5FA', '#93C5FD', '#BFDBFE'],
     'Dusk': ['#1F8A4C', '#7FD3A0', '#DCEFE2', '#7FD3A0'],
     'Sunset': ['#F87171', '#166B3A', '#7FD3A0', '#1F8A4C'],
-    'Night': ['#0F172A', '#1E293B', '#334155', '#475569']
+    'Night': ['#121212', '#1C1B19', '#2B2926', '#45423D']
 };
 
 const StripeBurst: React.FC<StripeBurstProps> = ({ isPaused, theme }) => {
@@ -176,9 +176,9 @@ const WhyUsSection: React.FC = () => {
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="text-4xl sm:text-5xl font-black text-[#111827] uppercase tracking-tighter"
+                        className="text-4xl sm:text-5xl font-black text-[#121212] uppercase tracking-tighter"
                     >
-                        Why <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">US?</span>
+                        Why <span className="text-[#1F8A4C]">US?</span>
                     </motion.h2>
                 </div>
 
@@ -204,7 +204,7 @@ const WhyUsSection: React.FC = () => {
                             >
                                 {stat.icon}
                             </motion.div>
-                            <span className="text-3xl sm:text-4xl font-black text-[#111827] tracking-tighter">
+                            <span className="text-3xl sm:text-4xl font-black text-[#121212] tracking-tighter">
                                 <Counter value={stat.value} delay={i * 0.2 + 0.3} />
                             </span>
                             <span className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-[0.2em] opacity-80">
@@ -223,7 +223,7 @@ const WhyUsSection: React.FC = () => {
                         className="flex flex-col h-[500px] lg:h-full min-h-[450px] bg-white rounded-[2rem] border border-gray-100 shadow-xl overflow-hidden relative"
                     >
                         <div className="p-6 md:p-8 pb-4 z-20 bg-white relative">
-                            <h3 className="text-xl md:text-2xl font-black text-[#111827] uppercase tracking-tight">
+                            <h3 className="text-xl md:text-2xl font-black text-[#121212] uppercase tracking-tight">
                                 Institutional Outreach
                             </h3>
                             <p className="text-[10px] sm:text-xs font-bold text-[#1F8A4C] uppercase tracking-[0.2em] mt-1">
@@ -264,7 +264,7 @@ const WhyUsSection: React.FC = () => {
                                                 alt={visit.college}
                                                 className="w-full h-40 sm:h-48 object-cover transform transition-transform duration-700 group-hover/card:scale-105"
                                             />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-[#111827]/60 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/60 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
                                         </div>
                                         <div className="px-1 flex flex-col">
                                             <h4 className="text-sm font-bold text-gray-900 group-hover/card:text-[#1F8A4C] transition-colors truncate">{visit.college}</h4>

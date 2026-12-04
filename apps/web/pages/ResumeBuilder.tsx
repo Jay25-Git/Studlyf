@@ -128,13 +128,13 @@ const styles = `
     --v-purple-pale: #DCEFE2;
     --v-border: #e4e7ec;
     --v-border-strong: #c8cdd6;
-    --v-text: #0f172a;
-    --v-text-mid: #374151;
-    --v-text-muted: #6b7280;
-    --v-text-faint: #9ca3af;
-    --v-bg: #f9fafb;
+    --v-text: #121212;
+    --v-text-mid: #45423D;
+    --v-text-muted: #6b665d;
+    --v-text-faint: #a9a296;
+    --v-bg: #faf8f3;
     --v-surface: #ffffff;
-    --v-surface-raised: #f3f4f6;
+    --v-surface-raised: #f4f1ea;
   }
 
   * { box-sizing: border-box; }
@@ -149,7 +149,7 @@ const styles = `
   /* ── Scrollbar ── */
   .v-scroll::-webkit-scrollbar { width: 4px; }
   .v-scroll::-webkit-scrollbar-track { background: transparent; }
-  .v-scroll::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 8px; }
+  .v-scroll::-webkit-scrollbar-thumb { background: #ddd6c8; border-radius: 8px; }
 
   /* ── Form Elements ── */
   .v-input {
@@ -290,7 +290,7 @@ const styles = `
   }
   .v-chip:hover { border-color: #f87171; }
   .v-chip button { color: var(--v-text-faint); display: flex; align-items: center; }
-  .v-chip button:hover { color: #ef4444; }
+  .v-chip button:hover { color: #d13b29; }
 
   /* ── Section card (for entries) ── */
   .v-entry-card {
@@ -935,7 +935,7 @@ export default function ResumeBuilder() {
         const jobRole = resumeData.personalInfo.jobTitle || "Software Engineer / Candidate";
 
         return (
-            <div className="min-h-screen flex flex-col bg-[#F8F9FC]" style={{ background: '#f9fafb' }}>
+            <div className="min-h-screen flex flex-col bg-[#FAF8F3]" style={{ background: '#faf8f3' }}>
                 <style>{styles}</style>
                 <TopBar />
                 <div className="flex-1 v-scroll overflow-y-auto pt-28 pb-20 px-4 sm:px-8">
@@ -1519,24 +1519,24 @@ export default function ResumeBuilder() {
         return (
             <div className="modern-resume w-full">
                 <style>{`
-                    .modern-resume { font-family: 'Manrope', sans-serif; color: #1e293b; }
+                    .modern-resume { font-family: 'Manrope', sans-serif; color: #1c1b19; }
                     .modern-header { text-align: center; margin-bottom: 30px; }
-                    .modern-name { font-family: 'Manrope', sans-serif; font-size: 32pt; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; color: #1e293b; }
+                    .modern-name { font-family: 'Manrope', sans-serif; font-size: 32pt; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; color: #1c1b19; }
                     .modern-name span { font-weight: 600; }
-                    .modern-contact { font-size: 10pt; color: #64748b; letter-spacing: 1px; margin-bottom: 20px; }
-                    .modern-divider { border-bottom: 1px solid #e2e8f0; width: 100%; margin-bottom: 30px; }
+                    .modern-contact { font-size: 10pt; color: #5e5b55; letter-spacing: 1px; margin-bottom: 20px; }
+                    .modern-divider { border-bottom: 1px solid #ece7dc; width: 100%; margin-bottom: 30px; }
                     .modern-section { margin-bottom: 25px; }
                     .modern-section-title { display: flex; align-items: center; margin-bottom: 12px; }
-                    .modern-section-title h2 { font-family: 'Manrope', sans-serif; font-size: 11pt; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #0f172a; margin-right: 15px; white-space: nowrap; }
-                    .modern-section-line { height: 1px; background: #f1f5f9; flex-grow: 1; }
+                    .modern-section-title h2 { font-family: 'Manrope', sans-serif; font-size: 11pt; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #121212; margin-right: 15px; white-space: nowrap; }
+                    .modern-section-line { height: 1px; background: #f4f1ea; flex-grow: 1; }
                     .modern-entry { margin-bottom: 12px; }
-                    .modern-entry-header { display: flex; justify-content: space-between; font-weight: 700; font-size: 11pt; color: #1e293b; }
-                    .modern-entry-sub { display: flex; justify-content: space-between; font-size: 10pt; color: #475569; margin-top: 2px; font-weight: 500; }
+                    .modern-entry-header { display: flex; justify-content: space-between; font-weight: 700; font-size: 11pt; color: #1c1b19; }
+                    .modern-entry-sub { display: flex; justify-content: space-between; font-size: 10pt; color: #45423D; margin-top: 2px; font-weight: 500; }
                     .modern-bullets { padding-left: 14px; margin-top: 6px; }
-                    .modern-bullets li { font-size: 9.5pt; color: #334155; margin-bottom: 4px; line-height: 1.5; }
+                    .modern-bullets li { font-size: 9.5pt; color: #2B2926; margin-bottom: 4px; line-height: 1.5; }
                     .modern-skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-                    .modern-skill-item { font-size: 9.5pt; color: #334155; }
-                    .modern-skill-label { font-weight: 700; color: #1e293b; }
+                    .modern-skill-item { font-size: 9.5pt; color: #2B2926; }
+                    .modern-skill-label { font-weight: 700; color: #1c1b19; }
                 `}</style>
                 <div className="modern-header">
                     <h1 className="modern-name">{p?.firstName || "FIRST"} <span>{p?.lastName || "LAST"}</span></h1>

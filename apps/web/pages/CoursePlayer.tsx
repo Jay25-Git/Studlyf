@@ -842,7 +842,7 @@ const CoursePlayer: React.FC = () => {
                   </ReactMarkdown>
                   
                   {!isCurrentLessonComplete && (
-                    <div style={{ marginTop: 40, paddingTop: 30, borderTop: '1px solid #e5e7eb' }}>
+                    <div style={{ marginTop: 40, paddingTop: 30, borderTop: '1px solid #ece7dc' }}>
                       <button className="cp-bottom-nav-btn next" style={{ width: '100%', justifyContent: 'center', padding: '16px', borderRadius: '12px' }} onClick={handleMarkComplete}>
                         <CheckCircle2 size={18} />
                         I'm Ready! Mark Complete & Start Reading
@@ -912,7 +912,7 @@ const CoursePlayer: React.FC = () => {
                   </ReactMarkdown>
 
                   {!isCurrentLessonComplete && (
-                    <div style={{ marginTop: 40, paddingTop: 30, borderTop: '1px solid #e5e7eb' }}>
+                    <div style={{ marginTop: 40, paddingTop: 30, borderTop: '1px solid #ece7dc' }}>
                       <button className="cp-bottom-nav-btn next" style={{ width: '100%', justifyContent: 'center', padding: '16px', borderRadius: '12px' }} onClick={handleMarkComplete}>
                         <CheckCircle2 size={18} />
                         Finished Reading. Mark Complete & Move to Practice
@@ -928,7 +928,7 @@ const CoursePlayer: React.FC = () => {
                   <div className="cp-quiz-container">
                     <div className="cp-quiz-header">
                       <h2>Practice Quiz: Instant Feedback</h2>
-                      <p style={{ color: '#6b7280', fontSize: '14px', marginTop: '4px' }}>
+                      <p style={{ color: '#6b665d', fontSize: '14px', marginTop: '4px' }}>
                         Test your conceptual knowledge. Answers provide real-time explanations to help you learn.
                       </p>
                     </div>
@@ -938,8 +938,8 @@ const CoursePlayer: React.FC = () => {
                       const hasSelected = selectedIdx !== undefined;
 
                       return (
-                        <div key={qIdx} className="cp-quiz-question" style={{ marginBottom: 40, borderBottom: '1px solid #f3f4f6', paddingBottom: 24 }}>
-                          <div className="cp-quiz-question-text" style={{ fontSize: 17, fontWeight: 700, color: '#111827' }}>
+                        <div key={qIdx} className="cp-quiz-question" style={{ marginBottom: 40, borderBottom: '1px solid #f4f1ea', paddingBottom: 24 }}>
+                          <div className="cp-quiz-question-text" style={{ fontSize: 17, fontWeight: 700, color: '#121212' }}>
                             {qIdx + 1}. {q.question}
                           </div>
                           
@@ -988,9 +988,9 @@ const CoursePlayer: React.FC = () => {
                                 marginTop: 16, 
                                 padding: 16, 
                                 borderRadius: 12, 
-                                background: selectedIdx === q.correct ? '#ecfdf5' : '#fef2f2',
+                                background: selectedIdx === q.correct ? '#eef7f1' : '#fdf1ee',
                                 border: selectedIdx === q.correct ? '1px solid #a7f3d0' : '1px solid #fecaca',
-                                color: selectedIdx === q.correct ? '#065f46' : '#991b1b',
+                                color: selectedIdx === q.correct ? '#12552f' : '#991b1b',
                                 fontSize: 14,
                                 lineHeight: 1.5
                               }}
@@ -1043,14 +1043,14 @@ const CoursePlayer: React.FC = () => {
                         <ShieldAlert size={24} />
                       </div>
                       <h2>Graded Assignment: Module Test</h2>
-                      <p style={{ color: '#6b7280', fontSize: '13px', marginTop: '4px' }}>
+                      <p style={{ color: '#6b665d', fontSize: '13px', marginTop: '4px' }}>
                         This assessment counts towards your final certificate. **You must score at least 70% to pass and unlock the next module.**
                       </p>
                     </div>
 
                     {!quizResult ? (
                       <>
-                        <div style={{ background: '#f8fafc', padding: 14, borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 13, color: '#475569', marginBottom: 24, display: 'flex', gap: 10, alignItems: 'center' }}>
+                        <div style={{ background: '#faf8f3', padding: 14, borderRadius: 12, border: '1px solid #ece7dc', fontSize: 13, color: '#45423D', marginBottom: 24, display: 'flex', gap: 10, alignItems: 'center' }}>
                           <HelpCircle size={16} />
                           <span>Question {currentQuizQ + 1} of {activeContentDb.graded.length}</span>
                         </div>
@@ -1061,7 +1061,7 @@ const CoursePlayer: React.FC = () => {
 
                           return isCurrent && (
                             <div key={qIdx} className="cp-quiz-question">
-                              <div className="cp-quiz-question-text" style={{ fontSize: 18, fontWeight: 700, color: '#111827' }}>
+                              <div className="cp-quiz-question-text" style={{ fontSize: 18, fontWeight: 700, color: '#121212' }}>
                                 {qIdx + 1}. {q.question}
                               </div>
 
@@ -1129,10 +1129,10 @@ const CoursePlayer: React.FC = () => {
                           <div className="cp-quiz-result-score" style={{ fontSize: 48, fontWeight: 900, marginBottom: 8 }}>
                             {quizResult.score}%
                           </div>
-                          <div style={{ fontSize: 18, fontWeight: 800, marginBottom: 8, color: quizResult.passed ? '#065f46' : '#991b1b' }}>
+                          <div style={{ fontSize: 18, fontWeight: 800, marginBottom: 8, color: quizResult.passed ? '#12552f' : '#991b1b' }}>
                             {quizResult.passed ? '✓ Module Assessment Passed!' : '✗ Requirements Not Met'}
                           </div>
-                          <p style={{ fontSize: 14, color: '#4b5563', maxWidth: 480, margin: '0 auto' }}>
+                          <p style={{ fontSize: 14, color: '#5e5b55', maxWidth: 480, margin: '0 auto' }}>
                             {quizResult.passed
                               ? 'Excellent! You successfully unlocked progress. You can now advance to the next step.'
                               : 'You need at least 70% to pass. Take some time to review the reading text and try again!'}
@@ -1148,8 +1148,8 @@ const CoursePlayer: React.FC = () => {
                             const isCorrect = selected.includes(correctIdx);
 
                             return (
-                              <div key={qIdx} style={{ marginBottom: 24, borderBottom: '1px solid #f3f4f6', paddingBottom: 16 }}>
-                                <div style={{ fontSize: 15, fontWeight: 600, color: '#1f2937', marginBottom: 12 }}>
+                              <div key={qIdx} style={{ marginBottom: 24, borderBottom: '1px solid #f4f1ea', paddingBottom: 16 }}>
+                                <div style={{ fontSize: 15, fontWeight: 600, color: '#1c1b19', marginBottom: 12 }}>
                                   {qIdx + 1}. {q.question}
                                 </div>
 
@@ -1184,7 +1184,7 @@ const CoursePlayer: React.FC = () => {
                           {quizResult.passed ? (
                             <button
                               className="cp-bottom-nav-btn next"
-                              style={{ padding: '16px 40px', fontSize: 15, background: '#10b981', borderColor: '#10b981' }}
+                              style={{ padding: '16px 40px', fontSize: 15, background: '#1f8a4c', borderColor: '#1f8a4c' }}
                               onClick={goToNextLesson}
                             >
                               Proceed to Next Lesson
@@ -1219,12 +1219,12 @@ const CoursePlayer: React.FC = () => {
                         <Code size={40} style={{ color: '#1F8A4C' }} />
                       </div>
                       <h1 style={{ margin: 0, fontSize: '32px', fontWeight: 800 }}>Final Mini Project Challenge</h1>
-                      <p style={{ fontSize: 16, color: '#6b7280', marginTop: 8 }}>Apply your accumulated knowledge to a practical codebase challenge</p>
+                      <p style={{ fontSize: 16, color: '#6b665d', marginTop: 8 }}>Apply your accumulated knowledge to a practical codebase challenge</p>
                     </div>
 
                     <div className="cp-note-block" style={{ background: '#F4F1EA', borderColor: '#1F8A4C', padding: '24px', borderRadius: '16px' }}>
                       <h3 style={{ margin: '0 0 12px 0', color: '#1F8A4C', fontWeight: 800 }}>The Project Challenge Statement</h3>
-                      <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: '#374151' }}>
+                      <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: '#45423D' }}>
                         {courseData?.capstone_problem || 
                           "Build and deploy a full-stack AI model pipeline orchestrator. Integrate classical symbolic logic validators to ensure the generated model parameters conform to strict security guidelines. Store output weights and configuration logs inside a secure databases tier, and build a beautiful, premium visual user interface showing validation scores."
                         }
@@ -1232,23 +1232,23 @@ const CoursePlayer: React.FC = () => {
                     </div>
 
                     <h2 style={{ marginTop: 36, fontSize: '20px', fontWeight: 700 }}>Evaluation Rubric</h2>
-                    <ul style={{ background: '#fafafa', padding: '20px 32px', borderRadius: 14, listStyleType: 'decimal', margin: '16px 0' }}>
-                      <li style={{ marginBottom: 8, fontWeight: 500, color: '#4b5563' }}>Separation of UI and Application logical layers.</li>
-                      <li style={{ marginBottom: 8, fontWeight: 500, color: '#4b5563' }}>Implementation of a connectionist neuron model or self-attention pipeline simulation.</li>
-                      <li style={{ marginBottom: 8, fontWeight: 500, color: '#4b5563' }}>Clean repository documentation, including installation and setup commands.</li>
+                    <ul style={{ background: '#faf8f3', padding: '20px 32px', borderRadius: 14, listStyleType: 'decimal', margin: '16px 0' }}>
+                      <li style={{ marginBottom: 8, fontWeight: 500, color: '#5e5b55' }}>Separation of UI and Application logical layers.</li>
+                      <li style={{ marginBottom: 8, fontWeight: 500, color: '#5e5b55' }}>Implementation of a connectionist neuron model or self-attention pipeline simulation.</li>
+                      <li style={{ marginBottom: 8, fontWeight: 500, color: '#5e5b55' }}>Clean repository documentation, including installation and setup commands.</li>
                     </ul>
 
                     {/* GitHub submission block */}
-                    <div style={{ marginTop: 40, padding: 32, background: '#fff', borderRadius: 20, border: '1px solid #e2e8f0', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.05)' }}>
+                    <div style={{ marginTop: 40, padding: 32, background: '#fff', borderRadius: 20, border: '1px solid #ece7dc', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.05)' }}>
                       <h3 style={{ marginTop: 0, fontSize: 18, fontWeight: 800, marginBottom: 6 }}>Mini Project Submission Form</h3>
-                      <p style={{ fontSize: 13, color: '#6b7280', marginBottom: 24 }}>Submit a working GitHub repository link below. Once you submit, our administrators will evaluate your repository and award your Professional Course Certificate!</p>
+                      <p style={{ fontSize: 13, color: '#6b665d', marginBottom: 24 }}>Submit a working GitHub repository link below. Once you submit, our administrators will evaluate your repository and award your Professional Course Certificate!</p>
 
                       <div className="cp-form-group" style={{ marginBottom: 18 }}>
-                        <label style={{ display: 'block', fontSize: 11, fontWeight: 800, color: '#6b7280', textTransform: 'uppercase', marginBottom: 8, letterSpacing: '0.05em' }}>GitHub Repository Link</label>
+                        <label style={{ display: 'block', fontSize: 11, fontWeight: 800, color: '#6b665d', textTransform: 'uppercase', marginBottom: 8, letterSpacing: '0.05em' }}>GitHub Repository Link</label>
                         <input 
                           type="url"
                           className="cp-input" 
-                          style={{ width: '100%', padding: '14px', borderRadius: 10, border: '1px solid #cbd5e1', fontSize: 14, outline: 'none' }} 
+                          style={{ width: '100%', padding: '14px', borderRadius: 10, border: '1px solid #ddd6c8', fontSize: 14, outline: 'none' }} 
                           placeholder="https://github.com/your-username/ai-project" 
                           value={githubLink} 
                           onChange={e => {
@@ -1259,11 +1259,11 @@ const CoursePlayer: React.FC = () => {
                       </div>
 
                       <div className="cp-form-group" style={{ marginBottom: 28 }}>
-                        <label style={{ display: 'block', fontSize: 11, fontWeight: 800, color: '#6b7280', textTransform: 'uppercase', marginBottom: 8, letterSpacing: '0.05em' }}>Live Deployed URL (Optional)</label>
+                        <label style={{ display: 'block', fontSize: 11, fontWeight: 800, color: '#6b665d', textTransform: 'uppercase', marginBottom: 8, letterSpacing: '0.05em' }}>Live Deployed URL (Optional)</label>
                         <input 
                           type="url"
                           className="cp-input" 
-                          style={{ width: '100%', padding: '14px', borderRadius: 10, border: '1px solid #cbd5e1', fontSize: 14, outline: 'none' }} 
+                          style={{ width: '100%', padding: '14px', borderRadius: 10, border: '1px solid #ddd6c8', fontSize: 14, outline: 'none' }} 
                           placeholder="https://your-project.vercel.app" 
                           value={deployedLink} 
                           onChange={e => {
@@ -1337,8 +1337,8 @@ const CoursePlayer: React.FC = () => {
                       >
                         <Trophy size={110} style={{ color: '#fbbf24' }} />
                       </motion.div>
-                      <h1 style={{ fontSize: '40px', fontWeight: 900, color: '#111827', marginBottom: 12 }}>You Have Graduated! 🎓</h1>
-                      <p style={{ fontSize: 18, color: '#4b5563', maxWidth: 600, margin: '0 auto', lineHeight: 1.6 }}>
+                      <h1 style={{ fontSize: '40px', fontWeight: 900, color: '#121212', marginBottom: 12 }}>You Have Graduated! 🎓</h1>
+                      <p style={{ fontSize: 18, color: '#5e5b55', maxWidth: 600, margin: '0 auto', lineHeight: 1.6 }}>
                         Phenomenal accomplishment! You have successfully completed all written lessons, cleared all practice checkpoints, passed the module exams, and submitted your Final Mini Project repository.
                       </p>
                       
@@ -1347,12 +1347,12 @@ const CoursePlayer: React.FC = () => {
                       </div>
                     </div>
 
-                    <div style={{ background: '#fafafa', padding: 24, borderRadius: 16, border: '1px solid #f3f4f6', marginBottom: 36, textAlign: 'left' }}>
-                      <h4 style={{ margin: '0 0 10px 0', fontSize: 15, fontWeight: 800, color: '#111827' }}>Graduation Summary:</h4>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 14, color: '#4b5563' }}>
+                    <div style={{ background: '#faf8f3', padding: 24, borderRadius: 16, border: '1px solid #f4f1ea', marginBottom: 36, textAlign: 'left' }}>
+                      <h4 style={{ margin: '0 0 10px 0', fontSize: 15, fontWeight: 800, color: '#121212' }}>Graduation Summary:</h4>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 14, color: '#5e5b55' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                           <span>Course Progress:</span>
-                          <span style={{ color: '#10b981', fontWeight: 700 }}>100% Completed</span>
+                          <span style={{ color: '#1f8a4c', fontWeight: 700 }}>100% Completed</span>
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                           <span>Submitted Project:</span>
@@ -1419,7 +1419,7 @@ const CoursePlayer: React.FC = () => {
             <div className="cp-tools-content">
               {activeToolTab === 'notes' && (
                 <div>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: '#6b7280', marginBottom: 10 }}>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: '#6b665d', marginBottom: 10 }}>
                     Your notes for this lesson
                   </div>
                   <textarea
@@ -1433,7 +1433,7 @@ const CoursePlayer: React.FC = () => {
                       Save Notes
                     </button>
                     {notesSaved && (
-                      <span style={{ fontSize: 12, color: '#10b981', fontWeight: 600 }}>✓ Saved</span>
+                      <span style={{ fontSize: 12, color: '#1f8a4c', fontWeight: 600 }}>✓ Saved</span>
                     )}
                   </div>
                 </div>
@@ -1504,12 +1504,12 @@ const CoursePlayer: React.FC = () => {
               <div style={{ position: 'relative', width: 100, height: 100, margin: '0 auto 24px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <div style={{ position: 'absolute', inset: 0, background: '#F4F1EA', borderRadius: '50%', transform: 'scale(1.2)' }} />
                 <Award size={64} style={{ color: '#1F8A4C', position: 'relative', zIndex: 2, margin: '18px auto' }} />
-                <div style={{ position: 'absolute', bottom: -5, right: -5, background: '#10b981', color: '#fff', padding: '4px 10px', borderRadius: 20, fontSize: 10, fontWeight: 800 }}>MODULE COMPLETED</div>
+                <div style={{ position: 'absolute', bottom: -5, right: -5, background: '#1f8a4c', color: '#fff', padding: '4px 10px', borderRadius: 20, fontSize: 10, fontWeight: 800 }}>MODULE COMPLETED</div>
               </div>
               <h3 style={{ fontSize: 24, fontWeight: 800, color: '#111', margin: '0 0 8px' }}>
                 Module Accomplished! 🎉
               </h3>
-              <p style={{ fontSize: 15, color: '#6b7280', margin: '0 0 32px' }}>
+              <p style={{ fontSize: 15, color: '#6b665d', margin: '0 0 32px' }}>
                 Outstanding work! You've successfully finished all reading texts, cleared practice checkpoints, and passed the module assessment for **{completionPrompt.moduleName}**.
               </p>
               {completionPrompt.nextIndex !== null ? (

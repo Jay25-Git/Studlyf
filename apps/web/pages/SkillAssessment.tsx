@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../apiConfig";
 import { TopBar } from '../components/receipt';
 const PURPLE = "#1F8A4C";
-const BG = "#F4F4F6";
+const BG = "#F4F1EA";
 
 // ─── Gemini Integration Constants & Helpers ─────────────────────────────────
 // const GEMINI_KEY_STORAGE = "gemini_api_key";
@@ -119,7 +119,7 @@ function ApiKeyScreen({ onValidate }: { onValidate: (key: string) => void }) {
             onKeyDown={e => e.key === "Enter" && handleValidate()}
             className="w-full px-4 py-3 rounded-xl border-2 text-xs sm:text-sm outline-none transition-all"
             style={{
-              borderColor:  "#e5e7eb",
+              borderColor:  "#ece7dc",
               fontFamily:   apiKeyInput ? "monospace" : "inherit",
             }}
           />
@@ -176,7 +176,7 @@ function LearningPlanSection({ weakAreas, skillId }: { weakAreas: string[]; skil
   if (!weakAreas || weakAreas.length === 0) return null;
   return (
     <div className="bg-white rounded-2xl p-4 sm:p-7 mb-5 sm:mb-6 shadow-[0_4px_16px_rgba(0,0,0,0.05)] border border-gray-100">
-      <div className="text-[11px] font-bold tracking-wide mb-3 uppercase" style={{ color: "#F59E0B" }}>
+      <div className="text-[11px] font-bold tracking-wide mb-3 uppercase" style={{ color: "#E0AE14" }}>
         📚 PERSONALIZED LEARNING PLAN
       </div>
       <h3 className="text-lg font-black text-[#121212] mb-2 uppercase">Focus Areas for You</h3>
@@ -186,7 +186,7 @@ function LearningPlanSection({ weakAreas, skillId }: { weakAreas: string[]; skil
       <div className="flex flex-col gap-3">
         {weakAreas.map((area, i) => (
           <div key={i} className="flex items-start gap-3 bg-[#FFF7ED] rounded-xl p-4 border border-[#FFEDD5]">
-            <div className="w-6 h-6 rounded-lg bg-[#F59E0B] text-white font-black text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+            <div className="w-6 h-6 rounded-lg bg-[#E0AE14] text-white font-black text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
               {i + 1}
             </div>
             <div>
@@ -244,11 +244,11 @@ interface AssessmentReport {
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const SKILLS = [
-  { id: "python",    label: "Python",                       icon: "🐍", category: "Technical",     color: "#3B82F6" },
-  { id: "java",      label: "Java",                         icon: "☕", category: "Technical",     color: "#F59E0B" },
-  { id: "sql",       label: "SQL",                          icon: "🗄️", category: "Technical",     color: "#10B981" },
-  { id: "dsa",       label: "Data Structures & Algorithms", icon: "🧩", category: "Technical",     color: "#EF4444" },
-  { id: "react",     label: "React",                        icon: "⚛️", category: "Technical",     color: "#06B6D4" },
+  { id: "python",    label: "Python",                       icon: "🐍", category: "Technical",     color: "#1F8A4C" },
+  { id: "java",      label: "Java",                         icon: "☕", category: "Technical",     color: "#E0AE14" },
+  { id: "sql",       label: "SQL",                          icon: "🗄️", category: "Technical",     color: "#1F8A4C" },
+  { id: "dsa",       label: "Data Structures & Algorithms", icon: "🧩", category: "Technical",     color: "#D13B29" },
+  { id: "react",     label: "React",                        icon: "⚛️", category: "Technical",     color: "#1F8A4C" },
   { id: "nodejs",    label: "Node.js",                      icon: "🟢", category: "Technical",     color: "#84CC16" },
   { id: "uiux",      label: "UI/UX",                        icon: "🎨", category: "Non-Technical", color: "#166B3A" },
   { id: "marketing", label: "Marketing",                    icon: "📣", category: "Non-Technical", color: "#F97316" },
@@ -256,7 +256,7 @@ const SKILLS = [
 ];
 
 const typeColors: Record<QuestionType, { bg: string; text: string; label: string }> = {
-  MCQ:        { bg: "#EFF6FF", text: "#2563EB", label: "MCQ" },
+  MCQ:        { bg: "#EEF7F1", text: "#1F8A4C", label: "MCQ" },
 };
 
 const QUESTION_BANK: Record<string, Question[]> = {
@@ -743,20 +743,20 @@ const getLevel = (score: number): string => {
 };
 
 const getLevelStyle = (score: number) => {
-  if (score >= 90) return { color: "#10B981", bg: "#ECFDF5" };
+  if (score >= 90) return { color: "#1F8A4C", bg: "#EEF7F1" };
   if (score >= 70) return { color: PURPLE,    bg: "#F4F1EA" };
-  if (score >= 40) return { color: "#F59E0B", bg: "#FFFBEB" };
-  return              { color: "#EF4444", bg: "#FEF2F2" };
+  if (score >= 40) return { color: "#E0AE14", bg: "#FFFBEB" };
+  return              { color: "#D13B29", bg: "#FDF1EE" };
 };
 
 const getReadinessStatus = (score: number) => {
-  if (score >= 80) return { label: "Interview Ready", color: "#10B981" };
-  if (score >= 60) return { label: "Nearly Ready",    color: "#F59E0B" };
-  return              { label: "Needs Practice",   color: "#EF4444" };
+  if (score >= 80) return { label: "Interview Ready", color: "#1F8A4C" };
+  if (score >= 60) return { label: "Nearly Ready",    color: "#E0AE14" };
+  return              { label: "Needs Practice",   color: "#D13B29" };
 };
 
 const verdictColor = (v: string) =>
-  ({ "STRONG PASS": "#10B981", PASS: "#10B981", BORDERLINE: "#F59E0B", FAIL: "#EF4444" }[v] ?? PURPLE);
+  ({ "STRONG PASS": "#1F8A4C", PASS: "#1F8A4C", BORDERLINE: "#E0AE14", FAIL: "#D13B29" }[v] ?? PURPLE);
 
 // ─── AI response helpers ──────────────────────────────────────────────────────
 
@@ -932,7 +932,7 @@ export function SkillSelectScreen({
   const nonTechnical = SKILLS.filter(s => s.category === "Non-Technical");
 
   return (
-    <div className="flex flex-col lg:flex-row bg-[#F4F4F6] px-4 py-6 sm:px-6 sm:py-8 lg:px-16 lg:py-12 gap-8 lg:gap-24 mt-20 items-start justify-center min-h-[calc(100vh-80px)] overflow-x-hidden">
+    <div className="flex flex-col lg:flex-row bg-[#F4F1EA] px-4 py-6 sm:px-6 sm:py-8 lg:px-16 lg:py-12 gap-8 lg:gap-24 mt-20 items-start justify-center min-h-[calc(100vh-80px)] overflow-x-hidden">
 
       {/* Left column */}
       <div className="flex flex-col justify-start w-full lg:w-auto">
@@ -941,8 +941,8 @@ export function SkillSelectScreen({
             🎯 SKILL ASSESSMENT ENGINE V2.0
           </span>
         </div>
-        <div className="text-3xl sm:text-4xl font-[900] leading-[1.05] text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block uppercase">KNOW YOUR</div>
-        <div className="text-3xl sm:text-4xl font-[900] leading-[1.05] italic mb-6 text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block uppercase">TRUE LEVEL.</div>
+        <div className="text-3xl sm:text-4xl font-[900] leading-[1.05] inline-block uppercase text-[#1F8A4C]">KNOW YOUR</div>
+        <div className="text-3xl sm:text-4xl font-[900] leading-[1.05] italic mb-6 inline-block uppercase text-[#1F8A4C]">TRUE LEVEL.</div>
         <p className="text-[#666] text-sm leading-relaxed max-w-full lg:max-w-[340px]">
           Select a skill. We will prepare{" "}
           <span className="text-[#1F8A4C] font-semibold">10 Multiple Choice Questions designed to assess your knowledge.</span>
@@ -958,7 +958,7 @@ export function SkillSelectScreen({
           ].map(card => (
             <div key={card.label} className="rounded-2xl border border-white bg-white/80 p-4 sm:p-5 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
               <div className="text-[9px] sm:text-[10px] font-black uppercase tracking-[1.5px] sm:tracking-[2px] text-gray-400">{card.label}</div>
-              <div className="mt-2 sm:mt-3 text-base sm:text-lg font-black text-[#111827]">{card.value}</div>
+              <div className="mt-2 sm:mt-3 text-base sm:text-lg font-black text-[#121212]">{card.value}</div>
             </div>
           ))}
         </div>
@@ -980,8 +980,8 @@ export function SkillSelectScreen({
               onChange={e => setSelected(e.target.value)}
               className="w-full appearance-none bg-white border-2 rounded-xl px-4 py-3.5 pr-10 text-sm font-semibold outline-none transition-all cursor-pointer"
               style={{
-                borderColor:  selected ? PURPLE : "#e5e7eb",
-                color:        selected ? "#121212" : "#9CA3AF",
+                borderColor:  selected ? PURPLE : "#ece7dc",
+                color:        selected ? "#121212" : "#A9A296",
                 boxShadow:    selected ? `0 0 0 3px rgba(31, 138, 76,0.1)` : "none",
               }}
             >
@@ -1007,10 +1007,10 @@ export function SkillSelectScreen({
             {/* Custom chevron */}
             <div
               className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-6 h-6 rounded-md"
-              style={{ background: selected ? PURPLE : "#f3f4f6" }}
+              style={{ background: selected ? PURPLE : "#f4f1ea" }}
             >
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <path d="M2 4L6 8L10 4" stroke={selected ? "white" : "#9CA3AF"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M2 4L6 8L10 4" stroke={selected ? "white" : "#A9A296"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
           </div>
@@ -1039,7 +1039,7 @@ export function SkillSelectScreen({
           <button
             onClick={handleStart}
             disabled={!selected || starting}
-            style={{ background: !selected || starting ? "#e5e7eb" : PURPLE }}
+            style={{ background: !selected || starting ? "#ece7dc" : PURPLE }}
             className={`text-white border-none rounded-xl py-4 font-black text-[10px] sm:text-[11px] tracking-[1.5px] sm:tracking-[2px] flex items-center justify-center gap-2 transition-all shadow-lg w-full ${!selected || starting ? "text-gray-400 shadow-none cursor-not-allowed" : "hover:scale-[1.01] active:scale-[0.98] cursor-pointer"}`}
           >
             <span className="break-words text-center">
@@ -1112,7 +1112,7 @@ function Timer({ start }: { start: number }) {
     return () => clearInterval(t);
   }, [start]);
   const remaining = Math.max(0, 240 - elapsed);
-  const color = remaining < 30 ? "#EF4444" : remaining < 60 ? "#F59E0B" : PURPLE;
+  const color = remaining < 30 ? "#D13B29" : remaining < 60 ? "#E0AE14" : PURPLE;
   return <span style={{ color, fontWeight: 700, fontSize: 12 }}>⏱ {remaining}s</span>;
 }
 
@@ -1176,7 +1176,7 @@ function QuestionScreen({
   };
 
   return (
-    <div className="flex flex-col lg:flex-row min-h-screen bg-[#F4F4F6] p-4 sm:p-6 lg:p-8 gap-4 lg:gap-6 mt-16 sm:mt-20 overflow-x-hidden">
+    <div className="flex flex-col lg:flex-row min-h-screen bg-[#F4F1EA] p-4 sm:p-6 lg:p-8 gap-4 lg:gap-6 mt-16 sm:mt-20 overflow-x-hidden">
 
       {/* Main content */}
       <div className="flex flex-col gap-4 w-full lg:flex-1 min-w-0">
@@ -1212,7 +1212,7 @@ function QuestionScreen({
                 {q.options!.map(opt => (
                   <button key={opt} onClick={() => setAnswers(p => ({ ...p, [qIdx]: opt }))}
                     className="w-full text-left rounded-xl px-3 sm:px-4 py-3 text-xs sm:text-sm transition-all duration-100 break-words flex items-center gap-3"
-                    style={{ border: `2px solid ${curAnswer === opt ? PURPLE : "#e5e7eb"}`, background: curAnswer === opt ? "#F4F1EA" : "white", fontWeight: curAnswer === opt ? 700 : 400, color: curAnswer === opt ? PURPLE : "#374151", cursor: "pointer" }}>
+                    style={{ border: `2px solid ${curAnswer === opt ? PURPLE : "#ece7dc"}`, background: curAnswer === opt ? "#F4F1EA" : "white", fontWeight: curAnswer === opt ? 700 : 400, color: curAnswer === opt ? PURPLE : "#45423D", cursor: "pointer" }}>
                     <input type="radio" checked={curAnswer === opt} readOnly className="accent-[#1F8A4C]" />
                     <span>{opt}</span>
                   </button>
@@ -1225,7 +1225,7 @@ function QuestionScreen({
                 </span>
                 <button onClick={handleSubmit} disabled={!curAnswer.trim()}
                   className="w-full sm:w-auto rounded-lg px-5 py-2.5 font-black text-[10px] text-white tracking-wide transition-all flex-shrink-0"
-                  style={{ background: !curAnswer.trim() ? "#d1d5db" : PURPLE, cursor: !curAnswer.trim() ? "not-allowed" : "pointer", border: "none" }}>
+                  style={{ background: !curAnswer.trim() ? "#ddd6c8" : PURPLE, cursor: !curAnswer.trim() ? "not-allowed" : "pointer", border: "none" }}>
                   SUBMIT ANSWER →
                 </button>
               </div>
@@ -1234,24 +1234,24 @@ function QuestionScreen({
             <div className="flex flex-col gap-4">
               {feedback[qIdx] && (
                 <div className="text-center py-4 bg-gray-50 rounded-2xl border border-gray-100">
-                  <div className="text-4xl font-black" style={{ color: feedback[qIdx].score >= 7 ? "#10B981" : feedback[qIdx].score >= 4 ? "#F59E0B" : "#EF4444" }}>
+                  <div className="text-4xl font-black" style={{ color: feedback[qIdx].score >= 7 ? "#1F8A4C" : feedback[qIdx].score >= 4 ? "#E0AE14" : "#D13B29" }}>
                     {feedback[qIdx].score}/10
                   </div>
                   <div className="text-[9px] font-bold text-gray-400 uppercase tracking-widest mt-1">Answer Score</div>
                 </div>
               )}
 
-              <div className="bg-[#F9FAFB] rounded-xl p-3 sm:p-4 border border-[#e5e7eb]">
-                <div className="text-[9px] font-bold text-[#9CA3AF] tracking-wide mb-1.5 uppercase">Your Answer</div>
-                <div className="text-xs sm:text-sm text-[#374151] leading-relaxed overflow-hidden break-words"
+              <div className="bg-[#FAF8F3] rounded-xl p-3 sm:p-4 border border-[#ece7dc]">
+                <div className="text-[9px] font-bold text-[#A9A296] tracking-wide mb-1.5 uppercase">Your Answer</div>
+                <div className="text-xs sm:text-sm text-[#45423D] leading-relaxed overflow-hidden break-words"
                   style={{ fontFamily: (q.type as string) === "CODING" ? "monospace" : "inherit", whiteSpace: "pre-wrap", maxHeight: 120 }}>
                   {curAnswer}
                 </div>
               </div>
 
               {feedback[qIdx]?.strengths && feedback[qIdx].strengths.length > 0 && (
-                <div className="bg-[#ECFDF5] border border-[#A7F3D0] rounded-xl p-4">
-                  <div className="text-[10px] font-bold text-[#059669] tracking-wider uppercase mb-2">✅ Strengths</div>
+                <div className="bg-[#EEF7F1] border border-[#A7F3D0] rounded-xl p-4">
+                  <div className="text-[10px] font-bold text-[#166B3A] tracking-wider uppercase mb-2">✅ Strengths</div>
                   <ul className="list-disc pl-4 text-xs sm:text-sm text-gray-700 space-y-1">
                     {feedback[qIdx].strengths.map((str: string, i: number) => <li key={i}>{str}</li>)}
                   </ul>
@@ -1259,7 +1259,7 @@ function QuestionScreen({
               )}
 
               {feedback[qIdx]?.gaps && feedback[qIdx].gaps.length > 0 && (
-                <div className="bg-[#FEF2F2] border border-[#FEE2E2] rounded-xl p-4">
+                <div className="bg-[#FDF1EE] border border-[#FEE2E2] rounded-xl p-4">
                   <div className="text-[10px] font-bold text-[#DC2626] tracking-wider uppercase mb-2">✗ Weaknesses / Gaps</div>
                   <ul className="list-disc pl-4 text-xs sm:text-sm text-gray-700 space-y-1">
                     {feedback[qIdx].gaps.map((gap: string, i: number) => <li key={i}>{gap}</li>)}
@@ -1276,7 +1276,7 @@ function QuestionScreen({
 
               {feedback[qIdx]?.betterApproach && (
                 <div className="bg-[#FFF7ED] border border-[#FFEDD5] rounded-xl p-4">
-                  <div className="text-[10px] font-bold text-[#D97706] tracking-wider uppercase mb-1">🚀 Better Approach / Recommendations</div>
+                  <div className="text-[10px] font-bold text-[#B8890B] tracking-wider uppercase mb-1">🚀 Better Approach / Recommendations</div>
                   <p className="text-xs sm:text-sm text-gray-700 break-words leading-relaxed">{feedback[qIdx].betterApproach}</p>
                 </div>
               )}
@@ -1296,7 +1296,7 @@ function QuestionScreen({
         <div className="flex gap-1 sm:gap-1.5">
           {questions.map((_, i) => (
             <div key={i} className="h-1.5 rounded-full flex-1 transition-all duration-300"
-              style={{ background: answeredIdx[i] ? "#10B981" : i === qIdx ? PURPLE : "#e5e7eb" }} />
+              style={{ background: answeredIdx[i] ? "#1F8A4C" : i === qIdx ? PURPLE : "#ece7dc" }} />
           ))}
         </div>
       </div>
@@ -1309,7 +1309,7 @@ function QuestionScreen({
             {questions.map((_, i) => (
               <div key={i}
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-[10px] sm:text-[11px] font-black"
-                style={{ background: answeredIdx[i] ? "#10B981" : i === qIdx ? PURPLE : "#121212", color: i === qIdx || answeredIdx[i] ? "white" : "#555", border: i === qIdx ? `2px solid ${PURPLE}` : "2px solid transparent" }}>
+                style={{ background: answeredIdx[i] ? "#1F8A4C" : i === qIdx ? PURPLE : "#121212", color: i === qIdx || answeredIdx[i] ? "white" : "#555", border: i === qIdx ? `2px solid ${PURPLE}` : "2px solid transparent" }}>
                 {i + 1}
               </div>
             ))}
@@ -1362,7 +1362,7 @@ function ReportScreen({
   const recs = RECOMMENDATIONS[report.skillId] || RECOMMENDATIONS["python"];
 
   return (
-    <div className="min-h-screen bg-[#F4F4F6] p-4 sm:p-6 lg:p-12 xl:p-20 mt-16 sm:mt-20 overflow-x-hidden">
+    <div className="min-h-screen bg-[#F4F1EA] p-4 sm:p-6 lg:p-12 xl:p-20 mt-16 sm:mt-20 overflow-x-hidden">
 
       {/* Header */}
       <div className="text-center mb-8 sm:mb-10">
@@ -1381,7 +1381,7 @@ function ReportScreen({
           { label: "Skill Score",         value: `${report.score}%`,               color: PURPLE },
           { label: "Level",               value: report.level,                     color: levelStyle.color },
           { label: "Interview Readiness", value: `${report.interviewReadiness}%`,  color: readiness.color },
-          { label: "Questions Answered",  value: `${report.questionResults.length}/10`, color: "#0EA5E9" },
+          { label: "Questions Answered",  value: `${report.questionResults.length}/10`, color: "#1F8A4C" },
         ].map(card => (
           <div key={card.label} className="bg-white rounded-2xl p-4 sm:p-6 shadow-[0_4px_16px_rgba(0,0,0,0.06)] border border-gray-100">
             <div className="text-[8px] sm:text-[9px] text-[#999] tracking-widest uppercase font-bold leading-tight">{card.label}</div>
@@ -1393,7 +1393,7 @@ function ReportScreen({
       {/* Score / Level / Readiness */}
       <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-5 justify-center mb-6 sm:mb-8">
         <div className="bg-white rounded-2xl p-4 sm:p-6 text-center min-w-0 sm:min-w-[140px] shadow-[0_4px_16px_rgba(0,0,0,0.06)]"
-          style={{ borderTop: `4px solid ${report.score >= 70 ? "#10B981" : report.score >= 40 ? "#F59E0B" : "#EF4444"}` }}>
+          style={{ borderTop: `4px solid ${report.score >= 70 ? "#1F8A4C" : report.score >= 40 ? "#E0AE14" : "#D13B29"}` }}>
           <div className="text-2xl sm:text-3xl font-black" style={{ color: PURPLE }}>{report.score}</div>
           <div className="text-[9px] sm:text-[10px] text-[#999] tracking-widest mt-1 uppercase font-bold">OVERALL SCORE</div>
         </div>
@@ -1413,27 +1413,27 @@ function ReportScreen({
       {/* Strengths / Weak Areas */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
         <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-[0_4px_16px_rgba(0,0,0,0.05)]">
-          <div className="text-[11px] font-bold text-[#10B981] tracking-wide mb-3 sm:mb-4">✅ STRENGTH AREAS</div>
+          <div className="text-[11px] font-bold text-[#1F8A4C] tracking-wide mb-3 sm:mb-4">✅ STRENGTH AREAS</div>
           {report.strengths.length > 0
             ? report.strengths.map((s, i) => (
                 <div key={i} className="flex items-start gap-2 mb-2.5">
-                  <span className="text-[#10B981] font-black text-sm flex-shrink-0">✓</span>
-                  <span className="text-xs sm:text-sm text-[#374151] leading-relaxed break-words">{s}</span>
+                  <span className="text-[#1F8A4C] font-black text-sm flex-shrink-0">✓</span>
+                  <span className="text-xs sm:text-sm text-[#45423D] leading-relaxed break-words">{s}</span>
                 </div>
               ))
-            : <div className="text-xs sm:text-sm text-[#9CA3AF]">Complete more questions to identify strengths.</div>
+            : <div className="text-xs sm:text-sm text-[#A9A296]">Complete more questions to identify strengths.</div>
           }
         </div>
         <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-[0_4px_16px_rgba(0,0,0,0.05)]">
-          <div className="text-[11px] font-bold text-[#EF4444] tracking-wide mb-3 sm:mb-4">✗ WEAK AREAS</div>
+          <div className="text-[11px] font-bold text-[#D13B29] tracking-wide mb-3 sm:mb-4">✗ WEAK AREAS</div>
           {report.weakAreas.length > 0
             ? report.weakAreas.map((g, i) => (
                 <div key={i} className="flex items-start gap-2 mb-2.5">
-                  <span className="text-[#EF4444] font-black text-sm flex-shrink-0">✗</span>
-                  <span className="text-xs sm:text-sm text-[#374151] leading-relaxed break-words">{g}</span>
+                  <span className="text-[#D13B29] font-black text-sm flex-shrink-0">✗</span>
+                  <span className="text-xs sm:text-sm text-[#45423D] leading-relaxed break-words">{g}</span>
                 </div>
               ))
-            : <div className="text-xs sm:text-sm text-[#9CA3AF]">No significant weak areas identified.</div>
+            : <div className="text-xs sm:text-sm text-[#A9A296]">No significant weak areas identified.</div>
           }
         </div>
       </div>
@@ -1441,33 +1441,33 @@ function ReportScreen({
       {/* Mistake Analysis */}
       {report.mistakeAnalysis.length > 0 && (
         <div className="bg-white rounded-2xl p-4 sm:p-7 mb-5 sm:mb-6 shadow-[0_4px_16px_rgba(0,0,0,0.05)]">
-          <div className="text-[11px] font-bold text-[#EF4444] tracking-wide mb-4 sm:mb-5">🔍 MISTAKE ANALYSIS</div>
+          <div className="text-[11px] font-bold text-[#D13B29] tracking-wide mb-4 sm:mb-5">🔍 MISTAKE ANALYSIS</div>
           {report.mistakeAnalysis.map((m, i) => (
-            <div key={i} className="border-l-[3px] border-[#EF4444] pl-3 sm:pl-4 mb-5 sm:mb-6">
+            <div key={i} className="border-l-[3px] border-[#D13B29] pl-3 sm:pl-4 mb-5 sm:mb-6">
               <div className="flex items-center flex-wrap gap-2 mb-2">
-                <span className="bg-[#FEF2F2] text-[#EF4444] rounded-md px-2 py-0.5 text-[10px] font-black flex-shrink-0">Q{m.questionNumber}</span>
-                <span className="text-xs sm:text-sm font-bold text-[#374151] break-words">{m.topic}</span>
-                <span className="text-[10px] text-[#9CA3AF] flex-shrink-0">Score: {m.score}/10</span>
+                <span className="bg-[#FDF1EE] text-[#D13B29] rounded-md px-2 py-0.5 text-[10px] font-black flex-shrink-0">Q{m.questionNumber}</span>
+                <span className="text-xs sm:text-sm font-bold text-[#45423D] break-words">{m.topic}</span>
+                <span className="text-[10px] text-[#A9A296] flex-shrink-0">Score: {m.score}/10</span>
                 {m.questionType === "MCQ" && (
-                  <span className="bg-[#EFF6FF] text-[#2563EB] rounded-md px-2 py-0.5 text-[9px] font-black flex-shrink-0">MCQ</span>
+                  <span className="bg-[#EEF7F1] text-[#1F8A4C] rounded-md px-2 py-0.5 text-[9px] font-black flex-shrink-0">MCQ</span>
                 )}
               </div>
               <div className="mb-2">
-                <div className="text-[10px] font-bold text-[#9CA3AF] tracking-wide mb-1 uppercase">MISTAKE</div>
-                <div className="text-xs sm:text-sm text-[#374151] leading-relaxed break-words">{m.mistake}</div>
+                <div className="text-[10px] font-bold text-[#A9A296] tracking-wide mb-1 uppercase">MISTAKE</div>
+                <div className="text-xs sm:text-sm text-[#45423D] leading-relaxed break-words">{m.mistake}</div>
               </div>
               <div className="mb-2">
-                <div className="text-[10px] font-bold text-[#10B981] tracking-wide mb-1 uppercase">
+                <div className="text-[10px] font-bold text-[#1F8A4C] tracking-wide mb-1 uppercase">
                   {m.questionType === "MCQ" ? "CORRECT ANSWER" : "EXPECTED APPROACH"}
                 </div>
                 <div className="text-xs sm:text-sm leading-relaxed break-words"
-                  style={{ color: m.questionType === "MCQ" ? "#10B981" : "#374151", fontStyle: m.questionType === "MCQ" ? "normal" : "italic", fontWeight: m.questionType === "MCQ" ? 700 : 400 }}>
+                  style={{ color: m.questionType === "MCQ" ? "#1F8A4C" : "#45423D", fontStyle: m.questionType === "MCQ" ? "normal" : "italic", fontWeight: m.questionType === "MCQ" ? 700 : 400 }}>
                   {m.expectedApproach}
                 </div>
               </div>
               <div className="bg-[#F4F1EA] rounded-lg px-3 sm:px-4 py-2.5">
                 <div className="text-[10px] font-bold tracking-wide mb-1 uppercase" style={{ color: PURPLE }}>IMPROVEMENT</div>
-                <div className="text-xs sm:text-sm text-[#374151] leading-relaxed break-words">{m.improvementSuggestion}</div>
+                <div className="text-xs sm:text-sm text-[#45423D] leading-relaxed break-words">{m.improvementSuggestion}</div>
               </div>
             </div>
           ))}
@@ -1516,7 +1516,7 @@ function ReportScreen({
               style={{ background: i === 0 ? PURPLE : "#F4F1EA", color: i === 0 ? "white" : PURPLE }}>
               {i + 1}
             </div>
-            <span className="text-xs sm:text-sm text-[#374151] break-words flex-1" style={{ fontWeight: i === 0 ? 700 : 400 }}>{rec}</span>
+            <span className="text-xs sm:text-sm text-[#45423D] break-words flex-1" style={{ fontWeight: i === 0 ? 700 : 400 }}>{rec}</span>
             {i === 0 && (
               <span className="flex-shrink-0 text-white text-[9px] font-black rounded px-1.5 py-0.5 tracking-wide" style={{ background: PURPLE }}>START HERE</span>
             )}
@@ -1538,7 +1538,7 @@ function ReportScreen({
         </button>
         <button onClick={() => navigate("/job-prep/mock-interview")}
           className="w-full sm:w-auto rounded-xl py-4 px-6 sm:px-10 font-black text-xs sm:text-sm tracking-wide cursor-pointer text-center"
-          style={{ background: "white", color: "#374151", border: "2px solid #e5e7eb" }}>
+          style={{ background: "white", color: "#45423D", border: "2px solid #ece7dc" }}>
           PRACTICE MOCK INTERVIEW →
         </button>
       </div>
@@ -1608,7 +1608,7 @@ export default function SkillAssessment() {
           <div style={{ textAlign: "center" }}>
             <div style={{ fontSize: 36, marginBottom: 16 }}>⚡</div>
             <div style={{ fontSize: 14, fontWeight: 700, color: PURPLE }}>Generating your personalised questions…</div>
-            <div style={{ fontSize: 11, color: "#9CA3AF", marginTop: 8 }}>Powered by Gemini AI</div>
+            <div style={{ fontSize: 11, color: "#A9A296", marginTop: 8 }}>Powered by Gemini AI</div>
           </div>
         </div>
       )}

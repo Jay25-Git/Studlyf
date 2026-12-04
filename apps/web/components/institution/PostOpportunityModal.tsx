@@ -580,7 +580,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                 });
 
                 if (response.ok) {
-                    console.log('%c[Studlyf] ✅ Opportunity saved successfully!', 'color: #22c55e; font-weight: bold;');
+                    console.log('%c[Studlyf] ✅ Opportunity saved successfully!', 'color: #1f8a4c; font-weight: bold;');
                     alert(eventId ? "Opportunity Updated Successfully!" : "Opportunity Created Successfully!");
                     if (typeof window !== 'undefined') {
                         window.dispatchEvent(new CustomEvent('opportunity-list-refresh'));
@@ -788,7 +788,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                 initial={{ scale: 0.98, opacity: 0, y: 10 }}
                 animate={{ scale: 1, opacity: 1, y: 0 }}
                 exit={{ scale: 0.98, opacity: 0, y: 10 }}
-                className="relative w-full max-w-6xl bg-[#F8FAFC] rounded-[1rem] shadow-2xl overflow-hidden flex h-[90vh] font-sans"
+                className="relative w-full max-w-6xl bg-[#FAF8F3] rounded-[1rem] shadow-2xl overflow-hidden flex h-[90vh] font-sans"
             >
                 {/* 1. Left Sidebar */}
                 <div className="w-72 bg-white border-r border-slate-200 p-8 flex flex-col shrink-0">
@@ -1055,7 +1055,7 @@ const PostOpportunityModal: React.FC<PostOpportunityModalProps> = ({ isOpen, onC
                                                 <div>
                                                     <label className="block text-[11px] font-black text-slate-400 uppercase tracking-widest mb-4">Theme Colour</label>
                                                     <div className="flex flex-wrap gap-2.5">
-                                                        {['#3B82F6', '#60A5FA', '#1E40AF', '#1D4ED8', '#1E3A8A', '#92400E', '#F97316', '#EA580C', '#991B1B', '#10B981', '#059669', '#1F8A4C', '#166B3A', '#166B3A', '#1F8A4C', '#1F8A4C', '#374151'].map(color => (
+                                                        {['#1F8A4C', '#60A5FA', '#166B3A', '#166B3A', '#166B3A', '#92400E', '#F97316', '#EA580C', '#991B1B', '#1F8A4C', '#166B3A', '#1F8A4C', '#166B3A', '#166B3A', '#1F8A4C', '#1F8A4C', '#45423D'].map(color => (
                                                             <button 
                                                                 key={color} 
                                                                 onClick={() => setFormData({...formData, festivalData: {...formData.festivalData, themeColor: color}})}

@@ -157,7 +157,7 @@ const FocusPanel: React.FC<FocusPanelProps> = ({
                     </span>
                   )}
                 </div>
-                <h2 className="text-2xl md:text-3xl font-black text-[#111827] tracking-tight leading-tight mb-3">
+                <h2 className="text-2xl md:text-3xl font-black text-[#121212] tracking-tight leading-tight mb-3">
                   {node.title}
                 </h2>
                 <div className="h-1 w-16 bg-gradient-to-r from-[#1F8A4C] to-[#166B3A] rounded-full" />
@@ -234,7 +234,7 @@ const FocusPanel: React.FC<FocusPanelProps> = ({
                           rel="noreferrer"
                           className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gray-50 border border-gray-200 p-4 rounded-xl hover:bg-white hover:border-[#1F8A4C] hover:shadow-[0_4px_20px_rgba(31, 138, 76,0.1)] transition-all group cursor-pointer"
                         >
-                          <span className="text-sm font-bold text-[#111827] group-hover:text-[#1F8A4C] transition-colors line-clamp-1">
+                          <span className="text-sm font-bold text-[#121212] group-hover:text-[#1F8A4C] transition-colors line-clamp-1">
                             {res.title}
                           </span>
                           <div className="flex items-center gap-3 justify-between sm:justify-end">
@@ -252,7 +252,7 @@ const FocusPanel: React.FC<FocusPanelProps> = ({
                         rel="noreferrer"
                         className="flex items-center justify-between bg-gray-50 border border-gray-200 p-4 rounded-xl hover:bg-white hover:border-[#1F8A4C] hover:shadow-md transition-all group cursor-pointer"
                       >
-                        <span className="text-sm font-bold text-[#111827] group-hover:text-[#1F8A4C] transition-colors">
+                        <span className="text-sm font-bold text-[#121212] group-hover:text-[#1F8A4C] transition-colors">
                           {(node as any).docLink?.title}
                         </span>
                         <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-[#1F8A4C] transition-colors" />

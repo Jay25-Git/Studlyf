@@ -103,7 +103,7 @@ export default function PlanConfirmationModal({ isOpen, onClose, onConfirm, onCa
           <button
             onClick={onConfirm}
             disabled={confirming}
-            className="flex-1 py-3 rounded-xl bg-[#2563EB] text-white font-bold text-sm hover:bg-[#1E40AF] transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+            className="flex-1 py-3 rounded-xl bg-[#1F8A4C] text-white font-bold text-sm hover:bg-[#166B3A] transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
           >
             {confirming ? (
               <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

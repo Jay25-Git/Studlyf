@@ -23,8 +23,8 @@ import { API_BASE_URL } from '../apiConfig';
 const tracks = {
     ai: { title: 'Artificial Intelligence', accent: '#1F8A4C', icon: '🤖' },
     swe: { title: 'Software Engineering', accent: '#1D74F2', icon: '⚙️' },
-    data: { title: 'Data & Analytics', accent: '#059669', icon: '📊' },
-    pm: { title: 'Product Management', accent: '#F59E0B', icon: '🚀' },
+    data: { title: 'Data & Analytics', accent: '#166B3A', icon: '📊' },
+    pm: { title: 'Product Management', accent: '#E0AE14', icon: '🚀' },
     cyber: { title: 'Cyber Security', accent: '#DC2626', icon: '🛡️' }
 };
 
@@ -48,7 +48,7 @@ const EnrollmentFlow: React.FC = () => {
     if (!track) {
         track = {
             title: decodedTrackId === 'custom' ? 'Specialized' : decodedTrackId,
-            accent: '#111827',
+            accent: '#121212',
             icon: '🎓'
         };
     }
@@ -264,7 +264,7 @@ const EnrollmentFlow: React.FC = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-[#FAFAFA] pt-32 pb-20 px-3 sm:px-4">
+        <div className="min-h-screen bg-[#FAF8F3] pt-32 pb-20 px-3 sm:px-4">
             <style>{`
                 @keyframes premium-shimmer {
                     0%   { transform: translateX(-180%) skewX(-20deg); }
@@ -350,8 +350,8 @@ const EnrollmentFlow: React.FC = () => {
                             <motion.div
                                 animate={{
                                     backgroundColor: step >= s.id ? track.accent : '#fff',
-                                    borderColor: step >= s.id ? track.accent : '#E5E7EB',
-                                    color: step >= s.id ? '#fff' : '#9CA3AF'
+                                    borderColor: step >= s.id ? track.accent : '#ECE7DC',
+                                    color: step >= s.id ? '#fff' : '#A9A296'
                                 }}
                                 className="w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm mb-2 shadow-sm transition-colors duration-500"
                             >
@@ -416,7 +416,7 @@ const EnrollmentFlow: React.FC = () => {
                                 </div>
                             </div>
                             <div className="hidden lg:block relative">
-                                <div className="bg-[#111827] rounded-[3rem] p-12 text-white relative overflow-hidden">
+                                <div className="bg-[#121212] rounded-[3rem] p-12 text-white relative overflow-hidden">
                                     <h4 className="text-2xl font-black uppercase tracking-tighter mb-6 underline decoration-[#1F8A4C] underline-offset-8">Track Outcome</h4>
                                     <ul className="space-y-6">
                                         {[

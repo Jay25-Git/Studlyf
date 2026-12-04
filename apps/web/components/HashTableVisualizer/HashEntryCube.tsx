@@ -27,7 +27,7 @@ export function HashEntryCube({ entry, x, y, z }: HashEntryCubeProps) {
     groupRef.current.scale.setScalar(nextScale);
   });
 
-  const baseColor = entry.highlighted ? '#facc15' : '#1F8A4C';
+  const baseColor = entry.highlighted ? '#ffe24d' : '#1F8A4C';
 
   return (
     <group ref={groupRef} position={[x, y, z]}>

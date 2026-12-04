@@ -24,7 +24,7 @@ const RadialProgress = ({ value, label }: { value: number; label: string }) => (
         transition={{ duration: 1.5, ease: "easeOut" }} className="text-[#1F8A4C] stroke-round" />
     </svg>
     <div className="absolute flex flex-col items-center">
-      <span className="text-xl font-black text-[#111827]">{value}%</span>
+      <span className="text-xl font-black text-[#121212]">{value}%</span>
       <span className="text-[7px] font-bold text-gray-400 uppercase tracking-widest">{label}</span>
     </div>
   </div>
@@ -163,7 +163,7 @@ const Assessment: React.FC = () => {
               heatmap: [
                 { label: 'Analytical Logic', score: Math.min(100, data.score + 5), color: '#1F8A4C' },
                 { label: 'Clinical Coding', score: Math.min(100, data.score - 5), color: '#1D74F2' },
-                { label: 'System Design', score: data.score, color: '#059669' }
+                { label: 'System Design', score: data.score, color: '#166B3A' }
               ],
               weaknesses: data.score < 70 ? ['Memory Management', 'Closure Scope'] : ['High Scale Latency'],
               strengths: data.score >= 70 ? ['Distributed Inference', 'Probabilistic Thinking'] : ['Core Reliability'],
@@ -180,7 +180,7 @@ const Assessment: React.FC = () => {
             heatmap: [
               { label: 'Analytical Logic', score: 65, color: '#1F8A4C' },
               { label: 'Clinical Coding', score: 55, color: '#1D74F2' },
-              { label: 'System Design', score: 60, color: '#059669' }
+              { label: 'System Design', score: 60, color: '#166B3A' }
             ],
             weaknesses: ['Memory Management', 'Closure Scope'],
             strengths: ['Core Reliability'],
@@ -195,7 +195,7 @@ const Assessment: React.FC = () => {
   const filteredCompanies = companies.filter((c: any) => (c.name || '').toLowerCase().includes(companyInput.toLowerCase()));
 
   return (
-    <div className="pt-32 pb-24 px-6 bg-[#FAFAFA] min-h-screen flex items-center justify-center font-sans">
+    <div className="pt-32 pb-24 px-6 bg-[#FAF8F3] min-h-screen flex items-center justify-center font-sans">
       <div className="max-w-6xl w-full mx-auto">
         <style>{`
           .asm-btn { position:relative; display:flex; align-items:center; justify-content:center; background:#1F8A4C; color:#fff; border:none; overflow:hidden; transition:transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease; box-shadow:0 4px 20px rgba(31, 138, 76,0.4),0 1px 0 rgba(255,255,255,0.12) inset; }
@@ -219,12 +219,12 @@ const Assessment: React.FC = () => {
             <motion.div key="config" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} className="grid lg:grid-cols-2 gap-12 xl:gap-16 items-center">
               <div>
                 <div className="inline-flex items-center gap-2 bg-[#1F8A4C]/10 text-[#1F8A4C] px-4 py-2 rounded-full mb-8"><Brain className="w-4 h-4" /><span className="text-[10px] font-black uppercase tracking-[0.2em]">Institutional Engine V2.1</span></div>
-                <h1 className="text-4xl sm:text-5xl font-black text-[#111827] mb-6 leading-[0.9] tracking-tighter uppercase italic"><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block">CLINICAL READY.</span></h1>
-                <p className="text-[#6B7280] text-sm sm:text-base font-medium leading-relaxed max-w-[320px] mx-auto lg:mx-0">Calibrate your assessment protocol by specifying your target role and institution.</p>
+                <h1 className="text-4xl sm:text-5xl font-black text-[#121212] mb-6 leading-[0.9] tracking-tighter uppercase italic"><span className="inline-block text-[#1F8A4C]">CLINICAL READY.</span></h1>
+                <p className="text-[#6B665D] text-sm sm:text-base font-medium leading-relaxed max-w-[320px] mx-auto lg:mx-0">Calibrate your assessment protocol by specifying your target role and institution.</p>
                 <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 max-w-3xl">
                   {[
                     { label: 'Roles', value: roles.length.toString(), tone: 'text-[#1F8A4C]' },
-                    { label: 'Companies', value: companies.length.toString(), tone: 'text-[#111827]' },
+                    { label: 'Companies', value: companies.length.toString(), tone: 'text-[#121212]' },
                     { label: 'Flow', value: '3 steps', tone: 'text-emerald-600' },
                     { label: 'Coverage', value: 'Adaptive', tone: 'text-sky-600' },
                   ].map(card => (
@@ -235,7 +235,7 @@ const Assessment: React.FC = () => {
                   ))}
                 </div>
               </div>
-              <div className="bg-white border border-gray-100 rounded-[2.5rem] p-8 sm:p-10 shadow-[0_30px_90px_rgba(15,23,42,0.08)] space-y-6 relative max-w-[440px] mx-auto">
+              <div className="bg-white border border-gray-100 rounded-[2.5rem] p-8 sm:p-10 shadow-[0_30px_90px_rgba(18, 18, 18,0.08)] space-y-6 relative max-w-[440px] mx-auto">
                 <div className="relative">
                   <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-4">Target Role</label>
                   <div className="relative">
@@ -312,8 +312,8 @@ const Assessment: React.FC = () => {
           {step === 'prep' && (
             <motion.div key="prep" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="max-w-4xl mx-auto text-center">
               <div className="w-24 h-24 bg-[#1F8A4C] text-white rounded-[2rem] flex items-center justify-center mx-auto mb-10 shadow-3xl shadow-[#1F8A4C]/40"><Target className="w-10 h-10" /></div>
-              <h2 className="text-4xl sm:text-5xl font-black text-[#111827] mb-6 uppercase tracking-tighter">Protocol <span className="text-[#1F8A4C]">Synchronized.</span></h2>
-              <p className="text-gray-500 text-lg mb-12 max-w-2xl mx-auto font-medium">We have synthesized an adaptive assessment for <span className="text-[#111827] font-bold">{selectedRole}</span> at <span className="text-[#111827] font-bold">{selectedCompany}</span>.</p>
+              <h2 className="text-4xl sm:text-5xl font-black text-[#121212] mb-6 uppercase tracking-tighter">Protocol <span className="text-[#1F8A4C]">Synchronized.</span></h2>
+              <p className="text-gray-500 text-lg mb-12 max-w-2xl mx-auto font-medium">We have synthesized an adaptive assessment for <span className="text-[#121212] font-bold">{selectedRole}</span> at <span className="text-[#121212] font-bold">{selectedCompany}</span>.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button onClick={() => setStep('config')} className="asm-btn !px-10 !py-5 !rounded-2xl text-[10px] font-bold uppercase tracking-widest"><span className="asm-orb asm-orb1" /><span className="asm-orb asm-orb2" /><span className="asm-orb asm-orb3" /><span className="asm-label">Re-Calibrate</span></button>
                 <button onClick={startAssessment} className="asm-btn !px-12 !py-5 !rounded-2xl text-[10px] font-black uppercase tracking-[0.3em]"><span className="asm-orb asm-orb1" /><span className="asm-orb asm-orb2" /><span className="asm-orb asm-orb3" /><span className="asm-label">Initiate Audit</span></button>
@@ -345,12 +345,12 @@ const Assessment: React.FC = () => {
               <div className="flex justify-between items-center mb-12">
                 {['Logic', 'Code', 'System Thinking'].map((section, idx) => (
                   <div key={section} className="flex flex-col items-center gap-1.5">
-                    <div className={`h-1 w-16 rounded-full transition-all duration-500 ${currentSection === section ? 'bg-[#1F8A4C] shadow-lg shadow-[#1F8A4C]/40' : idx < ['Logic', 'Code', 'System Thinking'].indexOf(currentSection) ? 'bg-[#111827]' : 'bg-gray-200'}`} />
+                    <div className={`h-1 w-16 rounded-full transition-all duration-500 ${currentSection === section ? 'bg-[#1F8A4C] shadow-lg shadow-[#1F8A4C]/40' : idx < ['Logic', 'Code', 'System Thinking'].indexOf(currentSection) ? 'bg-[#121212]' : 'bg-gray-200'}`} />
                     <span className={`text-[8px] font-black uppercase tracking-widest ${currentSection === section ? 'text-[#1F8A4C]' : 'text-gray-400'}`}>{section}</span>
                   </div>
                 ))}
               </div>
-              <div className="bg-white rounded-[2.5rem] p-8 sm:p-10 border border-gray-100 shadow-[0_25px_80px_rgba(15,23,42,0.08)] relative">
+              <div className="bg-white rounded-[2.5rem] p-8 sm:p-10 border border-gray-100 shadow-[0_25px_80px_rgba(18, 18, 18,0.08)] relative">
                 <div className="flex flex-col gap-5 sm:flex-row sm:justify-between sm:items-center mb-8 sm:mb-12">
                   <div className="space-y-3">
                     <span className={`inline-flex items-center rounded-full border px-3 py-1 text-[9px] font-black uppercase tracking-[0.25em] ${difficultyTone(questions[currentIndex].difficulty)}`}>{difficultyLabel(questions[currentIndex].difficulty)} assessment</span>
@@ -435,7 +435,7 @@ const Assessment: React.FC = () => {
                   </div>
                 </div>
                 <div className="space-y-6">
-                  <motion.div whileHover={{ y: -5 }} className="bg-[#111827] text-white rounded-[2.5rem] p-10 shadow-2xl relative overflow-hidden group border border-white/5">
+                  <motion.div whileHover={{ y: -5 }} className="bg-[#121212] text-white rounded-[2.5rem] p-10 shadow-2xl relative overflow-hidden group border border-white/5">
                     <div className="relative z-10"><Award className="w-10 h-10 text-yellow-400 mb-6" /><h4 className="text-xl font-black uppercase tracking-tighter mb-4">Unlock Proof Badge</h4><p className="text-white/60 text-xs font-medium mb-8">Verified evidence of your logic scores to display on LinkedIn.</p><button className="asm-btn w-full !py-4 !rounded-xl text-[10px] font-black uppercase tracking-widest"><span className="asm-orb asm-orb1" /><span className="asm-orb asm-orb2" /><span className="asm-orb asm-orb3" /><span className="asm-label">Claim Authority</span></button></div>
                   </motion.div>
                   <button onClick={() => setStep('config')} className="w-full flex items-center justify-center gap-2 text-gray-400 font-bold uppercase text-[10px] tracking-widest hover:text-gray-900 transition-all pt-4"><RefreshCw className="w-4 h-4" /> Retake Audit</button>

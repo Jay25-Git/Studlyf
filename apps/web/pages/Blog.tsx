@@ -28,11 +28,11 @@ const BlogCard = ({ post, onClick, index }: { post: BlogArticle; onClick: () => 
     <div className="absolute inset-0 bg-gradient-to-br from-[#1F8A4C]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
     <div>
       <span className="inline-block px-3 py-1 rounded-full bg-[#1F8A4C]/10 text-[#1F8A4C] text-[9px] font-black uppercase tracking-widest mb-4 border border-[#1F8A4C]/20">{post.category}</span>
-      <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] leading-tight mb-3 group-hover:text-[#1F8A4C] transition-colors">{post.title}</h3>
+      <h3 className="text-xl sm:text-2xl font-bold text-[#121212] leading-tight mb-3 group-hover:text-[#1F8A4C] transition-colors">{post.title}</h3>
       <p className="text-sm text-slate-500 font-medium leading-relaxed mb-6 line-clamp-2">{post.excerpt}</p>
     </div>
     <div className="flex items-center justify-between border-t border-gray-100 pt-6">
-      <div className="flex items-center gap-2 text-[#94A3B8] text-[10px] font-bold uppercase tracking-widest">
+      <div className="flex items-center gap-2 text-[#A9A296] text-[10px] font-bold uppercase tracking-widest">
         <Clock size={14} className="text-[#1F8A4C]" />{post.readTime || '5 min read'}
       </div>
       <div className="flex items-center gap-2 text-[#1F8A4C] font-bold text-sm tracking-tight group-hover:gap-4 transition-all">
@@ -51,31 +51,31 @@ const BlogDetail = ({ post, onBack }: { post: BlogArticle; onBack: () => void })
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="min-h-screen bg-transparent">
       <div className="max-w-4xl mx-auto px-3 sm:px-6 pt-40 pb-20">
-        <button onClick={onBack} className="flex items-center gap-2 text-[#94A3B8] hover:text-[#1F8A4C] font-bold uppercase tracking-widest text-[10px] mb-12 transition-colors group">
+        <button onClick={onBack} className="flex items-center gap-2 text-[#A9A296] hover:text-[#1F8A4C] font-bold uppercase tracking-widest text-[10px] mb-12 transition-colors group">
           <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" /> Back to Standard
         </button>
         <span className="inline-block px-4 py-1.5 rounded-full bg-[#1F8A4C]/10 text-[#1F8A4C] text-[10px] font-black uppercase tracking-widest mb-8">{post.category}</span>
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0F172A] leading-[1.1] tracking-tight mb-8">{post.title}</h1>
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#121212] leading-[1.1] tracking-tight mb-8">{post.title}</h1>
         <div className="flex flex-wrap items-center gap-8 py-8 border-y border-gray-100">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-[#1F8A4C]/10 flex items-center justify-center text-[#1F8A4C]"><User size={18} /></div>
             <div className="flex flex-col">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Author</span>
-              <span className="text-sm font-bold text-[#0F172A]">{post.author}</span>
+              <span className="text-sm font-bold text-[#121212]">{post.author}</span>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500"><Calendar size={18} /></div>
             <div className="flex flex-col">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Published</span>
-              <span className="text-sm font-bold text-[#0F172A]">{publishDate}</span>
+              <span className="text-sm font-bold text-[#121212]">{publishDate}</span>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500"><Clock size={18} /></div>
             <div className="flex flex-col">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Duration</span>
-              <span className="text-sm font-bold text-[#0F172A]">{post.readTime || '5 min'}</span>
+              <span className="text-sm font-bold text-[#121212]">{post.readTime || '5 min'}</span>
             </div>
           </div>
         </div>
@@ -84,15 +84,15 @@ const BlogDetail = ({ post, onBack }: { post: BlogArticle; onBack: () => void })
       <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 mb-20">
         <div className="aspect-[21/9] rounded-[3rem] overflow-hidden shadow-2xl relative">
           <img src={post.image || 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800'} alt={post.title} className="w-full h-full object-cover" loading="lazy" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/20 to-transparent" />
         </div>
       </div>
 
       <div className="max-w-3xl mx-auto px-3 sm:px-6 pb-40">
         <div className="text-slate-600 font-medium leading-[1.8] space-y-8 prose prose-slate prose-lg max-w-none">
           {post.content.split('\n').map((line, i) => {
-            if (line.startsWith('## ')) return <h2 key={i} className="text-2xl font-black text-[#0F172A] mt-12 mb-4">{line.slice(3)}</h2>;
-            if (line.startsWith('### ')) return <h3 key={i} className="text-xl font-bold text-[#0F172A] mt-8 mb-3">{line.slice(4)}</h3>;
+            if (line.startsWith('## ')) return <h2 key={i} className="text-2xl font-black text-[#121212] mt-12 mb-4">{line.slice(3)}</h2>;
+            if (line.startsWith('### ')) return <h3 key={i} className="text-xl font-bold text-[#121212] mt-8 mb-3">{line.slice(4)}</h3>;
             if (line.startsWith('- ')) return <li key={i} className="text-slate-600 ml-6 list-disc">{line.slice(2)}</li>;
             if (line.startsWith('1.') || line.startsWith('2.') || line.startsWith('3.') || line.startsWith('4.')) return <li key={i} className="text-slate-600 ml-6 list-decimal">{line.slice(3)}</li>;
             if (line.startsWith('**') && line.endsWith('**')) return <p key={i} className="font-bold text-[#1F8A4C]">{line.slice(2, -2)}</p>;
@@ -137,9 +137,9 @@ const Blog: React.FC = () => {
                     className="inline-block px-3 py-1 rounded-full bg-[#1F8A4C]/10 text-[#1F8A4C] text-[10px] font-bold uppercase tracking-widest border border-[#1F8A4C]/20"
                   >Studlyf Library</motion.span>
                   <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-                    className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#0F172A] leading-tight tracking-tight uppercase"
+                    className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#121212] leading-tight tracking-tight uppercase"
                   >
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block">BLOGS</span>
+                    <span className="inline-block text-[#1F8A4C]">BLOGS</span>
                   </motion.h1>
                 </div>
                 <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}

@@ -103,7 +103,7 @@ const MyApplications: React.FC = () => {
 
     if (authLoading || loading) {
         return (
-            <div className="min-h-screen bg-[#F8FAFC] pt-32 pb-20 font-sans">
+            <div className="min-h-screen bg-[#FAF8F3] pt-32 pb-20 font-sans">
                 <div className="max-w-4xl mx-auto px-3 sm:px-6 space-y-10">
                     <div className="space-y-4">
                         <div className="w-48 h-10 bg-slate-200 rounded-lg animate-pulse"></div>
@@ -126,7 +126,7 @@ const MyApplications: React.FC = () => {
     }
 
     return (
-        <div className="min-h-screen bg-[#F8FAFC] pt-32 pb-20 font-sans">
+        <div className="min-h-screen bg-[#FAF8F3] pt-32 pb-20 font-sans">
             <div className="max-w-4xl mx-auto px-3 sm:px-6">
                 <button
                     type="button"

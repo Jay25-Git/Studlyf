@@ -85,7 +85,7 @@ const JoinTeam: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] p-6">
+        <div className="min-h-screen flex items-center justify-center bg-[#FAF8F3] p-6">
             <div className="max-w-md w-full bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
                 <h2 className="text-lg font-black text-slate-900 mb-3">Join Team</h2>
                 <p className="text-sm text-slate-600 mb-4">Enter the team invite code you received to join the team.</p>

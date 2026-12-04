@@ -461,22 +461,22 @@ const MyProfile: React.FC = () => {
     const accessorySvg = {
       none: '',
       glasses: `
-        <g stroke="#111827" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#121212" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round">
           <rect x="154" y="198" width="74" height="46" rx="18" />
           <rect x="284" y="198" width="74" height="46" rx="18" />
           <path d="M228 219h56" />
         </g>`,
       headphones: `
         <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M160 242c0-60 42-100 96-100s96 40 96 100" stroke="#111827" stroke-width="20" />
-          <rect x="122" y="232" width="42" height="88" rx="18" fill="#111827" />
-          <rect x="348" y="232" width="42" height="88" rx="18" fill="#111827" />
+          <path d="M160 242c0-60 42-100 96-100s96 40 96 100" stroke="#121212" stroke-width="20" />
+          <rect x="122" y="232" width="42" height="88" rx="18" fill="#121212" />
+          <rect x="348" y="232" width="42" height="88" rx="18" fill="#121212" />
           <rect x="132" y="250" width="22" height="52" rx="11" fill="${theme.accent}" />
           <rect x="358" y="250" width="22" height="52" rx="11" fill="${theme.accent}" />
         </g>`,
       cap: `
         <g>
-          <path d="M140 182c10-62 66-102 116-102s106 40 116 102c-38-18-73-26-116-26s-78 8-116 26Z" fill="#111827" />
+          <path d="M140 182c10-62 66-102 116-102s106 40 116 102c-38-18-73-26-116-26s-78 8-116 26Z" fill="#121212" />
           <path d="M138 184c38-18 75-28 118-28s80 10 120 30" fill="none" stroke="${theme.accent}" stroke-width="12" stroke-linecap="round" />
         </g>`,
       hairclip: `
@@ -488,16 +488,16 @@ const MyProfile: React.FC = () => {
     }[theme.accessory];
 
     const eyeSvg = {
-      round: `<circle cx="188" cy="230" r="11" fill="#111827" /><circle cx="324" cy="230" r="11" fill="#111827" />`,
-      spark: `<path d="M188 219l6 10 11 3-11 3-6 10-6-10-11-3 11-3 6-10Zm136 0 6 10 11 3-11 3-6 10-6-10-11-3 11-3 6-10Z" fill="#111827" />`,
-      focused: `<path d="M173 230h30M309 230h30" stroke="#111827" stroke-width="10" stroke-linecap="round" />`,
-      smile: `<path d="M174 225c10 16 28 24 42 24s32-8 42-24M310 225c10 16 28 24 42 24s32-8 42-24" fill="none" stroke="#111827" stroke-width="9" stroke-linecap="round" />`,
+      round: `<circle cx="188" cy="230" r="11" fill="#121212" /><circle cx="324" cy="230" r="11" fill="#121212" />`,
+      spark: `<path d="M188 219l6 10 11 3-11 3-6 10-6-10-11-3 11-3 6-10Zm136 0 6 10 11 3-11 3-6 10-6-10-11-3 11-3 6-10Z" fill="#121212" />`,
+      focused: `<path d="M173 230h30M309 230h30" stroke="#121212" stroke-width="10" stroke-linecap="round" />`,
+      smile: `<path d="M174 225c10 16 28 24 42 24s32-8 42-24M310 225c10 16 28 24 42 24s32-8 42-24" fill="none" stroke="#121212" stroke-width="9" stroke-linecap="round" />`,
     }[theme.eyes];
 
     const mouthSvg = {
-      smile: `<path d="M214 306c16 18 40 28 42 28s26-10 42-28" fill="none" stroke="#111827" stroke-width="10" stroke-linecap="round" />`,
-      calm: `<path d="M218 310h76" stroke="#111827" stroke-width="10" stroke-linecap="round" />`,
-      grin: `<path d="M208 302c16 10 30 16 48 16s32-6 48-16" fill="none" stroke="#111827" stroke-width="12" stroke-linecap="round" />`,
+      smile: `<path d="M214 306c16 18 40 28 42 28s26-10 42-28" fill="none" stroke="#121212" stroke-width="10" stroke-linecap="round" />`,
+      calm: `<path d="M218 310h76" stroke="#121212" stroke-width="10" stroke-linecap="round" />`,
+      grin: `<path d="M208 302c16 10 30 16 48 16s32-6 48-16" fill="none" stroke="#121212" stroke-width="12" stroke-linecap="round" />`,
     }[theme.mouth];
 
     const svg = `
@@ -518,14 +518,14 @@ const MyProfile: React.FC = () => {
         <ellipse cx="256" cy="346" rx="126" ry="92" fill="${theme.shirt}" opacity="0.98" />
         <path d="M182 292c12-58 42-92 74-108 32 16 62 50 74 108 4 20 1 37-8 52-13 22-34 32-66 32s-53-10-66-32c-9-15-12-32-8-52Z" fill="${theme.skin}" />
         <path d="M176 240c0-54 38-92 80-92s80 38 80 92c0 7-1 14-2 20-9-14-25-27-46-36-20-9-43-13-64-13s-44 4-64 13c-21 9-37 22-46 36-1-6-2-13-2-20Z" fill="${theme.hair}" />
-        <path d="M188 186c18-22 42-32 68-32s50 10 68 32" fill="none" stroke="#111827" stroke-opacity="0.04" stroke-width="10" stroke-linecap="round" />
+        <path d="M188 186c18-22 42-32 68-32s50 10 68 32" fill="none" stroke="#121212" stroke-opacity="0.04" stroke-width="10" stroke-linecap="round" />
         <ellipse cx="220" cy="284" rx="14" ry="18" fill="#ffffff" opacity="0.14" />
         <ellipse cx="292" cy="284" rx="14" ry="18" fill="#ffffff" opacity="0.14" />
         <ellipse cx="206" cy="286" rx="7" ry="6" fill="#ffffff" opacity="0.18" />
         <ellipse cx="306" cy="286" rx="7" ry="6" fill="#ffffff" opacity="0.18" />
         ${eyeSvg}
         ${mouthSvg}
-        <path d="M200 262c10 8 24 12 56 12s46-4 56-12" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round" opacity="0.12" />
+        <path d="M200 262c10 8 24 12 56 12s46-4 56-12" fill="none" stroke="#121212" stroke-width="6" stroke-linecap="round" opacity="0.12" />
         <circle cx="214" cy="262" r="8" fill="#fda4af" opacity="0.55" />
         <circle cx="298" cy="262" r="8" fill="#fda4af" opacity="0.55" />
         ${accessorySvg}
@@ -571,7 +571,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         n.className = '';
         n.id = '';
         // preserve text content but reset styles
-        n.style.cssText = 'box-sizing:border-box; color:#111827; background:transparent;';
+        n.style.cssText = 'box-sizing:border-box; color:#121212; background:transparent;';
       } catch (e) {}
     }
 
@@ -620,8 +620,8 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         width: 160,
         margin: 1,
         color: {
-          dark: '#0f172a',
-          light: '#f8fafc',
+          dark: '#121212',
+          light: '#faf8f3',
         },
       })
     : null;
@@ -641,7 +641,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
   container.style.margin = '0';
   container.style.padding = '0';
   container.style.boxSizing = 'border-box';
-  container.style.background = '#e5e7eb';
+  container.style.background = '#ece7dc';
   container.style.fontFamily = "'Manrope', sans-serif";
   container.style.position = 'fixed';
   container.style.left = '-99999px';
@@ -654,8 +654,8 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
   card.style.background = '#ffffff';
   card.style.position = 'relative';
   card.style.overflow = 'hidden';
-  card.style.border = '1px solid #d1d5db';
-  card.style.boxShadow = '0 24px 80px rgba(15, 23, 42, 0.12)';
+  card.style.border = '1px solid #ddd6c8';
+  card.style.boxShadow = '0 24px 80px rgba(18, 18, 18, 0.12)';
 
   const topAccent = document.createElement('div');
   topAccent.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:260px;background:linear-gradient(135deg,#fde68a 0%,#ECE7DC 100%);clip-path:polygon(0 0,100% 0,100% 62%,0 100%);z-index:1;';
@@ -667,16 +667,16 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
   const nameBlock = document.createElement('div');
   nameBlock.style.cssText = 'display:flex;flex-direction:column;gap:10px;max-width:620px;';
   const nameTitle = document.createElement('div');
-  nameTitle.style.cssText = 'font-size:42px;font-weight:900;color:#0f172a;line-height:1.05;font-family: "Manrope", sans-serif;';
+  nameTitle.style.cssText = 'font-size:42px;font-weight:900;color:#121212;line-height:1.05;font-family: "Manrope", sans-serif;';
   nameTitle.innerText = profileDisplayName || 'Your Name';
   const roleSubtitle = document.createElement('div');
-  roleSubtitle.style.cssText = 'font-size:18px;font-weight:700;color:#334155;letter-spacing:0.01em;';
+  roleSubtitle.style.cssText = 'font-size:18px;font-weight:700;color:#2B2926;letter-spacing:0.01em;';
   roleSubtitle.innerText = profileRole || 'Professional Profile';
   const tagline = document.createElement('div');
-  tagline.style.cssText = 'font-size:14px;line-height:1.8;color:#475569;max-width:760px;';
+  tagline.style.cssText = 'font-size:14px;line-height:1.8;color:#45423D;max-width:760px;';
   tagline.innerText = profileHeadlineText;
   const dateText = document.createElement('div');
-  dateText.style.cssText = 'font-size:12px;color:#475569;';
+  dateText.style.cssText = 'font-size:12px;color:#45423D;';
   dateText.innerText = `Prepared on ${issueDate}`;
   nameBlock.appendChild(nameTitle);
   nameBlock.appendChild(roleSubtitle);
@@ -684,7 +684,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
   nameBlock.appendChild(dateText);
 
   const avatarFrame = document.createElement('div');
-  avatarFrame.style.cssText = 'width:140px;height:140px;border-radius:28px;overflow:hidden;background:#fff;border:4px solid rgba(255,255,255,0.88);box-shadow:0 20px 40px rgba(15,23,42,0.14);display:flex;align-items:center;justify-content:center;flex-shrink:0;';
+  avatarFrame.style.cssText = 'width:140px;height:140px;border-radius:28px;overflow:hidden;background:#fff;border:4px solid rgba(255,255,255,0.88);box-shadow:0 20px 40px rgba(18, 18, 18,0.14);display:flex;align-items:center;justify-content:center;flex-shrink:0;';
   if (formData.profilePhoto) {
     const avatarImg = document.createElement('img');
     avatarImg.style.cssText = 'width:100%;height:100%;object-fit:cover;';
@@ -693,7 +693,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
     avatarFrame.appendChild(avatarImg);
   } else {
     const placeholder = document.createElement('div');
-    placeholder.style.cssText = 'font-size:36px;font-weight:900;color:#64748b;';
+    placeholder.style.cssText = 'font-size:36px;font-weight:900;color:#5e5b55;';
     placeholder.innerText = profileDisplayName
       ? profileDisplayName.split(' ').map(part => part[0]).join('').slice(0, 2).toUpperCase()
       : 'NA';
@@ -705,12 +705,12 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
   card.appendChild(header);
 
   const profileLabel = document.createElement('div');
-  profileLabel.style.cssText = 'position:relative;z-index:2;text-align:center;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:0.3em;color:#334155;margin:18px 56px 0;';
+  profileLabel.style.cssText = 'position:relative;z-index:2;text-align:center;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:0.3em;color:#2B2926;margin:18px 56px 0;';
   profileLabel.innerText = 'Profile';
   card.appendChild(profileLabel);
 
   const divider = document.createElement('div');
-  divider.style.cssText = 'height:1px;background:#e2e8f0;margin:16px 56px 24px;';
+  divider.style.cssText = 'height:1px;background:#ece7dc;margin:16px 56px 24px;';
   card.appendChild(divider);
 
   const main = document.createElement('div');
@@ -721,9 +721,9 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
   const section = (title: string, content: HTMLElement[]) => {
     const wrapper = document.createElement('div');
-    wrapper.style.cssText = 'padding:24px;border-radius:24px;background:#f8fafc;border:1px solid #e2e8f0;';
+    wrapper.style.cssText = 'padding:24px;border-radius:24px;background:#faf8f3;border:1px solid #ece7dc;';
     const heading = document.createElement('div');
-    heading.style.cssText = 'font-size:14px;font-weight:900;color:#0f172a;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:16px;';
+    heading.style.cssText = 'font-size:14px;font-weight:900;color:#121212;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:16px;';
     heading.innerText = title;
     wrapper.appendChild(heading);
     content.forEach(node => wrapper.appendChild(node));
@@ -731,7 +731,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
   };
 
   const summaryBlock = document.createElement('div');
-  summaryBlock.style.cssText = 'font-size:14px;line-height:1.8;color:#475569;';
+  summaryBlock.style.cssText = 'font-size:14px;line-height:1.8;color:#45423D;';
   summaryBlock.innerText = profileSummaryText;
   leftColumn.appendChild(section('Professional Summary', [summaryBlock]));
 
@@ -742,9 +742,9 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
       const row = document.createElement('div');
       row.style.cssText = 'display:flex;gap:12px;align-items:flex-start;';
       const dot = document.createElement('div');
-      dot.style.cssText = 'width:8px;height:8px;margin-top:7px;border-radius:999px;background:#0f172a;flex-shrink:0;';
+      dot.style.cssText = 'width:8px;height:8px;margin-top:7px;border-radius:999px;background:#121212;flex-shrink:0;';
       const text = document.createElement('div');
-      text.style.cssText = 'font-size:13px;line-height:1.75;color:#475569;';
+      text.style.cssText = 'font-size:13px;line-height:1.75;color:#45423D;';
       text.innerText = item;
       row.appendChild(dot);
       row.appendChild(text);
@@ -762,12 +762,12 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
   const educationNodes = educationList.map(item => {
     const block = document.createElement('div');
-    block.style.cssText = 'display:flex;flex-direction:column;gap:6px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;';
+    block.style.cssText = 'display:flex;flex-direction:column;gap:6px;padding-bottom:12px;border-bottom:1px solid #ece7dc;';
     const titleLine = document.createElement('div');
-    titleLine.style.cssText = 'font-size:14px;font-weight:700;color:#0f172a;';
+    titleLine.style.cssText = 'font-size:14px;font-weight:700;color:#121212;';
     titleLine.innerText = `${item.degree || item.specialization || 'Education'} • ${item.institution || 'Institution'}`;
     const period = document.createElement('div');
-    period.style.cssText = 'font-size:12px;color:#64748b;';
+    period.style.cssText = 'font-size:12px;color:#5e5b55;';
     period.innerText = `${item.startYear || ''} – ${item.endYear || ''}`.trim();
     block.appendChild(titleLine);
     if (period.innerText) block.appendChild(period);
@@ -784,10 +784,10 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
     const itemRow = document.createElement('div');
     itemRow.style.cssText = 'display:flex;flex-direction:column;gap:4px;';
     const label = document.createElement('div');
-    label.style.cssText = 'font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.18em;';
+    label.style.cssText = 'font-size:10px;font-weight:700;color:#5e5b55;text-transform:uppercase;letter-spacing:0.18em;';
     label.innerText = item.label;
     const value = document.createElement('div');
-    value.style.cssText = 'font-size:13px;color:#0f172a;font-weight:700;word-break:break-word;';
+    value.style.cssText = 'font-size:13px;color:#121212;font-weight:700;word-break:break-word;';
     value.innerText = item.value;
     itemRow.appendChild(label);
     itemRow.appendChild(value);
@@ -810,7 +810,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
     interestGrid.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;';
     interests.forEach(interest => {
       const tag = document.createElement('div');
-      tag.style.cssText = 'padding:10px 12px;border-radius:999px;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:700;border:1px solid #e2e8f0;';
+      tag.style.cssText = 'padding:10px 12px;border-radius:999px;background:#faf8f3;color:#121212;font-size:12px;font-weight:700;border:1px solid #ece7dc;';
       tag.innerText = interest;
       interestGrid.appendChild(tag);
     });
@@ -825,10 +825,10 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
     const githubBlock = document.createElement('div');
     githubBlock.style.cssText = 'display:flex;flex-direction:column;gap:12px;';
     const githubLabel = document.createElement('div');
-    githubLabel.style.cssText = 'font-size:12px;font-weight:700;color:#0f172a;';
+    githubLabel.style.cssText = 'font-size:12px;font-weight:700;color:#121212;';
     githubLabel.innerText = 'GitHub Insights';
     const githubLink = document.createElement('div');
-    githubLink.style.cssText = 'font-size:13px;font-weight:700;color:#1d4ed8;word-break:break-word;';
+    githubLink.style.cssText = 'font-size:13px;font-weight:700;color:#166b3a;word-break:break-word;';
     githubLink.innerText = formData.githubUsername ? `github.com/${formData.githubUsername}` : 'No GitHub username provided';
     githubBlock.appendChild(githubLabel);
     githubBlock.appendChild(githubLink);
@@ -838,12 +838,12 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
       scoreRow.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;';
       const addMetric = (label: string, value: string) => {
         const metric = document.createElement('div');
-        metric.style.cssText = 'padding:12px;border-radius:18px;background:#eff6ff;';
+        metric.style.cssText = 'padding:12px;border-radius:18px;background:#eef7f1;';
         const metricLabel = document.createElement('div');
-        metricLabel.style.cssText = 'font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.16em;color:#0f172a;margin-bottom:6px;';
+        metricLabel.style.cssText = 'font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.16em;color:#121212;margin-bottom:6px;';
         metricLabel.innerText = label;
         const metricValue = document.createElement('div');
-        metricValue.style.cssText = 'font-size:18px;font-weight:900;color:#111827;';
+        metricValue.style.cssText = 'font-size:18px;font-weight:900;color:#121212;';
         metricValue.innerText = value;
         metric.appendChild(metricLabel);
         metric.appendChild(metricValue);
@@ -869,9 +869,9 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
   }
 
   const qrSection = document.createElement('div');
-  qrSection.style.cssText = 'padding:20px;border-radius:24px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;flex-direction:column;gap:14px;align-items:center;';
+  qrSection.style.cssText = 'padding:20px;border-radius:24px;background:#faf8f3;border:1px solid #ece7dc;display:flex;flex-direction:column;gap:14px;align-items:center;';
   const qrTitle = document.createElement('div');
-  qrTitle.style.cssText = 'font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.18em;';
+  qrTitle.style.cssText = 'font-size:10px;font-weight:700;color:#5e5b55;text-transform:uppercase;letter-spacing:0.18em;';
   qrTitle.innerText = 'Profile QR Code';
   qrSection.appendChild(qrTitle);
   if (qrDataUrl) {
@@ -882,7 +882,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
     qrSection.appendChild(qrImg);
   }
   const qrDescription = document.createElement('div');
-  qrDescription.style.cssText = 'font-size:12px;color:#475569;text-align:center;line-height:1.6;';
+  qrDescription.style.cssText = 'font-size:12px;color:#45423D;text-align:center;line-height:1.6;';
   qrDescription.innerText = publicProfileUrl ? 'Scan to open the public profile instantly.' : 'Save the profile to enable the QR link.';
   qrSection.appendChild(qrDescription);
   rightColumn.appendChild(qrSection);
@@ -892,19 +892,19 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
   card.appendChild(main);
 
   const footer = document.createElement('div');
-  footer.style.cssText = 'padding:24px 56px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #e2e8f0;background:#f8fafc;';
+  footer.style.cssText = 'padding:24px 56px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #ece7dc;background:#faf8f3;';
   const footerLeft = document.createElement('div');
   footerLeft.style.cssText = 'display:flex;flex-direction:column;gap:4px;';
   const footerTitle = document.createElement('div');
-  footerTitle.style.cssText = 'font-size:12px;font-weight:800;color:#0f172a;';
+  footerTitle.style.cssText = 'font-size:12px;font-weight:800;color:#121212;';
   footerTitle.innerText = 'Studlyf Professional Resume';
   const footerNote = document.createElement('div');
-  footerNote.style.cssText = 'font-size:12px;color:#64748b;line-height:1.6;';
+  footerNote.style.cssText = 'font-size:12px;color:#5e5b55;line-height:1.6;';
   footerNote.innerText = 'Organized, readable, and ready to share with recruiters and network connections.';
   footerLeft.appendChild(footerTitle);
   footerLeft.appendChild(footerNote);
   const footerRight = document.createElement('div');
-  footerRight.style.cssText = 'font-size:10px;font-weight:700;color:#0f172a;text-transform:uppercase;letter-spacing:0.18em;';
+  footerRight.style.cssText = 'font-size:10px;font-weight:700;color:#121212;text-transform:uppercase;letter-spacing:0.18em;';
   footerRight.innerText = 'studlyf.com';
   footer.appendChild(footerLeft);
   footer.appendChild(footerRight);
@@ -915,7 +915,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
   try {
     const canvas = await html2canvas(container, {
-      backgroundColor: '#e5e7eb',
+      backgroundColor: '#ece7dc',
       scale: 2,
       useCORS: true,
       allowTaint: true,
@@ -958,7 +958,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         container.style.margin = '0';
         container.style.padding = '0';
         container.style.boxSizing = 'border-box';
-        container.style.background = '#0f0f13';
+        container.style.background = '#0b0b0b';
         container.style.fontFamily = "'Manrope', sans-serif";
         container.style.position = 'fixed';
         container.style.left = '-99999px';
@@ -968,7 +968,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         card.style.width = '900px';
         card.style.minHeight = '1100px';
         card.style.boxSizing = 'border-box';
-        card.style.background = '#0f0f13';
+        card.style.background = '#0b0b0b';
         card.style.position = 'relative';
         card.style.overflow = 'hidden';
 
@@ -985,7 +985,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
         // ── Top accent bar ──
         const accentBar = document.createElement('div');
-        accentBar.style.cssText = `height:5px;background:linear-gradient(90deg,#1F8A4C,#06b6d4,#f59e0b);width:100%;`;
+        accentBar.style.cssText = `height:5px;background:linear-gradient(90deg,#1F8A4C,#1f8a4c,#e0ae14);width:100%;`;
         card.appendChild(accentBar);
 
         // ── Header section ──
@@ -998,7 +998,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
         // Photo
         const photoRing = document.createElement('div');
-        photoRing.style.cssText = `width:110px;height:110px;border-radius:28px;padding:3px;background:linear-gradient(135deg,#1F8A4C,#06b6d4);flex-shrink:0;box-shadow:0 0 40px #1F8A4C55;`;
+        photoRing.style.cssText = `width:110px;height:110px;border-radius:28px;padding:3px;background:linear-gradient(135deg,#1F8A4C,#1f8a4c);flex-shrink:0;box-shadow:0 0 40px #1F8A4C55;`;
         const photoInner = document.createElement('div');
         photoInner.style.cssText = `width:100%;height:100%;border-radius:25px;overflow:hidden;background:#121212;`;
         if (formData.profilePhoto) {
@@ -1022,7 +1022,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         const scoreCircle = document.createElement('div');
         scoreCircle.style.cssText = `width:100px;height:100px;border-radius:50%;background:conic-gradient(#1F8A4C ${profileCompletion * 3.6}deg, #ffffff11 0deg);display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px #1F8A4C44;flex-shrink:0;`;
         const scoreInner = document.createElement('div');
-        scoreInner.style.cssText = `width:80px;height:80px;border-radius:50%;background:#0f0f13;display:flex;flex-direction:column;align-items:center;justify-content:center;`;
+        scoreInner.style.cssText = `width:80px;height:80px;border-radius:50%;background:#0b0b0b;display:flex;flex-direction:column;align-items:center;justify-content:center;`;
         const scoreNum = document.createElement('div');
         scoreNum.style.cssText = `font-size:22px;font-weight:900;color:#fff;line-height:1;`;
         scoreNum.innerText = `${profileCompletion}%`;
@@ -1042,7 +1042,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
           const bioWrap = document.createElement('div');
           bioWrap.style.cssText = `margin:0 56px 32px;padding:20px 24px;background:#ffffff08;border:1px solid #ffffff11;border-radius:20px;position:relative;z-index:2;border-left:3px solid #1F8A4C;`;
           const bioText = document.createElement('div');
-          bioText.style.cssText = `font-size:13px;color:#cbd5e1;line-height:1.7;font-weight:500;`;
+          bioText.style.cssText = `font-size:13px;color:#ddd6c8;line-height:1.7;font-weight:500;`;
           bioText.innerText = formData.bio || formData.careerGoal;
           bioWrap.appendChild(bioText);
           card.appendChild(bioWrap);
@@ -1053,9 +1053,9 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         statsRow.style.cssText = `display:flex;gap:16px;padding:0 56px 36px;position:relative;z-index:2;`;
         const stats = [
           { label: 'Skills', value: formData.skills.length, color: '#1F8A4C' },
-          { label: 'Projects', value: formData.projects.length, color: '#06b6d4' },
-          { label: 'Experience', value: formData.experienceList.length, color: '#f59e0b' },
-          { label: 'Certificates', value: formData.certifications.length, color: '#10b981' },
+          { label: 'Projects', value: formData.projects.length, color: '#1f8a4c' },
+          { label: 'Experience', value: formData.experienceList.length, color: '#e0ae14' },
+          { label: 'Certificates', value: formData.certifications.length, color: '#1f8a4c' },
         ];
         stats.forEach(stat => {
           const s = document.createElement('div');
@@ -1076,7 +1076,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
           margin: 1,
           width: 180,
           color: {
-            dark: '#0f0f13',
+            dark: '#0b0b0b',
             light: '#ffffff',
           },
         });
@@ -1087,13 +1087,13 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         const qrTextWrap = document.createElement('div');
         qrTextWrap.style.cssText = `display:flex;flex-direction:column;gap:6px;`;
         const qrLabel = document.createElement('div');
-        qrLabel.style.cssText = `font-size:10px;font-weight:900;color:#06b6d4;text-transform:uppercase;letter-spacing:0.2em;`;
+        qrLabel.style.cssText = `font-size:10px;font-weight:900;color:#1f8a4c;text-transform:uppercase;letter-spacing:0.2em;`;
         qrLabel.innerText = 'Scan to open profile';
         const qrTitle = document.createElement('div');
         qrTitle.style.cssText = `font-size:15px;font-weight:800;color:#ffffff;line-height:1.4;`;
         qrTitle.innerText = 'Open the public profile instantly from this card.';
         const qrLink = document.createElement('div');
-        qrLink.style.cssText = `font-size:11px;color:#cbd5e1;word-break:break-all;line-height:1.5;`;
+        qrLink.style.cssText = `font-size:11px;color:#ddd6c8;word-break:break-all;line-height:1.5;`;
         qrLink.innerText = publicProfileUrl;
         qrTextWrap.appendChild(qrLabel);
         qrTextWrap.appendChild(qrTitle);
@@ -1143,7 +1143,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
             const dot = document.createElement('div');
             dot.style.cssText = `width:5px;height:5px;border-radius:50%;background:${color};margin-top:6px;flex-shrink:0;`;
             const text = document.createElement('div');
-            text.style.cssText = `font-size:12px;color:#e2e8f0;font-weight:500;line-height:1.5;`;
+            text.style.cssText = `font-size:12px;color:#ece7dc;font-weight:500;line-height:1.5;`;
             text.innerText = item;
             row.appendChild(dot);
             row.appendChild(text);
@@ -1180,19 +1180,19 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         if (!eduItems.length && formData.education?.institution) {
           eduItems.push(`${formData.education.degree || ''} · ${formData.education.institution}`);
         }
-        const eduSec = makeSection('Education', '#06b6d4', eduItems, '🎓');
+        const eduSec = makeSection('Education', '#1f8a4c', eduItems, '🎓');
         if (eduSec) leftCol.appendChild(eduSec);
 
         // Experience
         const expItems = formData.experienceList.slice(0,3).map((e: any) =>
           `${e.role || ''} @ ${e.company || ''} · ${e.type || ''}${e.location ? ' · ' + e.location : ''}`
         );
-        const expSec = makeSection('Experience', '#f59e0b', expItems, '💼');
+        const expSec = makeSection('Experience', '#e0ae14', expItems, '💼');
         if (expSec) leftCol.appendChild(expSec);
 
         // Projects
         const projItems = formData.projects.slice(0,4).map((p: any) => p.title || '');
-        const projSec = makeSection('Projects', '#10b981', projItems, '🚀');
+        const projSec = makeSection('Projects', '#1f8a4c', projItems, '🚀');
         if (projSec) rightCol.appendChild(projSec);
 
         // Certifications
@@ -1213,7 +1213,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         const links: string[] = [];
         if (formData.linkedin) links.push(`🔗 LinkedIn: ${formData.linkedin}`);
         if (formData.portfolio) links.push(`🌐 Portfolio: ${formData.portfolio}`);
-        const linkSec = makeSection('Links', '#06b6d4', links, '🔗');
+        const linkSec = makeSection('Links', '#1f8a4c', links, '🔗');
         if (linkSec) rightCol.appendChild(linkSec);
 
         if (leftCol.children.length) body.appendChild(leftCol);
@@ -1231,14 +1231,14 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
 
         // ── Bottom accent bar ──
         const bottomBar = document.createElement('div');
-        bottomBar.style.cssText = `height:5px;background:linear-gradient(90deg,#f59e0b,#1F8A4C,#06b6d4);width:100%;`;
+        bottomBar.style.cssText = `height:5px;background:linear-gradient(90deg,#e0ae14,#1F8A4C,#1f8a4c);width:100%;`;
         card.appendChild(bottomBar);
 
         container.appendChild(card);
         document.body.appendChild(container);
         try {
           const c = await html2canvas(container, {
-            backgroundColor: '#0f0f13',
+            backgroundColor: '#0b0b0b',
             scale: 2,
             useCORS: true,
             allowTaint: true,
@@ -1575,7 +1575,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
           margin: 1,
           width: 180,
           color: {
-            dark: '#111827',
+            dark: '#121212',
             light: '#ffffff',
           },
         });
@@ -2176,7 +2176,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                         className="h-full rounded-full transition-all"
                         style={{
                           width: sk.proficiency === 'Expert' ? '100%' : sk.proficiency === 'Advanced' ? '75%' : sk.proficiency === 'Intermediate' ? '50%' : '25%',
-                          backgroundColor: sk.proficiency === 'Expert' ? '#1F8A4C' : sk.proficiency === 'Advanced' ? '#3B82F6' : sk.proficiency === 'Intermediate' ? '#F59E0B' : '#9CA3AF'
+                          backgroundColor: sk.proficiency === 'Expert' ? '#1F8A4C' : sk.proficiency === 'Advanced' ? '#1F8A4C' : sk.proficiency === 'Intermediate' ? '#E0AE14' : '#A9A296'
                         }}
                       />
                     </div>
@@ -2291,7 +2291,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                         className="h-full rounded-full transition-all duration-1000"
                         style={{
                           width: `${formData.resume.atsScore}%`,
-                          backgroundColor: formData.resume.atsScore >= 80 ? '#22C55E' : formData.resume.atsScore >= 60 ? '#F59E0B' : '#EF4444'
+                          backgroundColor: formData.resume.atsScore >= 80 ? '#1F8A4C' : formData.resume.atsScore >= 60 ? '#E0AE14' : '#D13B29'
                         }}
                       />
                     </div>
@@ -3063,7 +3063,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-[3rem] border border-gray-100 bg-white p-8 sm:p-10 shadow-[0_18px_50px_rgba(15,23,42,0.05)]"
+          className="relative overflow-hidden rounded-[3rem] border border-gray-100 bg-white p-8 sm:p-10 shadow-[0_18px_50px_rgba(18, 18, 18,0.05)]"
         >
           <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-br from-[#1F8A4C]/10 via-transparent to-transparent pointer-events-none" />
           <div className="relative grid gap-8">
@@ -3076,13 +3076,13 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                       <h2 className="text-4xl sm:text-5xl font-black uppercase tracking-tight text-gray-900">{profileDisplayName}</h2>
                       <p className="mt-3 uppercase tracking-[0.24em] text-sm font-bold text-gray-600">{profileRole}</p>
                       {formData.oneStrongWord && (
-                        <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#1F8A4C]/10 px-4 py-2 text-sm font-black uppercase tracking-[0.18em] text-[#1D4ED8]">
+                        <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#1F8A4C]/10 px-4 py-2 text-sm font-black uppercase tracking-[0.18em] text-[#166B3A]">
                           <Sparkles className="w-4 h-4" /> {formData.oneStrongWord}
                         </div>
                       )}
                     </div>
                     <div className="space-y-6">
-                      <div className="relative inline-flex items-center justify-center w-36 h-36 rounded-[2.5rem] overflow-hidden border-4 border-white bg-[#F8FAFC] shadow-2xl">
+                      <div className="relative inline-flex items-center justify-center w-36 h-36 rounded-[2.5rem] overflow-hidden border-4 border-white bg-[#FAF8F3] shadow-2xl">
                         {formData.profilePhoto ? (
                           <AvatarImage src={formData.profilePhoto} alt="Profile" className="w-full h-full object-cover" />
                         ) : (
@@ -3131,20 +3131,20 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                     </div>
                   </div>
 
-                  <div className="relative overflow-hidden rounded-[2rem] border border-[#1F8A4C]/20 bg-gradient-to-br from-[#F4F1EA] via-[#eff6ff] to-[#F4F1EA] p-6 shadow-lg shadow-[#1F8A4C]/10">
+                  <div className="relative overflow-hidden rounded-[2rem] border border-[#1F8A4C]/20 bg-gradient-to-br from-[#F4F1EA] via-[#eef7f1] to-[#F4F1EA] p-6 shadow-lg shadow-[#1F8A4C]/10">
                     <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-[#1F8A4C]/20 blur-2xl" />
                     <div className="pointer-events-none absolute left-4 top-12 h-16 w-16 rounded-full bg-[#93c5fd]/30 blur-xl" />
                     <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#166B3A]">Describe yourself</div>
                     <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                       <div>
-                        <h3 className="text-2xl font-black text-[#1e40af] uppercase tracking-tight">One strong word</h3>
-                        <p className="mt-4 text-sm leading-7 text-[#334155]">Choose a word that defines your ambition and makes your profile stand out.</p>
+                        <h3 className="text-2xl font-black text-[#166b3a] uppercase tracking-tight">One strong word</h3>
+                        <p className="mt-4 text-sm leading-7 text-[#2B2926]">Choose a word that defines your ambition and makes your profile stand out.</p>
                       </div>
                       {formData.oneStrongWord && !isEditingStrongWord && (
                         <button
                           type="button"
                           onClick={() => setIsEditingStrongWord(true)}
-                          className="self-start rounded-full border border-[#1F8A4C]/30 bg-white px-4 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#1D4ED8] shadow-sm transition hover:bg-[#1F8A4C]/5"
+                          className="self-start rounded-full border border-[#1F8A4C]/30 bg-white px-4 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#166B3A] shadow-sm transition hover:bg-[#1F8A4C]/5"
                         >
                           Change
                         </button>
@@ -3160,7 +3160,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                       >
                         <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#166B3A]">Live preview</div>
                         <div className="mt-2 text-sm font-black uppercase tracking-[0.18em] text-[#166B3A]">One strong word which describes me:</div>
-                        <p className="mt-4 text-5xl sm:text-6xl font-black italic tracking-tight text-[#1D4ED8]">{formData.oneStrongWord}</p>
+                        <p className="mt-4 text-5xl sm:text-6xl font-black italic tracking-tight text-[#166B3A]">{formData.oneStrongWord}</p>
                       </motion.div>
                     ) : (
                       <>
@@ -3183,7 +3183,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                               key={tag}
                               type="button"
                               onClick={() => chooseStrongWord(tag)}
-                              className={`rounded-full border px-4 py-2 text-xs font-black uppercase tracking-[0.18em] transition ${tag === 'Purposeful' ? 'border-pink-600 bg-pink-100 text-pink-700 text-[9px]' : 'border-[#1F8A4C]/20 bg-[#1F8A4C]/10 text-[#1D4ED8] hover:border-[#1F8A4C] hover:bg-[#1F8A4C]/15'}`}
+                              className={`rounded-full border px-4 py-2 text-xs font-black uppercase tracking-[0.18em] transition ${tag === 'Purposeful' ? 'border-pink-600 bg-pink-100 text-pink-700 text-[9px]' : 'border-[#1F8A4C]/20 bg-[#1F8A4C]/10 text-[#166B3A] hover:border-[#1F8A4C] hover:bg-[#1F8A4C]/15'}`}
                             >
                               {tag}
                             </button>
@@ -3201,13 +3201,13 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
-              className="rounded-[2rem] border border-[#1F8A4C]/10 bg-gradient-to-br from-[#F4F1EA] via-[#eff6ff] to-[#F4F1EA] p-6 shadow-xl shadow-[#1F8A4C]/10"
+              className="rounded-[2rem] border border-[#1F8A4C]/10 bg-gradient-to-br from-[#F4F1EA] via-[#eef7f1] to-[#F4F1EA] p-6 shadow-xl shadow-[#1F8A4C]/10"
             >
               <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                 <div>
                   <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#166B3A]">GitHub Developer Score</div>
-                  <h3 className="mt-3 text-2xl font-black text-[#1e40af] uppercase tracking-tight">Analyze your GitHub impact</h3>
-                  <p className="mt-3 max-w-xl text-sm leading-7 text-[#334155]">Enter your GitHub username to generate a professional score based on repos, stars, forks, and language coverage.</p>
+                  <h3 className="mt-3 text-2xl font-black text-[#166b3a] uppercase tracking-tight">Analyze your GitHub impact</h3>
+                  <p className="mt-3 max-w-xl text-sm leading-7 text-[#2B2926]">Enter your GitHub username to generate a professional score based on repos, stars, forks, and language coverage.</p>
                 </div>
                 <button
                   type="button"
@@ -3220,7 +3220,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
               </div>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-[1.75rem] border border-gray-100 bg-white p-5 shadow-sm">
-                  <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#64748b]">GitHub handle</div>
+                  <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#5e5b55]">GitHub handle</div>
                   <input
                     name="githubUsername"
                     value={formData.githubUsername}
@@ -3230,8 +3230,8 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                   />
                 </div>
                 <div className="rounded-[1.75rem] border border-gray-100 bg-white p-5 shadow-sm">
-                  <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#64748b]">Profile reach</div>
-                  <div className="mt-3 text-3xl font-black text-[#1d4ed8]">{githubAnalytics?.score ?? '—'}/100</div>
+                  <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#5e5b55]">Profile reach</div>
+                  <div className="mt-3 text-3xl font-black text-[#166b3a]">{githubAnalytics?.score ?? '—'}/100</div>
                   <p className="mt-3 text-sm text-gray-600">A professional measure of your public work on GitHub.</p>
                 </div>
               </div>
@@ -3256,25 +3256,25 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                     <div className="rounded-full bg-[#F4F1EA] px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-[#166B3A]">Updated {githubAnalytics.computedAt}</div>
                   </div>
                   <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-[1.75rem] border border-[#DCEFE2] bg-[#eff6ff] p-5">
-                      <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#1d4ed8]">Repos</div>
-                      <div className="mt-3 text-3xl font-black text-[#0f172a]">{githubAnalytics.repoCount}</div>
+                    <div className="rounded-[1.75rem] border border-[#DCEFE2] bg-[#eef7f1] p-5">
+                      <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#166b3a]">Repos</div>
+                      <div className="mt-3 text-3xl font-black text-[#121212]">{githubAnalytics.repoCount}</div>
                     </div>
                     <div className="rounded-[1.75rem] border border-[#e0f2fe] bg-[#f0f9ff] p-5">
                       <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#0369a1]">Followers</div>
-                      <div className="mt-3 text-3xl font-black text-[#0f172a]">{githubAnalytics.followers}</div>
+                      <div className="mt-3 text-3xl font-black text-[#121212]">{githubAnalytics.followers}</div>
                     </div>
-                    <div className="rounded-[1.75rem] border border-[#d1fae5] bg-[#ecfdf5] p-5">
+                    <div className="rounded-[1.75rem] border border-[#d1fae5] bg-[#eef7f1] p-5">
                       <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#047857]">Stars</div>
-                      <div className="mt-3 text-3xl font-black text-[#0f172a]">{githubAnalytics.totalStars}</div>
+                      <div className="mt-3 text-3xl font-black text-[#121212]">{githubAnalytics.totalStars}</div>
                     </div>
-                    <div className="rounded-[1.75rem] border border-[#fee2e2] bg-[#fef2f2] p-5">
-                      <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#b91c1c]">Forks</div>
-                      <div className="mt-3 text-3xl font-black text-[#0f172a]">{githubAnalytics.totalForks}</div>
+                    <div className="rounded-[1.75rem] border border-[#fee2e2] bg-[#fdf1ee] p-5">
+                      <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#96281c]">Forks</div>
+                      <div className="mt-3 text-3xl font-black text-[#121212]">{githubAnalytics.totalForks}</div>
                     </div>
                   </div>
-                  <div className="mt-6 rounded-[1.75rem] border border-[#e2e8f0] bg-[#f8fafc] p-5">
-                    <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#334155]">Top languages</div>
+                  <div className="mt-6 rounded-[1.75rem] border border-[#ece7dc] bg-[#faf8f3] p-5">
+                    <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#2B2926]">Top languages</div>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {githubAnalytics.topLanguages.map(lang => (
                         <span key={lang} className="rounded-full bg-[#DCEFE2] px-3 py-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#166B3A]">{lang}</span>
@@ -3319,7 +3319,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
             </div>
           </div>
 
-          <div className="rounded-[2.5rem] border border-white/20 bg-white/90 p-8 shadow-[0_18px_50px_rgba(15,23,42,0.08)] backdrop-blur-xl">
+          <div className="rounded-[2.5rem] border border-white/20 bg-white/90 p-8 shadow-[0_18px_50px_rgba(18, 18, 18,0.08)] backdrop-blur-xl">
             <div className="text-[10px] font-black uppercase tracking-[0.24em] text-gray-500">Quick actions</div>
             <div className="mt-6 space-y-4">
               <motion.div
@@ -3328,17 +3328,17 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                 className="rounded-[2rem] border border-[#DCEFE2] bg-gradient-to-r from-[#F4F1EA] to-[#DCEFE2] p-5"
               >
                 <div className="text-sm font-black uppercase tracking-[0.18em] text-[#166B3A]">Profile score</div>
-                <div className="mt-3 text-5xl font-black text-[#1f2937]">{profileCompletion}%</div>
-                <p className="mt-3 text-sm text-[#475569]">Complete more sections to raise your score.</p>
+                <div className="mt-3 text-5xl font-black text-[#1c1b19]">{profileCompletion}%</div>
+                <p className="mt-3 text-sm text-[#45423D]">Complete more sections to raise your score.</p>
               </motion.div>
               <motion.div
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="rounded-[2rem] border border-[#DCEFE2] bg-gradient-to-r from-[#F4F1EA] via-[#F4F1EA] to-[#fef2f2] p-5"
+                className="rounded-[2rem] border border-[#DCEFE2] bg-gradient-to-r from-[#F4F1EA] via-[#F4F1EA] to-[#fdf1ee] p-5"
               >
                 <div className="text-sm font-black uppercase tracking-[0.18em] text-[#1F8A4C]">Your nickname</div>
-                <div className="mt-3 text-2xl font-black text-[#1f2937]">{formData.oneStrongWord || 'Choose a keyword'}</div>
-                <p className="mt-3 text-sm text-[#6b7280]">This word appears in your professional profile preview.</p>
+                <div className="mt-3 text-2xl font-black text-[#1c1b19]">{formData.oneStrongWord || 'Choose a keyword'}</div>
+                <p className="mt-3 text-sm text-[#6b665d]">This word appears in your professional profile preview.</p>
               </motion.div>
             </div>
           </div>
@@ -3413,7 +3413,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.25 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
-        className="rounded-[3rem] border border-gray-100 bg-white p-8 sm:p-10 shadow-[0_20px_60px_rgba(15,23,42,0.04)]"
+        className="rounded-[3rem] border border-gray-100 bg-white p-8 sm:p-10 shadow-[0_20px_60px_rgba(18, 18, 18,0.04)]"
       >
         <div className="flex items-center justify-between mb-6">
           <div>
@@ -3449,7 +3449,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="rounded-[3rem] border border-gray-100 bg-white p-8 sm:p-10 shadow-[0_20px_60px_rgba(15,23,42,0.04)]"
+          className="rounded-[3rem] border border-gray-100 bg-white p-8 sm:p-10 shadow-[0_20px_60px_rgba(18, 18, 18,0.04)]"
         >
           <div className="flex items-center justify-between mb-6">
             <div>
@@ -3467,7 +3467,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
                 viewport={{ once: false, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: index * 0.07, ease: 'easeOut' }}
                 whileHover={{ scale: 1.01 }}
-                className="rounded-3xl border border-gray-100 bg-[#FAFAFA] p-4 hover:border-[#1F8A4C]/20 transition-all duration-300"
+                className="rounded-3xl border border-gray-100 bg-[#FAF8F3] p-4 hover:border-[#1F8A4C]/20 transition-all duration-300"
               >
                 <div className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">{badge.label}</div>
                 <div className="mt-2 text-sm font-bold text-gray-900">{badge.value}</div>
@@ -3557,7 +3557,7 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
       </div>
 
       <div ref={shareTemplateRef} aria-hidden="true" className="fixed -left-[99999px] top-0 w-[1080px] overflow-hidden rounded-[48px] bg-[#F4F1EA] p-8 pointer-events-none">
-        <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-[#111827] via-[#166B3A] to-[#1F8A4C] p-10 text-white shadow-2xl">
+        <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-[#121212] via-[#166B3A] to-[#1F8A4C] p-10 text-white shadow-2xl">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.22),transparent_42%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.16),transparent_30%)]" />
           <div className="relative flex items-start justify-between gap-8">
             <div className="max-w-[640px]">

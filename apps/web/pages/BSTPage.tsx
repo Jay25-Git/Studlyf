@@ -11,7 +11,7 @@ const BSTPage: React.FC = () => {
   const { flatNodes, logs, createBST, insert, deleteNode, search, clear } = useBSTOperations();
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#090B1A]">
+    <div className="relative w-screen h-screen overflow-hidden bg-[#0B0B0B]">
       <button 
         onClick={() => navigate(-1)} 
         className="absolute top-6 left-6 z-50 flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/20 rounded-xl text-white/70 hover:text-white text-[10px] font-bold uppercase tracking-widest transition-all"

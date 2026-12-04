@@ -237,7 +237,7 @@ const OpportunitiesList: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#F8FAFC] pb-20 font-sans">
+        <div className="min-h-screen bg-[#FAF8F3] pb-20 font-sans">
             {/* Ineligible Modal */}
             <AnimatePresence>
                 {ineligibleModal.visible && (
@@ -289,7 +289,7 @@ const OpportunitiesList: React.FC = () => {
                                 </div>
                                 <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black text-slate-900 tracking-tight leading-[1.05]">
                                     Find Opportunities. <br className="hidden sm:block" />
-                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600">Build Your Future.</span>
+                                    <span className="text-[#1F8A4C]">Build Your Future.</span>
                                 </h1>
                                 <p className="text-slate-600 text-lg sm:text-xl font-medium max-w-2xl mt-6 leading-relaxed">
                                     Connect with top-tier organizations, showcase your expertise, and discover high-value roles that propel your career forward.

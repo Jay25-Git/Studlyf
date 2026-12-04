@@ -11,14 +11,14 @@ const AIToolSearch: React.FC<SearchFilterProps> = ({ onSearch }) => {
     return (
         <div className="flex flex-col gap-6 w-full mb-10">
             <div className="relative group max-w-4xl mx-auto w-full">
-                <div className="absolute inset-y-0 left-6 flex items-center pointer-events-none group-focus-within:text-[#1F8A4C] text-[#6B7280] transition-colors">
+                <div className="absolute inset-y-0 left-6 flex items-center pointer-events-none group-focus-within:text-[#1F8A4C] text-[#6B665D] transition-colors">
                     <Search className="w-5 h-5" />
                 </div>
                 <input
                     type="search"
                     onChange={(e) => onSearch(e.target.value)}
                     placeholder="Search tools by name, category or description..."
-                    className="w-full bg-[#F9FAFB] border-2 border-gray-100 rounded-[2.5rem] py-4 pl-16 pr-8 text-[#111827] text-base placeholder-gray-400 focus:outline-none focus:border-[#1F8A4C]/20 focus:bg-white transition-all shadow-sm focus:shadow-xl focus:shadow-[#1F8A4C]/5"
+                    className="w-full bg-[#FAF8F3] border-2 border-gray-100 rounded-[2.5rem] py-4 pl-16 pr-8 text-[#121212] text-base placeholder-gray-400 focus:outline-none focus:border-[#1F8A4C]/20 focus:bg-white transition-all shadow-sm focus:shadow-xl focus:shadow-[#1F8A4C]/5"
                 />
             </div>
         </div>

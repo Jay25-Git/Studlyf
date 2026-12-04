@@ -12,7 +12,7 @@ const FinalCTA: React.FC = () => {
           initial={{ opacity: 0, scale: 0.98 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="relative bg-[#0F172A] rounded-[2.5rem] sm:rounded-[4rem] overflow-hidden py-24 sm:py-40 px-6 sm:px-10 text-center shadow-3xl shadow-[#1F8A4C]/20"
+          className="relative bg-[#121212] rounded-[2.5rem] sm:rounded-[4rem] overflow-hidden py-24 sm:py-40 px-6 sm:px-10 text-center shadow-3xl shadow-[#1F8A4C]/20"
         >
           <div className="absolute inset-0 z-0">
             <img
@@ -20,7 +20,7 @@ const FinalCTA: React.FC = () => {
               className="w-full h-full object-cover opacity-20 grayscale mix-blend-screen"
               alt="Interconnected Systems"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A] via-transparent to-[#0F172A]"></div>
+            <div className="absolute inset-0 bg-gradient-to-b from-[#121212] via-transparent to-[#121212]"></div>
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(31, 138, 76,0.1),transparent)]"></div>
           </div>
 

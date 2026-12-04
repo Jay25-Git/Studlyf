@@ -4,13 +4,13 @@ import { motion } from 'framer-motion';
 
 const SocialProof: React.FC = () => {
   return (
-    <section className="bg-[#F9FAFB] py-24 px-6 border-y border-gray-100">
+    <section className="bg-[#FAF8F3] py-24 px-6 border-y border-gray-100">
       <div className="max-w-4xl mx-auto text-center">
         <motion.p 
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="text-lg font-bold text-[#111827] mb-4"
+          className="text-lg font-bold text-[#121212] mb-4"
         >
           Designed for engineers preparing for real responsibility.
         </motion.p>
@@ -19,7 +19,7 @@ const SocialProof: React.FC = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
-          className="text-[#6B7280] max-w-xl mx-auto"
+          className="text-[#6B665D] max-w-xl mx-auto"
         >
           Used by mentors, reviewers, and teams evaluating early-career engineers.
         </motion.p>

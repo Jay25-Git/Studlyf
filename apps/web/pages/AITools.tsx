@@ -83,7 +83,7 @@ const AITools: React.FC = () => {
     }, [searchQuery, tools, filterTab, bookmarkedTools]);
 
     return (
-        <div className="min-h-screen bg-transparent text-[#111827] pt-32 pb-20 px-3 sm:px-6 lg:px-12 relative overflow-hidden">
+        <div className="min-h-screen bg-transparent text-[#121212] pt-32 pb-20 px-3 sm:px-6 lg:px-12 relative overflow-hidden">
             {/* Design Accents */}
             <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-[#1F8A4C]/5 to-transparent pointer-events-none" />
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#1F8A4C]/5 rounded-full blur-[120px] -mr-64 -mt-64 pointer-events-none" />
@@ -95,16 +95,16 @@ const AITools: React.FC = () => {
                     <motion.h1
                         initial={{ y: 20, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
-                        className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tighter leading-tight text-[#111827] uppercase"
+                        className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tighter leading-tight text-[#121212] uppercase"
                     >
-                        AI DISCOVERY <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">HUB.</span>
+                        AI DISCOVERY <span className="text-[#1F8A4C]">HUB.</span>
                     </motion.h1>
 
                     <motion.p
                         initial={{ y: 20, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ delay: 0.1 }}
-                        className="text-[#6B7280] text-base max-w-2xl mx-auto font-medium leading-relaxed"
+                        className="text-[#6B665D] text-base max-w-2xl mx-auto font-medium leading-relaxed"
                     >
                         Elite database of industry-leading AI tools. Manual curated selection of premium engineering assets.
                     </motion.p>
@@ -158,7 +158,7 @@ const AITools: React.FC = () => {
                             className="flex flex-col items-center justify-center py-24 bg-red-50 rounded-[3rem] border border-red-100"
                         >
                             <AlertCircle className="w-16 h-16 text-red-500 mb-6" />
-                            <h3 className="text-2xl font-bold text-[#111827] mb-2">Sync Interrupted</h3>
+                            <h3 className="text-2xl font-bold text-[#121212] mb-2">Sync Interrupted</h3>
                             <p className="text-red-500 text-center mb-8 max-w-md">{error}</p>
                             <button
                                 onClick={fetchTools}

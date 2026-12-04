@@ -196,7 +196,7 @@ const SDLManagement: React.FC = () => {
         <div>
           <h1 className="text-xl sm:text-3xl font-bold text-[#121212] tracking-tight flex items-center gap-3">
             <Layers size={28} className="text-purple-600" />
-            Build A <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">Project</span>
+            Build A <span className="text-[#1F8A4C]">Project</span>
           </h1>
           <p className="text-slate-500 text-sm mt-1">Manage projects, teams, and collaboration across the platform.</p>
         </div>

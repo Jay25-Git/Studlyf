@@ -81,7 +81,7 @@ const MyCourses: React.FC = () => {
 
     if (loading) {
         return (
-            <div className="pt-40 pb-32 px-3 sm:px-6 bg-[#F8FAFC] min-h-screen">
+            <div className="pt-40 pb-32 px-3 sm:px-6 bg-[#FAF8F3] min-h-screen">
                 <div className="max-w-7xl mx-auto space-y-8">
                     <div className="w-64 h-12 bg-slate-200 rounded-xl animate-pulse"></div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -106,10 +106,10 @@ const MyCourses: React.FC = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <h1 className="text-4xl sm:text-7xl font-black text-[#111827] tracking-tighter uppercase mb-4">
+            <h1 className="text-4xl sm:text-7xl font-black text-[#121212] tracking-tighter uppercase mb-4">
               My <span className="text-[#1F8A4C]">Courses</span>
             </h1>
-            <p className="text-lg text-[#6B7280] font-medium">
+            <p className="text-lg text-[#6B665D] font-medium">
               {enrolledCourses.length} enrolled, {availableCourses.length} available
             </p>
           </motion.div>
@@ -171,7 +171,7 @@ const MyCourses: React.FC = () => {
               {enrolledCourses.length === 0 ? (
                 <motion.div className="text-center py-20 border border-dashed border-gray-300 rounded-2xl">
                   <div className="text-6xl mb-4">📚</div>
-                  <h2 className="text-2xl font-black text-[#111827] mb-2">No Enrolled Courses Yet</h2>
+                  <h2 className="text-2xl font-black text-[#121212] mb-2">No Enrolled Courses Yet</h2>
                   <p className="text-gray-600 mb-8">Start your learning journey by enrolling in a course</p>
                   <button
                     onClick={() => navigate('/learn/courses')}
@@ -206,8 +206,8 @@ const MyCourses: React.FC = () => {
 
                             {/* Progress Badge */}
                             <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-md rounded-lg px-3 py-2">
-                              <p className="text-[10px] font-black text-[#6B7280] uppercase tracking-widest">Progress</p>
-                              <p className="text-xl font-black text-[#111827]">{Math.round(progress)}%</p>
+                              <p className="text-[10px] font-black text-[#6B665D] uppercase tracking-widest">Progress</p>
+                              <p className="text-xl font-black text-[#121212]">{Math.round(progress)}%</p>
                             </div>
 
                             {/* Progress Bar */}
@@ -225,15 +225,15 @@ const MyCourses: React.FC = () => {
                                 <span className="text-[8px] font-black text-[#1F8A4C] uppercase tracking-[0.3em]">
                                   {course.role_tag}
                                 </span>
-                                <h3 className="text-lg font-black text-[#111827] mt-1 leading-tight">{course.title}</h3>
+                                <h3 className="text-lg font-black text-[#121212] mt-1 leading-tight">{course.title}</h3>
                               </div>
                             </div>
 
-                            <p className="text-sm text-[#6B7280] mb-4 line-clamp-2">{course.description}</p>
+                            <p className="text-sm text-[#6B665D] mb-4 line-clamp-2">{course.description}</p>
 
                             {/* Last Accessed */}
                             {course.enrollment_details?.last_accessed && (
-                              <div className="mb-4 pb-4 border-b border-gray-100 text-[10px] text-[#6B7280] uppercase tracking-widest">
+                              <div className="mb-4 pb-4 border-b border-gray-100 text-[10px] text-[#6B665D] uppercase tracking-widest">
                                 Last accessed: {new Date(course.enrollment_details.last_accessed).toLocaleDateString()}
                               </div>
                             )}
@@ -279,7 +279,7 @@ const MyCourses: React.FC = () => {
               {availableCourses.length === 0 ? (
                 <motion.div className="text-center py-20 border border-dashed border-gray-300 rounded-2xl">
                   <div className="text-6xl mb-4">✨</div>
-                  <h2 className="text-2xl font-black text-[#111827] mb-2">All Courses Enrolled!</h2>
+                  <h2 className="text-2xl font-black text-[#121212] mb-2">All Courses Enrolled!</h2>
                   <p className="text-gray-600 mb-8">You're enrolled in all available courses. Keep learning!</p>
                   <button
                     onClick={() => setActiveTab('applied')}
@@ -325,14 +325,14 @@ const MyCourses: React.FC = () => {
                                 <span className="text-[8px] font-black text-[#1F8A4C] uppercase tracking-[0.3em]">
                                   {course.role_tag}
                                 </span>
-                                <h3 className="text-lg font-black text-[#111827] mt-1 leading-tight">{course.title}</h3>
+                                <h3 className="text-lg font-black text-[#121212] mt-1 leading-tight">{course.title}</h3>
                               </div>
                             </div>
 
-                            <p className="text-sm text-[#6B7280] mb-4 line-clamp-2">{course.description}</p>
+                            <p className="text-sm text-[#6B665D] mb-4 line-clamp-2">{course.description}</p>
 
                             {/* Course Meta */}
-                            <div className="flex items-center gap-4 text-xs text-[#6B7280] mb-4 pb-4 border-b border-gray-100 uppercase tracking-widest">
+                            <div className="flex items-center gap-4 text-xs text-[#6B665D] mb-4 pb-4 border-b border-gray-100 uppercase tracking-widest">
                               {course.rating && (
                                 <span>⭐ {course.rating.toFixed(1)}</span>
                               )}
@@ -347,7 +347,7 @@ const MyCourses: React.FC = () => {
                             <div className="flex gap-2">
                               <button
                                 onClick={() => navigate('/learn/courses')}
-                                className="flex-1 py-3 bg-gray-100 text-[#111827] font-black text-[10px] uppercase tracking-[0.2em] rounded-lg hover:bg-gray-200 transition-all"
+                                className="flex-1 py-3 bg-gray-100 text-[#121212] font-black text-[10px] uppercase tracking-[0.2em] rounded-lg hover:bg-gray-200 transition-all"
                               >
                                 View
                               </button>

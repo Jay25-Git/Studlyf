@@ -183,12 +183,12 @@ const LandingHero: React.FC = () => {
                         <div className="absolute right-[-15%] bottom-[-20px] hidden xl:block z-20">
                             <div className="relative">
                                 <svg width="160" height="100" viewBox="0 0 160 100" className="opacity-40">
-                                    <path d="M0 80 Q 40 0, 80 80 T 160 80" fill="none" stroke="#94a3b8" strokeWidth="2" strokeDasharray="6 6" />
+                                    <path d="M0 80 Q 40 0, 80 80 T 160 80" fill="none" stroke="#a9a296" strokeWidth="2" strokeDasharray="6 6" />
                                 </svg>
                                 <motion.div
                                     animate={{
                                         scale: [1, 1.3, 1],
-                                        boxShadow: ["0 0 0px rgba(59,130,246,0.3)", "0 0 30px rgba(59,130,246,0.6)", "0 0 0px rgba(59,130,246,0.3)"]
+                                        boxShadow: ["0 0 0px rgba(31, 138, 76,0.3)", "0 0 30px rgba(31, 138, 76,0.6)", "0 0 0px rgba(31, 138, 76,0.3)"]
                                     }}
                                     transition={{ duration: 2.5, repeat: Infinity }}
                                     className="absolute bottom-[25px] right-2 w-7 h-7 bg-blue-500 rounded-full border-[3px] border-white shadow-2xl z-30"

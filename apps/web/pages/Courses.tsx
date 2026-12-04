@@ -111,24 +111,24 @@ const CourseCard = ({
           )}
         </div>
 
-        <p className="text-sm text-[#6B7280] mb-8 leading-relaxed font-medium line-clamp-2">{description}</p>
+        <p className="text-sm text-[#6B665D] mb-8 leading-relaxed font-medium line-clamp-2">{description}</p>
 
         <div className="flex flex-wrap gap-2 mb-10">
           {displaySkills.map((s: string) => (
-            <span key={s} className="text-[9px] font-bold uppercase tracking-widest text-[#6B7280] bg-[#F9FAFB] px-4 py-2 rounded-xl border border-gray-100 group-hover:bg-[#F4F1EA] group-hover:border-[#1F8A4C]/10 transition-colors">{s}</span>
+            <span key={s} className="text-[9px] font-bold uppercase tracking-widest text-[#6B665D] bg-[#FAF8F3] px-4 py-2 rounded-xl border border-gray-100 group-hover:bg-[#F4F1EA] group-hover:border-[#1F8A4C]/10 transition-colors">{s}</span>
           ))}
         </div>
 
         <div className="flex items-center justify-between mt-auto pt-6 border-t border-gray-100">
           <div>
             {price && price > 0 ? (
-              <div className="text-2xl font-black text-[#111827]">₹{Number(price).toLocaleString('en-IN')}</div>
+              <div className="text-2xl font-black text-[#121212]">₹{Number(price).toLocaleString('en-IN')}</div>
             ) : (
               <div className="text-lg font-black text-[#1F8A4C]">FREE</div>
             )}
           </div>
 
-          <div className="text-xs font-black uppercase tracking-[0.2em] text-[#6B7280]">
+          <div className="text-xs font-black uppercase tracking-[0.2em] text-[#6B665D]">
             {user_state === 'ENROLLED' && '✓ Enrolled'}
             {user_state === 'IN_CART' && '🛒 In Cart'}
             {user_state === 'NOT_PURCHASED' && 'Tap to preview'}
@@ -296,16 +296,16 @@ const Courses: React.FC = () => {
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl sm:text-6xl md:text-8xl font-black text-[#111827] mb-6 sm:mb-8 tracking-tighter uppercase leading-[0.9]"
+            className="text-4xl sm:text-6xl md:text-8xl font-black text-[#121212] mb-6 sm:mb-8 tracking-tighter uppercase leading-[0.9]"
           >
-            Engineering <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block">READINESS.</span>
+            Engineering <br /><span className="inline-block text-[#1F8A4C]">READINESS.</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="text-sm sm:text-lg text-[#6B7280] max-w-2xl mx-auto font-medium leading-relaxed px-4"
+            className="text-sm sm:text-lg text-[#6B665D] max-w-2xl mx-auto font-medium leading-relaxed px-4"
           >
             Access tracks designed by elite architects. We don't teach theory; we build clinical competence through high-entropy simulation.
           </motion.p>
@@ -318,7 +318,7 @@ const Courses: React.FC = () => {
               key={cat}
               onClick={() => setActiveCategory(cat)}
               className={`px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl text-[8px] sm:text-[10px] font-black uppercase tracking-[0.2em] transition-all border whitespace-nowrap ${activeCategory === cat
-                ? 'bg-[#111827] text-white border-[#111827] shadow-xl shadow-black/10 scale-105'
+                ? 'bg-[#121212] text-white border-[#121212] shadow-xl shadow-black/10 scale-105'
                 : 'bg-white text-gray-400 border-gray-100 hover:border-[#1F8A4C]/30 hover:text-gray-600'
                 }`}
             >

@@ -662,7 +662,7 @@ const CompanyModulesContent: React.FC = () => {
               </motion.span>
               <h1 className="text-5xl sm:text-7xl font-black mb-6 leading-tight tracking-tighter uppercase">
                 PLACEMENT{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-violet-500 inline-block animate-pulse">
+                <span className="inline-block animate-pulse text-[#1F8A4C]">
                   GATES.
                 </span>
               </h1>
@@ -1504,7 +1504,7 @@ const CompanyModulesContent: React.FC = () => {
                                             y1={fromNode.y}
                                             x2={toNode.x}
                                             y2={toNode.y}
-                                            stroke={edgeState === 'processed' ? '#22c55e' : edgeState === 'processing' ? '#eab308' : '#ffffff'}
+                                            stroke={edgeState === 'processed' ? '#1f8a4c' : edgeState === 'processing' ? '#eab308' : '#ffffff'}
                                             strokeWidth={edgeState === 'normal' ? 3 : 5}
                                             markerEnd={edgeState === 'processed' ? 'url(#arrow-processed)' : edgeState === 'processing' ? 'url(#arrow-processing)' : 'url(#arrow)'}
                                           />
@@ -1614,7 +1614,7 @@ const CompanyModulesContent: React.FC = () => {
                                                     : isLeftPartition
                                                     ? 'bg-fuchsia-500/80 border-fuchsia-300 text-white z-10 shadow-[0_0_15px_rgba(31, 138, 76,0.5)]'
                                                     : isRightPartition
-                                                    ? 'bg-blue-500/80 border-blue-300 text-white z-10 shadow-[0_0_15px_rgba(59,130,246,0.5)]'
+                                                    ? 'bg-blue-500/80 border-blue-300 text-white z-10 shadow-[0_0_15px_rgba(31, 138, 76,0.5)]'
                                                     : 'bg-white/5 border-white/10 text-slate-300 shadow-lg'
                                                 }`}
                                               >
@@ -1644,7 +1644,7 @@ const CompanyModulesContent: React.FC = () => {
                                                     isLeftPartition
                                                       ? 'bg-fuchsia-500/80 border-fuchsia-300 text-white z-10 shadow-[0_0_15px_rgba(31, 138, 76,0.5)]'
                                                       : isRightPartition
-                                                      ? 'bg-blue-500/80 border-blue-300 text-white z-10 shadow-[0_0_15px_rgba(59,130,246,0.5)]'
+                                                      ? 'bg-blue-500/80 border-blue-300 text-white z-10 shadow-[0_0_15px_rgba(31, 138, 76,0.5)]'
                                                       : 'bg-white/5 border-white/10 text-slate-300 shadow-lg'
                                                   }`}
                                                 >

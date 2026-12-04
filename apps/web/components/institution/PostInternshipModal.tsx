@@ -225,7 +225,7 @@ const PostInternshipModal: React.FC<PostInternshipModalProps> = ({ isOpen, onClo
                     initial={{ scale: 0.98, opacity: 0, y: 10 }}
                     animate={{ scale: 1, opacity: 1, y: 0 }}
                     exit={{ scale: 0.98, opacity: 0, y: 10 }}
-                    className="relative w-full max-w-5xl bg-[#F8FAFC] rounded-[2rem] shadow-2xl overflow-hidden flex h-[90vh] font-['Outfit']"
+                    className="relative w-full max-w-5xl bg-[#FAF8F3] rounded-[2rem] shadow-2xl overflow-hidden flex h-[90vh] font-['Outfit']"
                 >
                     {/* Sidebar */}
                     <div className="w-72 bg-white border-r border-slate-100 p-8 flex flex-col shrink-0">

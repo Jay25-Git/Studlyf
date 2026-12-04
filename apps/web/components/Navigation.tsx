@@ -27,8 +27,8 @@ const BentoCard = ({ title, desc, children, className = "", to = "#", onClick }:
     className={`bg-[#FFFDF8] rounded-[18px] p-5 relative overflow-hidden group border-[1.5px] border-[#121212] hover:-translate-y-0.5 transition-all ${className}`}
   >
     <div className="relative z-10">
-      <h3 className="text-base font-bold text-[#111827] mb-1.5 tracking-tight group-hover:text-[#1F8A4C] transition-colors">{title}</h3>
-      <p className="text-[11px] text-[#6B7280] leading-relaxed max-w-[180px] mb-3">{desc}</p>
+      <h3 className="text-base font-bold text-[#121212] mb-1.5 tracking-tight group-hover:text-[#1F8A4C] transition-colors">{title}</h3>
+      <p className="text-[11px] text-[#6B665D] leading-relaxed max-w-[180px] mb-3">{desc}</p>
     </div>
     {children}
   </Link>
@@ -54,7 +54,7 @@ const LearnDropdown = ({ onItemClick }: { onItemClick: () => void }) => (
 const JobPrepDropdown = ({ onItemClick }: { onItemClick: () => void }) => (
   <div className="grid grid-cols-1 md:grid-cols-4 gap-3 w-full">
     <BentoCard onClick={onItemClick} to="/job-prep/portfolio" title="Build Portfolio" desc="Showcase evidence." className="md:col-span-1 md:row-span-2 min-h-[160px] md:min-h-[180px]">
-      <div className="mt-1 bg-[#0F172A] rounded-lg p-3 shadow-xl border border-white/10 group-hover:scale-[1.02] transition-transform h-full">
+      <div className="mt-1 bg-[#121212] rounded-lg p-3 shadow-xl border border-white/10 group-hover:scale-[1.02] transition-transform h-full">
         <div className="flex items-center gap-1 mb-1.5">
           <div className="w-1 h-1 rounded-full bg-red-400"></div>
           <div className="w-1 h-1 rounded-full bg-yellow-400"></div>

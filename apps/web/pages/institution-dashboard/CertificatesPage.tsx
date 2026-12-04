@@ -482,7 +482,7 @@ const CertificatesPage: React.FC<{ institutionId: string; onNavigate?: (tab: str
       ];
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] p-4 sm:p-8 font-sans text-slate-800">
+    <div className="min-h-screen bg-[#faf8f3] p-4 sm:p-8 font-sans text-slate-800">
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:justify-between gap-3 sm:gap-4 mb-8">
         <div>

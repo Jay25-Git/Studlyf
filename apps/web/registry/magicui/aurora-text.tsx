@@ -10,7 +10,7 @@ export function AuroraText({
 }) {
     // Determine if the user has provided a custom gradient in the className
     const hasCustomGradient = className?.includes('bg-gradient');
-    const gradientClass = hasCustomGradient ? "" : "from-[#1F8A4C] via-[#3B82F6] via-[#166B3A] to-[#1F8A4C]";
+    const gradientClass = hasCustomGradient ? "" : "from-[#1F8A4C] via-[#1F8A4C] via-[#166B3A] to-[#1F8A4C]";
 
     return (
         <span className={`relative inline-flex ${hasCustomGradient ? "" : className}`}>

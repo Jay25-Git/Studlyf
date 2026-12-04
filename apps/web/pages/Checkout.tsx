@@ -57,7 +57,7 @@ const Checkout: React.FC = () => {
     return (
       <div className="pt-40 pb-32 px-3 sm:px-6 bg-white min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-3xl font-black text-[#111827] mb-4">No courses to checkout</h1>
+          <h1 className="text-3xl font-black text-[#121212] mb-4">No courses to checkout</h1>
           <button
             onClick={() => navigate('/learn/courses')}
             className="px-8 py-4 bg-[#1F8A4C] text-white font-black text-sm uppercase tracking-[0.2em] rounded-xl hover:bg-[#166B3A]"
@@ -83,10 +83,10 @@ const Checkout: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               className="mb-16 text-center"
             >
-              <h1 className="text-4xl sm:text-6xl sm:text-7xl font-black text-[#111827] tracking-tighter uppercase mb-4">
+              <h1 className="text-4xl sm:text-6xl sm:text-7xl font-black text-[#121212] tracking-tighter uppercase mb-4">
                 Complete Your <span className="text-[#1F8A4C]">Enrollment</span>
               </h1>
-              <p className="text-lg text-[#6B7280] font-medium">
+              <p className="text-lg text-[#6B665D] font-medium">
                 Confirm your enrollment in {enrolledCourses.length} {enrolledCourses.length === 1 ? 'course' : 'courses'}
               </p>
             </motion.div>
@@ -97,7 +97,7 @@ const Checkout: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               className="bg-white border border-gray-100 rounded-2xl p-4 sm:p-8 mb-8"
             >
-              <h2 className="text-2xl font-black text-[#111827] mb-6 uppercase tracking-tight">You're About to Start</h2>
+              <h2 className="text-2xl font-black text-[#121212] mb-6 uppercase tracking-tight">You're About to Start</h2>
 
               <div className="space-y-4">
                 {enrolledCourses.map((course, idx) => (
@@ -112,8 +112,8 @@ const Checkout: React.FC = () => {
                       <BookOpen className="w-5 h-5 text-white" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-black text-[#111827] mb-1">{course.course_title}</h3>
-                      <p className="text-xs text-[#6B7280] uppercase tracking-widest">Ready to learn</p>
+                      <h3 className="font-black text-[#121212] mb-1">{course.course_title}</h3>
+                      <p className="text-xs text-[#6B665D] uppercase tracking-widest">Ready to learn</p>
                     </div>
                   </motion.div>
                 ))}
@@ -172,7 +172,7 @@ const Checkout: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="text-xl text-[#6B7280] font-medium mb-8 max-w-2xl mx-auto"
+                className="text-xl text-[#6B665D] font-medium mb-8 max-w-2xl mx-auto"
               >
                 Congratulations! You've successfully enrolled in {enrolledCourses.length} {enrolledCourses.length === 1 ? 'course' : 'courses'}. Your learning journey begins now!
               </motion.p>
@@ -183,10 +183,10 @@ const Checkout: React.FC = () => {
                 transition={{ delay: 0.5 }}
                 className="bg-green-50 border border-green-200 rounded-2xl p-8 mb-12 inline-block"
               >
-                <h2 className="font-black text-[#111827] mb-4 uppercase">Enrolled Courses</h2>
+                <h2 className="font-black text-[#121212] mb-4 uppercase">Enrolled Courses</h2>
                 <div className="space-y-2 text-left">
                   {enrolledCourses.map((course) => (
-                    <div key={course.course_id} className="flex items-center gap-3 text-[#111827]">
+                    <div key={course.course_id} className="flex items-center gap-3 text-[#121212]">
                       <Check className="w-5 h-5 text-green-600" />
                       <span className="font-bold">{course.course_title}</span>
                     </div>
@@ -198,7 +198,7 @@ const Checkout: React.FC = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.6 }}
-                className="text-[#6B7280] text-sm mb-4"
+                className="text-[#6B665D] text-sm mb-4"
               >
                 Redirecting to your courses in 3 seconds...
               </motion.p>

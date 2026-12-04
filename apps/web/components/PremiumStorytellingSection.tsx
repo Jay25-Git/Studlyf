@@ -5,7 +5,7 @@ const PremiumStorytellingSection: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="py-20 px-6 bg-gradient-to-r from-[#1F2937] via-[#111827] to-[#0F172A] text-white">
+    <section className="py-20 px-6 bg-gradient-to-r from-[#1C1B19] via-[#121212] to-[#121212] text-white">
       <div className="max-w-7xl mx-auto grid gap-12 lg:grid-cols-[1.2fr_0.8fr] items-center">
         <div>
           <span className="text-sm uppercase tracking-[0.4em] text-purple-300">Premium Story</span>
@@ -32,13 +32,13 @@ const PremiumStorytellingSection: React.FC = () => {
         </div>
         <div className="rounded-[2rem] bg-white/5 border border-white/10 p-8 shadow-2xl backdrop-blur-xl">
           <div className="space-y-6">
-            <div className="rounded-3xl bg-[#111827] p-6 border border-white/10">
+            <div className="rounded-3xl bg-[#121212] p-6 border border-white/10">
               <h3 className="text-xl font-black mb-3">Featured Story</h3>
               <p className="text-sm text-slate-300 leading-relaxed">Share a crisp career narrative that blends your technical wins, leadership moments, and product impact in one scrollable showcase.</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {['Project Highlights', 'Career Wins', 'Skills Narrative', 'Impact Metrics'].map((item) => (
-                <div key={item} className="rounded-3xl bg-[#0F172A] p-5 border border-white/10">
+                <div key={item} className="rounded-3xl bg-[#121212] p-5 border border-white/10">
                   <span className="text-sm uppercase tracking-[0.3em] text-slate-400">{item}</span>
                 </div>
               ))}

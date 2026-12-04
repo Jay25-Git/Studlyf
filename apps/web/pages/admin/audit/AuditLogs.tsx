@@ -117,7 +117,7 @@ const AuditLogs: React.FC = () => {
                                         >
                                             <td className="px-8 py-5">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_#3B82F6] opacity-60" />
+                                                    <div className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_#1F8A4C] opacity-60" />
                                                     <span className="text-xs font-black text-slate-500 font-mono tracking-wider tabular-nums">{log.id}</span>
                                                 </div>
                                             </td>

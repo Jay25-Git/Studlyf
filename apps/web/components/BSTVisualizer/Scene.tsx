@@ -9,7 +9,7 @@ import { TreeLine } from './TreeLine';
 function SkyGradient() {
   const mesh = useRef<THREE.Mesh>(null);
   const shader = useMemo(() => ({
-    uniforms: { topColor: { value: new THREE.Color('#0a0a2e') }, bottomColor: { value: new THREE.Color('#121212') } },
+    uniforms: { topColor: { value: new THREE.Color('#0b0b0b') }, bottomColor: { value: new THREE.Color('#121212') } },
     vertexShader: 'varying vec3 vWorldPosition; void main(){ vec4 wp=modelMatrix*vec4(position,1.0); vWorldPosition=wp.xyz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);} ',
     fragmentShader: 'uniform vec3 topColor; uniform vec3 bottomColor; varying vec3 vWorldPosition; void main(){ float h=normalize(vWorldPosition).y*0.5+0.5; gl_FragColor=vec4(mix(bottomColor,topColor,h),1.0);} ',
   }), []);

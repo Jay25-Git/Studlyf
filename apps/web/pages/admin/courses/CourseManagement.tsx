@@ -851,7 +851,7 @@ const CourseManagement: React.FC = () => {
                                                             <div className="ml-1 space-y-4 bg-white shadow-sm p-5 rounded-2xl border border-[#ECE7DC] animate-in fade-in slide-in-from-top-1 duration-300">
                                                                 <div className="flex items-center justify-between border-b border-[#ECE7DC] pb-3">
                                                                     <div className="flex items-center gap-2">
-                                                                        <div className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]" />
+                                                                        <div className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(31, 138, 76,0.5)]" />
                                                                         <p className="text-[11px] font-black uppercase text-blue-600 tracking-wider">Lesson Quiz Builder</p>
                                                                     </div>
                                                                     <button 
@@ -982,7 +982,7 @@ const CourseManagement: React.FC = () => {
 
                                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
                                                         {q.options.map((opt, oIndex) => (
-                                                            <div key={oIndex} className={`flex items-center gap-3 bg-white border rounded-lg px-3 py-2 transition-all ${q.correct_answers.includes(oIndex) ? 'border-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.2)]' : 'border-[#ECE7DC]'}`}>
+                                                            <div key={oIndex} className={`flex items-center gap-3 bg-white border rounded-lg px-3 py-2 transition-all ${q.correct_answers.includes(oIndex) ? 'border-blue-500 shadow-[0_0_10px_rgba(31, 138, 76,0.2)]' : 'border-[#ECE7DC]'}`}>
                                                                 <input
                                                                     type="radio"
                                                                     name={`question-${qIndex}`}

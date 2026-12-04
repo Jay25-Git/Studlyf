@@ -142,7 +142,7 @@ const OpportunityCard: React.FC<OpportunityCardProps> = ({ opportunity, isApplie
 
                     {/* Title */}
                     <div className="mb-3">
-                        <h3 className="text-xl font-black text-slate-900 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-700 group-hover:to-indigo-700 transition-colors tracking-tight leading-[1.2] line-clamp-2">
+                        <h3 className="text-xl font-black text-slate-900 transition-colors tracking-tight leading-[1.2] line-clamp-2 group-hover:text-[#1F8A4C]">
                             {opportunity.title}
                         </h3>
                     </div>

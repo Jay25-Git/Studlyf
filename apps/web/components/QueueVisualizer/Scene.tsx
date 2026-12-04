@@ -10,7 +10,7 @@ function SkyGradient() {
   const mesh = useRef<THREE.Mesh>(null);
   const shader = useMemo(() => ({
     uniforms: {
-      topColor: { value: new THREE.Color('#0a0a2e') },
+      topColor: { value: new THREE.Color('#0b0b0b') },
       bottomColor: { value: new THREE.Color('#121212') },
     },
     vertexShader: 'varying vec3 vWorldPosition; void main(){ vec4 wp=modelMatrix*vec4(position,1.0); vWorldPosition=wp.xyz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);} ',

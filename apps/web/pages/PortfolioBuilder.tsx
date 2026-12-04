@@ -320,7 +320,7 @@ const PortfolioBuilder: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#fafafa] text-gray-900 overflow-hidden relative">
+    <div className="min-h-screen bg-[#faf8f3] text-gray-900 overflow-hidden relative">
 
       {/* Animated background orbs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
@@ -373,7 +373,7 @@ const PortfolioBuilder: React.FC = () => {
                       Build a Portfolio
                       <br />
                       <motion.span
-                        className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-violet-500"
+                        className="text-[#1F8A4C]"
                         initial={{ backgroundPosition: '0%' }}
                         animate={{ backgroundPosition: ['0%', '100%', '0%'] }}
                         transition={{ duration: 5, repeat: Infinity, ease: 'linear' }}
@@ -604,8 +604,8 @@ const PortfolioBuilder: React.FC = () => {
                 </div>
 
                 <div className="relative overflow-hidden">
-                  <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#fafafa] to-transparent z-10 pointer-events-none" />
-                  <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#fafafa] to-transparent z-10 pointer-events-none" />
+                  <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#faf8f3] to-transparent z-10 pointer-events-none" />
+                  <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#faf8f3] to-transparent z-10 pointer-events-none" />
                   <motion.div
                     animate={{ x: ['0%', '-50%'] }}
                     transition={{ repeat: Infinity, duration: 28, ease: 'linear' }}
@@ -1360,7 +1360,7 @@ const PortfolioBuilder: React.FC = () => {
                     Use this template
                   </motion.button>
                   <motion.button
-                    whileHover={{ scale: 1.05, backgroundColor: '#f3f4f6' }}
+                    whileHover={{ scale: 1.05, backgroundColor: '#f4f1ea' }}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => setPreviewTemplate(null)}
                     className="p-2 rounded-xl text-gray-400 hover:text-gray-700 transition-colors duration-200"

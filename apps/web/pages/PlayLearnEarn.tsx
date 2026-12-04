@@ -36,7 +36,7 @@ const PlayLearnEarn: React.FC = () => {
   const displayFeatures = features.length > 0 ? features : fallbackFeatures;
 
   return (
-    <div className="pt-32 pb-24 px-6 bg-[#0F172A] min-h-screen relative overflow-hidden flex items-center justify-center">
+    <div className="pt-32 pb-24 px-6 bg-[#121212] min-h-screen relative overflow-hidden flex items-center justify-center">
       <div className="absolute inset-0 bg-grid-tech opacity-10"></div>
       <div className="max-w-7xl w-full mx-auto relative z-10">
         <header className="text-center mb-24">
@@ -66,7 +66,7 @@ const PlayLearnEarn: React.FC = () => {
                 <h3 className="text-2xl font-bold text-white mb-3 uppercase tracking-wide group-hover:text-[#1F8A4C] transition-colors">{card.title}</h3>
                 <div className="text-[#1F8A4C] font-mono font-bold text-lg mb-8 tracking-widest">{card.xp > 0 ? `${card.xp} XP` : 'LEVEL UP'}</div>
                 <p className="text-white/40 text-sm leading-relaxed mb-12 flex-grow">{card.description}</p>
-                <button className="w-full py-5 bg-white text-[#0F172A] font-bold text-[10px] uppercase tracking-[0.3em] rounded-xl hover:bg-[#1F8A4C] hover:text-white transition-all shadow-xl">Enter Arena</button>
+                <button className="w-full py-5 bg-white text-[#121212] font-bold text-[10px] uppercase tracking-[0.3em] rounded-xl hover:bg-[#1F8A4C] hover:text-white transition-all shadow-xl">Enter Arena</button>
               </motion.div>
             ))}
           </div>
@@ -82,7 +82,7 @@ const PlayLearnEarn: React.FC = () => {
               <p className="text-white/30 text-xs font-mono mt-2">TIME_REMAINING: {new Date(Date.UTC(0, 0, 0, 4, 22, 18)).toISOString().slice(11, 19)}</p>
             </div>
           </div>
-          <button className="px-12 py-5 bg-white text-[#0F172A] font-bold text-[10px] uppercase tracking-[0.3em] rounded-2xl hover:bg-[#1F8A4C] hover:text-white transition-all shadow-xl flex items-center gap-3">VIEW REWARDS <span className="text-lg">→</span></button>
+          <button className="px-12 py-5 bg-white text-[#121212] font-bold text-[10px] uppercase tracking-[0.3em] rounded-2xl hover:bg-[#1F8A4C] hover:text-white transition-all shadow-xl flex items-center gap-3">VIEW REWARDS <span className="text-lg">→</span></button>
         </motion.div>
       </div>
     </div>

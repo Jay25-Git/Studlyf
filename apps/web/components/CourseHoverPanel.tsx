@@ -66,7 +66,7 @@ const CourseHoverPanel: React.FC<CourseHoverPanelProps> = ({
                   <div className="text-xs font-black text-[#1F8A4C] uppercase tracking-[0.3em] mb-2">
                     {instructor}
                   </div>
-                  <h2 className="text-3xl font-black text-[#111827] tracking-tight mb-2">{course.title}</h2>
+                  <h2 className="text-3xl font-black text-[#121212] tracking-tight mb-2">{course.title}</h2>
                 </div>
                 <button
                   onClick={onClose}
@@ -98,7 +98,7 @@ const CourseHoverPanel: React.FC<CourseHoverPanelProps> = ({
                             />
                           ))}
                         </div>
-                        <span className="font-black text-sm text-[#111827]">{rating.toFixed(1)}</span>
+                        <span className="font-black text-sm text-[#121212]">{rating.toFixed(1)}</span>
                       </div>
                       <span className="text-xs text-gray-500">({reviews} reviews)</span>
                     </div>
@@ -108,7 +108,7 @@ const CourseHoverPanel: React.FC<CourseHoverPanelProps> = ({
                   <div className="text-right">
                     {price > 0 ? (
                       <>
-                        <div className="text-3xl font-black text-[#111827]">${price.toFixed(2)}</div>
+                        <div className="text-3xl font-black text-[#121212]">${price.toFixed(2)}</div>
                       </>
                     ) : (
                       <div className="text-2xl font-black text-[#1F8A4C]">FREE</div>
@@ -128,21 +128,21 @@ const CourseHoverPanel: React.FC<CourseHoverPanelProps> = ({
                     <div className="flex justify-center mb-2">
                       <Clock className="w-5 h-5 text-[#1F8A4C]" />
                     </div>
-                    <div className="text-xs font-black text-[#111827] uppercase tracking-wider">{totalHours}</div>
+                    <div className="text-xs font-black text-[#121212] uppercase tracking-wider">{totalHours}</div>
                     <div className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Duration</div>
                   </div>
                   <div className="text-center">
                     <div className="flex justify-center mb-2">
                       <BarChart3 className="w-5 h-5 text-[#1F8A4C]" />
                     </div>
-                    <div className="text-xs font-black text-[#111827] uppercase tracking-wider">{level}</div>
+                    <div className="text-xs font-black text-[#121212] uppercase tracking-wider">{level}</div>
                     <div className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Level</div>
                   </div>
                   <div className="text-center">
                     <div className="flex justify-center mb-2">
                       <Calendar className="w-5 h-5 text-[#1F8A4C]" />
                     </div>
-                    <div className="text-xs font-black text-[#111827] uppercase tracking-wider">Updated</div>
+                    <div className="text-xs font-black text-[#121212] uppercase tracking-wider">Updated</div>
                     <div className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">{lastUpdated}</div>
                   </div>
                 </div>
@@ -185,7 +185,7 @@ const CourseHoverPanel: React.FC<CourseHoverPanelProps> = ({
                   <button
                     onClick={onGoToCart}
                     disabled={loading}
-                    className="w-full py-4 bg-[#111827] text-white font-black text-sm uppercase tracking-[0.3em] rounded-xl hover:bg-[#1F2937] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-black/20"
+                    className="w-full py-4 bg-[#121212] text-white font-black text-sm uppercase tracking-[0.3em] rounded-xl hover:bg-[#1C1B19] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-black/20"
                   >
                     Go to Cart
                   </button>

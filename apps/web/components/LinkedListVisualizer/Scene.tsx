@@ -10,7 +10,7 @@ function SkyGradient() {
   const mesh = useRef<THREE.Mesh>(null);
   const shader = useMemo(() => ({
     uniforms: {
-      topColor: { value: new THREE.Color('#0a0a2e') },
+      topColor: { value: new THREE.Color('#0b0b0b') },
       bottomColor: { value: new THREE.Color('#121212') },
     },
     vertexShader: 'varying vec3 vWorldPosition; void main(){ vec4 wp=modelMatrix*vec4(position,1.0); vWorldPosition=wp.xyz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);} ',
@@ -46,7 +46,7 @@ export default function Scene({ nodes }: SceneProps) {
         <AnimatedBeam key={`beam-${node.id}`} fromX={startX + i * spacing} toX={startX + (i + 1) * spacing} />
       ))}
       {nodes.length > 0 && (
-        <Text position={[startX + nodes.length * spacing - spacing / 2 + 1.2, 1.5, 0]} fontSize={0.25} color="#ef4444" anchorX="center" anchorY="middle">NULL</Text>
+        <Text position={[startX + nodes.length * spacing - spacing / 2 + 1.2, 1.5, 0]} fontSize={0.25} color="#d13b29" anchorX="center" anchorY="middle">NULL</Text>
       )}
       <OrbitControls enablePan enableZoom enableRotate maxPolarAngle={Math.PI / 2.1} minDistance={5} maxDistance={35} />
     </Canvas>

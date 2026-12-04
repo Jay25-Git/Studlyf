@@ -19,7 +19,7 @@ const AssessmentIntro: React.FC = () => {
     const navigate = useNavigate();
 
     return (
-        <div className="pt-32 pb-24 px-6 bg-[#FAFAFA] min-h-screen relative overflow-hidden font-sans">
+        <div className="pt-32 pb-24 px-6 bg-[#FAF8F3] min-h-screen relative overflow-hidden font-sans">
             {/* Decorative background elements */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#1F8A4C]/5 rounded-full blur-[120px] -z-10 translate-x-1/2 -translate-y-1/2" />
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#1D74F2]/5 rounded-full blur-[100px] -z-10 -translate-x-1/2 translate-y-1/2" />
@@ -39,16 +39,16 @@ const AssessmentIntro: React.FC = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className="text-6xl sm:text-8xl font-black text-[#111827] mb-8 leading-[0.9] tracking-tighter uppercase italic"
+                        className="text-6xl sm:text-8xl font-black text-[#121212] mb-8 leading-[0.9] tracking-tighter uppercase italic"
                     >
-                        Measure What <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block">ACTUALLY MATTERS.</span>
+                        Measure What <br /><span className="inline-block text-[#1F8A4C]">ACTUALLY MATTERS.</span>
                     </motion.h1>
 
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
-                        className="text-xl text-[#6B7280] font-medium leading-relaxed max-w-2xl mx-auto"
+                        className="text-xl text-[#6B665D] font-medium leading-relaxed max-w-2xl mx-auto"
                     >
                         Standard MCQs are for memorization. Our adaptive audit isolates your architectural intuition and clinical engineering authority.
                     </motion.p>
@@ -58,7 +58,7 @@ const AssessmentIntro: React.FC = () => {
                     {/* Methodology Section */}
                     <div className="space-y-12">
                         <div className="space-y-4">
-                            <h2 className="text-4xl font-black text-gray-900 tracking-tighter uppercase">The <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block">Clinical</span> Edge.</h2>
+                            <h2 className="text-4xl font-black text-gray-900 tracking-tighter uppercase">The <span className="inline-block text-[#1F8A4C]">Clinical</span> Edge.</h2>
                             <div className="h-1 w-20 bg-[#1F8A4C] rounded-full" />
                         </div>
 
@@ -125,7 +125,7 @@ const AssessmentIntro: React.FC = () => {
                                 gap: 8px;
                                 width: 100%;
                                 padding: 24px 48px;
-                                background: #111827;
+                                background: #121212;
                                 color: #fff;
                                 font-weight: 900;
                                 font-size: 12px;
@@ -136,7 +136,7 @@ const AssessmentIntro: React.FC = () => {
                                 cursor: pointer;
                                 overflow: hidden;
                                 transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease, background 0.3s ease;
-                                box-shadow: 0 4px 20px rgba(17,24,39,0.4), 0 1px 0 rgba(255,255,255,0.12) inset;
+                                box-shadow: 0 4px 20px rgba(18, 18, 18,0.4), 0 1px 0 rgba(255,255,255,0.12) inset;
                             }
                             @media (min-width: 640px) {
                                 .as-btn {
@@ -200,7 +200,7 @@ const AssessmentIntro: React.FC = () => {
                         transition={{ delay: 0.5 }}
                         className="relative"
                     >
-                        <div className="bg-[#111827] rounded-[3rem] p-10 sm:p-14 text-white shadow-[0_50px_100px_-20px_rgba(0,0,0,0.4)] relative overflow-hidden border border-white/5">
+                        <div className="bg-[#121212] rounded-[3rem] p-10 sm:p-14 text-white shadow-[0_50px_100px_-20px_rgba(0,0,0,0.4)] relative overflow-hidden border border-white/5">
                             <div className="flex justify-between items-center mb-12">
                                 <div>
                                     <p className="text-[10px] font-black text-[#1F8A4C] uppercase tracking-[0.5em] mb-2">Sample Audit Report</p>
@@ -275,7 +275,7 @@ const AssessmentIntro: React.FC = () => {
                         { label: "Clinical Success", val: "92%" }
                     ].map((stat, i) => (
                         <div key={i}>
-                            <p className="text-2xl font-black text-[#111827]">{stat.val}</p>
+                            <p className="text-2xl font-black text-[#121212]">{stat.val}</p>
                             <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mt-1">{stat.label}</p>
                         </div>
                     ))}

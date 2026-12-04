@@ -53,7 +53,7 @@ export default function CertificateCard({
 
         <div className="absolute bottom-8 left-12 flex flex-col items-center">
           <div className="w-32 border-b border-slate-800 mb-1">
-            <div className="h-6 w-full opacity-60" style={{ backgroundImage: 'radial-gradient(circle at 10% 50%, transparent 20%, #1e293b 21%, #1e293b 34%, transparent 35%, transparent)' }} />
+            <div className="h-6 w-full opacity-60" style={{ backgroundImage: 'radial-gradient(circle at 10% 50%, transparent 20%, #1c1b19 21%, #1c1b19 34%, transparent 35%, transparent)' }} />
           </div>
           <p className="text-[8px] text-slate-500 uppercase tracking-wider">Event Organizer</p>
         </div>

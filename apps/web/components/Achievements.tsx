@@ -29,7 +29,7 @@ const Achievements = () => {
             <div className="max-w-7xl mx-auto">
                 {/* MNC Marquee */}
                 <div className="text-center mb-14">
-                    <h3 className="text-[#0F172A] font-poppins font-bold uppercase tracking-[0.4em] text-sm md:text-base leading-relaxed">
+                    <h3 className="text-[#121212] font-poppins font-bold uppercase tracking-[0.4em] text-sm md:text-base leading-relaxed">
                         Trusted by Top MNCs
                     </h3>
                 </div>

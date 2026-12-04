@@ -200,13 +200,13 @@ const VideoCard = ({ vid, onPlay, isHistory, onVideoError, highlight = '' }: { v
           alt={title || 'Video Thumbnail'} 
         />
       ) : (
-        <div className="w-full h-full bg-gradient-to-br from-[#121212] to-[#0A0A0F] flex items-center justify-center opacity-80 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105">
+        <div className="w-full h-full bg-gradient-to-br from-[#121212] to-[#0B0B0B] flex items-center justify-center opacity-80 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105">
            <Play className="w-8 h-8 text-white/10" />
         </div>
       )}
       
       {/* Shadow Gradients */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/20 to-transparent opacity-100 group-hover:opacity-90 transition-opacity" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/20 to-transparent opacity-100 group-hover:opacity-90 transition-opacity" />
       <div className="absolute inset-0 bg-[#1F8A4C]/20 mix-blend-screen opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       
       {/* Top Tag or Resume CTA */}
@@ -314,13 +314,13 @@ const ShortCard = ({ vid, onPlay, onVideoError, highlight = '' }: { vid: VideoIt
           alt={title || 'Short Thumbnail'} 
         />
       ) : (
-        <div className="w-full h-full bg-gradient-to-br from-[#121212] to-[#0A0A0F] flex items-center justify-center opacity-80 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105">
+        <div className="w-full h-full bg-gradient-to-br from-[#121212] to-[#0B0B0B] flex items-center justify-center opacity-80 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105">
            <Play className="w-8 h-8 text-white/10" />
         </div>
       )}
       
       {/* Shadow Gradients */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/40 to-transparent opacity-100 group-hover:opacity-90 transition-opacity" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent opacity-100 group-hover:opacity-90 transition-opacity" />
       <div className="absolute inset-0 bg-[#166B3A]/20 mix-blend-screen opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       
       {/* Top Tag Shorts Icon */}
@@ -846,7 +846,7 @@ const StudOTT: React.FC = () => {
               >
                 <div className="perspective-1000 w-full h-full">
                   <div 
-                    className="relative w-full aspect-video sm:aspect-[16/10] lg:aspect-[16/9] rounded-[2rem] overflow-hidden shadow-[0_20px_60px_rgba(31, 138, 76,0.18)] border border-[#ECE7DC] group cursor-pointer transform-gpu hover:rotate-y-[-2deg] hover:rotate-x-[2deg] transition-all duration-700 bg-[#0A0A0F]" 
+                    className="relative w-full aspect-video sm:aspect-[16/10] lg:aspect-[16/9] rounded-[2rem] overflow-hidden shadow-[0_20px_60px_rgba(31, 138, 76,0.18)] border border-[#ECE7DC] group cursor-pointer transform-gpu hover:rotate-y-[-2deg] hover:rotate-x-[2deg] transition-all duration-700 bg-[#0B0B0B]" 
                     onClick={() => handleVideoOpen(heroVideo, heroVideo.title || '', heroVideo.subtitle || '')}
                   >
                     <img 

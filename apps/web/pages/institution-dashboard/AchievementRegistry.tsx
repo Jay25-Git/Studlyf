@@ -291,7 +291,7 @@ export default function AchievementRegistry() {
       ];
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] p-4 sm:p-8 font-sans text-slate-800">
+    <div className="min-h-screen bg-[#faf8f3] p-4 sm:p-8 font-sans text-slate-800">
       {/* Header Section */}
       <div className="flex flex-col sm:flex-row justify-between items-start mb-8 gap-4">
         <div>

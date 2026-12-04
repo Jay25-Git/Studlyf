@@ -217,7 +217,7 @@ export function SlidingLogoMarquee({
             >
                 {showGridBackground && (
                     <div className="absolute inset-0 pointer-events-none opacity-5">
-                        <div className="h-full w-full bg-[radial-gradient(#4b5563_1px,transparent_1px)]
+                        <div className="h-full w-full bg-[radial-gradient(#5e5b55_1px,transparent_1px)]
              [background-size:16px_16px]"/>
                     </div>
                 )}
