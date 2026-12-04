@@ -1,0 +1,38 @@
+/* Judge portal dark mode: ink background, paper text, same green / yellow / red accents.
+   The pages use fixed paper-theme utility classes, so dark mode remaps them here. */
+[data-judge-theme="dark"] { color-scheme: dark; background-color: #0B0B0B !important; color: #F4F1EA; }
+
+/* surfaces */
+[data-judge-theme="dark"] [class~="bg-[#F4F1EA]"] { background-color: #0B0B0B; }
+[data-judge-theme="dark"] [class~="bg-[#FFFDF8]"] { background-color: #161616; }
+[data-judge-theme="dark"] [class~="bg-[#121212]"] { background-color: #262626; }
+[data-judge-theme="dark"] [class*=" bg-[#121212]/"],
+[data-judge-theme="dark"] [class^="bg-[#121212]/"] { background-color: rgba(255, 255, 255, 0.05); }
+[data-judge-theme="dark"] [class*="hover:bg-[#121212]/"]:hover { background-color: rgba(255, 255, 255, 0.09); }
+[data-judge-theme="dark"] [class*="border-[#121212]"] { border-color: rgba(255, 255, 255, 0.1); }
+[data-judge-theme="dark"] [class*="hover:border-[#121212]"]:hover { border-color: rgba(255, 255, 255, 0.2); }
+[data-judge-theme="dark"] [class*="bg-[#121212]/[0.08]"].h-px { background-color: rgba(255, 255, 255, 0.1); }
+
+/* text */
+[data-judge-theme="dark"] [class~="text-[#121212]"],
+[data-judge-theme="dark"] [class*="hover:text-[#121212]"]:hover { color: #F4F1EA; }
+[data-judge-theme="dark"] .text-slate-700 { color: #DDD6C8; }
+[data-judge-theme="dark"] .text-slate-600,
+[data-judge-theme="dark"] [class~="text-[#6B665D]"] { color: #C3BCB0; }
+[data-judge-theme="dark"] .text-slate-500 { color: #A9A296; }
+[data-judge-theme="dark"] input::placeholder { color: #7D776C; }
+[data-judge-theme="dark"] .text-emerald-700,
+[data-judge-theme="dark"] .text-blue-700,
+[data-judge-theme="dark"] .text-violet-700,
+[data-judge-theme="dark"] .text-pink-700 { color: #2FD47A; }
+[data-judge-theme="dark"] .text-amber-700,
+[data-judge-theme="dark"] .text-amber-800,
+[data-judge-theme="dark"] .text-yellow-700 { color: #FFE24D; }
+[data-judge-theme="dark"] .text-red-700 { color: #FF7A66; }
+[data-judge-theme="dark"] [class~="text-[#1F8A4C]"] { color: #2FD47A; }
+
+/* tinted chips stay readable on ink */
+[data-judge-theme="dark"] [class~="bg-[#DCEFE2]"] { background-color: rgba(47, 212, 122, 0.16); }
+[data-judge-theme="dark"] [class~="text-[#166B3A]"] { color: #2FD47A; }
+[data-judge-theme="dark"] [class~="text-[#B83222]"],
+[data-judge-theme="dark"] [class*="hover:text-[#B83222]"]:hover { color: #FF7A66; }
