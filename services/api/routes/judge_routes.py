@@ -20,9 +20,12 @@ def _is_admin(user: dict) -> bool:
 
 
 def _require_organizer(user: dict) -> str:
-    """Judges are managed by organizers (institution role) or admins. Returns the caller's institution id."""
+    """Judges are managed by organizers (institution role), admins, or a student host (their personal
+    hosting workspace). Returns the caller's workspace id."""
     if _is_admin(user):
         return str(user.get("institution_id") or "")
+    if str(user.get("role") or "").lower() != "institution" and user.get("host_workspace_id"):
+        return str(user["host_workspace_id"])
     if str(user.get("role") or "").lower() != "institution" or not user.get("institution_id"):
         raise HTTPException(status_code=403, detail="Only organizers can manage judges")
     return str(user["institution_id"])

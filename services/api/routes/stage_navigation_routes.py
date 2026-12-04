@@ -552,8 +552,9 @@ async def list_event_submissions(
     from db import submission_data_col, events_col
     
     # Verify user is event owner
+    from auth_institution import user_manages_institution
     event = await events_col.find_one({"_id": ObjectId(event_id)})
-    if not event or str(event.get("institution_id")) != str(user.get("institution_id")):
+    if not event or not user_manages_institution(user, event.get("institution_id")):
         raise HTTPException(status_code=403, detail="You don't have permission to view this event's submissions")
     
     # Get all submissions

@@ -7,6 +7,7 @@ import {
   Chip, CopyButton, Countdown, ErrorNote, Field, fmtDate, Label, Loading, Note, parseDate, Row, Shell, useAction, useNow, parseStageDate, fmtStageDate } from './ui';
 import { Item, Stamp } from '../components/receipt';
 import { EventPass, Leaderboard, Podium, ProgressReceipt, ShareCert } from '../components/receipt/hack';
+import { HostBadge } from './trust';
 
 type TeamMe = { participant?: any; team?: any } | null;
 type Sub = { status: string; data: Record<string, any> | null; submitted_at?: string; can_edit?: boolean } | null;
@@ -103,6 +104,7 @@ export default function BuilderHack() {
         <div className="min-w-0">
           <p className="r-eyebrow">Hackathon{event.organisation ? ` · ${event.organisation}` : ''}</p>
           <h1 className="r-display mt-4 text-[clamp(2.4rem,6.4vw,5.4rem)] [overflow-wrap:anywhere]">{event.title}</h1>
+          <div className="mt-4"><HostBadge eventId={String(id)} organisation={event.organisation} /></div>
           {event.description && <p className="r-lede mt-5" style={{ whiteSpace: 'pre-line' }}>{event.description}</p>}
           <div className="mt-5 flex flex-wrap items-center gap-2">
             {status}

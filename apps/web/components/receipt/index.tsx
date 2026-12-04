@@ -120,7 +120,7 @@ export const SECTIONS: Section[] = [
     scribble: 'where receipts get printed',
     links: [
       { label: 'Live hackathons', to: '/h', note: 'Register and team up' },
-      { label: 'Host a hackathon', to: '/h/host', note: 'For colleges and companies' },
+      { label: 'Host a hackathon', to: '/h/host', note: 'Free for students, clubs and colleges' },
       { label: 'Verify a certificate', to: '/verify', note: 'Check any STUDLYF result' },
     ] },
   { id: 'opportunities', no: '04', label: 'Opportunities', to: '/opportunities', hl: 'var(--r-hl-pink)',

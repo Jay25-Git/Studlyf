@@ -251,3 +251,7 @@
 /* Gazette touches: serif accents and offset-shadow buttons */
 
 .sl .display, .sl .h1, .sl .h2, .sl .h3, .sl .num, .sl .logo, .sl .sl-section, .sl .stamp, .sl .count-big b { font-weight: 900; font-stretch: 112%; letter-spacing: -.02em; }
+
+/* A button that reads as an inline text link (trust panel, report) */
+.sl .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--green, #157A45); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.sl .linkish:hover { opacity: .8; }

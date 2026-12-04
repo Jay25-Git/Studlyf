@@ -986,6 +986,8 @@ app.include_router(builder_dashboard_routes.router)
 app.include_router(project_contribution_routes.router)
 app.include_router(organizer_approval_routes.router)
 app.include_router(organizer_results_routes.router)
+from routes import student_host_routes
+app.include_router(student_host_routes.router)
 
 
 

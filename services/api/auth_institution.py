@@ -49,6 +49,8 @@ async def get_auth_user(
         user = await users_col.find_one({"user_id": uid})
         if user:
             payload["institution_id"] = user.get("institution_id")
+            # A student who hosts hackathons gets a personal organiser workspace (see student_host_routes)
+            payload["host_workspace_id"] = user.get("host_workspace_id")
             payload["role"] = user.get("role") or payload.get("role")
             payload["email"] = user.get("email") or payload.get("sub")
             
@@ -79,14 +81,34 @@ def _is_admin(role: Optional[str]) -> bool:
     return str(role or "").lower() in ("admin", "super_admin")
 
 
+def is_student_host_of(user: dict, institution_id: Optional[str]) -> bool:
+    """True when a (non-organizer) user owns this personal hosting workspace."""
+    ws = str(user.get("host_workspace_id") or "")
+    return bool(ws) and bool(institution_id) and ws == str(institution_id)
+
+
+def user_manages_institution(user: dict, institution_id: Optional[str]) -> bool:
+    """Admin, the workspace's organizer, or the student who owns this personal hosting workspace."""
+    if _is_admin(user.get("role")):
+        return True
+    if not institution_id:
+        return False
+    if str(user.get("role") or "").lower() == "institution" and str(user.get("institution_id") or "") == str(institution_id):
+        return True
+    return is_student_host_of(user, institution_id)
+
+
 def assert_institution_scope(institution_id: Optional[str], user: dict) -> None:
-    """Caller must hold institution role and matching institution_id (or be admin)."""
+    """Caller must hold institution role and matching institution_id (or be admin), or be the
+    student who owns this personal hosting workspace."""
     if not institution_id:
         logger.warning("assert_institution_scope failed: institution_id is missing")
         raise HTTPException(status_code=400, detail="institution_id is required")
 
     role = user.get("role") or ""
     if _is_admin(role):
+        return
+    if is_student_host_of(user, institution_id):
         return
 
     if str(role).lower() != "institution":
@@ -122,6 +144,8 @@ async def assert_institution_owns_event(event_id: str, user: dict) -> dict:
 
     role = user.get("role") or ""
     if _is_admin(role):
+        return ev
+    if is_student_host_of(user, ev.get("institution_id")):
         return ev
 
     if str(role).lower() != "institution":

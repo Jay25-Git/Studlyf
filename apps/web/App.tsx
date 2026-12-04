@@ -92,6 +92,8 @@ const HackBuilder = lazy(() => import('./hack/BuilderHack'));
 const HackHostHome = lazy(() => import('./hack/Host').then((m) => ({ default: m.HostHome })));
 const HackHostNew = lazy(() => import('./hack/Host').then((m) => ({ default: m.HostNew })));
 const HackHostManage = lazy(() => import('./hack/Host').then((m) => ({ default: m.HostManage })));
+const HackEndorse = lazy(() => import('./hack/trust').then((m) => ({ default: m.EndorsePage })));
+const HackAdminReviews = lazy(() => import('./hack/trust').then((m) => ({ default: m.AdminReviews })));
 const HackJudge = lazy(() => import('./hack/Judge'));
 const EventPackagePage = lazy(() => import('./pages/events/EventPackagePage'));
 const EventQuizPage = lazy(() => import('./pages/events/EventQuizPage'));
@@ -491,6 +493,8 @@ const App: React.FC = () => {
             <Route path="/h/host/new" element={<HackHostNew />} />
             <Route path="/h/host/:id" element={<HackHostManage />} />
             <Route path="/h/judge" element={<HackJudge />} />
+            <Route path="/h/endorse/:token" element={<HackEndorse />} />
+            <Route path="/h/admin/reviews" element={<HackAdminReviews />} />
             <Route path="/h/results/:id" element={<HackResults />} />
             <Route path="/h/:id" element={<HackBuilder />} />
             <Route path="/verify" element={<HackVerify />} />
