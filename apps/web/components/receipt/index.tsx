@@ -238,30 +238,36 @@ export function Bill({ sections = SECTIONS }: { sections?: Section[] }) {
 
 /* ── Footer ─────────────────────────────────────────────── */
 
+const FOOTER_COLS: { title: string; links: [string, string][] }[] = [
+  { title: 'Learn', links: [['Career roadmaps', '/roadmaps'], ['STUDHub', '/studhub'], ['Skill assessment', '/learn/assessment-intro'], ['Resume builder', '/job-prep/resume-builder'], ['Portfolio', '/job-prep/portfolio']] },
+  { title: 'Hackathons', links: [['Live hackathons', '/h'], ['Host a hackathon', '/h/host'], ['Verify a certificate', '/verify']] },
+  { title: 'Opportunities', links: [['Jobs & internships', '/opportunities'], ['My applications', '/opportunities/my-applications'], ['Scholarships', '/scholarships'], ['Student discounts', '/student-discounts']] },
+  { title: 'Company', links: [['About', '/about'], ['Community', '/community'], ['STUDOTT', '/studott'], ['Privacy policy', '/privacy'], ['Terms of service', '/terms']] },
+];
+
 export function ReceiptFooter() {
   return (
     <footer className="r-foot isolate">
       <FooterCubes tone="dark" />
       <div className="r-wrap">
-        <p className="r-foot-word"><Wordmark /></p>
-        <p className="r-foot-thanks">Thank you for building with us · Keep your receipts</p>
-        <div className="r-foot-cols">
-          {SECTIONS.slice(0, 4).map((s) => (
-            <div key={s.id}>
-              <h4>{s.no} · {s.label}</h4>
-              {s.links.slice(0, 5).map((l) => <Link key={l.to} to={l.to}>{l.label}</Link>)}
-            </div>
-          ))}
-          <div>
-            <h4>05 · More</h4>
-            {[['Community', '/community'], ['STUDOTT', '/studott'], ['About', '/about'], ['Privacy', '/privacy'], ['Terms', '/terms']].map(([l, t]) => <Link key={t} to={t}>{l}</Link>)}
+        <div className="r-foot-top">
+          <div className="r-foot-brand">
+            <Link to="/" className="r-foot-logo" aria-label="STUDLYF home"><Wordmark /></Link>
+            <p>© {new Date().getFullYear()} STUDLYF. All rights reserved.</p>
+            <a href="mailto:support@studlyf.com">support@studlyf.com</a>
           </div>
-        </div>
-        <div className="r-foot-base">
-          <span>© {new Date().getFullYear()} STUDLYF · Receipts, not resumes</span>
-          <a href="mailto:support@studlyf.com" className="hover:underline">support@studlyf.com</a>
+          <nav className="r-foot-cols" aria-label="Footer">
+            {FOOTER_COLS.map((c) => (
+              <div key={c.title}>
+                <h4>{c.title}</h4>
+                {c.links.map(([label, to]) => <Link key={to} to={to}>{label}</Link>)}
+              </div>
+            ))}
+          </nav>
         </div>
       </div>
+      {/* the big faded wordmark along the bottom */}
+      <p className="r-foot-giant" aria-hidden="true">studlyf</p>
     </footer>
   );
 }
