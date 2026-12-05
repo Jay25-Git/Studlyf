@@ -82,3 +82,11 @@
   --ds-ink: #F4F1EA !important;
   --ds-ink-foreground: #121212 !important;
 }
+
+/* light paper gradients (insight banners on Analytics, Hiring, Mock Interviews, Opportunities) */
+[data-portal-theme="dark"] [class~="from-[#F4F1EA]"],
+[data-portal-theme="dark"] [class~="from-white"],
+[data-portal-theme="dark"] [class~="from-slate-50"] { --tw-gradient-from: #1C1C1C !important; }
+[data-portal-theme="dark"] [class~="to-white"],
+[data-portal-theme="dark"] [class~="to-[#F4F1EA]"],
+[data-portal-theme="dark"] [class~="to-slate-50"] { --tw-gradient-to: #141414 !important; }
