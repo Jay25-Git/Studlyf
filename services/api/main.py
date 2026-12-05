@@ -7206,6 +7206,9 @@ async def login(credentials: UserLogin, request: Request):
             and not bool(user.get("email_verified"))):
         raise HTTPException(status_code=403, detail="Please verify your email before signing in")
     
+    # No earlier sign-in on record: the web app greets the person with "welcome {name}"
+    first_login = not user.get("last_login_at")
+
     # Record Login Timestamp (Required by Spec)
     login_time = datetime.now(timezone.utc).isoformat()
     await users_col.update_one(
@@ -7258,7 +7261,8 @@ async def login(credentials: UserLogin, request: Request):
              "college_name": user.get("college_name"),
              "graduation_year": user.get("graduation_year"),
              "status": user.get("status"),
-             "last_login": login_time
+             "last_login": login_time,
+             "first_login": first_login,
          }
     }
     # Also set an HTTP-only cookie so that credentials:'include' requests work

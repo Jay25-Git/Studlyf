@@ -10,7 +10,8 @@ import ErrorBoundary from './components/ErrorBoundary';
 
 // Lazy-loaded components (code-split)
 const RightHoverPanel = lazy(() => import('./components/RightHoverPanel'));
-const SplashScreen = lazy(() => import('./components/SplashScreen'));
+const HelloSplash = lazy(() => import('./components/hello/HelloSplash'));
+const WelcomeGate = lazy(() => import('./components/hello/WelcomeOverlay'));
 const RoleFixer = lazy(() => import('./RoleFixer'));
 
 import { AuthProvider, useAuth } from './AuthContext';
@@ -642,13 +643,12 @@ const App: React.FC = () => {
 };
 
 const AppWrapper: React.FC = () => {
-  // The splash screen used to hold every first visit for 2 seconds; pages now open immediately
+  // "hello" greets the first open of each browser session (any click or key skips it)
   const [showSplash, setShowSplash] = useState<boolean>(() => {
-    return false;
     try {
       // The hackathon area (/h, /verify) opens straight away: people arrive from shared links
       const hash = window.location.hash || '';
-      if (!hash || hash === '#/' || /^#\/(h(\/|$|\?)|verify)/.test(hash)) return false;
+      if (/^#\/(h(\/|$|\?)|verify)/.test(hash)) return false;
       return sessionStorage.getItem('studlyf_splash_shown') !== '1';
     } catch (e) {
       return true;
@@ -669,9 +669,12 @@ const AppWrapper: React.FC = () => {
               <ScrollToTop />
               <Suspense fallback={null}>
                 {showSplash ? (
-                  <SplashScreen duration={2000} onFinish={handleSplashFinish} />
+                  <HelloSplash onFinish={handleSplashFinish} />
                 ) : (
-                  <App />
+                  <>
+                    <App />
+                    <Suspense fallback={null}><WelcomeGate /></Suspense>
+                  </>
                 )}
               </Suspense>
             </DashboardDataProvider>
