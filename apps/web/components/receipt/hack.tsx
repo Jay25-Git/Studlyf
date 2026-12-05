@@ -2,14 +2,14 @@
  * Hackathon pieces in the "Receipt" language: admission tickets, the event pass,
  * the progress receipt, the podium + leaderboard, and certificate receipts.
  */
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Stage, stageEnd, STAGE_TYPES } from '../../hack/api';
 import { fmtStageDate, parseStageDate, useNow } from '../../hack/ui';
 import { Item, Stamp } from './index';
 
 export type HackEvent = {
-  _id: string; title: string; organisation?: string; description?: string; stages?: Stage[];
+  _id: string; title: string; organisation?: string; description?: string; stages?: Stage[]; logo_url?: string;
   created_at?: string; opportunityType?: string; category?: string;
   participationType?: string; minTeamSize?: any; maxTeamSize?: any; judging_criteria?: { name: string }[];
 };
@@ -24,16 +24,58 @@ export function deadlineOf(e: HackEvent, now = Date.now()) {
   return { end, open, daysLeft, hoursLeft, label: fmtStageDate(stageEnd(sub)) };
 }
 
+/** Mouse-follow 3D tilt: sets --rx/--ry (rotation) and --gx/--gy (glare spot) on the element. */
+function useTilt<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const still = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const set = (rx: number, ry: number, gx = 50, gy = 50) => {
+    const s = ref.current?.style;
+    if (!s) return;
+    s.setProperty('--rx', `${rx}deg`); s.setProperty('--ry', `${ry}deg`);
+    s.setProperty('--gx', `${gx}%`); s.setProperty('--gy', `${gy}%`);
+  };
+  return {
+    ref,
+    onPointerMove: (e: React.PointerEvent<T>) => {
+      if (still || e.pointerType !== 'mouse' || !ref.current) return;
+      const r = ref.current.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      set((0.5 - y) * 16, (x - 0.5) * 14, x * 100, y * 100);
+    },
+    onPointerLeave: () => set(0, 0),
+  };
+}
+
+/** Organizer's logo in a tile; their initials when there's no logo (or it fails to load). */
+function OrgLogo({ name, src }: { name: string; src?: string }) {
+  const [broken, setBroken] = useState(false);
+  const initials = name.split(/\s+/).filter((w) => /^[A-Za-z0-9]/.test(w) && !/^(of|the|and|&)$/i.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+  return (
+    <span className="logo" aria-hidden="true">
+      {src && !broken ? <img src={src} alt="" loading="lazy" onError={() => setBroken(true)} /> : <b>{initials || '★'}</b>}
+    </span>
+  );
+}
+
 /** Admission-ticket card for one hackathon. */
 export function HackTicket({ event }: { event: HackEvent }) {
   const { end, open, daysLeft, hoursLeft, label } = deadlineOf(event);
   const urgent = open && hoursLeft !== null && hoursLeft <= 48;
+  const tilt = useTilt<HTMLAnchorElement>();
+  const org = event.organisation || 'STUDLYF';
   return (
-    <Link to={`/h/${event._id}`} className={`r-ticket ${open ? '' : 'closed'} ${urgent ? 'urgent' : ''}`}>
+    <Link to={`/h/${event._id}`} {...tilt} className={`r-ticket ${open ? '' : 'closed'} ${urgent ? 'urgent' : ''}`}>
+      <span className="glare" aria-hidden="true" />
       <div className="main">
-        <span className="r-mono text-[#4A4741]">Admit one · Hackathon</span>
+        <div className="host">
+          <OrgLogo name={org} src={event.logo_url} />
+          <span className="host-text">
+            <span className="r-mono text-[#4A4741]">Admit one · Hackathon</span>
+            <span className="host-name">{org}</span>
+          </span>
+        </div>
         <h4>{event.title}</h4>
-        <span className="org">{event.organisation || 'STUDLYF'}{end ? ` · ${open ? 'closes' : 'closed'} ${label}` : ''}</span>
+        <span className="org">{end ? `${open ? 'Closes' : 'Closed'} ${label}` : 'Open, no deadline'}</span>
       </div>
       <div className="stub">
         {!open ? <><b>—</b><span>closed</span></>

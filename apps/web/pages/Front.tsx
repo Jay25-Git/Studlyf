@@ -5,9 +5,9 @@
  */
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { api, Stage, stageEnd, STAGE_TYPES } from '../hack/api';
-import { fmtStageDate, parseStageDate } from '../hack/ui';
+import { api, Stage } from '../hack/api';
 import { Bill, Item, Reveal, Stamp, useIdlePrefetch, useInView } from '../components/receipt';
+import { HackTicket } from '../components/receipt/hack';
 import { ShredderStory } from '../components/stories/ShredderStory';
 import { BoardStory } from '../components/stories/BoardStory';
 import { useAuth } from '../AuthContext';
@@ -91,22 +91,7 @@ function Tickets() {
     <div className="r-tickets">
       {(events || Array.from({ length: 2 }, () => null)).map((e, i) => {
         if (!e) return <div key={i} className="r-ticket animate-pulse" aria-hidden="true" />;
-        const sub = (e.stages || []).find((s) => String(s.type).toUpperCase() === STAGE_TYPES.submission);
-        const end = parseStageDate(stageEnd(sub));
-        const open = !end || end.getTime() > Date.now();
-        const days = end ? Math.max(0, Math.ceil((end.getTime() - Date.now()) / 86400000)) : null;
-        return (
-          <Link key={e._id} to={`/h/${e._id}`} className={`r-ticket ${open ? '' : 'closed'}`}>
-            <div className="main">
-              <span className="r-mono text-[#4A4741]">Admit one · Hackathon</span>
-              <h4>{e.title}</h4>
-              <span className="org">{e.organisation || 'STUDLYF'}{end ? ` · ${open ? 'closes' : 'closed'} ${fmtStageDate(stageEnd(sub))}` : ''}</span>
-            </div>
-            <div className="stub">
-              {open ? (days !== null ? <><b>{days}</b><span>{days === 1 ? 'day left' : 'days left'}</span></> : <><b>OPEN</b><span>no deadline</span></>) : <><b>—</b><span>closed</span></>}
-            </div>
-          </Link>
-        );
+        return <HackTicket key={e._id} event={e} />;
       })}
     </div>
   );
