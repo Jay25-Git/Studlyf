@@ -6,6 +6,8 @@ import Fuse from 'fuse.js';
 import { useAuth } from '../AuthContext';
 import { StudottIntro } from '../components/receipt/StudottIntro';
 import { StudottMark } from '../components/receipt/StudottMark';
+import { HoverRail, THEMES } from '../components/portal/PortalSidebar';
+import { SidebarItem, SidebarNav, SidebarSection, useSidebar } from '../components/ui/sidebar';
 
 const getYouTubeId = (url: string) => {
   const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
@@ -36,6 +38,16 @@ const isYouTubeStandIn = (img: HTMLImageElement) => /img\.youtube\.com|ytimg\.co
 const getYouTubeThumbnail = (url: string) => {
   const id = getYouTubeId(url);
   return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : '';
+};
+
+/** STUDOTT logo in the sidebar header: the ticket mark on the rail, the full wordmark when open. */
+const StudottBrand = ({ onHome }: { onHome: () => void }) => {
+  const { collapsed } = useSidebar();
+  return (
+    <button type="button" onClick={onHome} aria-label="STUDLYF home" className="flex min-w-0 items-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#1F8A4C]/50">
+      <StudottMark compact={collapsed} size="sm" />
+    </button>
+  );
 };
 
 const SIDEBAR_ITEMS = [
@@ -636,32 +648,28 @@ const StudOTT: React.FC = () => {
         )}
       </AnimatePresence>
 
-      <aside className="hidden md:flex flex-col w-20 xl:w-64 h-full border-r border-[#ECE7DC] bg-white/80 backdrop-blur-3xl z-40 pt-[104px] pb-8 shrink-0 transition-all duration-500">
-        <div className="px-6 mb-12 flex justify-center xl:justify-start cursor-pointer" role="button" tabIndex={0} aria-label="STUDLYF home"
-          onClick={() => navigate('/')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate('/'); } }}>
-          <span className="xl:hidden"><StudottMark compact /></span>
-          <span className="hidden xl:inline-flex"><StudottMark /></span>
-        </div>
-        
-        <nav className="flex-1 flex flex-col gap-2 px-3">
-          {SIDEBAR_ITEMS.map((item) => {
-            const isActive = activeMenu === item.id;
-            return (
-              <button 
+      <HoverRail
+        label="STUDOTT categories"
+        theme={THEMES.light}
+        pinKey="studlyf_studott_sidebar_pinned"
+        panelClassName="pt-[88px] sm:pt-[104px] bg-[#FFFDF8]"
+        brand={<StudottBrand onHome={() => navigate('/')} />}
+      >
+        <SidebarNav className="no-scrollbar">
+          <SidebarSection>
+            {SIDEBAR_ITEMS.map((item) => (
+              <SidebarItem
                 key={item.id}
+                icon={<item.icon className="size-[18px]" strokeWidth={1.75} />}
+                active={activeMenu === item.id}
                 onClick={() => setActiveMenu(item.id)}
-                className={`flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-300 group relative ${isActive ? 'bg-[#1F8A4C]/10 text-[#1F8A4C]' : 'text-slate-500 hover:bg-[#F4F1EA] hover:text-[#121212]'}`}
               >
-                <item.icon className={`w-5 h-5 shrink-0 transition-colors ${isActive ? 'text-[#1F8A4C]' : 'group-hover:text-[#1F8A4C]'}`} />
-                <span className={`hidden xl:block text-sm font-bold tracking-wide transition-colors ${isActive ? 'text-[#1F8A4C]' : 'text-slate-600 group-hover:text-[#121212]'}`}>{item.label}</span>
-                {isActive && (
-                  <motion.div layoutId="activeNavIndicator" className="absolute left-0 w-1 h-6 bg-[#1F8A4C] rounded-r-full shadow-[0_0_10px_#1F8A4C]" />
-                )}
-              </button>
-            )
-          })}
-        </nav>
-      </aside>
+                {item.label}
+              </SidebarItem>
+            ))}
+          </SidebarSection>
+        </SidebarNav>
+      </HoverRail>
 
       <main className="flex-1 w-full relative z-10 overflow-y-auto h-full custom-scrollbar pt-[88px] sm:pt-[104px] pb-16">
         

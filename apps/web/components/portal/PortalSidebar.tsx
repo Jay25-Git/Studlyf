@@ -45,7 +45,7 @@ export interface PortalSidebarProps {
 }
 
 /** STUDLYF paper / ink / green values for the sidebar's tokens, per mode. */
-const THEMES: Record<PortalTheme, React.CSSProperties> = {
+export const THEMES: Record<PortalTheme, React.CSSProperties> = {
     light: {
         '--background': '#FFFDF8',
         '--foreground': '#121212',
@@ -72,13 +72,13 @@ const RAIL = 68;
 const OPEN = 248;
 const PIN_KEY = 'studlyf_portal_sidebar_pinned';
 
-function usePinned(): [boolean, (v: boolean) => void] {
+function usePinned(key: string): [boolean, (v: boolean) => void] {
     const [pinned, setPinnedState] = useState(() => {
-        try { return localStorage.getItem(PIN_KEY) === '1'; } catch { return false; }
+        try { return localStorage.getItem(key) === '1'; } catch { return false; }
     });
     const setPinned = (v: boolean) => {
         setPinnedState(v);
-        try { localStorage.setItem(PIN_KEY, v ? '1' : '0'); } catch { /* private mode */ }
+        try { localStorage.setItem(key, v ? '1' : '0'); } catch { /* private mode */ }
     };
     return [pinned, setPinned];
 }
@@ -98,6 +98,68 @@ function PinButton({ pinned, onToggle }: { pinned: boolean; onToggle: () => void
         >
             <Icon className="size-4" stroke={1.75} />
         </button>
+    );
+}
+
+export interface HoverRailProps {
+    /** Accessible name for the navigation landmark. */
+    label: string;
+    /** Sidebar colour tokens (one of THEMES). */
+    theme: React.CSSProperties;
+    /** Header content; read useSidebar().collapsed to switch between rail and open forms. */
+    brand: React.ReactNode;
+    /** localStorage key for the pin, so each area remembers its own choice. */
+    pinKey?: string;
+    /** Extra classes for the positioned panel, e.g. a top offset under a fixed site bar. */
+    panelClassName?: string;
+    children: React.ReactNode;
+}
+
+/**
+ * Desktop icon rail that opens on hover or keyboard focus. Unpinned, it opens over the
+ * page so the content never jumps; pinned, it takes its full width.
+ */
+export function HoverRail({ label, theme, brand, pinKey = PIN_KEY, panelClassName = '', children }: HoverRailProps) {
+    const [pinned, setPinned] = usePinned(pinKey);
+    const [hovered, setHovered] = useState(false);
+    const reduceMotion = useReducedMotion();
+    const expanded = pinned || hovered;
+
+    return (
+        <div
+            className="relative hidden md:block h-full shrink-0"
+            style={{
+                width: pinned ? OPEN : RAIL,
+                transition: reduceMotion ? 'none' : 'width 240ms cubic-bezier(0.23,1,0.32,1)',
+            }}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            onFocus={(e) => { if (e.target.matches(':focus-visible')) setHovered(true); }}
+            onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHovered(false); }}
+        >
+            <div
+                className={`absolute inset-y-0 left-0 z-40 ${panelClassName}`}
+                style={{
+                    boxShadow: expanded && !pinned ? '12px 0 32px -16px rgba(18,18,18,0.35)' : 'none',
+                    transition: reduceMotion ? 'none' : 'box-shadow 240ms ease',
+                }}
+            >
+                <Sidebar
+                    variant="collapsible"
+                    collapsed={!expanded}
+                    width={OPEN}
+                    collapsedWidth={RAIL}
+                    aria-label={label}
+                    style={theme}
+                >
+                    <SidebarHeader>
+                        {brand}
+                        <PinButton pinned={pinned} onToggle={() => setPinned(!pinned)} />
+                    </SidebarHeader>
+                    {children}
+                </Sidebar>
+            </div>
+        </div>
     );
 }
 
@@ -227,10 +289,6 @@ export function PortalSidebar({ title, icon, sections, label }: PortalSidebarPro
     const { pathname } = useLocation();
     const [mobileOpen, setMobileOpen] = useState(false);
     const [theme] = usePortalTheme();
-    const [pinned, setPinned] = usePinned();
-    const [hovered, setHovered] = useState(false);
-    const reduceMotion = useReducedMotion();
-    const expanded = pinned || hovered;
 
     useEffect(() => { setMobileOpen(false); }, [pathname]);
 
@@ -297,41 +355,11 @@ export function PortalSidebar({ title, icon, sections, label }: PortalSidebarPro
                 </Sidebar>
             </div>
 
-            {/* Desktop: icon rail that opens on hover or keyboard focus. Unpinned, it opens
-                over the page so the content never jumps; pinned, it takes its full width. */}
-            <div
-                className="relative hidden md:block h-screen shrink-0"
-                style={{
-                    width: pinned ? OPEN : RAIL,
-                    transition: reduceMotion ? 'none' : 'width 240ms cubic-bezier(0.23,1,0.32,1)',
-                }}
-                onMouseEnter={() => setHovered(true)}
-                onMouseLeave={() => setHovered(false)}
-                onFocus={(e) => { if (e.target.matches(':focus-visible')) setHovered(true); }}
-                onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHovered(false); }}
-            >
-                <div
-                    className="absolute inset-y-0 left-0 z-40 h-full"
-                    style={{
-                        boxShadow: expanded && !pinned ? '12px 0 32px -16px rgba(18,18,18,0.35)' : 'none',
-                        transition: reduceMotion ? 'none' : 'box-shadow 240ms ease',
-                    }}
-                >
-                    <Sidebar
-                        variant="collapsible"
-                        collapsed={!expanded}
-                        width={OPEN}
-                        collapsedWidth={RAIL}
-                        aria-label={label}
-                        style={THEMES[theme]}
-                    >
-                        <SidebarHeader>
-                            <Brand title={title} icon={icon} />
-                            <PinButton pinned={pinned} onToggle={() => setPinned(!pinned)} />
-                        </SidebarHeader>
-                        {body}
-                    </Sidebar>
-                </div>
+            {/* Desktop: icon rail that opens on hover */}
+            <div className="hidden md:block h-screen shrink-0">
+                <HoverRail label={label} theme={THEMES[theme]} brand={<Brand title={title} icon={icon} />}>
+                    {body}
+                </HoverRail>
             </div>
         </>
     );
