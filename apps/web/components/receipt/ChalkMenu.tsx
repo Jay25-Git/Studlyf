@@ -53,7 +53,7 @@ export function Burger({ open, onClick }: { open: boolean; onClick: () => void }
 }
 
 export function ChalkMenu({ phase, onClose, onClosed }: { phase: Phase; onClose: () => void; onClosed: () => void }) {
-  const { user, role, logout } = useAuth() as any;
+  const { user, role } = useAuth() as any;
   const { pathname } = useLocation();
   const boardRef = useRef<HTMLDivElement | null>(null);
   const [written, setWritten] = useState(false);
@@ -175,7 +175,6 @@ export function ChalkMenu({ phase, onClose, onClosed }: { phase: Phase; onClose:
               <>
                 <Link to={dashboard}>Dashboard</Link>
                 <Link to="/dashboard/profile">My profile</Link>
-                <a href="#logout" onClick={(e) => { e.preventDefault(); logout(); onClose(); }}>Log out</a>
               </>
             ) : (
               <>
@@ -184,11 +183,6 @@ export function ChalkMenu({ phase, onClose, onClosed }: { phase: Phase; onClose:
               </>
             )}
             <Link to="/verify">Verify a certificate</Link>
-          </div>
-          <div>
-            <a href="https://www.instagram.com/studlyf.in/" target="_blank" rel="noreferrer">Instagram</a>
-            <a href="https://whatsapp.com/channel/0029VbCHsjAHVvTRqLfOau24/113" target="_blank" rel="noreferrer">WhatsApp</a>
-            <a href="mailto:support@studlyf.com">Email</a>
           </div>
         </div>
         <div className="ch-ledge" aria-hidden="true">

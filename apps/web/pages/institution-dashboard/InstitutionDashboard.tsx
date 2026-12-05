@@ -313,7 +313,7 @@ const InstitutionDashboard: React.FC = () => {
     };
 
     return (
-        <div className="h-screen bg-[#F8FAFC] flex overflow-hidden font-sans">
+        <div className="h-screen bg-[#FAF8F3] flex overflow-hidden font-sans">
             {/* Sidebar: Fixed width, full height */}
             {role !== 'judge' && (
                 <div className="shrink-0">

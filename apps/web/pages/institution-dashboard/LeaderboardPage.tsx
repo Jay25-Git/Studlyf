@@ -492,7 +492,7 @@ export default function LiveResultsDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] font-sans text-slate-800 px-3 sm:px-8 py-4 sm:py-8">
+    <div className="min-h-screen bg-[#faf8f3] font-sans text-slate-800 px-3 sm:px-8 py-4 sm:py-8">
         {/* Header Options */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-start gap-3 mb-6">
           <div>

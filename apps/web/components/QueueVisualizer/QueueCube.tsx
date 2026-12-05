@@ -26,7 +26,7 @@ export function QueueCube({ element, targetX, isFront, isRear }: QueueCubeProps)
     groupRef.current.scale.setScalar(nextScale);
   });
 
-  const baseColor = element.highlighted ? '#facc15' : isFront ? '#22d3ee' : isRear ? '#7FD3A0' : '#1F8A4C';
+  const baseColor = element.highlighted ? '#ffe24d' : isFront ? '#22d3ee' : isRear ? '#7FD3A0' : '#1F8A4C';
 
   return (
     <group ref={groupRef} position={[targetX, 1.2, 0]}>

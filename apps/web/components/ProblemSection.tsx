@@ -47,7 +47,7 @@ const ProblemSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="font-poppins text-5xl md:text-6xl text-[#0F172A] italic mb-8 leading-tight"
+              className="font-poppins text-5xl md:text-6xl text-[#121212] italic mb-8 leading-tight"
             >
               Capability is rare. <br />
               <span className="text-[#1F8A4C] not-italic font-sans font-bold tracking-tighter uppercase text-4xl">Claims are everywhere.</span>
@@ -57,7 +57,7 @@ const ProblemSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="text-lg text-[#475569] mb-12 leading-relaxed font-medium"
+              className="text-lg text-[#45423D] mb-12 leading-relaxed font-medium"
             >
               Resumes and certificates have lost their signaling power. In a world of generative noise, elite engineering teams require proof of system ownership, not just line production.
             </motion.p>
@@ -79,8 +79,8 @@ const ProblemSection: React.FC = () => {
                     0{i + 1}
                   </div>
                   <div>
-                    <h4 className="font-bold text-[#0F172A] text-sm uppercase tracking-widest">{item.title}</h4>
-                    <p className="text-xs text-[#64748B]">{item.desc}</p>
+                    <h4 className="font-bold text-[#121212] text-sm uppercase tracking-widest">{item.title}</h4>
+                    <p className="text-xs text-[#5E5B55]">{item.desc}</p>
                   </div>
                 </motion.div>
               ))}

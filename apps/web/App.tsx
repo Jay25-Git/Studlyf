@@ -110,6 +110,8 @@ const ParticipantCardPage = lazy(() => import('./pages/events/ParticipantCardPag
 const ParticipantPortal = lazy(() => import('./pages/events/ParticipantPortal'));
 const JudgePortalLayout = lazy(() => import('./pages/judge/JudgePortalLayout'));
 const EvaluationPage = lazy(() => import('./pages/EvaluationPage'));
+// Areas with their own layout and sidebar; see the ErrorBoundary key below
+const PORTAL_AREAS = ['/admin', '/judge-portal', '/institution-dashboard'];
 const AdminLayout = lazy(() => import('./pages/admin/layout/AdminLayout'));
 const AdminDashboardOverview = lazy(() => import('./pages/admin/dashboard/Overview'));
 const AdminStudentManagement = lazy(() => import('./pages/admin/students/StudentManagement'));
@@ -326,7 +328,9 @@ const App: React.FC = () => {
       {/* at least a screen tall, so the footer never starts on screen and jumps down as a page loads */}
       <main className="flex-grow min-h-[100svh]">
         <Suspense fallback={<PageLoader />}>
-          <ErrorBoundary key={pathname}>
+          {/* A new key resets the boundary after a crash. Portal areas share one key so their layout
+              (sidebar) stays mounted while moving between their pages. */}
+          <ErrorBoundary key={PORTAL_AREAS.find((a) => pathname === a || pathname.startsWith(`${a}/`)) || pathname}>
             <Routes>
               {/* The home page is the new STUDLYF hackathon home; the previous landing page lives at /classic */}
               {/* Signed out: the story page with Sign up / Log in. Signed in: the home page. */}

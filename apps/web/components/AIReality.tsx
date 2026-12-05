@@ -38,7 +38,7 @@ const AIReality: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="font-poppins text-4xl sm:text-6xl italic text-[#0F172A] leading-none mb-4"
+            className="font-poppins text-4xl sm:text-6xl italic text-[#121212] leading-none mb-4"
           >
             The Era of <br className="hidden sm:block" /><span className="not-italic font-sans font-black tracking-tighter uppercase text-[#1F8A4C]">Human Authority.</span>
           </motion.h2>
@@ -97,7 +97,7 @@ const AIReality: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease: [0.19, 1, 0.22, 1] }}
-            className="bg-[#0F172A] w-full lg:w-[360px] xl:w-[400px] aspect-square rounded-[2.5rem] p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden flex flex-col border border-[#1F8A4C]/20"
+            className="bg-[#121212] w-full lg:w-[360px] xl:w-[400px] aspect-square rounded-[2.5rem] p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden flex flex-col border border-[#1F8A4C]/20"
           >
             <div className="mb-6 text-center">
               <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#1F8A4C]">After</span>
@@ -126,7 +126,7 @@ const AIReality: React.FC = () => {
           viewport={{ once: true }}
           className="mt-16 text-center opacity-30"
         >
-          <p className="text-[#0F172A] font-mono text-[9px] uppercase tracking-[0.5em] font-bold">Resilience Protocols Active</p>
+          <p className="text-[#121212] font-mono text-[9px] uppercase tracking-[0.5em] font-bold">Resilience Protocols Active</p>
         </motion.div>
       </div>
     </section>

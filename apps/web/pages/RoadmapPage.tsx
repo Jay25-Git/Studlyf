@@ -111,7 +111,7 @@ const RoadmapPage: React.FC = () => {
 
   if (!selectedRoadmap) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#F8F9FC] font-sans p-6 text-center">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAF8F3] font-sans p-6 text-center">
         <div className="bg-white rounded-3xl p-10 max-w-md w-full shadow-lg border border-gray-100">
           <div className="text-5xl mb-4">🗺️</div>
           <h2 className="text-2xl font-black text-[#121212] mb-4">Roadmap Not Found</h2>
@@ -130,7 +130,7 @@ const RoadmapPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FC] font-sans selection:bg-[#1F8A4C] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F3] font-sans selection:bg-[#1F8A4C] selection:text-white">
       <ProgressHeader 
         completedNodes={completedNodes}
         totalNodes={flatNodes.length}
@@ -158,7 +158,7 @@ const RoadmapPage: React.FC = () => {
               <div>
                 <h1 className="text-4xl md:text-5xl font-black text-[#1A1A1A] tracking-tight mb-2">
                   {selectedRoadmap.title} <br className="hidden md:block"/>
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">Execution Pathway.</span>
+                  <span className="text-[#1F8A4C]">Execution Pathway.</span>
                 </h1>
                 <p className="text-gray-500 font-medium text-lg max-w-2xl">{selectedRoadmap.description}</p>
               </div>

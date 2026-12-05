@@ -86,7 +86,7 @@ const PublicProfile: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F4F4F6] px-4 py-8 sm:px-6 lg:px-10 flex items-center justify-center">
+      <div className="min-h-screen bg-[#F4F1EA] px-4 py-8 sm:px-6 lg:px-10 flex items-center justify-center">
         <div className="w-12 h-12 border-4 border-[#1F8A4C]/30 border-t-[#1F8A4C] rounded-full animate-spin"></div>
       </div>
     );
@@ -94,8 +94,8 @@ const PublicProfile: React.FC = () => {
 
   if (error || !profile) {
     return (
-      <div className="min-h-screen bg-[#F4F4F6] flex items-center justify-center px-6">
-        <div className="w-full max-w-xl rounded-[3rem] border border-gray-100 bg-white p-10 text-center shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
+      <div className="min-h-screen bg-[#F4F1EA] flex items-center justify-center px-6">
+        <div className="w-full max-w-xl rounded-[3rem] border border-gray-100 bg-white p-10 text-center shadow-[0_20px_60px_rgba(18, 18, 18,0.06)]">
           <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-500">
             <User className="h-6 w-6" />
           </div>
@@ -132,7 +132,7 @@ const PublicProfile: React.FC = () => {
   const preference = profile?.preferredWork;
 
   return (
-      <div className="min-h-screen bg-[#F4F4F6] px-3 py-6 sm:px-4 sm:py-8 sm:px-6 lg:px-10">
+      <div className="min-h-screen bg-[#F4F1EA] px-3 py-6 sm:px-4 sm:py-8 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <div className="mb-6 flex items-center justify-between gap-4">
           <Link to="/" className="inline-flex items-center gap-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-xs font-black uppercase tracking-[0.2em] text-gray-700 shadow-sm transition hover:border-[#1F8A4C]/30 hover:text-[#1F8A4C]">
@@ -144,8 +144,8 @@ const PublicProfile: React.FC = () => {
         </div>
 
         {/* Hero Section */}
-        <section className="relative overflow-hidden rounded-[3rem] border border-gray-100 bg-white p-4 sm:p-8 sm:p-10 shadow-[0_20px_60px_rgba(15,23,42,0.06)] w-full mb-8">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#1F8A4C]/5 via-transparent to-[#06B6D4]/10 pointer-events-none" />
+        <section className="relative overflow-hidden rounded-[3rem] border border-gray-100 bg-white p-4 sm:p-8 sm:p-10 shadow-[0_20px_60px_rgba(18, 18, 18,0.06)] w-full mb-8">
+          <div className="absolute inset-0 bg-gradient-to-br from-[#1F8A4C]/5 via-transparent to-[#1F8A4C]/10 pointer-events-none" />
 
           <div className="relative flex flex-col gap-8 md:flex-row md:items-start md:justify-between w-full">
             <div className="flex items-start gap-5 flex-1 w-full">
@@ -212,7 +212,7 @@ const PublicProfile: React.FC = () => {
               <div>
                 <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-2">One Strong Word</h4>
                 {profile.oneStrongWord ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1D4ED8]/10 px-3 py-1.5 text-xs font-black uppercase tracking-[0.18em] text-[#1D4ED8]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#166B3A]/10 px-3 py-1.5 text-xs font-black uppercase tracking-[0.18em] text-[#166B3A]">
                     <Sparkles className="h-3 w-3" /> {profile.oneStrongWord}
                   </span>
                 ) : (

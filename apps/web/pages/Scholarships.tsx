@@ -349,7 +349,7 @@ const Scholarships: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC] text-gray-800 pt-28 font-sans selection:bg-emerald-500/20 flex flex-col">
+    <div className="min-h-screen bg-[#FAF8F3] text-gray-800 pt-28 font-sans selection:bg-emerald-500/20 flex flex-col">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 pb-24 flex-grow w-full relative z-10">
         
         {/* Back Button */}
@@ -369,7 +369,7 @@ const Scholarships: React.FC = () => {
           </div>
           
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black mb-6 tracking-tight text-[#1A1A1A] relative z-10 leading-[1.1]">
-            Global <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-600">Scholarships</span>
+            Global <span className="text-[#1F8A4C]">Scholarships</span>
           </h1>
           
           <p className="text-base sm:text-lg text-gray-500 font-medium relative z-10">
@@ -407,7 +407,7 @@ const Scholarships: React.FC = () => {
               placeholder="Search scholarships..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 bg-[#F8F9FC] border border-gray-200 focus:border-emerald-500/50 focus:bg-white rounded-full text-sm font-semibold outline-none transition-all"
+              className="w-full pl-11 pr-4 py-3 bg-[#FAF8F3] border border-gray-200 focus:border-emerald-500/50 focus:bg-white rounded-full text-sm font-semibold outline-none transition-all"
             />
           </div>
         </div>
@@ -432,14 +432,14 @@ const Scholarships: React.FC = () => {
                       e.stopPropagation();
                       handleToggleBookmark(sch.id);
                     }}
-                    className="p-1.5 bg-[#F8F9FC] hover:bg-gray-100 text-gray-400 hover:text-amber-500 rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
+                    className="p-1.5 bg-[#FAF8F3] hover:bg-gray-100 text-gray-400 hover:text-amber-500 rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
                     title={bookmarkedSchIds.includes(sch.id) ? "Remove Bookmark" : "Bookmark Scholarship"}
                   >
                     <Bookmark className={`w-3.5 h-3.5 ${bookmarkedSchIds.includes(sch.id) ? "fill-amber-400 text-amber-400" : ""}`} />
                   </button>
                   <button
                     onClick={(e) => handleShare(e, sch.link, sch.id)}
-                    className="p-1.5 bg-[#F8F9FC] hover:bg-gray-100 text-gray-400 hover:text-emerald-600 rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
+                    className="p-1.5 bg-[#FAF8F3] hover:bg-gray-100 text-gray-400 hover:text-emerald-600 rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
                     title="Share Scholarship"
                   >
                     {copiedSchId === sch.id ? (
@@ -469,7 +469,7 @@ const Scholarships: React.FC = () => {
                 </div>
 
                 {/* Requirements / Benefits Card */}
-                <div className="space-y-4 mb-8 bg-[#F8F9FC] rounded-2xl p-5 border border-gray-100">
+                <div className="space-y-4 mb-8 bg-[#FAF8F3] rounded-2xl p-5 border border-gray-100">
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400 block mb-1">Eligibility</span>
                     <p className="text-sm text-gray-700 font-semibold leading-snug">{sch.eligibility}</p>
@@ -563,7 +563,7 @@ const Scholarships: React.FC = () => {
                     <p className="text-gray-700 leading-relaxed font-medium">{selectedScholarship.explanation}</p>
                   </div>
                   
-                  <div className="bg-[#F8F9FC] rounded-2xl p-6 border border-gray-100 space-y-4">
+                  <div className="bg-[#FAF8F3] rounded-2xl p-6 border border-gray-100 space-y-4">
                     <div>
                       <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Eligibility Criteria</h3>
                       <p className="text-gray-800 font-semibold">{selectedScholarship.eligibility}</p>

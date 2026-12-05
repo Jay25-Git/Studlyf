@@ -135,15 +135,15 @@ const buildHtmlContent = (data: CertData, templateLabel?: string) => {
     body { margin: 0; font-family: 'Manrope', sans-serif; }
     .bg-cert { width: 100%; height: 100vh; min-height: 600px; position: relative; overflow: hidden; background-color: #fff; background-image: url('${data.customBackground}'); background-size: cover; background-position: center; background-repeat: no-repeat; }
     .content { position: relative; z-index: 2; padding: 60px 48px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-    .cert-type { font-size: 38px; font-weight: 900; color: #0F172A; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px; text-shadow: 0 2px 10px rgba(255,255,255,0.8); }
-    .subtitle { font-size: 14px; color: #334155; margin-bottom: 12px; text-shadow: 0 2px 10px rgba(255,255,255,0.8); }
-    .recipient { font-size: 36px; font-weight: 800; color: #0F172A; padding: 10px 40px; border-bottom: 3px solid #0F172A; margin: 0 auto 24px; background-color: rgba(255,255,255,0.6); border-radius: 12px; }
-    .body-text { font-size: 16px; color: #334155; line-height: 1.6; max-width: 600px; margin: 0 auto; background-color: rgba(255,255,255,0.6); padding: 16px 24px; border-radius: 12px; }
+    .cert-type { font-size: 38px; font-weight: 900; color: #121212; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px; text-shadow: 0 2px 10px rgba(255,255,255,0.8); }
+    .subtitle { font-size: 14px; color: #2B2926; margin-bottom: 12px; text-shadow: 0 2px 10px rgba(255,255,255,0.8); }
+    .recipient { font-size: 36px; font-weight: 800; color: #121212; padding: 10px 40px; border-bottom: 3px solid #121212; margin: 0 auto 24px; background-color: rgba(255,255,255,0.6); border-radius: 12px; }
+    .body-text { font-size: 16px; color: #2B2926; line-height: 1.6; max-width: 600px; margin: 0 auto; background-color: rgba(255,255,255,0.6); padding: 16px 24px; border-radius: 12px; }
     .signatures { display: flex; justify-content: space-around; width: 100%; margin-top: auto; padding-top: 40px; }
     .signatory { text-align: center; background-color: rgba(255,255,255,0.6); padding: 8px 16px; border-radius: 8px; }
-    .line { height: 30px; border-bottom: 2px solid #0F172A; margin: 0 auto 8px; width: 140px; }
-    .name { font-size: 13px; font-weight: 800; color: #0F172A; }
-    .title { font-size: 10px; color: #334155; }
+    .line { height: 30px; border-bottom: 2px solid #121212; margin: 0 auto 8px; width: 140px; }
+    .name { font-size: 13px; font-weight: 800; color: #121212; }
+    .title { font-size: 10px; color: #2B2926; }
   </style>
 </head>
 <body>
@@ -153,7 +153,7 @@ const buildHtmlContent = (data: CertData, templateLabel?: string) => {
       <div class="subtitle">Proudly presented to</div>
       <div class="recipient">{student_name}</div>
       <div class="body-text">
-        ${data.bodyText} <strong style="color: #0F172A">{course_title}</strong>
+        ${data.bodyText} <strong style="color: #121212">{course_title}</strong>
         ${data.duration ? `<span> during ${data.duration}</span>` : ''}
       </div>
       <div class="signatures">${signatoryHtml}</div>
@@ -175,23 +175,23 @@ const buildHtmlContent = (data: CertData, templateLabel?: string) => {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 32px; font-family: 'Manrope', sans-serif; background: #f8fafc; }
+    body { margin: 0; padding: 32px; font-family: 'Manrope', sans-serif; background: #faf8f3; }
     .certificate { max-width: 1100px; margin: 0 auto; background: #fff; border: 8px solid #1F8A4C; border-radius: 24px; padding: 36px 44px; }
     .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .title { text-align: center; flex: 1; }
     .institution { text-transform: uppercase; letter-spacing: 2px; font-family: 'Manrope', sans-serif; font-size: 14px; color: #1F8A4C; font-weight: 800; }
-    .template { text-transform: uppercase; letter-spacing: 4px; font-family: 'Manrope', sans-serif; font-size: 11px; color: #94A3B8; margin-top: 4px; }
-    .heading { margin-top: 26px; text-align: center; font-size: 44px; font-weight: 900; letter-spacing: 4px; color: #0f172a; }
+    .template { text-transform: uppercase; letter-spacing: 4px; font-family: 'Manrope', sans-serif; font-size: 11px; color: #A9A296; margin-top: 4px; }
+    .heading { margin-top: 26px; text-align: center; font-size: 44px; font-weight: 900; letter-spacing: 4px; color: #121212; }
     .cert-type { text-align: center; font-size: 18px; font-family: 'Manrope', sans-serif; font-weight: 800; color: #1F8A4C; text-transform: uppercase; letter-spacing: 2px; margin-top: 6px; }
-    .recipient { margin: 24px auto 12px; width: fit-content; padding: 0 36px; border-bottom: 2px solid #0f172a; font-size: 32px; font-weight: 700; font-style: italic; color: #0f172a; text-align: center; }
-    .body { text-align: center; font-family: 'Manrope', sans-serif; font-size: 15px; line-height: 1.8; color: #334155; max-width: 760px; margin: 18px auto 0; }
-    .meta { display: flex; justify-content: center; gap: 28px; margin-top: 16px; font-family: 'Manrope', sans-serif; font-size: 13px; color: #475569; }
-    .signatures { display: flex; justify-content: space-around; gap: 24px; margin-top: 36px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+    .recipient { margin: 24px auto 12px; width: fit-content; padding: 0 36px; border-bottom: 2px solid #121212; font-size: 32px; font-weight: 700; font-style: italic; color: #121212; text-align: center; }
+    .body { text-align: center; font-family: 'Manrope', sans-serif; font-size: 15px; line-height: 1.8; color: #2B2926; max-width: 760px; margin: 18px auto 0; }
+    .meta { display: flex; justify-content: center; gap: 28px; margin-top: 16px; font-family: 'Manrope', sans-serif; font-size: 13px; color: #45423D; }
+    .signatures { display: flex; justify-content: space-around; gap: 24px; margin-top: 36px; padding-top: 20px; border-top: 1px solid #ece7dc; }
     .signatory { text-align: center; font-family: 'Manrope', sans-serif; min-width: 180px; }
     .line { height: 26px; border-bottom: 1.5px solid #1F8A4C; margin: 0 auto 6px; width: 120px; }
-    .name { font-size: 13px; font-weight: 800; color: #0f172a; }
-    .title, .org { font-size: 11px; color: #64748b; }
-    .sponsors { margin-top: 24px; padding-top: 14px; border-top: 1px solid #e2e8f0; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .name { font-size: 13px; font-weight: 800; color: #121212; }
+    .title, .org { font-size: 11px; color: #5e5b55; }
+    .sponsors { margin-top: 24px; padding-top: 14px; border-top: 1px solid #ece7dc; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
     .sponsors img { height: 28px; object-fit: contain; }
   </style>
 </head>
@@ -200,7 +200,7 @@ const buildHtmlContent = (data: CertData, templateLabel?: string) => {
     <div class="top">
       ${data.institutionLogo
       ? `<img src="${data.institutionLogo}" alt="Institution Logo" style="width:96px;height:96px;object-fit:contain;border-radius:16px;" />`
-      : `<div style="width:96px;height:96px;border:2px dashed #CBD5E1;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:'Manrope',sans-serif;font-size:10px;font-weight:800;color:#94A3B8;">INST</div>`
+      : `<div style="width:96px;height:96px;border:2px dashed #DDD6C8;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:'Manrope',sans-serif;font-size:10px;font-weight:800;color:#A9A296;">INST</div>`
     }
       <div class="title">
         <div class="institution">${data.institutionName || 'Institution Name'}</div>
@@ -208,7 +208,7 @@ const buildHtmlContent = (data: CertData, templateLabel?: string) => {
       </div>
       ${data.eventLogo
       ? `<img src="${data.eventLogo}" alt="Event Logo" style="width:96px;height:96px;object-fit:contain;border-radius:16px;" />`
-      : `<div style="width:96px;height:96px;border:2px dashed #CBD5E1;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:'Manrope',sans-serif;font-size:10px;font-weight:800;color:#94A3B8;">EVENT</div>`
+      : `<div style="width:96px;height:96px;border:2px dashed #DDD6C8;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:'Manrope',sans-serif;font-size:10px;font-weight:800;color:#A9A296;">EVENT</div>`
     }
     </div>
     <div class="heading">CERTIFICATE</div>
@@ -286,10 +286,10 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
 <head>
   <meta charset="utf-8" />
   <style>
-    body { font-family: 'Manrope', sans-serif; text-align: center; padding: 50px; background: #f8fafc; margin: 0; }
+    body { font-family: 'Manrope', sans-serif; text-align: center; padding: 50px; background: #faf8f3; margin: 0; }
     .card { background: white; padding: 60px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: inline-block; border: 8px solid #1F8A4C; max-width: 900px; width: 100%; }
     h1 { color: #1F8A4C; font-size: 36px; margin-bottom: 20px; }
-    .name { font-size: 28px; font-weight: bold; border-bottom: 2px solid #0f172a; width: fit-content; margin: 20px auto; padding: 0 30px; }
+    .name { font-size: 28px; font-weight: bold; border-bottom: 2px solid #121212; width: fit-content; margin: 20px auto; padding: 0 30px; }
   </style>
 </head>
 <body>
@@ -298,7 +298,7 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
     <p>This is proudly presented to</p>
     <div class="name">{student_name}</div>
     <p>for participating in <strong>{course_title}</strong>.</p>
-    <p style="font-size:12px; color:#94a3b8; margin-top:40px;">Certificate ID: {certificate_id}</p>
+    <p style="font-size:12px; color:#a9a296; margin-top:40px;">Certificate ID: {certificate_id}</p>
   </div>
 </body>
 </html>`,
@@ -321,10 +321,10 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
 <head>
   <meta charset="utf-8" />
   <style>
-    body { font-family: 'Manrope', sans-serif; text-align: center; padding: 50px; background: #f8fafc; margin: 0; }
+    body { font-family: 'Manrope', sans-serif; text-align: center; padding: 50px; background: #faf8f3; margin: 0; }
     .card { background: white; padding: 60px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: inline-block; border: 8px solid #1F8A4C; max-width: 900px; width: 100%; }
     h1 { color: #1F8A4C; font-size: 36px; margin-bottom: 20px; }
-    .name { font-size: 28px; font-weight: bold; border-bottom: 2px solid #0f172a; width: fit-content; margin: 20px auto; padding: 0 30px; }
+    .name { font-size: 28px; font-weight: bold; border-bottom: 2px solid #121212; width: fit-content; margin: 20px auto; padding: 0 30px; }
   </style>
 </head>
 <body>
@@ -333,7 +333,7 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
     <p>This is proudly presented to</p>
     <div class="name">{student_name}</div>
     <p>for participating in <strong>{course_title}</strong>.</p>
-    <p style="font-size:12px; color:#94a3b8; margin-top:40px;">Certificate ID: {certificate_id}</p>
+    <p style="font-size:12px; color:#a9a296; margin-top:40px;">Certificate ID: {certificate_id}</p>
   </div>
 </body>
 </html>`
@@ -458,7 +458,7 @@ const CertificateTemplateBuilder: React.FC<{ institutionId: string; onSave?: (da
               createNewTemplate();
               setShowCanva(true);
             }} 
-            className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#1F8A4C] to-[#3B82F6] text-white rounded-xl text-sm font-black uppercase tracking-widest shadow-lg shadow-[#1F8A4C]/20 hover:shadow-xl hover:shadow-[#1F8A4C]/30 transition-all hover:-translate-y-0.5"
+            className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#1F8A4C] to-[#1F8A4C] text-white rounded-xl text-sm font-black uppercase tracking-widest shadow-lg shadow-[#1F8A4C]/20 hover:shadow-xl hover:shadow-[#1F8A4C]/30 transition-all hover:-translate-y-0.5"
           >
             <LayoutTemplate size={18} />
             Build with Canvas Editor

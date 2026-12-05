@@ -53,7 +53,7 @@ const OurPartners: React.FC = () => {
             {/* Section Title */}
             <div className="text-center mb-12 px-4">
                 <h2 className="text-3xl md:text-5xl font-['Manrope'] font-extrabold text-black mb-4 tracking-tight uppercase">
-                    Trusted by <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">People From</span>
+                    Trusted by <span className="text-[#1F8A4C]">People From</span>
                 </h2>
                 <p className="text-base md:text-lg text-gray-500 font-['Manrope'] font-medium max-w-3xl mx-auto">
                     Learners, professionals, and aspirants from leading companies, institutions, and ecosystems grow with STUDLYF.

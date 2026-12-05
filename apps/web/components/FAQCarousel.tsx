@@ -68,9 +68,9 @@ const FAQCarousel: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-5xl sm:text-6xl font-black text-[#111827] uppercase tracking-tighter font-poppins"
+            className="text-5xl sm:text-6xl font-black text-[#121212] uppercase tracking-tighter font-poppins"
           >
-            The Standard, <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block">CLARIFIED.</span>
+            The Standard, <span className="inline-block text-[#1F8A4C]">CLARIFIED.</span>
           </motion.h3>
         </div>
 
@@ -143,7 +143,7 @@ const FAQCarousel: React.FC = () => {
                         />
                       </div>
 
-                      <h4 className="text-2xl font-black text-[#111827] uppercase mb-4 tracking-tight leading-[1.1] font-poppins">
+                      <h4 className="text-2xl font-black text-[#121212] uppercase mb-4 tracking-tight leading-[1.1] font-poppins">
                         {item.question}
                       </h4>
 

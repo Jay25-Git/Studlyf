@@ -14,7 +14,7 @@ const stats = [
           <path d="M24 18V8L32 12L24 16" fill="#1F8A4C" />
           <circle cx="24" cy="18" r="6" stroke="#1F8A4C" strokeWidth="3" />
         </svg>
-        <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full border-2 border-[#1E293B]"></div>
+        <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full border-2 border-[#1C1B19]"></div>
       </div>
     ),
     delay: 0.1
@@ -24,8 +24,8 @@ const stats = [
     label: "Success Rate",
     icon: (
       <svg className="w-10 h-10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="8" width="32" height="32" rx="16" fill="#22C55E" fillOpacity="0.1" stroke="#22C55E" strokeWidth="3" />
-        <path d="M18 24L22 28L30 20" stroke="#22C55E" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="8" y="8" width="32" height="32" rx="16" fill="#1F8A4C" fillOpacity="0.1" stroke="#1F8A4C" strokeWidth="3" />
+        <path d="M18 24L22 28L30 20" stroke="#1F8A4C" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
     delay: 0.2
@@ -37,8 +37,8 @@ const stats = [
       <div className="relative">
         <svg className="w-10 h-10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M24 8L27.5 17.5H37L29.5 23L32.5 32.5L24 27L15.5 32.5L18.5 23L11 17.5H20.5L24 8Z" fill="#FBBF24" fillOpacity="0.2" stroke="#FBBF24" strokeWidth="2" />
-          <path d="M34 32C34 35.3137 31.3137 38 28 38H22C18.6863 38 16 35.3137 16 32V26" stroke="#3B82F6" strokeWidth="3" strokeLinecap="round" />
-          <path d="M22 26V32" stroke="#3B82F6" strokeWidth="3" strokeLinecap="round" />
+          <path d="M34 32C34 35.3137 31.3137 38 28 38H22C18.6863 38 16 35.3137 16 32V26" stroke="#1F8A4C" strokeWidth="3" strokeLinecap="round" />
+          <path d="M22 26V32" stroke="#1F8A4C" strokeWidth="3" strokeLinecap="round" />
         </svg>
       </div>
     ),
@@ -51,8 +51,8 @@ const stats = [
       <svg className="w-10 h-10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="6" y="10" width="36" height="24" rx="3" stroke="#1F8A4C" strokeWidth="3" />
         <path d="M12 34H36" stroke="#1F8A4C" strokeWidth="3" strokeLinecap="round" />
-        <path d="M24 16V22" stroke="#EF4444" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="24" cy="22" r="2" fill="#EF4444" />
+        <path d="M24 16V22" stroke="#D13B29" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="24" cy="22" r="2" fill="#D13B29" />
       </svg>
     ),
     delay: 0.4
@@ -61,7 +61,7 @@ const stats = [
 
 const StatsSection: React.FC = () => {
   return (
-    <section className="relative z-30 py-20 bg-[#0F172A]">
+    <section className="relative z-30 py-20 bg-[#121212]">
       {/* Background Glows */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#1F8A4C]/10 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/5 blur-[120px] rounded-full pointer-events-none" />
@@ -91,7 +91,7 @@ const StatsSection: React.FC = () => {
                 className="absolute -inset-[2px] rounded-[2rem] bg-gradient-to-r from-transparent via-[#1F8A4C] to-transparent opacity-0 blur-[2px] transition-all duration-500 group-hover:via-white/40 group-hover:opacity-100"
               />
 
-              <div className="relative h-full bg-[#1E293B]/60 backdrop-blur-2xl border border-white/5 rounded-[1.9rem] p-8 flex items-center gap-6 shadow-2xl transition-all duration-500 group-hover:bg-[#1E293B]/40 group-hover:translate-y-[-8px]">
+              <div className="relative h-full bg-[#1C1B19]/60 backdrop-blur-2xl border border-white/5 rounded-[1.9rem] p-8 flex items-center gap-6 shadow-2xl transition-all duration-500 group-hover:bg-[#1C1B19]/40 group-hover:translate-y-[-8px]">
                 
                 {/* Icon Container */}
                 <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-500 shadow-inner overflow-hidden">

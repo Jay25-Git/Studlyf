@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 const VerificationProcess: React.FC = () => {
   return (
-    <section id="verification" className="relative w-full h-[450px] sm:h-[650px] overflow-hidden bg-[#0F172A]">
+    <section id="verification" className="relative w-full h-[450px] sm:h-[650px] overflow-hidden bg-[#121212]">
       <motion.div 
         initial={{ scale: 1.1, opacity: 0 }}
         whileInView={{ scale: 1, opacity: 1 }}
@@ -16,7 +16,7 @@ const VerificationProcess: React.FC = () => {
           className="w-full h-full object-cover grayscale opacity-40 mix-blend-screen"
           alt="Technical Verification Visualization"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A] via-transparent to-[#0F172A]"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#121212] via-transparent to-[#121212]"></div>
         <div className="absolute inset-0 bg-grid-tech opacity-5"></div>
       </motion.div>
     </section>

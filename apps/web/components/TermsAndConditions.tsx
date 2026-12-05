@@ -156,8 +156,7 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
             >
               Terms &<br />
               <span
-                className="bg-clip-text text-transparent"
-                style={{ backgroundImage: "linear-gradient(135deg, #1F8A4C, #3b82f6, #06b6d4)" }}
+                className="text-[#1F8A4C]"
               >
                 Conditions
               </span>
@@ -274,8 +273,8 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
               className="w-full sm:w-auto px-7 py-3 rounded-2xl text-sm font-semibold text-white shadow-lg transition-all duration-200 text-center flex items-center justify-center"
               style={{
                 background: accepted
-                  ? "linear-gradient(135deg, #1F8A4C, #3b82f6)"
-                  : "#d1d5db",
+                  ? "linear-gradient(135deg, #1F8A4C, #1f8a4c)"
+                  : "#ddd6c8",
                 boxShadow: accepted ? "0 8px 24px -4px rgba(31, 138, 76,0.4)" : "none",
                 cursor: accepted ? "pointer" : "not-allowed",
               }}
@@ -302,7 +301,7 @@ const TermsAndConditions: React.FC<TermsAndConditions> = ({ onClose }) => {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(145deg, #166B3A 0%, #166B3A 35%, #0ea5e9 70%, #06b6d4 100%)",
+                "linear-gradient(145deg, #166B3A 0%, #166B3A 35%, #1f8a4c 70%, #1f8a4c 100%)",
             }}
           />
 

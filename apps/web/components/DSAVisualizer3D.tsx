@@ -167,7 +167,7 @@ function DSAVisualizer3D({ input }: { input: string }) {
         setCharacters(prev => prev.map(char => ({
           ...char,
           color: (char.index >= currentPal.start && char.index <= currentPal.end)
-            ? '#10B981' // Green for palindrome
+            ? '#1F8A4C' // Green for palindrome
             : '#166B3A' // Blue for normal
         })));
 
@@ -276,7 +276,7 @@ function DSAVisualizer3D({ input }: { input: string }) {
                     key={i}
                     start={characters[startIdx].position}
                     end={characters[endIdx].position}
-                    color="#10B981"
+                    color="#1F8A4C"
                   />
                 );
               }

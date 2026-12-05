@@ -16,12 +16,12 @@ const Hero: React.FC = () => {
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -60]);
 
   return (
-    <section ref={containerRef} className="relative min-h-screen flex items-center bg-[#0F172A] overflow-hidden pt-32 lg:pt-0">
+    <section ref={containerRef} className="relative min-h-screen flex items-center bg-[#121212] overflow-hidden pt-32 lg:pt-0">
       <motion.div
         style={{ y: bgY }}
         className="absolute inset-0 z-0"
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A] via-[#121212]/80 to-[#0F172A]/40"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#121212] via-[#121212]/80 to-[#121212]/40"></div>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(31, 138, 76,0.12),transparent_70%)]"></div>
         <div className="absolute inset-0 bg-grid-tech opacity-[0.15]"></div>
       </motion.div>
@@ -112,7 +112,7 @@ const Hero: React.FC = () => {
                   aspectRatio="h-full w-full"
                   className="h-full w-full grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-1000 ease-in-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-transparent to-transparent opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-transparent opacity-80" />
 
                 {/* Floating Meta Data Overlay */}
                 <div className="absolute bottom-12 left-12 right-12">

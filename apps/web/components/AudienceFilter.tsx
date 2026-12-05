@@ -37,7 +37,7 @@ const AudienceFilter: React.FC = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <h3 className="text-xl font-bold text-[#111827] mb-12 uppercase tracking-[0.2em] border-l-4 border-[#1F8A4C] pl-6 font-sans">
+              <h3 className="text-xl font-bold text-[#121212] mb-12 uppercase tracking-[0.2em] border-l-4 border-[#1F8A4C] pl-6 font-sans">
                 Institutional Selection
               </h3>
 
@@ -48,10 +48,10 @@ const AudienceFilter: React.FC = () => {
                   viewport={{ once: true }}
                   transition={{ delay: 0.2 }}
                 >
-                  <h4 className="text-[#111827] font-bold mb-6 font-sans">Standard Alignment</h4>
+                  <h4 className="text-[#121212] font-bold mb-6 font-sans">Standard Alignment</h4>
                   <ul className="space-y-4">
                     {["Serious learners seeking credibility", "Builders who want honest evaluation", "People comfortable being challenged"].map((item, i) => (
-                      <li key={i} className="flex items-center text-[#374151] font-medium">
+                      <li key={i} className="flex items-center text-[#45423D] font-medium">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#1F8A4C] mr-4 shrink-0" />
                         {item}
                       </li>
@@ -66,10 +66,10 @@ const AudienceFilter: React.FC = () => {
                   transition={{ delay: 0.4 }}
                   className="opacity-40"
                 >
-                  <h4 className="text-[#6B7280] font-bold mb-6 font-sans">Exclusions</h4>
+                  <h4 className="text-[#6B665D] font-bold mb-6 font-sans">Exclusions</h4>
                   <ul className="space-y-4">
                     {["Certificate collectors", "Shortcut seekers", "Passive watchers"].map((item, i) => (
-                      <li key={i} className="flex items-center text-[#6B7280] line-through decoration-1">
+                      <li key={i} className="flex items-center text-[#6B665D] line-through decoration-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-gray-300 mr-4 shrink-0" />
                         {item}
                       </li>

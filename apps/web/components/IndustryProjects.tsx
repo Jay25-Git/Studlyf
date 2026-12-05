@@ -97,7 +97,7 @@ const IndustryProjects: React.FC = () => {
     };
 
     return (
-        <section ref={containerRef} className="py-24 bg-[#F9FAFB] overflow-hidden relative font-poppins text-[#111827] min-h-[900px]">
+        <section ref={containerRef} className="py-24 bg-[#FAF8F3] overflow-hidden relative font-poppins text-[#121212] min-h-[900px]">
             {/* Soft Ambient Background Glows */}
             <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#1F8A4C]/5 blur-[120px] rounded-full -translate-y-1/2 pointer-events-none" />
             <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#1F8A4C]/5 blur-[120px] rounded-full translate-y-1/2 pointer-events-none" />
@@ -111,10 +111,10 @@ const IndustryProjects: React.FC = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
                     >
-                        <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight leading-none uppercase text-[#111827]">
-                            Amazing <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0]">Projects</span> Industry People Are Working On
+                        <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight leading-none uppercase text-[#121212]">
+                            Amazing <span className="text-[#1F8A4C]">Projects</span> Industry People Are Working On
                         </h2>
-                        <p className="text-[#475569] text-lg font-medium max-w-2xl mx-auto">
+                        <p className="text-[#45423D] text-lg font-medium max-w-2xl mx-auto">
                             Hands-on real-world projects designed with industry experts.
                         </p>
                     </motion.div>
@@ -145,10 +145,10 @@ const IndustryProjects: React.FC = () => {
                                             onClick={() => handleViewProject(project)}
                                         >
                                             <div className="relative z-20">
-                                                <h3 className="text-3xl font-black mb-6 group-hover:text-[#1F8A4C] transition-colors leading-tight uppercase tracking-tighter text-[#111827]">
+                                                <h3 className="text-3xl font-black mb-6 group-hover:text-[#1F8A4C] transition-colors leading-tight uppercase tracking-tighter text-[#121212]">
                                                     {project.title}
                                                 </h3>
-                                                <p className="text-[#475569] text-base mb-10 leading-relaxed line-clamp-4 font-medium">
+                                                <p className="text-[#45423D] text-base mb-10 leading-relaxed line-clamp-4 font-medium">
                                                     {project.shortDesc}
                                                 </p>
                                             </div>
@@ -224,10 +224,10 @@ const IndustryProjects: React.FC = () => {
                                             {selectedProject.title}
                                         </h3>
                                         <div className="space-y-8 mb-12">
-                                            <p className="text-[#111827] text-xl leading-relaxed font-bold border-l-4 border-[#1F8A4C] pl-6">
+                                            <p className="text-[#121212] text-xl leading-relaxed font-bold border-l-4 border-[#1F8A4C] pl-6">
                                                 {selectedProject.shortDesc}
                                             </p>
-                                            <p className="text-[#475569] text-lg leading-relaxed max-w-xl font-medium">
+                                            <p className="text-[#45423D] text-lg leading-relaxed max-w-xl font-medium">
                                                 {selectedProject.longDesc}
                                             </p>
                                         </div>
@@ -240,7 +240,7 @@ const IndustryProjects: React.FC = () => {
                                             </div>
                                             <div className="flex flex-col">
                                                 <span className="text-[12px] font-black uppercase tracking-[0.6em] text-[#1F8A4C]">Project Signature</span>
-                                                <span className="text-sm text-[#111827] font-black tracking-widest uppercase">{selectedProject.tag}</span>
+                                                <span className="text-sm text-[#121212] font-black tracking-widest uppercase">{selectedProject.tag}</span>
                                             </div>
                                         </div>
 

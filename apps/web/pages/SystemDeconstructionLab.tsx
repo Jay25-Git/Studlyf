@@ -237,7 +237,7 @@ const ProjectFeedRow: React.FC<{ project: SDLProject; onClick: () => void }> = (
       {/* Main Content (Center) */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-          <h3 className="text-lg font-black text-[#111827] group-hover:text-violet-600 transition-colors truncate">
+          <h3 className="text-lg font-black text-[#121212] group-hover:text-violet-600 transition-colors truncate">
             {project.title}
           </h3>
           <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-gray-100 text-gray-500 border border-gray-200">
@@ -312,7 +312,7 @@ const StatsStrip: React.FC<{ stats: any }> = ({ stats }) => {
           className="bg-white rounded-2xl border border-gray-100 p-5 text-center shadow-sm"
         >
           <span className="text-violet-400 text-lg mb-1 block">{item.icon}</span>
-          <div className="text-2xl font-black text-[#111827] mb-1">{item.value}</div>
+          <div className="text-2xl font-black text-[#121212] mb-1">{item.value}</div>
           <div className="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold">{item.label}</div>
         </motion.div>
       ))}
@@ -382,7 +382,7 @@ const SystemDeconstructionLab: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] pt-32 pb-24 px-4 sm:px-6">
+    <div className="min-h-screen bg-[#FAF8F3] pt-32 pb-24 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
 
         {/* ── Hero ── */}
@@ -466,9 +466,9 @@ const SystemDeconstructionLab: React.FC = () => {
                 <div className="w-2 h-2 rounded-full bg-violet-500 animate-pulse" />
                 <span className="text-[10px] font-bold text-violet-400 uppercase tracking-[0.4em]">Engineering Lab Protocol</span>
               </div>
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#111827] mb-6 tracking-tighter leading-[0.9]">
+              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#121212] mb-6 tracking-tighter leading-[0.9]">
                 Build A<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">
+                <span className="text-[#1F8A4C]">
                   PROJECT
                 </span>
               </h1>
@@ -503,7 +503,7 @@ const SystemDeconstructionLab: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search projects..."
-              className="w-full pl-11 pr-4 py-3 bg-white border border-gray-100 rounded-xl text-sm text-[#111827] placeholder:text-gray-400 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all shadow-sm"
+              className="w-full pl-11 pr-4 py-3 bg-white border border-gray-100 rounded-xl text-sm text-[#121212] placeholder:text-gray-400 focus:outline-none focus:border-violet-500/40 focus:ring-1 focus:ring-violet-500/20 transition-all shadow-sm"
             />
           </div>
         </div>
@@ -600,7 +600,7 @@ const SystemDeconstructionLab: React.FC = () => {
           viewport={{ once: true }}
           className="mt-24 bg-gradient-to-br from-violet-600/10 to-purple-600/5 rounded-3xl border border-violet-500/10 p-12 text-center"
         >
-          <h2 className="text-3xl font-black text-[#111827] mb-4 tracking-tight">
+          <h2 className="text-3xl font-black text-[#121212] mb-4 tracking-tight">
             Ready to Build Something Real?
           </h2>
           <p className="text-gray-600 mb-8 max-w-lg mx-auto">

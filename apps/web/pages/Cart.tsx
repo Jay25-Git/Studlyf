@@ -94,10 +94,10 @@ const Cart: React.FC = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <h1 className="text-4xl sm:text-6xl sm:text-7xl font-black text-[#111827] tracking-tighter uppercase mb-4">
-              Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block">CART</span>
+            <h1 className="text-4xl sm:text-6xl sm:text-7xl font-black text-[#121212] tracking-tighter uppercase mb-4">
+              Your <span className="inline-block text-[#1F8A4C]">CART</span>
             </h1>
-            <p className="text-lg text-[#6B7280] font-medium">
+            <p className="text-lg text-[#6B665D] font-medium">
               {cartItems.length} {cartItems.length === 1 ? 'course' : 'courses'} ready to enroll
             </p>
           </motion.div>
@@ -110,7 +110,7 @@ const Cart: React.FC = () => {
             className="text-center py-20 border border-dashed border-gray-300 rounded-2xl"
           >
             <div className="text-6xl mb-4">📚</div>
-            <h2 className="text-2xl font-black text-[#111827] mb-2">Cart is Empty</h2>
+            <h2 className="text-2xl font-black text-[#121212] mb-2">Cart is Empty</h2>
             <p className="text-gray-600 mb-8">Start exploring courses to add them to your cart</p>
             <button
               onClick={() => navigate('/learn/courses')}
@@ -140,13 +140,13 @@ const Cart: React.FC = () => {
                     className="bg-white border border-gray-100 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:shadow-lg transition-all"
                   >
                     <div className="flex-1">
-                      <h3 className="text-lg font-black text-[#111827] mb-1">{item.course_title}</h3>
-                      <p className="text-sm text-[#6B7280]">Course ID: {item.course_id.substring(0, 12)}...</p>
+                      <h3 className="text-lg font-black text-[#121212] mb-1">{item.course_title}</h3>
+                      <p className="text-sm text-[#6B665D]">Course ID: {item.course_id.substring(0, 12)}...</p>
                     </div>
 
                     <div className="flex items-center gap-6">
                       <div className="text-right">
-                        <div className="text-2xl font-black text-[#111827]">
+                        <div className="text-2xl font-black text-[#121212]">
                           ₹{Number(item.course_price).toLocaleString('en-IN')}
                         </div>
                       </div>
@@ -180,27 +180,27 @@ const Cart: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-gradient-to-br from-[#F9FAFB] to-white border border-gray-100 rounded-2xl p-6 sm:p-8 h-fit sticky top-40"
+              className="bg-gradient-to-br from-[#FAF8F3] to-white border border-gray-100 rounded-2xl p-6 sm:p-8 h-fit sticky top-40"
             >
-              <h2 className="text-xl font-black text-[#111827] mb-6 uppercase tracking-tight">Order Summary</h2>
+              <h2 className="text-xl font-black text-[#121212] mb-6 uppercase tracking-tight">Order Summary</h2>
 
               <div className="space-y-3 mb-6 pb-6 border-b border-gray-200">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-[#6B7280]">Subtotal ({cartItems.length} items)</span>
-                  <span className="font-bold text-[#111827]">₹{Number(totalPrice).toLocaleString('en-IN')}</span>
+                  <span className="text-[#6B665D]">Subtotal ({cartItems.length} items)</span>
+                  <span className="font-bold text-[#121212]">₹{Number(totalPrice).toLocaleString('en-IN')}</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-[#6B7280]">Shipping</span>
+                  <span className="text-[#6B665D]">Shipping</span>
                   <span className="font-bold text-green-600">Free</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-[#6B7280]">Tax</span>
-                  <span className="font-bold text-[#111827]">₹0</span>
+                  <span className="text-[#6B665D]">Tax</span>
+                  <span className="font-bold text-[#121212]">₹0</span>
                 </div>
               </div>
 
               <div className="flex items-center justify-between mb-8 pb-8 border-b border-gray-200">
-                <span className="text-lg font-black text-[#111827]">Total</span>
+                <span className="text-lg font-black text-[#121212]">Total</span>
                 <span className="text-3xl font-black text-[#1F8A4C]">₹{Number(totalPrice).toLocaleString('en-IN')}</span>
               </div>
 
@@ -221,7 +221,7 @@ const Cart: React.FC = () => {
                 </span>
               </button>
 
-              <p className="text-[10px] text-[#6B7280] text-center mt-4 uppercase tracking-widest">
+              <p className="text-[10px] text-[#6B665D] text-center mt-4 uppercase tracking-widest">
                 ✓ Secure checkout
               </p>
             </motion.div>

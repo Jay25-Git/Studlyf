@@ -26,7 +26,7 @@ export function LLNodeCube({ node, targetX, isHead, isTail }: LLNodeCubeProps) {
     groupRef.current.scale.setScalar(nextScale);
   });
 
-  const baseColor = node.highlighted ? '#facc15' : isHead ? '#22d3ee' : isTail ? '#166B3A' : '#1F8A4C';
+  const baseColor = node.highlighted ? '#ffe24d' : isHead ? '#22d3ee' : isTail ? '#166B3A' : '#1F8A4C';
 
   return (
     <group ref={groupRef} position={[targetX, 1.5, 0]}>

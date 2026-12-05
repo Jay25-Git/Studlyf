@@ -24,7 +24,7 @@ const featuresData: Record<string, {
         description: 'Exclusive training content tailored for corporate teams. Upskill your workforce with our enterprise-grade learning management system.',
         icon: '🏢',
         benefits: ['Custom curriculum', 'Team analytics', 'Role-based paths', 'Enterprise support'],
-        color: '#3b82f6'
+        color: '#1f8a4c'
     },
     'learn-blog': {
         title: 'Engineering Blog',
@@ -45,14 +45,14 @@ const featuresData: Record<string, {
         description: 'Showcase your skills with a professional, data-backed portfolio. Highlight your projects and achievements to stand out to recruiters.',
         icon: '💼',
         benefits: ['Project showcase', 'GitHub integration', 'Live demos', 'Skill verification'],
-        color: '#14b8a6'
+        color: '#1f8a4c'
     },
     'prep-resume': {
         title: 'Smart Resume Builder',
         description: 'Create ATS-friendly resumes that stand out. Our builder suggests improvements based on the job description you are targeting.',
         icon: '📄',
         benefits: ['ATS optimization', 'Professional templates', 'Keyword suggestions', 'PDF export'],
-        color: '#10b981'
+        color: '#1f8a4c'
     },
     'prep-assessment': {
         title: 'Skill Assessment',

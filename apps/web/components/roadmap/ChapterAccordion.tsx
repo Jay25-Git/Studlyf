@@ -57,7 +57,7 @@ const ChapterAccordion: React.FC<ChapterAccordionProps> = ({
             {isPast ? 'Completed Phase' : isFuture ? 'Locked Phase' : 'Current Phase'}
           </span>
           <h2 className={`text-xl sm:text-2xl font-black leading-tight ${
-            isFuture ? 'text-gray-400' : 'text-[#111827]'
+            isFuture ? 'text-gray-400' : 'text-[#121212]'
           }`}>
             {chapter.title}
           </h2>

@@ -1100,10 +1100,10 @@ export default function MockInterview() {
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-20 items-center">
                             <div>
                                 <span className="text-[#1F8A4C] font-bold uppercase tracking-[0.5em] text-[10px] mb-6 block">Interview Readiness</span>
-                                <h1 className="text-3xl sm:text-5xl md:text-7xl font-black text-[#111827] mb-6 sm:mb-8 leading-[0.9] tracking-tighter uppercase">
-                                    Mock <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block">INTERVIEW.</span>
+                                <h1 className="text-3xl sm:text-5xl md:text-7xl font-black text-[#121212] mb-6 sm:mb-8 leading-[0.9] tracking-tighter uppercase">
+                                    Mock <br /><span className="inline-block text-[#1F8A4C]">INTERVIEW.</span>
                                 </h1>
-                                <p className="text-xl text-[#475569] mb-12 leading-relaxed max-w-lg font-medium">
+                                <p className="text-xl text-[#45423D] mb-12 leading-relaxed max-w-lg font-medium">
                                     Simulate realistic interviews with AI, voice, and video practice. Build confidence for technical, behavioral, and HR rounds before the real call.
                                 </p>
 
@@ -1145,7 +1145,7 @@ export default function MockInterview() {
                                             <div className="w-2 h-2 rounded-full bg-[#1F8A4C]/30" />
                                             <div className="w-2 h-2 rounded-full bg-[#1F8A4C]/30" />
                                         </div>
-                                        <p className="text-sm font-bold text-[#111827] leading-relaxed">"Practice is the hardest part of learning, and training is the essence of transformation."</p>
+                                        <p className="text-sm font-bold text-[#121212] leading-relaxed">"Practice is the hardest part of learning, and training is the essence of transformation."</p>
                                     </div>
                                 </div>
                             </div>
@@ -1154,8 +1154,8 @@ export default function MockInterview() {
                         <div className="mt-16 sm:mt-24 space-y-8 sm:space-y-10">
                             <div className="max-w-3xl">
                                 <span className="text-[#1F8A4C] font-black uppercase tracking-[0.35em] text-[10px]">Why students use it</span>
-                                <h2 className="text-xl sm:text-3xl md:text-5xl font-black text-[#111827] mt-4 leading-tight">A realistic rehearsal before the real interview.</h2>
-                                <p className="mt-4 text-lg text-[#475569] leading-relaxed">
+                                <h2 className="text-xl sm:text-3xl md:text-5xl font-black text-[#121212] mt-4 leading-tight">A realistic rehearsal before the real interview.</h2>
+                                <p className="mt-4 text-lg text-[#45423D] leading-relaxed">
                                     The page is designed like a guided experience. Users can see the value first, then start practicing only after curiosity is built through examples, feedback, and a clear interview flow.
                                 </p>
                             </div>
@@ -1180,8 +1180,8 @@ export default function MockInterview() {
                                         </div>
                                         <div className="p-6">
                                             <div className="text-[10px] font-black uppercase tracking-[0.35em] text-[#1F8A4C] mb-3">Feature {index + 1}</div>
-                                            <h3 className="text-xl font-black text-[#111827] mb-3">{item.title}</h3>
-                                            <p className="text-sm leading-6 text-[#475569]">{item.desc}</p>
+                                            <h3 className="text-xl font-black text-[#121212] mb-3">{item.title}</h3>
+                                            <p className="text-sm leading-6 text-[#45423D]">{item.desc}</p>
                                         </div>
                                     </motion.div>
                                 ))}
@@ -1194,8 +1194,8 @@ export default function MockInterview() {
                                     { title: 'What happens next', bullets: ['Pick your profile', 'Answer questions one by one', 'Review score and strengths', 'Revisit your history later'] },
                                 ].map(panel => (
                                     <div key={panel.title} className="rounded-[2rem] border border-gray-100 bg-gradient-to-br from-white to-[#F4F1EA] p-6 shadow-sm">
-                                        <h3 className="text-lg font-black text-[#111827] mb-4">{panel.title}</h3>
-                                        <ul className="space-y-3 text-sm text-[#475569]">
+                                        <h3 className="text-lg font-black text-[#121212] mb-4">{panel.title}</h3>
+                                        <ul className="space-y-3 text-sm text-[#45423D]">
                                             {panel.bullets.map(item => (
                                                 <li key={item} className="flex items-start gap-3">
                                                     <span className="mt-1.5 h-2 w-2 rounded-full bg-[#1F8A4C]" />
@@ -1216,7 +1216,7 @@ export default function MockInterview() {
                         <div className="bg-white border border-gray-100 rounded-[2.5rem] p-6 sm:p-8 shadow-2xl space-y-6">
                             <div className="text-center">
                                 <h2 className="text-3xl font-black mb-2 uppercase tracking-tighter italic">
-                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block pb-1">
+                                    <span className="inline-block pb-1 text-[#1F8A4C]">
                                         API AUTH.
                                     </span>
                                 </h2>
@@ -1414,7 +1414,7 @@ export default function MockInterview() {
                         <div className="bg-white border border-gray-100 rounded-[2.5rem] p-6 sm:p-8 shadow-2xl space-y-6">
                             <div className="text-center">
                                 <h2 className="text-3xl font-black mb-2 uppercase tracking-tighter italic">
-                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B] inline-block pb-1">
+                                    <span className="inline-block pb-1 text-[#1F8A4C]">
                                         Session Config.
                                     </span>
                                 </h2>
@@ -1576,7 +1576,7 @@ export default function MockInterview() {
 
                                     <div className="flex-1 flex flex-col h-full overflow-hidden">
                                         <div className="p-8 border-b border-gray-50 flex items-center justify-between shrink-0">
-                                            <div className="flex items-center gap-3"><MessageSquare className="w-5 h-5 text-[#1F8A4C]" /><h4 className="font-bold text-[#111827] text-sm uppercase tracking-tight">{ROUND_META[roundIndex].label}</h4></div>
+                                            <div className="flex items-center gap-3"><MessageSquare className="w-5 h-5 text-[#1F8A4C]" /><h4 className="font-bold text-[#121212] text-sm uppercase tracking-tight">{ROUND_META[roundIndex].label}</h4></div>
                                             <div className="flex items-center gap-3">
                                                 <button onClick={walkOut} className="text-[10px] font-bold text-red-500 bg-red-50 hover:bg-red-100 px-3 py-1 rounded-full uppercase tracking-widest transition-colors">Walk Out</button>
                                                 <span className="text-[10px] font-bold text-gray-400 bg-gray-100 px-3 py-1 rounded-full uppercase italic">{ROUND_META[roundIndex].hint}</span>
@@ -1585,7 +1585,7 @@ export default function MockInterview() {
                                         <div className="flex-grow p-8 space-y-6 overflow-y-auto">
                                             {messages.map((m, i) => (
                                                 <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                                                    <div className={`max-w-[75%] px-6 py-4 rounded-[1.5rem] text-[13px] font-medium leading-relaxed ${m.role === 'interviewer' ? 'bg-[#F9FAFB] text-[#111827] rounded-tl-none border border-gray-100' : 'bg-[#1F8A4C] text-white rounded-tr-none shadow-lg shadow-violet-500/10'}`}>{m.content}</div>
+                                                    <div className={`max-w-[75%] px-6 py-4 rounded-[1.5rem] text-[13px] font-medium leading-relaxed ${m.role === 'interviewer' ? 'bg-[#FAF8F3] text-[#121212] rounded-tl-none border border-gray-100' : 'bg-[#1F8A4C] text-white rounded-tr-none shadow-lg shadow-violet-500/10'}`}>{m.content}</div>
                                                 </div>
                                             ))}
                                             {(isSending || isSpeaking) && <div className="flex items-center gap-2 text-gray-400 italic text-[10px] ml-4"><div className="w-1.5 h-1.5 bg-[#1F8A4C] rounded-full animate-bounce" /><span>Alex is thinking...</span></div>}
@@ -1737,7 +1737,7 @@ export default function MockInterview() {
                             <div className="absolute top-0 right-0 w-64 h-64 bg-violet-50 rounded-full blur-[100px] -mr-32 -mt-32 opacity-50" />
 
                             <div className="relative z-10 text-center mb-8 sm:mb-16">
-                                <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#111827] uppercase tracking-tighter italic leading-none mb-4">Outcome <span className="text-[#1F8A4C]">Protocol.</span></h2>
+                                <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#121212] uppercase tracking-tighter italic leading-none mb-4">Outcome <span className="text-[#1F8A4C]">Protocol.</span></h2>
                                 <p className="text-gray-400 font-bold uppercase tracking-[0.3em] text-[10px]">Session Analytics & Clinical Verdict</p>
                             </div>
 
@@ -1749,7 +1749,7 @@ export default function MockInterview() {
                                             <circle cx="96" cy="96" r="88" stroke="currentColor" strokeWidth="12" fill="transparent" strokeDasharray={552} strokeDashoffset={552 - (552 * (report?.overall_score || 0)) / 100} className="text-[#1F8A4C] transition-all duration-1000" />
                                         </svg>
                                         <div className="absolute inset-0 flex flex-col items-center justify-center">
-                                            <span className="text-3xl sm:text-5xl font-black text-[#111827]">{report?.overall_score}%</span>
+                                            <span className="text-3xl sm:text-5xl font-black text-[#121212]">{report?.overall_score}%</span>
                                             <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Score</span>
                                         </div>
                                     </div>
@@ -1759,7 +1759,7 @@ export default function MockInterview() {
                                 </div>
 
                                 <div className="lg:col-span-2 space-y-8">
-                                    <h3 className="text-xl font-black text-[#111827] uppercase tracking-tighter italic mb-6 flex items-center gap-3"><TrendingUp className="text-[#1F8A4C]" /> Section Performance</h3>
+                                    <h3 className="text-xl font-black text-[#121212] uppercase tracking-tighter italic mb-6 flex items-center gap-3"><TrendingUp className="text-[#1F8A4C]" /> Section Performance</h3>
                                     <div className="grid sm:grid-cols-2 gap-6">
                                         {report?.sections.map((s, i) => (
                                             <div key={i} className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-all">
@@ -1780,7 +1780,7 @@ export default function MockInterview() {
                             </div>
 
                             <div className="space-y-6 sm:space-y-12 mb-10 sm:mb-20">
-                                <h3 className="text-xl sm:text-3xl font-black text-[#111827] uppercase tracking-tighter italic mb-6 sm:mb-10 flex items-center gap-3 sm:gap-4">
+                                <h3 className="text-xl sm:text-3xl font-black text-[#121212] uppercase tracking-tighter italic mb-6 sm:mb-10 flex items-center gap-3 sm:gap-4">
                                     <MessageSquare className="w-8 h-8 text-[#1F8A4C]" />
                                     Step-by-Step Analysis
                                 </h3>
@@ -1790,7 +1790,7 @@ export default function MockInterview() {
                                         <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center justify-between mb-6 sm:mb-8 pb-4 sm:pb-6 border-b border-gray-200">
                                             <div className="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-0">
                                                 <div className="w-10 h-10 sm:w-12 sm:h-12 bg-black text-white rounded-xl sm:rounded-2xl flex items-center justify-center font-black text-sm">{ri + 1}</div>
-                                                <h4 className="text-lg sm:text-2xl font-black text-[#111827] uppercase tracking-tighter italic">{round.round_name}</h4>
+                                                <h4 className="text-lg sm:text-2xl font-black text-[#121212] uppercase tracking-tighter italic">{round.round_name}</h4>
                                             </div>
                                             <div className="flex gap-6">
                                                 <div className="text-right">

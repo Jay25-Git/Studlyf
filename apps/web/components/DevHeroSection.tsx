@@ -28,7 +28,7 @@ const CARDS = [
     },
     {
         img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=500&h=500&fit=crop',
-        bg: '#ECFDF5',
+        bg: '#EEF7F1',
         title: 'Cloud Native<br/>Foundry',
         desc: 'Build with Docker, Kubernetes, and Serverless resilience. Deploy your engineering logic to the global edge.'
     },
@@ -40,13 +40,13 @@ const CARDS = [
     },
     {
         img: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=500&fit=crop',
-        bg: '#F8FAFC',
+        bg: '#FAF8F3',
         title: 'Fullstack Systems<br/>Core',
         desc: 'End-to-end development from low-level systems to polished UIs. The ultimate engineering specialization.'
     },
     {
         img: 'https://images.unsplash.com/photo-1522071823991-b9671f9d7f1f?w=500&h=500&fit=crop',
-        bg: '#F1F5F9',
+        bg: '#F4F1EA',
         title: 'Global Hiring<br/>Network',
         desc: 'Direct connections to elite engineering partners worldwide. Your verified skills are the only currency that matters.'
     },

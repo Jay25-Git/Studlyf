@@ -143,7 +143,7 @@ const RoadmapClone: React.FC = () => {
     // LANDING MODE
     // ----------------------------
     return (
-      <div className="min-h-screen flex flex-col bg-[#F8F9FC] font-sans selection:bg-[#1F8A4C] selection:text-white">
+      <div className="min-h-screen flex flex-col bg-[#FAF8F3] font-sans selection:bg-[#1F8A4C] selection:text-white">
         <div className="flex-grow">
           
         {/* SECTION 1: HERO */}
@@ -162,7 +162,7 @@ const RoadmapClone: React.FC = () => {
             </span>
             <h1 className="text-5xl md:text-7xl font-black text-[#1A1A1A] mb-6 tracking-tight leading-[1.05]">
               Master Your Career Roadmap <br className="hidden md:block"/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">Without the Noise.</span>
+              <span className="text-[#1F8A4C]">Without the Noise.</span>
             </h1>
             <p className="text-gray-500 text-lg md:text-xl font-medium leading-relaxed max-w-2xl mx-auto mb-10">
               A focused, execution-first path to becoming industry ready. No overwhelming graphs. No random tutorials. Just structured progress.
@@ -293,7 +293,7 @@ const RoadmapClone: React.FC = () => {
                     viewport={{ once: true }}
                     transition={{ delay: idx * 0.05 }}
                     onClick={() => handleRoleSelect(role)}
-                    className="bg-[#F8F9FC] border border-gray-100 rounded-3xl p-6 cursor-pointer group hover:bg-white hover:shadow-[0_20px_50px_rgba(31, 138, 76,0.1)] hover:border-[#1F8A4C]/20 transition-all duration-300 flex flex-col relative"
+                    className="bg-[#FAF8F3] border border-gray-100 rounded-3xl p-6 cursor-pointer group hover:bg-white hover:shadow-[0_20px_50px_rgba(31, 138, 76,0.1)] hover:border-[#1F8A4C]/20 transition-all duration-300 flex flex-col relative"
                   >
                     <button
                       onClick={(e) => {
@@ -364,7 +364,7 @@ const RoadmapClone: React.FC = () => {
                 { title: 'Track Progress Automatically', desc: 'Your progress saves directly on your device using local storage. No accounts, no passwords, zero friction.', icon: <Database className="w-6 h-6" /> },
                 { title: 'Curated Resources Only', desc: 'We provide exactly ONE official or highly trusted documentation link per node. No YouTube tutorial chaos.', icon: <Target className="w-6 h-6" /> }
               ].map((item, i) => (
-                <div key={i} className="bg-[#F8F9FC] border border-gray-100 rounded-3xl p-8 hover:bg-white hover:border-[#1F8A4C]/20 hover:shadow-md transition-colors">
+                <div key={i} className="bg-[#FAF8F3] border border-gray-100 rounded-3xl p-8 hover:bg-white hover:border-[#1F8A4C]/20 hover:shadow-md transition-colors">
                   <div className="w-12 h-12 bg-[#1F8A4C]/10 rounded-xl flex items-center justify-center text-[#1F8A4C] mb-6">
                     {item.icon}
                   </div>
@@ -384,7 +384,7 @@ const RoadmapClone: React.FC = () => {
   // EXECUTION MODE
   // ----------------------------
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FC] font-sans selection:bg-[#1F8A4C] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F3] font-sans selection:bg-[#1F8A4C] selection:text-white">
       <div className="flex-grow pb-32">
         <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28">
           
@@ -404,7 +404,7 @@ const RoadmapClone: React.FC = () => {
             <div>
               <h1 className="text-4xl md:text-5xl font-black text-[#1A1A1A] tracking-tight mb-2">
                 Become {['a','e','i','o','u'].includes(selectedRole.title.charAt(0).toLowerCase()) ? 'an' : 'a'} {selectedRole.title} <br className="hidden md:block"/>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">Without the Chaos.</span>
+                <span className="text-[#1F8A4C]">Without the Chaos.</span>
               </h1>
               <p className="text-gray-500 font-medium text-lg max-w-2xl">{selectedRole.description}</p>
             </div>
@@ -455,7 +455,7 @@ const RoadmapClone: React.FC = () => {
                   const isEntireRoadmapComplete = selectedRole ? selectedRole.chapters.every(c => c.nodes.every(n => completedNodes.includes(n.id))) : false;
 
                   return (
-                    <div className="bg-[#F8F9FC] rounded-2xl p-4 border border-gray-100">
+                    <div className="bg-[#FAF8F3] rounded-2xl p-4 border border-gray-100">
                       {isEntireRoadmapComplete ? (
                         <div className="flex items-center justify-center gap-2 text-emerald-600 font-bold text-xs uppercase tracking-wider py-1">
                           <CheckCircle2 className="w-4 h-4 flex-shrink-0" />

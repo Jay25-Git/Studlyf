@@ -69,7 +69,7 @@ const Example = () => {
             viewport={{ once: true }}
             className="text-4xl md:text-5xl lg:text-6xl font-black text-black tracking-tight leading-[1.1] uppercase"
           >
-            Explore <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#166B3A] to-[#FF5B5B]">STUDLYF Ecosystem</span>
+            Explore <span className="text-[#1F8A4C]">STUDLYF Ecosystem</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -92,10 +92,10 @@ const Example = () => {
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1, duration: 0.6 }}
               onClick={() => navigate(card.route)}
-              className={`group relative h-[480px] sm:h-[540px] w-[85vw] sm:w-[450px] lg:w-[500px] shrink-0 snap-center sm:snap-start rounded-[2.5rem] bg-[#FAFAFA] overflow-hidden cursor-pointer shadow-[0_8px_30px_rgba(0,0,0,0.03)] ${card.shadowHover} transition-all duration-700 hover:-translate-y-2 border border-black/5`}
+              className={`group relative h-[480px] sm:h-[540px] w-[85vw] sm:w-[450px] lg:w-[500px] shrink-0 snap-center sm:snap-start rounded-[2.5rem] bg-[#FAF8F3] overflow-hidden cursor-pointer shadow-[0_8px_30px_rgba(0,0,0,0.03)] ${card.shadowHover} transition-all duration-700 hover:-translate-y-2 border border-black/5`}
             >
               {/* Background Hover Effect */}
-              <div className="absolute inset-0 bg-[#FAFAFA] group-hover:bg-white transition-colors duration-500 z-0" />
+              <div className="absolute inset-0 bg-[#FAF8F3] group-hover:bg-white transition-colors duration-500 z-0" />
 
               {/* Device Composition Layer */}
               <div className="absolute inset-0 pt-[140px] sm:pt-[150px] px-8 flex justify-center items-start overflow-hidden pointer-events-none z-10">

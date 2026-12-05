@@ -94,7 +94,7 @@ const ImageGenerator: React.FC<ImageGeneratorProps> = ({
             <div className="w-10 h-10 border-2 border-[#1F8A4C] border-t-transparent rounded-full animate-spin" />
             <div className="space-y-1">
               <p className="text-[10px] uppercase tracking-[0.3em] text-[#1F8A4C] font-bold">Synthesizing Visual</p>
-              <p className="text-[8px] uppercase tracking-widest text-[#6B7280]">Verification protocol active...</p>
+              <p className="text-[8px] uppercase tracking-widest text-[#6B665D]">Verification protocol active...</p>
             </div>
           </motion.div>
         ) : isQuotaExceeded ? (

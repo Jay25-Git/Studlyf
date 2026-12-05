@@ -16,8 +16,8 @@ const Projects: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         <header className="mb-24 flex flex-col md:flex-row justify-between items-end gap-12">
           <div className="max-w-3xl">
-            <h1 className="text-5xl sm:text-8xl font-bold text-[#111827] mb-8 uppercase tracking-tighter leading-[0.85]">Build <br/><span className="text-[#1F8A4C]">Interesting Projects.</span></h1>
-            <p className="text-xl text-[#475569] font-medium leading-relaxed">Work on systems inspired by engineering giants. Move beyond tutorials into the realm of real-world complexity.</p>
+            <h1 className="text-5xl sm:text-8xl font-bold text-[#121212] mb-8 uppercase tracking-tighter leading-[0.85]">Build <br/><span className="text-[#1F8A4C]">Interesting Projects.</span></h1>
+            <p className="text-xl text-[#45423D] font-medium leading-relaxed">Work on systems inspired by engineering giants. Move beyond tutorials into the realm of real-world complexity.</p>
           </div>
           <button 
             onClick={() => navigate('/learn/courses')}
@@ -34,7 +34,7 @@ const Projects: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="group bg-[#F9FAFB] rounded-[3rem] border border-gray-100 overflow-hidden flex flex-col lg:flex-row shadow-sm hover:shadow-2xl transition-all duration-500"
+              className="group bg-[#FAF8F3] rounded-[3rem] border border-gray-100 overflow-hidden flex flex-col lg:flex-row shadow-sm hover:shadow-2xl transition-all duration-500"
             >
               <div className="lg:w-2/5 h-80 lg:h-auto overflow-hidden relative">
                 <WebImage src={ex.image} alt={ex.title} aspectRatio="aspect-square" className="h-full w-full object-cover" />
@@ -47,8 +47,8 @@ const Projects: React.FC = () => {
                     {ex.stack.map(s => <span key={s} className="text-[8px] font-bold bg-white px-3 py-1.5 rounded-full border border-gray-200 tracking-wider">{s}</span>)}
                   </div>
                 </div>
-                <h3 className="text-4xl font-bold text-[#111827] mb-6 group-hover:text-[#1F8A4C] transition-colors tracking-tight">{ex.title}</h3>
-                <p className="text-[#6B7280] text-lg leading-relaxed mb-12 max-w-xl">{ex.desc}</p>
+                <h3 className="text-4xl font-bold text-[#121212] mb-6 group-hover:text-[#1F8A4C] transition-colors tracking-tight">{ex.title}</h3>
+                <p className="text-[#6B665D] text-lg leading-relaxed mb-12 max-w-xl">{ex.desc}</p>
                 
                 <div className="flex flex-wrap gap-12 mb-12 border-y border-gray-100 py-8">
                    {[
@@ -57,13 +57,13 @@ const Projects: React.FC = () => {
                      { label: "Interview Prep", desc: "Real Confidence" }
                    ].map((item, idx) => (
                      <div key={idx}>
-                       <span className="block text-[#111827] font-bold text-xs uppercase tracking-widest">{item.label}</span>
-                       <span className="block text-[#6B7280] text-[10px] uppercase tracking-widest mt-1 opacity-60">{item.desc}</span>
+                       <span className="block text-[#121212] font-bold text-xs uppercase tracking-widest">{item.label}</span>
+                       <span className="block text-[#6B665D] text-[10px] uppercase tracking-widest mt-1 opacity-60">{item.desc}</span>
                      </div>
                    ))}
                 </div>
 
-                <button className="text-[10px] font-bold uppercase tracking-[0.4em] text-[#111827] flex items-center gap-6 group/btn hover:translate-x-2 transition-transform">
+                <button className="text-[10px] font-bold uppercase tracking-[0.4em] text-[#121212] flex items-center gap-6 group/btn hover:translate-x-2 transition-transform">
                   View Project Blueprint
                   <span className="w-12 h-[2px] bg-[#1F8A4C] group-hover/btn:w-20 transition-all"></span>
                 </button>

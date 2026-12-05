@@ -15,42 +15,42 @@ export const CALENDAR_STATUSES: CalendarStatus[] = [
   {
     id: 'registration_open',
     label: 'Registration Open',
-    color: '#10B981',
+    color: '#1F8A4C',
     icon: 'calendar-plus',
     description: 'Applications are being accepted'
   },
   {
     id: 'registration_deadline',
     label: 'Registration Deadline',
-    color: '#F59E0B',
+    color: '#E0AE14',
     icon: 'calendar-x',
     description: 'Last day to register'
   },
   {
     id: 'under_review',
     label: 'Under Review',
-    color: '#F59E0B',
+    color: '#E0AE14',
     icon: 'clock',
     description: 'Applications are being reviewed'
   },
   {
     id: 'accepted',
     label: 'Accepted',
-    color: '#10B981',
+    color: '#1F8A4C',
     icon: 'check-circle',
     description: 'Application accepted'
   },
   {
     id: 'rejected',
     label: 'Rejected',
-    color: '#EF4444',
+    color: '#D13B29',
     icon: 'x-circle',
     description: 'Application rejected'
   },
   {
     id: 'interview_scheduled',
     label: 'Interview Scheduled',
-    color: '#3B82F6',
+    color: '#1F8A4C',
     icon: 'video',
     description: 'Interview scheduled'
   },
@@ -78,35 +78,35 @@ export const CALENDAR_STATUSES: CalendarStatus[] = [
   {
     id: 'evaluation_in_progress',
     label: 'Evaluation In Progress',
-    color: '#F59E0B',
+    color: '#E0AE14',
     icon: 'search',
     description: 'Project is being evaluated'
   },
   {
     id: 'shortlisted',
     label: 'Shortlisted',
-    color: '#3B82F6',
+    color: '#1F8A4C',
     icon: 'star',
     description: 'Project shortlisted for next round'
   },
   {
     id: 'approved',
     label: 'Approved',
-    color: '#10B981',
+    color: '#1F8A4C',
     icon: 'check-circle-2',
     description: 'Project approved for funding/next stage'
   },
   {
     id: 'funding_released',
     label: 'Funding Released',
-    color: '#10B981',
+    color: '#1F8A4C',
     icon: 'dollar-sign',
     description: 'Funding has been released'
   },
   {
     id: 'completed',
     label: 'Completed',
-    color: '#6B7280',
+    color: '#6B665D',
     icon: 'check-square',
     description: 'Project successfully completed'
   }
@@ -118,7 +118,7 @@ export const getStatusById = (statusId: string): CalendarStatus => {
 
 export const getStatusColor = (statusId: string): string => {
   const status = getStatusById(statusId);
-  return status?.color || '#6B7280';
+  return status?.color || '#6B665D';
 };
 
 export const getStatusIcon = (statusId: string): string => {

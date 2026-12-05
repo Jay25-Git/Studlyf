@@ -38,7 +38,7 @@ const MotivationalVideoSlot: React.FC<MotivationalVideoSlotProps> = ({
             poster="/stud.png" 
           />
         ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#F8F9FC] border border-gray-100">
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#FAF8F3] border border-gray-100">
             <div className="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center mb-2 group-hover:scale-110 group-hover:bg-[#1F8A4C] group-hover:text-white transition-all text-[#1F8A4C] duration-300">
               <PlayCircle className="w-6 h-6" />
             </div>

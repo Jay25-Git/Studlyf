@@ -113,7 +113,7 @@ export const PublicResumeView: React.FC = () => {
   // Loading State
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8F9FC] flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-[#FAF8F3] flex flex-col items-center justify-center p-4">
         <div className="flex flex-col items-center gap-4 bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
           <div className="w-12 h-12 border-4 border-[#1F8A4C] border-t-transparent rounded-full animate-spin" />
           <p className="text-sm font-bold text-gray-700">Loading Resume...</p>
@@ -125,7 +125,7 @@ export const PublicResumeView: React.FC = () => {
   // Access Restricted / Private State (403)
   if (errorStatus === 403) {
     return (
-      <div className="min-h-screen bg-[#F8F9FC] flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-[#FAF8F3] flex flex-col items-center justify-center p-4">
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -169,7 +169,7 @@ export const PublicResumeView: React.FC = () => {
   // Not Found or Server Error State (404/500)
   if (errorStatus || !resumeData) {
     return (
-      <div className="min-h-screen bg-[#F8F9FC] flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-[#FAF8F3] flex flex-col items-center justify-center p-4">
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -199,7 +199,7 @@ export const PublicResumeView: React.FC = () => {
   const fullName = `${personalInfo?.firstName || ''} ${personalInfo?.lastName || ''}`.trim() || 'Candidate Resume';
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] text-gray-800 font-sans pb-16 print:bg-white print:pb-0">
+    <div className="min-h-screen bg-[#F4F1EA] text-gray-800 font-sans pb-16 print:bg-white print:pb-0">
       
       {/* Top Floating Control Bar (Hidden on Print) */}
       <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200 px-4 py-3 shadow-sm print:hidden">

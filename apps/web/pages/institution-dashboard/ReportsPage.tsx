@@ -113,7 +113,7 @@ const ReportsPage: React.FC<ReportsPageProps> = ({ institutionId }) => {
         <div className="space-y-6 sm:space-y-8 pb-12 font-sans px-3 sm:px-0">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
                 <div>
-                    <h1 className="text-2xl sm:text-4xl font-black text-[#0f172a] tracking-tight">Reports & Analytics</h1>
+                    <h1 className="text-2xl sm:text-4xl font-black text-[#121212] tracking-tight">Reports & Analytics</h1>
                     <p className="text-gray-500 mt-1 font-medium">Real-time performance metrics and institutional insights.</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
@@ -175,7 +175,7 @@ const ReportsPage: React.FC<ReportsPageProps> = ({ institutionId }) => {
                                 console.error(e);
                             }
                         }}
-                        className="flex items-center gap-2 px-6 py-3 bg-[#0f172a] text-white rounded-xl font-bold text-sm hover:scale-[1.02] transition-all shadow-lg"
+                        className="flex items-center gap-2 px-6 py-3 bg-[#121212] text-white rounded-xl font-bold text-sm hover:scale-[1.02] transition-all shadow-lg"
                     >
                         <Download size={18} />
                         Export executive summary
@@ -210,7 +210,7 @@ const ReportsPage: React.FC<ReportsPageProps> = ({ institutionId }) => {
                             <card.icon size={24} />
                         </div>
                         <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">{card.label}</p>
-                        <h3 className="text-4xl font-black text-[#0f172a] mt-1 tracking-tight text-2xl sm:text-4xl">{card.value}</h3>
+                        <h3 className="text-4xl font-black text-[#121212] mt-1 tracking-tight text-2xl sm:text-4xl">{card.value}</h3>
                     </motion.div>
                 ))}
             </div>
@@ -219,7 +219,7 @@ const ReportsPage: React.FC<ReportsPageProps> = ({ institutionId }) => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
                 {/* Participation Trends */}
                 <div className="bg-white p-6 sm:p-10 rounded-[2rem] sm:rounded-[3rem] border border-gray-100 shadow-2xl shadow-slate-200/20">
-                    <h3 className="text-xl font-black text-[#0f172a] mb-8 tracking-tight">Participation Trends</h3>
+                    <h3 className="text-xl font-black text-[#121212] mb-8 tracking-tight">Participation Trends</h3>
                     {timeline.length > 0 ? (
                         <div className="h-64 flex items-end justify-between gap-4">
                             {timeline.slice(-7).map((val: any, i: number) => (
@@ -247,7 +247,7 @@ const ReportsPage: React.FC<ReportsPageProps> = ({ institutionId }) => {
 
                 {/* Department Distribution */}
                 <div className="bg-white p-6 sm:p-10 rounded-[2rem] sm:rounded-[3rem] border border-gray-100 shadow-2xl shadow-slate-200/20">
-                    <h3 className="text-xl font-black text-[#0f172a] mb-8 tracking-tight">Departmental Breakdown</h3>
+                    <h3 className="text-xl font-black text-[#121212] mb-8 tracking-tight">Departmental Breakdown</h3>
                     {departments.length > 0 ? (
                         <div className="space-y-6">
                             {departments.map((dept, idx) => (
@@ -276,7 +276,7 @@ const ReportsPage: React.FC<ReportsPageProps> = ({ institutionId }) => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
                 {/* Score Distribution Histogram */}
                 <div className="bg-white p-6 sm:p-10 rounded-[2rem] sm:rounded-[3rem] border border-gray-100 shadow-2xl shadow-slate-200/20">
-                    <h3 className="text-xl font-black text-[#0f172a] mb-8 tracking-tight">Score Distribution</h3>
+                    <h3 className="text-xl font-black text-[#121212] mb-8 tracking-tight">Score Distribution</h3>
                     <div className="h-64 flex items-end justify-between gap-4">
                         {scoreDist.some(b => b.count > 0) ? scoreDist.map((bucket, i) => (
                             <div key={i} className="flex-1 flex flex-col items-center gap-3">
@@ -300,7 +300,7 @@ const ReportsPage: React.FC<ReportsPageProps> = ({ institutionId }) => {
 
                 {/* Submission Distribution Bar Chart */}
                 <div className="bg-white p-6 sm:p-10 rounded-[2rem] sm:rounded-[3rem] border border-gray-100 shadow-2xl shadow-slate-200/20">
-                    <h3 className="text-xl font-black text-[#0f172a] mb-8 tracking-tight">Submissions by Event</h3>
+                    <h3 className="text-xl font-black text-[#121212] mb-8 tracking-tight">Submissions by Event</h3>
                     {subDist.length > 0 ? (
                         <div className="space-y-5">
                             {subDist.map((item, idx) => (

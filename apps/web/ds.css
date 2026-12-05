@@ -15,9 +15,9 @@
   --ds-ink: #121212;
   --ds-ink-soft: #121212;
   --ds-ink-foreground: #ffffff;
-  --ds-coral: #ff6b5b;
+  --ds-coral: #d13b29;
 
-  --ds-background: #ffffff;
+  --ds-background: #F4F1EA;
   --ds-foreground: #121212;
   --ds-lavender: #F4F1EA;
   --ds-lavender-strong: #F4F1EA;
@@ -25,7 +25,7 @@
   --ds-card-foreground: #121212;
   --ds-muted: #F4F1EA;
   --ds-muted-foreground: #1F8A4C; /* 7.4:1 on white */
-  --ds-subtle-foreground: #6b6780; /* 5.4:1 on white */
+  --ds-subtle-foreground: #5E5B55; /* 5.4:1 on white */
   --ds-border: #ECE7DC;
   --ds-input: #ECE7DC;
   --ds-ring: #1F8A4C;
@@ -34,7 +34,7 @@
   --ds-success: #12805c;
   --ds-warning: #b54708;
 
-  --ds-gradient: linear-gradient(90deg, #1F8A4C 0%, #1F8A4C 55%, #ff6b5b 100%);
+  --ds-gradient: linear-gradient(90deg, #1F8A4C 0%, #1F8A4C 100%);
 }
 
 @theme inline {

@@ -25,7 +25,7 @@ export function StackCube({ element, targetY, isTop }: StackCubeProps) {
     groupRef.current.scale.setScalar(nextScale);
   });
 
-  const baseColor = element.highlighted ? '#facc15' : isTop ? '#7FD3A0' : '#1F8A4C';
+  const baseColor = element.highlighted ? '#ffe24d' : isTop ? '#7FD3A0' : '#1F8A4C';
 
   return (
     <group ref={groupRef} position={[0, targetY, 0]}>
@@ -34,7 +34,7 @@ export function StackCube({ element, targetY, isTop }: StackCubeProps) {
       </RoundedBox>
       <Text position={[0, 0, 0.62]} fontSize={0.35} color="white" anchorX="center" anchorY="middle">{element.value.toString()}</Text>
       <Text position={[0.85, 0, 0]} fontSize={0.18} color="#7FD3A0" anchorX="center" anchorY="middle">[{element.index}]</Text>
-      {isTop && <Text position={[-0.85, 0, 0]} fontSize={0.16} color="#facc15" anchorX="center" anchorY="middle">TOP</Text>}
+      {isTop && <Text position={[-0.85, 0, 0]} fontSize={0.16} color="#ffe24d" anchorX="center" anchorY="middle">TOP</Text>}
     </group>
   );
 }

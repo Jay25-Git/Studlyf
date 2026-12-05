@@ -153,7 +153,7 @@ const LearnerDashboard: React.FC = () => {
           <div className="space-y-6 sm:space-y-12">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
               <div>
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-[#111827] leading-tight">System Overview</h1>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-[#121212] leading-tight">System Overview</h1>
                 <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] mt-2">Authenticated Session: {user?.full_name}</p>
               </div>
               <button 
@@ -170,8 +170,8 @@ const LearnerDashboard: React.FC = () => {
                 {[
                   { label: "Profile Strength", value: `${dashboardStats?.profile_strength || 88}%`, color: "#1F8A4C", icon: "✨" },
                   { label: "Course Progress", value: `${dashboardStats?.course_progress || 64}%`, color: "#0052CC", icon: "📚" },
-                  { label: "Certificates Claimed", value: `${dashboardStats?.certificates || 0}`, color: "#059669", icon: "🎓" },
-                  { label: "Global Rank", value: `#${dashboardStats?.global_rank || 42}`, color: "#D97706", icon: "🏆" }
+                  { label: "Certificates Claimed", value: `${dashboardStats?.certificates || 0}`, color: "#166B3A", icon: "🎓" },
+                  { label: "Global Rank", value: `#${dashboardStats?.global_rank || 42}`, color: "#B8890B", icon: "🏆" }
                 ].map((stat, i) => (
                   <div key={i} className="bg-white border border-gray-100 rounded-[2rem] p-5 sm:p-8 hover:border-[#1F8A4C]/30 transition-all shadow-sm group">
                     <div className="flex items-center justify-between mb-3 sm:mb-4">
@@ -179,13 +179,13 @@ const LearnerDashboard: React.FC = () => {
                       <span className="text-[10px] font-black text-gray-300 uppercase tracking-widest">Live Sync</span>
                     </div>
                     <p className="text-[9px] sm:text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">{stat.label}</p>
-                    <h3 className="text-2xl sm:text-3xl font-black text-[#111827] tracking-tighter" style={{ color: stat.color }}>{stat.value}</h3>
+                    <h3 className="text-2xl sm:text-3xl font-black text-[#121212] tracking-tighter" style={{ color: stat.color }}>{stat.value}</h3>
                   </div>
                 ))}
               </div>
 
               {/* Quick Actions */}
-              <div className="bg-[#111827] rounded-[2.5rem] p-6 sm:p-10 text-white relative overflow-hidden group">
+              <div className="bg-[#121212] rounded-[2.5rem] p-6 sm:p-10 text-white relative overflow-hidden group">
                 <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 transition-transform">
                    <Sparkles className="w-32 h-32" />
                 </div>
@@ -208,7 +208,7 @@ const LearnerDashboard: React.FC = () => {
       case 'knowledge':
         return (
           <div className="space-y-6 sm:space-y-8">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-[#111827]">Knowledge Graph</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-[#121212]">Knowledge Graph</h2>
             <div className="bg-white border border-gray-100 rounded-[2rem] p-6 sm:p-8 md:p-12 flex flex-col items-center text-center space-y-6 sm:space-y-8 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0]" />
               <div className="w-24 h-24 bg-[#F4F1EA] rounded-full flex items-center justify-center text-4xl shadow-inner relative">
@@ -216,7 +216,7 @@ const LearnerDashboard: React.FC = () => {
                 <div className="absolute inset-0 rounded-full border-4 border-[#1F8A4C]/10" />
               </div>
               <div className="max-w-xl space-y-4">
-                <h3 className="text-2xl font-black uppercase tracking-tight text-[#111827]">Skill Entropy Map</h3>
+                <h3 className="text-2xl font-black uppercase tracking-tight text-[#121212]">Skill Entropy Map</h3>
                 <p className="text-gray-500 uppercase tracking-widest text-xs font-bold leading-relaxed">
                   Visualizing your architectural reach across the Studlyf Standard.
                   <br />
@@ -238,7 +238,7 @@ const LearnerDashboard: React.FC = () => {
                       <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">{skill.draft} Tier</span>
                       <div className="w-2 h-2 rounded-full bg-[#1F8A4C]" />
                     </div>
-                    <h4 className="text-lg font-bold text-[#111827] uppercase tracking-tight group-hover:text-[#1F8A4C] transition-colors">{skill.label}</h4>
+                    <h4 className="text-lg font-bold text-[#121212] uppercase tracking-tight group-hover:text-[#1F8A4C] transition-colors">{skill.label}</h4>
                     <div className="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden mt-2">
                       <div className="h-full bg-[#1F8A4C]" style={{ width: `${skill.score}%` }} />
                     </div>
@@ -252,7 +252,7 @@ const LearnerDashboard: React.FC = () => {
       case 'leaderboard':
         return (
           <div className="space-y-6 sm:space-y-8">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-[#111827]">Global Rankings</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-[#121212]">Global Rankings</h2>
             <div className="bg-white border border-gray-100 rounded-[2rem] overflow-hidden shadow-sm">
               {(globalRankings.length > 0 ? globalRankings : [
                 { rank: 1, name: "Sarah Q.", score: 98.2, status: "Verified", movement: "▲" },
@@ -269,12 +269,12 @@ const LearnerDashboard: React.FC = () => {
                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center font-bold text-xs text-gray-500 border-2 border-white shadow-sm">
                       {u.name[0]}
                     </div>
-                    <span className="font-bold text-sm uppercase tracking-tight text-[#111827]">{u.name}</span>
+                    <span className="font-bold text-sm uppercase tracking-tight text-[#121212]">{u.name}</span>
                   </div>
                   <div className="flex items-center gap-3 sm:gap-8">
                     <span className="hidden sm:inline-block text-[10px] font-bold text-[#1F8A4C] uppercase tracking-widest bg-white px-3 py-1 rounded-md border border-[#1F8A4C]/10">{u.status}</span>
                     <div className="text-right">
-                      <span className="block font-black text-lg tracking-tighter text-[#111827]">{u.score}</span>
+                      <span className="block font-black text-lg tracking-tighter text-[#121212]">{u.score}</span>
                       <span className={`text-[10px] font-bold ${u.movement === '▲' ? 'text-green-500' : u.movement === '▼' ? 'text-red-500' : 'text-gray-400'}`}>{u.movement} This Week</span>
                     </div>
                   </div>
@@ -289,7 +289,7 @@ const LearnerDashboard: React.FC = () => {
       case 'certificates':
         return (
           <div className="space-y-6 sm:space-y-8">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-[#111827]">Certifications</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-[#121212]">Certifications</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {certificates.map((cert) => (
                 <div key={cert.certificate_id} className="bg-white border border-gray-100 rounded-[2rem] p-5 sm:p-8 flex flex-col justify-between group hover:border-[#1F8A4C]/30 transition-all shadow-sm">
@@ -300,15 +300,15 @@ const LearnerDashboard: React.FC = () => {
                         <span className="text-[9px] font-bold text-amber-500 uppercase tracking-widest bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">Starter</span>
                       )}
                     </div>
-                    <h3 className="text-2xl font-black text-[#111827] uppercase tracking-tighter mb-2">{cert.course_title}</h3>
+                    <h3 className="text-2xl font-black text-[#121212] uppercase tracking-tighter mb-2">{cert.course_title}</h3>
                     {(cert.achievement_type || cert.category) && (
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F1EA] text-[#1F8A4C] text-[10px] font-black uppercase tracking-[0.2em] mb-4">
                         {cert.achievement_type || cert.category}
                       </div>
                     )}
                     <div className="space-y-2 mb-8">
-                      <p className="text-xs text-gray-500 font-bold uppercase tracking-widest">ID: <span className="text-[#111827] font-mono">{cert.certificate_id}</span></p>
-                      <p className="text-xs text-gray-500 font-bold uppercase tracking-widest">Issued: <span className="text-[#111827]">{new Date(cert.issue_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span></p>
+                      <p className="text-xs text-gray-500 font-bold uppercase tracking-widest">ID: <span className="text-[#121212] font-mono">{cert.certificate_id}</span></p>
+                      <p className="text-xs text-gray-500 font-bold uppercase tracking-widest">Issued: <span className="text-[#121212]">{new Date(cert.issue_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span></p>
                     </div>
                   </div>
                   <div className="flex gap-3">
@@ -333,7 +333,7 @@ const LearnerDashboard: React.FC = () => {
                         setDownloadingCertId(null);
                       }}
                       disabled={downloadingCertId === cert.certificate_id}
-                      className="flex-1 py-4 bg-[#111827] text-white rounded-xl text-[10px] font-black uppercase tracking-[0.2em] hover:bg-[#1F8A4C] transition-all flex justify-center items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="flex-1 py-4 bg-[#121212] text-white rounded-xl text-[10px] font-black uppercase tracking-[0.2em] hover:bg-[#1F8A4C] transition-all flex justify-center items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {downloadingCertId === cert.certificate_id ? (
                         <><span className="animate-spin inline-block w-3 h-3 border-2 border-white/40 border-t-white rounded-full"></span> Generating...</>
@@ -353,7 +353,7 @@ const LearnerDashboard: React.FC = () => {
             >
               <div className="bg-white rounded-3xl overflow-hidden shadow-2xl w-full max-w-5xl flex flex-col">
                 <div className="flex items-center justify-between px-4 sm:px-8 py-4 sm:py-5 border-b border-gray-100">
-                  <span className="text-sm font-black text-[#111827] uppercase tracking-widest">Certificate Preview</span>
+                  <span className="text-sm font-black text-[#121212] uppercase tracking-widest">Certificate Preview</span>
                   <div className="flex gap-3">
                     <button
                       onClick={async () => {
@@ -397,7 +397,7 @@ const LearnerDashboard: React.FC = () => {
       case 'resume':
         return (
           <div className="space-y-6 sm:space-y-8">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-[#111827]">My Resume</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-[#121212]">My Resume</h2>
             <div className="bg-white border border-gray-100 rounded-[2rem] p-6 sm:p-8 md:p-12 flex flex-col items-center text-center space-y-6 sm:space-y-8 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0]" />
               <div className="w-24 h-24 bg-[#F4F1EA] rounded-full flex items-center justify-center text-4xl shadow-inner relative">
@@ -405,7 +405,7 @@ const LearnerDashboard: React.FC = () => {
                 <div className="absolute inset-0 rounded-full border-4 border-[#1F8A4C]/10" />
               </div>
               <div className="max-w-xl space-y-4">
-                <h3 className="text-2xl font-black tracking-tight text-[#111827] uppercase">Stored Resume</h3>
+                <h3 className="text-2xl font-black tracking-tight text-[#121212] uppercase">Stored Resume</h3>
                 <p className="text-sm font-medium text-gray-500">
                   Your generated professional resume is automatically synced here. You can download your latest PDF or edit it directly in the Resume Builder.
                 </p>
@@ -453,7 +453,7 @@ const LearnerDashboard: React.FC = () => {
                   ⬇ Download PDF
                 </button>
 
-                <Link to="/job-prep/resume-builder" className="py-4 px-8 bg-[#111827] text-white rounded-xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#1F8A4C] transition-all flex justify-center items-center gap-2">
+                <Link to="/job-prep/resume-builder" className="py-4 px-8 bg-[#121212] text-white rounded-xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#1F8A4C] transition-all flex justify-center items-center gap-2">
                   Edit / Create Resume
                 </Link>
               </div>
@@ -466,7 +466,7 @@ const LearnerDashboard: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] flex flex-col font-sans text-[#111827] selection:bg-[#1F8A4C] selection:text-white pt-20 overflow-x-hidden">
+    <div className="min-h-screen bg-[#FFFFFF] flex flex-col font-sans text-[#121212] selection:bg-[#1F8A4C] selection:text-white pt-20 overflow-x-hidden">
       <main className="flex-grow p-4 sm:p-6 lg:p-12 overflow-y-auto">
         <AnimatePresence mode="wait">
           <motion.div

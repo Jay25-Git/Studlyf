@@ -382,7 +382,7 @@ const CoursesOverview: React.FC = () => {
   }, [activeCategory, courses, searchQuery]);
 
   if (loading) return (
-    <div className="min-h-screen bg-[#F8F9FC] px-3 sm:px-6 py-32">
+    <div className="min-h-screen bg-[#FAF8F3] px-3 sm:px-6 py-32">
       <div className="max-w-7xl mx-auto rounded-[2.5rem] bg-white border border-gray-100 shadow-sm p-8 sm:p-10">
         <div className="flex items-center gap-3 mb-6 text-[#1F8A4C] font-black text-[10px] uppercase tracking-[0.3em]">
           <div className="w-4 h-4 rounded-full border-2 border-[#1F8A4C]/20 border-t-[#1F8A4C] animate-spin" />
@@ -410,7 +410,7 @@ const CoursesOverview: React.FC = () => {
           <div className="flex-1 flex flex-col items-start text-left">
             <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[5rem] font-black leading-[1.05] tracking-tight text-[#1A1A1A] mb-6">
               MASTER REAL SKILLS,<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">NOT JUST COURSES</span>
+              <span className="text-[#1F8A4C]">NOT JUST COURSES</span>
             </h1>
 
             <p className="text-[#1F8A4C] font-black text-lg md:text-xl mb-6 tracking-wider uppercase">
@@ -551,7 +551,7 @@ const CoursesOverview: React.FC = () => {
           </motion.div>
         </div>
         {/* Blue/purple accent line at bottom */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-[#2563EB] via-[#1F8A4C] to-[#1F8A4C]" />
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#1F8A4C] via-[#1F8A4C] to-[#1F8A4C]" />
       </div>
 
       {/* Recommended Courses Section (Dark Theme) */}
@@ -613,7 +613,7 @@ const CoursesOverview: React.FC = () => {
       </div>
 
       {/* Trust Section - Logos */}
-      <div className="bg-[#F8F9FC] py-16 px-3 sm:px-6 border-y border-gray-100">
+      <div className="bg-[#FAF8F3] py-16 px-3 sm:px-6 border-y border-gray-100">
         <div className="max-w-7xl mx-auto text-center">
           <p className="text-sm font-bold text-gray-500 mb-10 tracking-wide">
             Trusted by professionals from leading companies and ambitious learners worldwide
@@ -664,12 +664,12 @@ const CoursesOverview: React.FC = () => {
         </div>
       </div>
       {/* Student Outcomes Section */}
-      <div className="bg-gradient-to-b from-[#F8F9FC] to-[#F4F1EA] py-32 px-3 sm:px-6 border-t border-gray-100">
+      <div className="bg-gradient-to-b from-[#FAF8F3] to-[#F4F1EA] py-32 px-3 sm:px-6 border-t border-gray-100">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-4xl mx-auto mb-20">
             <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 tracking-tighter leading-[1.05] flex flex-col items-center justify-center gap-2">
               <span className="text-[#1A1A1A]">How Our Courses</span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] via-[#7FD3A0] to-[#166B3A] drop-shadow-sm pb-2">
+              <span className="drop-shadow-sm pb-2 text-[#1F8A4C]">
                 Build Your Future
               </span>
             </h2>
@@ -738,7 +738,7 @@ const CoursesOverview: React.FC = () => {
 
           <PremiumExploreCarousel />
 
-          <div className="bg-[#F8F9FC] border border-gray-200 rounded-3xl p-6 sm:p-8 md:p-12">
+          <div className="bg-[#FAF8F3] border border-gray-200 rounded-3xl p-6 sm:p-8 md:p-12">
             <div className="flex flex-col md:flex-row gap-10 md:gap-16">
               <div className="md:w-1/3">
                 <h2 className="text-2xl font-black uppercase text-[#1A1A1A] mb-4">Frequently Asked Questions</h2>
@@ -766,7 +766,7 @@ const CoursesOverview: React.FC = () => {
                           animate={
                             isOpen
                               ? { scale: [1, 1.4, 1], rotate: [0, 90, 135], backgroundColor: "#1F8A4C", borderColor: "#1F8A4C" }
-                              : { scale: [1, 1.4, 1], rotate: [135, 45, 0], backgroundColor: "transparent", borderColor: "#D1D5DB" }
+                              : { scale: [1, 1.4, 1], rotate: [135, 45, 0], backgroundColor: "transparent", borderColor: "#DDD6C8" }
                           }
                           transition={{ duration: 0.6, ease: "easeInOut", times: [0, 0.5, 1] }}
                           className="w-7 h-7 flex-shrink-0 ml-4 rounded-full border-2 flex items-center justify-center shadow-sm"
@@ -817,7 +817,7 @@ const CoursesOverview: React.FC = () => {
                 <Link
                   key={res.title}
                   to={res.link}
-                  className="flex gap-4 items-start p-4 rounded-2xl hover:bg-[#F8F9FC] transition-colors cursor-pointer border border-transparent hover:border-gray-100"
+                  className="flex gap-4 items-start p-4 rounded-2xl hover:bg-[#FAF8F3] transition-colors cursor-pointer border border-transparent hover:border-gray-100"
                 >
                   <div className="bg-[#F4F1EA] p-3 rounded-xl text-[#1F8A4C]">
                     <res.icon className="w-5 h-5" />
@@ -844,7 +844,7 @@ const CoursesOverview: React.FC = () => {
                 { name: 'Sneha Reddy', role: 'AI Engineer', text: 'Got my first AI internship at a top product company after completing the AI Engineer Path.', img: 'https://i.pravatar.cc/150?img=32' },
                 { name: 'Rohan Das', role: 'Data Analyst', text: 'The projects and real-world case studies helped me crack my dream job.', img: 'https://i.pravatar.cc/150?img=12' }
               ].map(story => (
-                <div key={story.name} className="bg-[#F8F9FC] p-6 rounded-2xl border border-gray-100">
+                <div key={story.name} className="bg-[#FAF8F3] p-6 rounded-2xl border border-gray-100">
                   <div className="flex items-center gap-3 mb-4">
                     <img src={story.img} alt={story.name} className="w-10 h-10 rounded-full" />
                     <div>
@@ -874,7 +874,7 @@ const CoursesOverview: React.FC = () => {
             <span className="text-xs font-bold text-[#1F8A4C] uppercase tracking-[0.2em]">Ready To Level Up?</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-6xl font-black uppercase text-[#121212] leading-tight mb-6">
-            Start Building <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">Your Future</span> Today
+            Start Building <br /><span className="text-[#1F8A4C]">Your Future</span> Today
           </h2>
           <p className="text-[#5E5B55] text-lg mb-10">Join ambitious learners building real skills.</p>
 

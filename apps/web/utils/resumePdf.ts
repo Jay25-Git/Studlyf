@@ -35,46 +35,46 @@ export function generatePdfHtml(data: ResumeData, template: string = 'classic') 
   if (template === 'modern') {
     const pHtml = `
             <div style="text-align:center;margin-bottom:30px">
-                <h1 style="font-family:'Manrope',sans-serif;font-size:32pt;font-weight:300;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase;color:#1e293b">
+                <h1 style="font-family:'Manrope',sans-serif;font-size:32pt;font-weight:300;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase;color:#1c1b19">
                     ${p.firstName || "FIRST"} <span style="font-weight:600">${p.lastName || "LAST"}</span>
                 </h1>
-                <div style="font-family:'Manrope',sans-serif;font-size:10pt;color:#64748b;letter-spacing:1px;margin-bottom:15px">
+                <div style="font-family:'Manrope',sans-serif;font-size:10pt;color:#5e5b55;letter-spacing:1px;margin-bottom:15px">
                     ${p.email || ""} ${p.phone ? ` • ${p.phone}` : ""} ${p.address ? ` • ${p.address}` : ""}
                 </div>
-                <div style="border-bottom:1px solid #e2e8f0;width:100%"></div>
+                <div style="border-bottom:1px solid #ece7dc;width:100%"></div>
             </div>`;
     const sectionHeader = (title: string) => `
             <div style="display:flex;align-items:center;margin:20px 0 12px 0">
-                <h2 style="font-family:'Manrope',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#0f172a;margin-right:15px;white-space:nowrap">${title}</h2>
-                <div style="height:1px;background:#f1f5f9;width:100%"></div>
+                <h2 style="font-family:'Manrope',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#121212;margin-right:15px;white-space:nowrap">${title}</h2>
+                <div style="height:1px;background:#f4f1ea;width:100%"></div>
             </div>`;
     const eduHtml = edu.map((e: any) => `
             <div style="margin-bottom:12px;font-family:'Manrope',sans-serif">
                 <div style="display:flex;justify-content:space-between;align-items:baseline">
-                    <span style="font-weight:700;font-size:11pt;color:#1e293b">${e.institution || ""}</span>
-                    <span style="font-size:9pt;color:#64748b;font-weight:500">${e.year || ""}</span>
+                    <span style="font-weight:700;font-size:11pt;color:#1c1b19">${e.institution || ""}</span>
+                    <span style="font-size:9pt;color:#5e5b55;font-weight:500">${e.year || ""}</span>
                 </div>
                 <div style="display:flex;justify-content:space-between;margin-top:2px">
-                    <span style="font-size:10pt;color:#475569">${e.degree || ""}</span>
-                    <span style="font-size:9pt;font-weight:600;color:#059669">${e.gpa ? `GPA: ${e.gpa}` : ""}</span>
+                    <span style="font-size:10pt;color:#45423D">${e.degree || ""}</span>
+                    <span style="font-size:9pt;font-weight:600;color:#166B3A">${e.gpa ? `GPA: ${e.gpa}` : ""}</span>
                 </div>
             </div>`).join("");
     const expHtml = exp.map((ex: any) => `
             <div style="margin-bottom:18px;font-family:'Manrope',sans-serif">
                 <div style="display:flex;justify-content:space-between;align-items:baseline">
-                    <span style="font-weight:700;font-size:11pt;color:#1e293b">${ex.company || ""}</span>
-                    <span style="font-size:9pt;color:#64748b;font-weight:500">${ex.range || ""}</span>
+                    <span style="font-weight:700;font-size:11pt;color:#1c1b19">${ex.company || ""}</span>
+                    <span style="font-size:9pt;color:#5e5b55;font-weight:500">${ex.range || ""}</span>
                 </div>
                 <div style="display:flex;justify-content:space-between;margin-top:2px;margin-bottom:6px">
-                    <span style="font-size:10pt;font-weight:600;color:#475569">${ex.role || ""}</span>
-                    <span style="font-size:9pt;color:#64748b">${ex.location || ""}</span>
+                    <span style="font-size:10pt;font-weight:600;color:#45423D">${ex.role || ""}</span>
+                    <span style="font-size:9pt;color:#5e5b55">${ex.location || ""}</span>
                 </div>
                 <ul style="padding-left:14px;margin:0">
-                    ${ex.points.split('\n').filter((pt: string) => pt.trim()).map((pt: string) => `<li style="font-size:9.5pt;color:#334155;margin-bottom:4px;line-height:1.4">${pt}</li>`).join("")}
+                    ${ex.points.split('\n').filter((pt: string) => pt.trim()).map((pt: string) => `<li style="font-size:9.5pt;color:#2B2926;margin-bottom:4px;line-height:1.4">${pt}</li>`).join("")}
                 </ul>
             </div>`).join("");
     return `<!DOCTYPE html><html><head><meta charset="UTF-8"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet"/><style>
-            body { font-family: 'Manrope', sans-serif; line-height: 1.5; color: #1e293b; margin: 0; padding: 45px; }
+            body { font-family: 'Manrope', sans-serif; line-height: 1.5; color: #1c1b19; margin: 0; padding: 45px; }
             * { box-sizing: border-box; }
             @page { size: A4; margin: 0; }
         </style></head><body>
@@ -85,7 +85,7 @@ export function generatePdfHtml(data: ResumeData, template: string = 'classic') 
   }
 
   const linksHtml = p.links?.length > 0
-    ? `<div style="font-size:9pt;text-align:center;margin-top:-8pt;margin-bottom:12pt;color:#475569;">
+    ? `<div style="font-size:9pt;text-align:center;margin-top:-8pt;margin-bottom:12pt;color:#45423D;">
             ${p.links.map((l, i) => `${i > 0 ? " | " : ""}<span style="font-weight:700;">${l.label}:</span> ${l.url}`).join("")}
           </div>` : "";
   const eduHtml = edu.length > 0
@@ -117,7 +117,7 @@ export function generatePdfHtml(data: ResumeData, template: string = 'classic') 
                     <div style="display:flex;justify-content:space-between;font-weight:700;font-size:10pt;"><span>${pr.name?.toUpperCase() || ""} ${pr.link ? `<span style="font-weight:400;font-size:9pt">| ${pr.link}</span>` : ""}</span>
                         <span style="font-weight:400;font-size:9pt;font-style:italic">${pr.tech || ""}</span>
                     </div>
-                    <div style="font-size:9pt;color:#334155;margin-top:2pt;line-height:1.3">${pr.desc || ""}</div>
+                    <div style="font-size:9pt;color:#2B2926;margin-top:2pt;line-height:1.3">${pr.desc || ""}</div>
                 </div>`).join("")}</div>` : "";
   const certHtml = certs.length > 0
     ? `<div><h2 style="font-size:10pt;font-weight:bold;border-bottom:1px solid black;margin:12pt 0 6pt 0;text-transform:uppercase;">Certifications</h2>

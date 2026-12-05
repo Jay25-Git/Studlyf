@@ -16,7 +16,7 @@ const AdminProtectedRoute: React.FC<AdminRouteProps> = ({
 
     if (loading) {
         return (
-            <div className="h-screen flex items-center justify-center bg-[#09090B] font-mono text-xs tracking-widest uppercase text-[#1F8A4C]">
+            <div className="h-screen flex items-center justify-center bg-[#0B0B0B] font-mono text-xs tracking-widest uppercase text-[#1F8A4C]">
                 <div className="flex flex-col items-center gap-4">
                     <div className="w-12 h-12 border-2 border-[#1F8A4C]/20 border-t-[#1F8A4C] rounded-full animate-spin" />
                     Authenticating System Access...

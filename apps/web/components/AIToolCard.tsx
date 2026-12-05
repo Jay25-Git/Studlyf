@@ -33,7 +33,7 @@ const AIToolCard: React.FC<{ tool: Tool; isBookmarked: boolean; onToggleBookmark
         >
             {/* Category Badge & Share */}
             <div className="flex justify-between items-start mb-6">
-                <div className="w-14 h-14 rounded-2xl bg-[#F9FAFB] border border-gray-100 p-2 flex items-center justify-center overflow-hidden group-hover:border-[#1F8A4C]/20 transition-colors">
+                <div className="w-14 h-14 rounded-2xl bg-[#FAF8F3] border border-gray-100 p-2 flex items-center justify-center overflow-hidden group-hover:border-[#1F8A4C]/20 transition-colors">
                     <img
                         src={tool.logo}
                         alt={tool.name}
@@ -48,14 +48,14 @@ const AIToolCard: React.FC<{ tool: Tool; isBookmarked: boolean; onToggleBookmark
                             e.stopPropagation();
                             onToggleBookmark();
                         }}
-                        className="p-1.5 bg-[#F9FAFB] hover:bg-gray-100 text-gray-400 hover:text-amber-500 rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
+                        className="p-1.5 bg-[#FAF8F3] hover:bg-gray-100 text-gray-400 hover:text-amber-500 rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
                         title={isBookmarked ? "Remove Bookmark" : "Bookmark Tool"}
                     >
                         <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? "fill-amber-400 text-amber-400" : ""}`} />
                     </button>
                     <button
                         onClick={handleShare}
-                        className="p-1.5 bg-[#F9FAFB] hover:bg-gray-100 text-gray-400 hover:text-[#1F8A4C] rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
+                        className="p-1.5 bg-[#FAF8F3] hover:bg-gray-100 text-gray-400 hover:text-[#1F8A4C] rounded-lg border border-gray-100 hover:border-gray-200 flex items-center justify-center transition-all duration-200"
                         title="Share Tool"
                     >
                         {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Share2 className="w-3.5 h-3.5" />}
@@ -67,10 +67,10 @@ const AIToolCard: React.FC<{ tool: Tool; isBookmarked: boolean; onToggleBookmark
             </div>
 
             <div className="flex-grow">
-                <h3 className="text-xl font-bold text-[#111827] mb-2 group-hover:text-[#1F8A4C] transition-colors tracking-tight">
+                <h3 className="text-xl font-bold text-[#121212] mb-2 group-hover:text-[#1F8A4C] transition-colors tracking-tight">
                     {tool.name}
                 </h3>
-                <p className="text-sm text-[#6B7280] leading-relaxed line-clamp-3 mb-6 font-medium">
+                <p className="text-sm text-[#6B665D] leading-relaxed line-clamp-3 mb-6 font-medium">
                     {tool.description}
                 </p>
             </div>

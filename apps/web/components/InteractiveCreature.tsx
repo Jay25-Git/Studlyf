@@ -25,12 +25,12 @@ const InteractiveCreature: React.FC<InteractiveCreatureProps> = ({
             arm: "bg-[#166B3A]"
         },
         emerald: {
-            body: "bg-[radial-gradient(circle_at_30%_30%,_#6EE7B7_0%,_#10B981_60%,_#047857_100%)] shadow-emerald-500/40",
-            arm: "bg-[#10B981]"
+            body: "bg-[radial-gradient(circle_at_30%_30%,_#6EE7B7_0%,_#1F8A4C_60%,_#047857_100%)] shadow-emerald-500/40",
+            arm: "bg-[#1F8A4C]"
         },
         amber: {
-            body: "bg-[radial-gradient(circle_at_30%_30%,_#FCD34D_0%,_#F59E0B_60%,_#B45309_100%)] shadow-amber-500/40",
-            arm: "bg-[#F59E0B]"
+            body: "bg-[radial-gradient(circle_at_30%_30%,_#FCD34D_0%,_#E0AE14_60%,_#B45309_100%)] shadow-amber-500/40",
+            arm: "bg-[#E0AE14]"
         }
     };
 

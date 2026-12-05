@@ -37,7 +37,7 @@ const CourseContent: React.FC<Props> = ({ activeStage, activeContentDb, isCurren
           </ReactMarkdown>
           {/* Bottom button */}
           {!isCurrentLessonComplete && (
-            <div style={{ marginTop: 40, paddingTop: 30, borderTop: '1px solid #e5e7eb' }}>
+            <div style={{ marginTop: 40, paddingTop: 30, borderTop: '1px solid #ece7dc' }}>
               <button className="cp-bottom-nav-btn next" style={{ width: '100%', justifyContent: 'center', padding: '16px', borderRadius: '12px' }} onClick={handleMarkComplete}>
                 <CheckCircle2 size={18} /> I'm Ready! Mark Complete &amp; Start Reading
               </button>

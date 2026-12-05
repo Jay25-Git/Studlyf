@@ -200,7 +200,7 @@ const ParticipantsManagement: React.FC<{ institutionId?: string }> = ({ institut
     };
 
     return (
-        <div className="min-h-screen bg-[#F8FAFC] flex pt-0">
+        <div className="min-h-screen bg-[#FAF8F3] flex pt-0">
             <div className="flex-1 flex flex-col min-h-screen">
                 <main className="px-3 sm:px-8 py-4 sm:py-8 pt-10 flex-1">
                     <div className="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">

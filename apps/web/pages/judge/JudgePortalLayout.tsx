@@ -2,22 +2,25 @@ import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import JudgeSidebar from '../../components/judge/JudgeSidebar';
 import JudgeDashboard from '../institution-dashboard/judge/JudgeDashboard';
+import { usePortalThemeRoot } from '../../components/portal/portalTheme';
+import '../../components/portal/portal-theme.css';
 
 const Placeholder: React.FC<{ title: string; desc: string }> = ({ title, desc }) => (
     <div className="h-full flex items-center justify-center p-8">
         <div className="text-center max-w-md">
-            <div className="w-16 h-16 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center mx-auto mb-5">
+            <div className="w-16 h-16 rounded-2xl bg-[#121212]/[0.03] border border-[#121212]/[0.12] flex items-center justify-center mx-auto mb-5">
                 <div className="w-8 h-8 rounded-lg bg-violet-500/10 border border-violet-500/20" />
             </div>
-            <h2 className="text-lg font-bold text-white mb-2">{title}</h2>
+            <h2 className="text-lg font-bold text-[#121212] mb-2">{title}</h2>
             <p className="text-sm text-slate-500">{desc}</p>
         </div>
     </div>
 );
 
 const JudgePortalLayout: React.FC = () => {
+    const theme = usePortalThemeRoot();
     return (
-        <div className="h-screen bg-[#06051a] flex overflow-hidden">
+        <div data-portal-theme={theme} className="h-screen bg-[#F4F1EA] flex overflow-hidden transition-colors duration-200">
             <JudgeSidebar />
             <div className="flex-1 min-w-0 h-full overflow-y-auto custom-scrollbar">
                 <Routes>

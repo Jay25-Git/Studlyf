@@ -148,22 +148,22 @@ const JudgeDashboard: React.FC = () => {
     const rejectedCount = assignments.filter(a => a.classification?.toLowerCase() === 'rejected').length;
 
     const statCards = [
-        { label: 'Pending', value: stats.pending, icon: Clock, color: 'from-amber-500 to-orange-600', iconColor: 'text-amber-400', glow: 'shadow-amber-500/10' },
-        { label: 'Completed', value: stats.completed, icon: CheckCircle, color: 'from-emerald-500 to-green-600', iconColor: 'text-emerald-400', glow: 'shadow-emerald-500/10' },
-        { label: 'Shortlisted', value: shortlistedCount, icon: Award, color: 'from-blue-500 to-indigo-600', iconColor: 'text-blue-400', glow: 'shadow-blue-500/10' },
-        { label: 'Waitlisted', value: waitlistedCount, icon: Clock, color: 'from-yellow-500 to-amber-600', iconColor: 'text-yellow-400', glow: 'shadow-yellow-500/10' },
-        { label: 'Rejected', value: rejectedCount, icon: XCircle, color: 'from-red-500 to-rose-600', iconColor: 'text-red-400', glow: 'shadow-red-500/10' },
-        { label: 'Avg Score', value: stats.avgScore, icon: TrendingUp, color: 'from-violet-500 to-purple-600', iconColor: 'text-violet-400', glow: 'shadow-violet-500/10' },
-        { label: 'Events', value: stats.activeEvents, icon: Trophy, color: 'from-pink-500 to-fuchsia-600', iconColor: 'text-pink-400', glow: 'shadow-pink-500/10' },
+        { label: 'Pending', value: stats.pending, icon: Clock, color: 'text-[#FFE24D]', iconColor: 'text-amber-700', glow: 'shadow-amber-500/10' },
+        { label: 'Completed', value: stats.completed, icon: CheckCircle, color: 'text-[#2FD47A]', iconColor: 'text-emerald-700', glow: 'shadow-emerald-500/10' },
+        { label: 'Shortlisted', value: shortlistedCount, icon: Award, color: 'text-[#2FD47A]', iconColor: 'text-blue-700', glow: 'shadow-blue-500/10' },
+        { label: 'Waitlisted', value: waitlistedCount, icon: Clock, color: 'text-[#FFE24D]', iconColor: 'text-yellow-700', glow: 'shadow-yellow-500/10' },
+        { label: 'Rejected', value: rejectedCount, icon: XCircle, color: 'text-[#FF7A66]', iconColor: 'text-red-700', glow: 'shadow-red-500/10' },
+        { label: 'Avg Score', value: stats.avgScore, icon: TrendingUp, color: 'text-[#2FD47A]', iconColor: 'text-violet-700', glow: 'shadow-violet-500/10' },
+        { label: 'Events', value: stats.activeEvents, icon: Trophy, color: 'text-[#2FD47A]', iconColor: 'text-pink-700', glow: 'shadow-pink-500/10' },
     ];
 
     const classificationStyle = (c?: string, scored?: boolean) => {
         const cls = c?.toLowerCase();
-        if (cls === 'shortlisted') return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
-        if (cls === 'waitlisted') return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
-        if (cls === 'rejected') return 'bg-red-500/10 text-red-400 border-red-500/20';
-        if (scored) return 'bg-blue-500/10 text-blue-400 border-blue-500/20';
-        return 'bg-slate-500/10 text-slate-400 border-slate-500/20';
+        if (cls === 'shortlisted') return 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20';
+        if (cls === 'waitlisted') return 'bg-amber-500/10 text-amber-700 border-amber-500/20';
+        if (cls === 'rejected') return 'bg-red-500/10 text-red-700 border-red-500/20';
+        if (scored) return 'bg-blue-500/10 text-blue-700 border-blue-500/20';
+        return 'bg-slate-500/10 text-slate-600 border-slate-500/20';
     };
 
     if (loading && assignments.length === 0) return (
@@ -180,9 +180,9 @@ const JudgeDashboard: React.FC = () => {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl lg:text-3xl font-extrabold text-white tracking-tight">Evaluator Dashboard</h1>
-                    <p className="text-sm text-slate-400 mt-1">
-                        Welcome back, <span className="text-white font-semibold">{user?.full_name || user?.name || 'Judge'}</span>
+                    <h1 className="text-2xl lg:text-3xl font-extrabold text-[#121212] tracking-tight">Evaluator Dashboard</h1>
+                    <p className="text-sm text-slate-600 mt-1">
+                        Welcome back, <span className="text-[#121212] font-semibold">{user?.full_name || user?.name || 'Judge'}</span>
                         {' '}&middot; {assignments.length} assignment{assignments.length !== 1 ? 's' : ''}
                     </p>
                 </div>
@@ -194,8 +194,8 @@ const JudgeDashboard: React.FC = () => {
                     {pendingInvites.map((inv) => (
                         <div key={inv._id} className="p-5 rounded-2xl border border-amber-500/20 bg-gradient-to-r from-amber-500/10 to-orange-500/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
-                                <p className="text-base font-bold text-white">{inv.event_name || 'Event invitation'}</p>
-                                <p className="text-xs text-amber-300/70 mt-0.5">
+                                <p className="text-base font-bold text-[#121212]">{inv.event_name || 'Event invitation'}</p>
+                                <p className="text-xs text-amber-800 mt-0.5">
                                     Invited {inv.created_at ? new Date(inv.created_at).toLocaleDateString() : 'recently'}
                                     {inv.expertise ? ` · ${inv.expertise}` : ''}
                                 </p>
@@ -206,7 +206,7 @@ const JudgeDashboard: React.FC = () => {
                                     Accept
                                 </button>
                                 <button disabled={inviteBusy} onClick={() => respondInvitation(false, inv)}
-                                    className="px-5 py-2 bg-white/10 text-white text-xs font-bold rounded-xl hover:bg-white/20 disabled:opacity-50 transition-colors">
+                                    className="px-5 py-2 bg-[#121212]/10 text-[#121212] text-xs font-bold rounded-xl hover:bg-[#121212]/20 disabled:opacity-50 transition-colors">
                                     Decline
                                 </button>
                             </div>
@@ -223,14 +223,14 @@ const JudgeDashboard: React.FC = () => {
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.05, duration: 0.3 }}
-                        className={`p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:bg-white/[0.06] transition-all group ${s.glow} hover:shadow-lg`}
+                        className={`p-4 rounded-2xl bg-[#121212]/[0.03] border border-[#121212]/[0.12] hover:bg-[#121212]/[0.06] transition-all group ${s.glow} hover:shadow-lg`}
                     >
                         <div className="flex items-center justify-between mb-3">
-                            <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center shadow-md`}>
-                                <s.icon size={16} className="text-white" />
+                            <div className="w-9 h-9 rounded-xl bg-[#121212] flex items-center justify-center">
+                                <s.icon size={16} className={s.color} />
                             </div>
                         </div>
-                        <div className="text-2xl font-extrabold text-white tracking-tight">{s.value}</div>
+                        <div className="text-2xl font-extrabold text-[#121212] tracking-tight">{s.value}</div>
                         <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mt-0.5">{s.label}</div>
                     </motion.div>
                 ))}
@@ -240,19 +240,19 @@ const JudgeDashboard: React.FC = () => {
             <div className="space-y-4">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div className="flex items-center gap-3 flex-col sm:flex-row w-full">
-                        <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                            <Zap size={18} className="text-violet-400" />
+                        <h2 className="text-lg font-bold text-[#121212] flex items-center gap-2">
+                            <Zap size={18} className="text-violet-700" />
                             Assigned Projects
                         </h2>
-                        <div className="flex gap-1 p-1 bg-white/[0.04] border border-white/[0.06] rounded-xl overflow-x-auto w-full sm:w-auto scrollbar-none">
+                        <div className="flex gap-1 p-1 bg-[#121212]/[0.04] border border-[#121212]/[0.12] rounded-xl overflow-x-auto w-full sm:w-auto scrollbar-none">
                             {['All', 'Pending', 'Completed', 'Shortlisted', 'Waitlisted', 'Rejected'].map(t => (
                                 <button
                                     key={t}
                                     onClick={() => setFilterStatus(t)}
                                     className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all whitespace-nowrap ${
                                         filterStatus === t
-                                            ? 'bg-violet-500/20 text-violet-300 border border-violet-500/30'
-                                            : 'text-slate-500 hover:text-slate-300 border border-transparent'
+                                            ? 'bg-violet-500/20 text-violet-700 border border-violet-500/30'
+                                            : 'text-slate-500 hover:text-slate-700 border border-transparent'
                                     }`}
                                 >
                                     {t}
@@ -267,7 +267,7 @@ const JudgeDashboard: React.FC = () => {
                             placeholder="Search by project or team..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2.5 bg-white/[0.04] border border-white/[0.06] rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500/40 transition-all placeholder:text-slate-600"
+                            className="w-full pl-10 pr-4 py-2.5 bg-[#121212]/[0.04] border border-[#121212]/[0.12] rounded-xl text-sm text-[#121212] focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500/40 transition-all placeholder:text-slate-600"
                         />
                     </div>
                 </div>
@@ -280,28 +280,28 @@ const JudgeDashboard: React.FC = () => {
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: idx * 0.04 }}
-                            className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.05] hover:border-white/[0.1] transition-all group"
+                            className="p-5 rounded-2xl bg-[#121212]/[0.02] border border-[#121212]/[0.12] hover:bg-[#121212]/[0.05] hover:border-[#121212]/[0.12] transition-all group"
                         >
                             <div className="flex flex-col sm:flex-row gap-4 justify-between items-start">
                                 <div className="flex-1 min-w-0 space-y-3">
                                     <div className="flex items-center gap-2">
                                         <div className="w-6 h-6 rounded-lg bg-violet-500/20 flex items-center justify-center">
-                                            <Users size={12} className="text-violet-400" />
+                                            <Users size={12} className="text-violet-700" />
                                         </div>
-                                        <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{sub.team_name || 'Team'}</span>
+                                        <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider">{sub.team_name || 'Team'}</span>
                                     </div>
-                                    <h3 className="text-base font-bold text-white group-hover:text-violet-300 transition-colors truncate">{sub.project_title || 'Untitled Project'}</h3>
+                                    <h3 className="text-base font-bold text-[#121212] group-hover:text-violet-700 transition-colors truncate">{sub.project_title || 'Untitled Project'}</h3>
                                     <div className="flex flex-wrap gap-1.5">
                                         {sub.github_link && (
                                             <a href={sub.github_link} target="_blank" rel="noreferrer"
-                                                className="flex items-center gap-1.5 px-2.5 py-1 bg-white/[0.05] rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.1] transition-all border border-white/[0.06]">
+                                                className="flex items-center gap-1.5 px-2.5 py-1 bg-[#121212]/[0.05] rounded-lg text-slate-600 hover:text-[#121212] hover:bg-[#121212]/[0.1] transition-all border border-[#121212]/[0.12]">
                                                 <Github size={11} />
                                                 <span className="text-[10px] font-semibold uppercase">Code</span>
                                             </a>
                                         )}
                                         {sub.demo_link && (
                                             <a href={sub.demo_link} target="_blank" rel="noreferrer"
-                                                className="flex items-center gap-1.5 px-2.5 py-1 bg-white/[0.05] rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.1] transition-all border border-white/[0.06]">
+                                                className="flex items-center gap-1.5 px-2.5 py-1 bg-[#121212]/[0.05] rounded-lg text-slate-600 hover:text-[#121212] hover:bg-[#121212]/[0.1] transition-all border border-[#121212]/[0.12]">
                                                 <Play size={11} />
                                                 <span className="text-[10px] font-semibold uppercase">Demo</span>
                                             </a>
@@ -316,7 +316,7 @@ const JudgeDashboard: React.FC = () => {
                                     {sub.existing_scores ? (
                                         <div className="text-left sm:text-right">
                                             <p className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Score</p>
-                                            <div className="text-2xl font-extrabold text-emerald-400 tracking-tight">
+                                            <div className="text-2xl font-extrabold text-emerald-700 tracking-tight">
                                                 {(typeof sub.existing_scores.total_score === 'number'
                                                     ? sub.existing_scores.total_score
                                                     : (Object.values(sub.existing_scores.scores || {}) as number[]).reduce((a, b) => a + b, 0)
@@ -324,7 +324,7 @@ const JudgeDashboard: React.FC = () => {
                                             </div>
                                         </div>
                                     ) : (
-                                        <div className="hidden sm:flex w-10 h-10 bg-white/[0.04] border border-white/[0.06] rounded-xl items-center justify-center text-slate-600">
+                                        <div className="hidden sm:flex w-10 h-10 bg-[#121212]/[0.04] border border-[#121212]/[0.12] rounded-xl items-center justify-center text-slate-600">
                                             <TrendingUp size={18} />
                                         </div>
                                     )}
@@ -332,7 +332,7 @@ const JudgeDashboard: React.FC = () => {
                                         onClick={() => handleOpenScoring(sub)}
                                         className={`px-5 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all ${
                                             sub.existing_scores
-                                                ? 'bg-white/[0.06] border border-white/[0.08] text-slate-300 hover:bg-white/[0.1] hover:text-white'
+                                                ? 'bg-[#121212]/[0.06] border border-[#121212]/[0.12] text-slate-700 hover:bg-[#121212]/[0.1] hover:text-white'
                                                 : 'bg-violet-600 text-white hover:bg-violet-500 shadow-lg shadow-violet-500/20 border border-violet-500/30'
                                         }`}
                                     >
@@ -343,7 +343,7 @@ const JudgeDashboard: React.FC = () => {
                         </motion.div>
                     )) : (
                         <div className="col-span-full py-24 text-center">
-                            <div className="w-20 h-20 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center mx-auto mb-5">
+                            <div className="w-20 h-20 rounded-2xl bg-[#121212]/[0.03] border border-[#121212]/[0.12] flex items-center justify-center mx-auto mb-5">
                                 <Target size={32} className="text-slate-700" />
                             </div>
                             <p className="text-base font-bold text-slate-500">No projects found</p>
@@ -363,44 +363,44 @@ const JudgeDashboard: React.FC = () => {
                             initial={{ scale: 0.95, opacity: 0, y: 20 }}
                             animate={{ scale: 1, opacity: 1, y: 0 }}
                             exit={{ scale: 0.95, opacity: 0, y: 20 }}
-                            className="bg-[#0c0a2a] border border-white/[0.08] rounded-3xl w-full max-w-5xl overflow-hidden shadow-2xl my-4 sm:my-8"
+                            className="bg-[#FFFDF8] border border-[#121212]/[0.12] rounded-3xl w-full max-w-5xl overflow-hidden shadow-2xl my-4 sm:my-8"
                         >
                             <div className="grid grid-cols-1 lg:grid-cols-2">
                                 {/* Left: Project Info */}
-                                <div className="p-4 sm:p-8 space-y-6 sm:space-y-8 border-b lg:border-b-0 lg:border-r border-white/[0.06]">
+                                <div className="p-4 sm:p-8 space-y-6 sm:space-y-8 border-b lg:border-b-0 lg:border-r border-[#121212]/[0.12]">
                                     <div className="flex justify-between items-start">
                                         <div className="space-y-2">
-                                            <h2 className="text-xl font-extrabold text-white tracking-tight">{selectedAssignment.project_title}</h2>
-                                            <p className="text-sm text-slate-400 font-medium">{selectedAssignment.team_name}</p>
+                                            <h2 className="text-xl font-extrabold text-[#121212] tracking-tight">{selectedAssignment.project_title}</h2>
+                                            <p className="text-sm text-slate-600 font-medium">{selectedAssignment.team_name}</p>
                                             <span className={`inline-block px-3 py-1 rounded-lg text-[10px] font-bold uppercase border ${classificationStyle(selectedAssignment.classification, !!selectedAssignment.existing_scores)}`}>
                                                 {selectedAssignment.classification || (selectedAssignment.existing_scores ? 'Evaluated' : 'Pending Review')}
                                             </span>
                                         </div>
                                         <button onClick={() => setSelectedAssignment(null)}
-                                            className="p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-400 hover:text-white transition-all">
+                                            className="p-2 rounded-xl bg-[#121212]/[0.05] hover:bg-[#121212]/[0.1] text-slate-600 hover:text-[#121212] transition-all">
                                             <X size={20} />
                                         </button>
                                     </div>
 
                                     <div className="space-y-3">
                                         <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">Abstract</h3>
-                                        <p className="text-sm text-slate-300 leading-relaxed">
+                                        <p className="text-sm text-slate-700 leading-relaxed">
                                             {selectedAssignment.description || "No abstract provided."}
                                         </p>
                                     </div>
 
                                     <div className="grid grid-cols-2 gap-4">
-                                        <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] space-y-2">
+                                        <div className="p-4 rounded-2xl bg-[#121212]/[0.03] border border-[#121212]/[0.12] space-y-2">
                                             <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Resources</p>
                                             {selectedAssignment.github_link && (
                                                 <a href={selectedAssignment.github_link} target="_blank" rel="noreferrer"
-                                                    className="flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-violet-400 transition-colors">
+                                                    className="flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-violet-700 transition-colors">
                                                     <Github size={14} /> Repository
                                                 </a>
                                             )}
                                             {selectedAssignment.demo_link && (
                                                 <a href={selectedAssignment.demo_link} target="_blank" rel="noreferrer"
-                                                    className="flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-violet-400 transition-colors">
+                                                    className="flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-violet-700 transition-colors">
                                                     <Play size={14} /> Live Demo
                                                 </a>
                                             )}
@@ -413,13 +413,13 @@ const JudgeDashboard: React.FC = () => {
                                             );
                                             if (textFields.length === 0) return null;
                                             return (
-                                                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] space-y-2">
+                                                <div className="p-4 rounded-2xl bg-[#121212]/[0.03] border border-[#121212]/[0.12] space-y-2">
                                                     <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Submitted Data</p>
                                                     <div className="space-y-1 max-h-36 overflow-y-auto">
                                                         {textFields.map(([key, val]) => (
                                                             <div key={key} className="text-xs">
                                                                 <span className="font-bold text-slate-500 uppercase text-[9px]">{key.replace(/_/g, ' ')}: </span>
-                                                                <span className="text-slate-300">{String(val)}</span>
+                                                                <span className="text-slate-700">{String(val)}</span>
                                                             </div>
                                                         ))}
                                                     </div>
@@ -435,7 +435,7 @@ const JudgeDashboard: React.FC = () => {
                                             );
                                             if (fileEntries.length === 0) return null;
                                             return (
-                                                <div className="col-span-2 p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] space-y-2">
+                                                <div className="col-span-2 p-4 rounded-2xl bg-[#121212]/[0.03] border border-[#121212]/[0.12] space-y-2">
                                                     <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Deliverable Files</p>
                                                     <div className="flex flex-wrap gap-2">
                                                         {fileEntries.map(([key, value]) => {
@@ -445,7 +445,7 @@ const JudgeDashboard: React.FC = () => {
                                                                 return (
                                                                     <button key={key} type="button"
                                                                         onClick={() => openJudgeSubmissionFile(String(selectedAssignment._id), key, f.filename, f.mime)}
-                                                                        className="flex items-center gap-1.5 px-3 py-1.5 bg-violet-500/10 text-violet-400 rounded-lg text-xs font-semibold hover:bg-violet-500/20 transition-colors border border-violet-500/20">
+                                                                        className="flex items-center gap-1.5 px-3 py-1.5 bg-violet-500/10 text-violet-700 rounded-lg text-xs font-semibold hover:bg-violet-500/20 transition-colors border border-violet-500/20">
                                                                         <FileText size={12} /> {f.filename || label}
                                                                     </button>
                                                                 );
@@ -453,7 +453,7 @@ const JudgeDashboard: React.FC = () => {
                                                             if (typeof value === 'string' && value.startsWith('http')) {
                                                                 return (
                                                                     <a key={key} href={value} target="_blank" rel="noreferrer"
-                                                                        className="flex items-center gap-1.5 px-3 py-1.5 bg-violet-500/10 text-violet-400 rounded-lg text-xs font-semibold hover:bg-violet-500/20 transition-colors border border-violet-500/20">
+                                                                        className="flex items-center gap-1.5 px-3 py-1.5 bg-violet-500/10 text-violet-700 rounded-lg text-xs font-semibold hover:bg-violet-500/20 transition-colors border border-violet-500/20">
                                                                         <ExternalLink size={12} /> {label}
                                                                     </a>
                                                                 );
@@ -461,7 +461,7 @@ const JudgeDashboard: React.FC = () => {
                                                             if (typeof value === 'string' && value.startsWith('data:')) {
                                                                 return (
                                                                     <button key={key} onClick={() => window.open(value, '_blank')}
-                                                                        className="flex items-center gap-1.5 px-3 py-1.5 bg-violet-500/10 text-violet-400 rounded-lg text-xs font-semibold hover:bg-violet-500/20 transition-colors border border-violet-500/20">
+                                                                        className="flex items-center gap-1.5 px-3 py-1.5 bg-violet-500/10 text-violet-700 rounded-lg text-xs font-semibold hover:bg-violet-500/20 transition-colors border border-violet-500/20">
                                                                         <FileText size={12} /> {label}
                                                                     </button>
                                                                 );
@@ -480,10 +480,10 @@ const JudgeDashboard: React.FC = () => {
                                         const maxPossiblePoints = (scoringCriteria || []).reduce((acc: number, c: any) => acc + (c.max_points || 10), 0) || (scoringCriteria.length * 10) || 100;
                                         const scorePct = maxPossiblePoints > 0 ? Math.min(1, Math.max(0, totalScore / maxPossiblePoints)) : 0;
                                         return (
-                                            <div className="pt-6 border-t border-white/[0.06] flex items-center gap-6">
+                                            <div className="pt-6 border-t border-[#121212]/[0.12] flex items-center gap-6">
                                                 <div className="w-16 h-16 relative shrink-0">
                                                     <svg className="w-full h-full transform -rotate-90">
-                                                        <circle cx="32" cy="32" r="28" stroke="currentColor" strokeWidth="3" fill="transparent" className="text-white/[0.05]" />
+                                                        <circle cx="32" cy="32" r="28" stroke="currentColor" strokeWidth="3" fill="transparent" className="text-[#121212]/[0.05]" />
                                                         <circle
                                                             cx="32" cy="32" r="28" stroke="currentColor" strokeWidth="3" fill="transparent"
                                                             strokeDasharray={175.9}
@@ -492,13 +492,13 @@ const JudgeDashboard: React.FC = () => {
                                                             strokeLinecap="round"
                                                         />
                                                     </svg>
-                                                    <div className="absolute inset-0 flex items-center justify-center text-xs font-extrabold text-violet-400">
+                                                    <div className="absolute inset-0 flex items-center justify-center text-xs font-extrabold text-violet-700">
                                                         {totalScore.toFixed(1)}
                                                     </div>
                                                 </div>
                                                 <div>
                                                     <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Score</p>
-                                                    <p className="text-2xl font-extrabold text-white tracking-tight">
+                                                    <p className="text-2xl font-extrabold text-[#121212] tracking-tight">
                                                         {totalScore.toFixed(1)}
                                                         <span className="text-sm text-slate-500 ml-1">/ {maxPossiblePoints}</span>
                                                     </p>
@@ -509,9 +509,9 @@ const JudgeDashboard: React.FC = () => {
                                 </div>
 
                                 {/* Right: Scoring */}
-                                <div className="p-4 sm:p-8 space-y-6 sm:space-y-8 bg-white/[0.01]">
-                                    <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
-                                        <Gavel size={18} className="text-violet-400" />
+                                <div className="p-4 sm:p-8 space-y-6 sm:space-y-8 bg-[#121212]/[0.01]">
+                                    <h2 className="text-lg font-extrabold text-[#121212] flex items-center gap-2">
+                                        <Gavel size={18} className="text-violet-700" />
                                         Evaluation Criteria
                                     </h2>
 
@@ -522,8 +522,8 @@ const JudgeDashboard: React.FC = () => {
                                         {scoringCriteria.map((criterion, idx) => (
                                             <div key={idx} className="space-y-3">
                                                 <div className="flex justify-between items-center">
-                                                    <label className="text-xs font-bold text-white uppercase tracking-wider">{criterion.name}</label>
-                                                    <span className="px-2.5 py-1 bg-violet-500/10 text-violet-400 rounded-lg text-[11px] font-bold border border-violet-500/20">
+                                                    <label className="text-xs font-bold text-[#121212] uppercase tracking-wider">{criterion.name}</label>
+                                                    <span className="px-2.5 py-1 bg-violet-500/10 text-violet-700 rounded-lg text-[11px] font-bold border border-violet-500/20">
                                                         {scores[criterion.name] || 0} / {criterion.max_points || 10}
                                                     </span>
                                                 </div>
@@ -531,7 +531,7 @@ const JudgeDashboard: React.FC = () => {
                                                     type="range" min="0" max={criterion.max_points || 10} step="0.5"
                                                     value={scores[criterion.name] || 0}
                                                     onChange={(e) => setScores({ ...scores, [criterion.name]: parseFloat(e.target.value) })}
-                                                    className="w-full h-1.5 bg-white/[0.06] rounded-full appearance-none cursor-pointer accent-violet-500"
+                                                    className="w-full h-1.5 bg-[#121212]/[0.06] rounded-full appearance-none cursor-pointer accent-violet-500"
                                                 />
                                                 <p className="text-[10px] text-slate-600 font-medium">Weight: {criterion.weight || 1}x</p>
                                             </div>
@@ -546,14 +546,14 @@ const JudgeDashboard: React.FC = () => {
                                             value={comments}
                                             onChange={(e) => setComments(e.target.value)}
                                             placeholder="Provide feedback for the team..."
-                                            className="w-full h-28 p-4 bg-white/[0.03] border border-white/[0.06] rounded-2xl text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500/40 transition-all placeholder:text-slate-600 resize-none"
+                                            className="w-full h-28 p-4 bg-[#121212]/[0.03] border border-[#121212]/[0.12] rounded-2xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500/40 transition-all placeholder:text-slate-600 resize-none"
                                         />
                                     </div>
 
                                     <button
                                         onClick={handleSaveScore}
                                         disabled={isSaving}
-                                        className="w-full py-3.5 bg-gradient-to-r from-violet-600 to-indigo-600 text-white rounded-2xl font-bold uppercase tracking-wider text-xs hover:from-violet-500 hover:to-indigo-500 transition-all shadow-lg shadow-violet-500/20 disabled:opacity-50 border border-violet-500/30"
+                                        className="w-full py-3.5 bg-[#1F8A4C] text-white rounded-2xl font-bold uppercase tracking-wider text-xs hover:bg-[#166B3A] transition-all shadow-lg shadow-violet-500/20 disabled:opacity-50 border border-violet-500/30"
                                     >
                                         {isSaving ? 'Saving...' : 'Submit Evaluation'}
                                     </button>
@@ -572,12 +572,12 @@ const JudgeDashboard: React.FC = () => {
                             initial={{ scale: 0.95, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.95, opacity: 0 }}
-                            className="bg-[#0c0a2a] border border-white/[0.08] rounded-3xl w-full max-w-5xl h-[85vh] flex flex-col overflow-hidden"
+                            className="bg-[#FFFDF8] border border-[#121212]/[0.12] rounded-3xl w-full max-w-5xl h-[85vh] flex flex-col overflow-hidden"
                         >
-                            <div className="p-5 border-b border-white/[0.06] flex items-center justify-between">
-                                <h3 className="text-sm font-bold text-white">{previewAsset.filename}</h3>
+                            <div className="p-5 border-b border-[#121212]/[0.12] flex items-center justify-between">
+                                <h3 className="text-sm font-bold text-[#121212]">{previewAsset.filename}</h3>
                                 <button onClick={() => setPreviewAsset(null)}
-                                    className="p-2 rounded-xl bg-white/[0.05] text-slate-400 hover:text-white transition-colors">
+                                    className="p-2 rounded-xl bg-[#121212]/[0.05] text-slate-600 hover:text-[#121212] transition-colors">
                                     <X size={18} />
                                 </button>
                             </div>

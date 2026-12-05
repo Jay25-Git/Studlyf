@@ -139,7 +139,7 @@ const CoursesForEveryAmbition: React.FC = () => {
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-[2.6rem] sm:text-5xl xl:text-[3.2rem] font-black text-[#111827] leading-[0.88] tracking-[-0.03em] uppercase"
+              className="text-[2.6rem] sm:text-5xl xl:text-[3.2rem] font-black text-[#121212] leading-[0.88] tracking-[-0.03em] uppercase"
             >
               COURSES<br />FOR<br />EVERY
             </motion.h2>
@@ -255,7 +255,7 @@ const CourseCard: React.FC<CardProps> = ({ course, enrolledSeed, onClick }) => {
         </p>
 
         {/* course title */}
-        <h3 className="text-[1.05rem] font-black text-[#111827] tracking-tight leading-snug mb-3 truncate">
+        <h3 className="text-[1.05rem] font-black text-[#121212] tracking-tight leading-snug mb-3 truncate">
           {course.title}
         </h3>
 

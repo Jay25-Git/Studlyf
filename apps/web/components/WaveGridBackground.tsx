@@ -21,7 +21,7 @@ export function WaveGridBackground({
     gridSize = 30,
     waveHeight = 40,
     waveSpeed = 1,
-    color = "#06b6d4",
+    color = "#1f8a4c",
 }: WaveGridBackgroundProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null)
     const containerRef = useRef<HTMLDivElement>(null)

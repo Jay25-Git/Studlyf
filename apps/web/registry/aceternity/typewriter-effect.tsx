@@ -30,7 +30,7 @@ export const TypewriterEffectSmooth = ({
                             {word.text.map((char, index) => (
                                 <span
                                     key={`char-${index}`}
-                                    className={`text-[#111827] ${word.className || ""}`}
+                                    className={`text-[#121212] ${word.className || ""}`}
                                 >
                                     {char}
                                 </span>

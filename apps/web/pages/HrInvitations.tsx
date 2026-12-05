@@ -371,7 +371,7 @@ const HrInvitations: React.FC = () => {
     };
 
     return (
-        <div className="studlyf-ds min-h-screen bg-[#F8FAFC] pt-32 pb-20">
+        <div className="studlyf-ds min-h-screen bg-[#FAF8F3] pt-32 pb-20">
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
                 <Button variant="ghost" size="sm" className="mb-6 -ml-2" onClick={() => navigate('/opportunities/my-applications')}>
                     <ChevronLeft /> Back to my dashboard

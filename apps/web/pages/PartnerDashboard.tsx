@@ -41,7 +41,7 @@ const PartnerDashboard: React.FC = () => {
       case 'talent':
         return (
           <div className="space-y-8">
-            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter text-[#111827]">Talent Pool</h2>
+            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter text-[#121212]">Talent Pool</h2>
             {loading ? <div className="w-8 h-8 border-4 border-gray-200 border-t-purple-600 rounded-full animate-spin" /> : (
               <div className="grid gap-4 sm:gap-6">
                 {talentPool.map((talent, i) => (
@@ -74,7 +74,7 @@ const PartnerDashboard: React.FC = () => {
       case 'analytics':
         return (
           <div className="space-y-8">
-            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter text-[#111827]">Analytics</h2>
+            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter text-[#121212]">Analytics</h2>
             {loading ? <div className="w-8 h-8 border-4 border-gray-200 border-t-purple-600 rounded-full animate-spin" /> : (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-8">
                 {[
@@ -94,7 +94,7 @@ const PartnerDashboard: React.FC = () => {
       case 'settings':
         return (
           <div className="space-y-8 max-w-xl">
-            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter text-[#111827]">Settings</h2>
+            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter text-[#121212]">Settings</h2>
             <div className="bg-white border border-gray-100 rounded-3xl p-6 sm:p-10 space-y-8 shadow-sm">
               <div><label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-2">Company Name</label><input defaultValue={user?.college_name || 'Tech Corp'} className="w-full px-5 py-4 border border-gray-100 rounded-2xl font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#1F8A4C]/20" /></div>
               <div><label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-2">Email</label><input defaultValue={user?.email || ''} className="w-full px-5 py-4 border border-gray-100 rounded-2xl font-bold text-sm" /></div>
@@ -106,13 +106,13 @@ const PartnerDashboard: React.FC = () => {
         return (
           <div className="space-y-12">
             <div>
-              <h1 className="text-3xl sm:text-6xl font-black uppercase tracking-tighter text-[#111827] mb-4">Partner Hub</h1>
+              <h1 className="text-3xl sm:text-6xl font-black uppercase tracking-tighter text-[#121212] mb-4">Partner Hub</h1>
               <p className="text-gray-500 font-medium text-lg">Welcome back, {user?.full_name || user?.email}</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-8">
               {[{ label: 'Talent Pool', value: talentPool.length || 0, color: '#1F8A4C' },
-                { label: 'Available Now', value: talentPool.filter((t: any) => t.status === 'Available').length || 0, color: '#059669' },
-                { label: 'Interviews', value: talentPool.filter((t: any) => t.status === 'Interviewing').length || 0, color: '#F59E0B' }
+                { label: 'Available Now', value: talentPool.filter((t: any) => t.status === 'Available').length || 0, color: '#166B3A' },
+                { label: 'Interviews', value: talentPool.filter((t: any) => t.status === 'Interviewing').length || 0, color: '#E0AE14' }
               ].map((stat, i) => (
                 <div key={i} className="bg-white border border-gray-100 rounded-3xl p-6 sm:p-10 shadow-sm" style={{ borderTop: `4px solid ${stat.color}` }}>
                   <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">{stat.label}</p>
@@ -126,7 +126,7 @@ const PartnerDashboard: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] flex flex-col md:flex-row">
+    <div className="min-h-screen bg-[#FAF8F3] flex flex-col md:flex-row">
       {/* Mobile top bar */}
       <div className="md:hidden bg-white border-b border-gray-100 p-4 flex items-center justify-between sticky top-0 z-50">
         <h2 className="text-sm font-black uppercase tracking-tighter">Partner</h2>

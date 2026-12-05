@@ -177,7 +177,7 @@ const CourseDetail: React.FC = () => {
 
               <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight mb-6">
                 Generative <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#166B3A]">AI Course</span>
+                <span className="text-[#1F8A4C]">AI Course</span>
               </h1>
 
               <p className="text-lg text-gray-300 mb-8 max-w-2xl leading-relaxed">{course.description}</p>
@@ -316,7 +316,7 @@ const CourseDetail: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           <div className="mb-12">
             <h2 className="text-xl sm:text-3xl md:text-4xl font-black text-gray-900 mb-3 tracking-tight">
-              What You'll Get With <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0]">This Course</span>
+              What You'll Get With <span className="text-[#1F8A4C]">This Course</span>
             </h2>
             <p className="text-gray-600 text-lg">Everything you need to start, learn, and grow in AI — from basics to real-world applications.</p>
             <img src="/images/prompt_mastery_1779792771105.png" alt="Prompt Mastery" className="my-6 rounded-lg" />
@@ -391,7 +391,7 @@ const CourseDetail: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           <div className="mb-16 text-center md:text-left">
             <h2 className="text-xl sm:text-3xl md:text-4xl font-black text-gray-900 mb-3 tracking-tight">
-              Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1F8A4C] to-[#7FD3A0]">Learning Journey</span>
+              Your <span className="text-[#1F8A4C]">Learning Journey</span>
             </h2>
             <p className="text-gray-600 text-lg">A step-by-step roadmap from beginner to AI-ready.</p>
           </div>
@@ -532,7 +532,7 @@ const CourseDetail: React.FC = () => {
               <div key={i} className="bg-white border border-gray-200 shadow-sm rounded-xl p-5 text-center hover:border-[#1F8A4C]/40 transition-colors">
                 <Briefcase className="w-6 h-6 text-[#1F8A4C] mx-auto mb-3" />
                 <h4 className="font-bold text-gray-900 text-sm mb-2">{role.t}</h4>
-                <div className="text-[#10B981] font-black text-lg">{role.s}</div>
+                <div className="text-[#1F8A4C] font-black text-lg">{role.s}</div>
                 <div className="text-xs text-gray-500 mt-1">per year</div>
               </div>
             ))}
@@ -559,9 +559,9 @@ const CourseDetail: React.FC = () => {
           </div>
           <div className="flex-1 relative z-10 w-full max-w-[600px]">
             {/* Fake certificate mockup */}
-            <div className="bg-[#F4F1EA] text-center p-8 border-[8px] border-[#D1D5DB] rounded-lg shadow-2xl relative transform rotate-2 hover:rotate-0 transition-transform duration-500">
-              <div className="absolute top-4 left-4 w-12 h-12 border-t-2 border-l-2 border-[#111827]" />
-              <div className="absolute bottom-4 right-4 w-12 h-12 border-b-2 border-r-2 border-[#111827]" />
+            <div className="bg-[#F4F1EA] text-center p-8 border-[8px] border-[#DDD6C8] rounded-lg shadow-2xl relative transform rotate-2 hover:rotate-0 transition-transform duration-500">
+              <div className="absolute top-4 left-4 w-12 h-12 border-t-2 border-l-2 border-[#121212]" />
+              <div className="absolute bottom-4 right-4 w-12 h-12 border-b-2 border-r-2 border-[#121212]" />
               <img src="/images/studlyf.png" alt="STUDLYF" className="h-8 mx-auto mb-4 filter brightness-0" />
               <div className="text-[#1F8A4C] font-serif text-2xl mb-1 uppercase tracking-widest">Certificate</div>
               <div className="text-xs text-gray-500 uppercase tracking-widest mb-8">Of Completion</div>

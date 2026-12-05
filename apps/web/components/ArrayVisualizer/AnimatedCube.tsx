@@ -24,7 +24,7 @@ export function AnimatedCube({ element, targetX }: AnimatedCubeProps) {
     groupRef.current.scale.setScalar(nextScale);
   });
 
-  const baseColor = element.highlighted ? '#facc15' : '#1F8A4C';
+  const baseColor = element.highlighted ? '#ffe24d' : '#1F8A4C';
 
   return (
     <group ref={groupRef} position={[targetX, 1.5, 0]}>

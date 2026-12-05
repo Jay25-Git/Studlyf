@@ -971,7 +971,7 @@ const OpportunityDetails: React.FC = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#F8FAFC] pb-32">
+            <div className="min-h-screen bg-[#FAF8F3] pb-32">
                 <div className="bg-slate-900 pt-32 pb-20 px-6 border-b border-slate-800">
                     <div className="max-w-4xl mx-auto">
                         <div className="flex items-center gap-4 mb-8 opacity-50">
@@ -1004,7 +1004,7 @@ const OpportunityDetails: React.FC = () => {
 
     if (!opportunity) {
         return (
-            <div className="h-screen flex flex-col items-center justify-center bg-[#F8FAFC] space-y-4">
+            <div className="h-screen flex flex-col items-center justify-center bg-[#FAF8F3] space-y-4">
                 <h1 className="text-2xl font-black text-slate-800">Opportunity Not Found</h1>
                 <button onClick={() => navigate('/opportunities')} className="text-purple-600 font-bold flex items-center gap-2">
                     <ChevronLeft size={20} /> Back to Listings
@@ -1572,7 +1572,7 @@ const OpportunityDetails: React.FC = () => {
 
                             <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
                                 <span className="text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-purple-300 mb-3 bg-purple-900/30 px-4 py-1.5 rounded-full border border-purple-500/30 backdrop-blur-md">Interactive Event Onboarding</span>
-                                <h2 className="text-2xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-100 to-indigo-200 tracking-wider uppercase drop-shadow-lg">{opportunity.title}</h2>
+                                <h2 className="text-2xl md:text-4xl font-black tracking-wider uppercase drop-shadow-lg text-white">{opportunity.title}</h2>
                             </div>
                         </div>
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent pointer-events-none"></div>
@@ -1685,7 +1685,7 @@ const OpportunityDetails: React.FC = () => {
                                     <meta name="twitter:description" content={opportunity.seo?.description || opportunity.description?.slice(0, 160) || ''} />
                                     {opportunity.banner_url && <meta name="twitter:image" content={getImageUrl(opportunity.banner_url)} />}
                                 </Helmet>
-                                <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 tracking-tight leading-tight uppercase relative mb-3">
+                                <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight uppercase relative mb-3 text-[#121212]">
                                     {opportunity.title}
                                 </h1>
                                 <p className="text-lg font-bold text-slate-700 flex items-center gap-2 mb-4">
@@ -3065,7 +3065,7 @@ const OpportunityDetails: React.FC = () => {
                                     <div className="absolute -right-4 -top-4 w-32 h-32 bg-purple-500/40 blur-3xl rounded-full mix-blend-screen"></div>
                                     <div className="absolute -left-4 -bottom-4 w-24 h-24 bg-blue-500/30 blur-2xl rounded-full mix-blend-screen"></div>
                                     <div className="flex flex-col gap-1 pr-4 relative z-10">
-                                        <div className="font-black italic text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-amber-500 text-2xl leading-tight drop-shadow-sm">
+                                        <div className="font-black italic text-2xl leading-tight drop-shadow-sm text-[#FFE24D]">
                                             Refer & Win
                                         </div>
                                         <div className="text-[10px] text-purple-200 font-bold uppercase tracking-widest mt-0.5">
@@ -3578,11 +3578,11 @@ const OpportunityDetails: React.FC = () => {
                             {/* Banner Header */}
                             <div className="bg-[#EBF3FC] p-6 relative overflow-hidden flex items-center min-h-[140px]">
                                 <div className="relative z-10 flex-1 pr-32">
-                                    <h3 className="text-2xl font-black italic text-[#002244] tracking-tight mb-2">Refer & Win</h3>
-                                    <p className="text-xs font-bold text-[#002244]/80 mb-3 leading-snug">
+                                    <h3 className="text-2xl font-black italic text-[#121212] tracking-tight mb-2">Refer & Win</h3>
+                                    <p className="text-xs font-bold text-[#121212]/80 mb-3 leading-snug">
                                         Win Macbook, iPhone, Apple watch, Cash & More.
                                     </p>
-                                    <button className="text-xs font-black text-[#002244] underline decoration-2 underline-offset-4 hover:text-blue-600">
+                                    <button className="text-xs font-black text-[#121212] underline decoration-2 underline-offset-4 hover:text-blue-600">
                                         Know more
                                     </button>
                                 </div>

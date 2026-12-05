@@ -40,7 +40,7 @@ const HackathonWelcomePopup: React.FC<Props> = ({ open, onClose, onProblemStatem
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Glow frame */}
-                        <div className="absolute -inset-2 rounded-[2.75rem] blur-2xl opacity-70 bg-gradient-to-r from-[#22c55e]/35 via-[#1F8A4C]/35 to-[#22c55e]/35" />
+                        <div className="absolute -inset-2 rounded-[2.75rem] blur-2xl opacity-70 bg-gradient-to-r from-[#1f8a4c]/35 via-[#1F8A4C]/35 to-[#1f8a4c]/35" />
                         <div className="relative bg-white rounded-[2.75rem] overflow-hidden shadow-2xl border border-white/60">
                             {/* Close */}
                             <button
@@ -75,7 +75,7 @@ const HackathonWelcomePopup: React.FC<Props> = ({ open, onClose, onProblemStatem
                                 </div>
                                 <button
                                     onClick={onProblemStatements}
-                                    className="w-full sm:w-auto px-7 py-4 rounded-2xl font-black uppercase tracking-widest text-[11px] text-white bg-gradient-to-r from-[#22c55e] via-[#1F8A4C] to-[#22c55e] shadow-xl shadow-purple-500/20 hover:shadow-2xl hover:-translate-y-0.5 transition-all"
+                                    className="w-full sm:w-auto px-7 py-4 rounded-2xl font-black uppercase tracking-widest text-[11px] text-white bg-gradient-to-r from-[#1f8a4c] via-[#1F8A4C] to-[#1f8a4c] shadow-xl shadow-purple-500/20 hover:shadow-2xl hover:-translate-y-0.5 transition-all"
                                 >
                                     Click here for Problem Statements
                                 </button>

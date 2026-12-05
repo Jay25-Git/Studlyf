@@ -15,42 +15,42 @@ export const JUDGE_STATUSES: JudgeStatus[] = [
   {
     id: 'pending_invitation',
     label: 'Pending Invitation',
-    color: '#F59E0B',
+    color: '#E0AE14',
     icon: 'mail',
     description: 'Invitation sent, waiting for response'
   },
   {
     id: 'invitation_accepted',
     label: 'Invitation Accepted',
-    color: '#10B981',
+    color: '#1F8A4C',
     icon: 'user-check',
     description: 'Judge accepted invitation and joined platform'
   },
   {
     id: 'active',
     label: 'Active',
-    color: '#10B981',
+    color: '#1F8A4C',
     icon: 'gavel',
     description: 'Judge is actively evaluating submissions'
   },
   {
     id: 'on_leave',
     label: 'On Leave',
-    color: '#6B7280',
+    color: '#6B665D',
     icon: 'log-out',
     description: 'Judge is temporarily unavailable'
   },
   {
     id: 'suspended',
     label: 'Suspended',
-    color: '#EF4444',
+    color: '#D13B29',
     icon: 'shield-x',
     description: 'Judge account is suspended'
   },
   {
     id: 'evaluation_complete',
     label: 'Evaluation Complete',
-    color: '#059669',
+    color: '#166B3A',
     icon: 'check-circle',
     description: 'Judge has completed all assigned evaluations'
   }
@@ -62,7 +62,7 @@ export const getJudgeStatusById = (statusId: string): JudgeStatus => {
 
 export const getJudgeStatusColor = (statusId: string): string => {
   const status = getJudgeStatusById(statusId);
-  return status?.color || '#6B7280';
+  return status?.color || '#6B665D';
 };
 
 export const getJudgeStatusIcon = (statusId: string): string => {
