@@ -7,6 +7,7 @@ import AuthCard from './AuthCard';
 import { useAuth } from '../AuthContext';
 import { API_BASE_URL } from '../apiConfig';
 import TermsOverlay from './TermsOverlay';
+import { queueWelcome } from './hello/welcomeQueue';
 
 interface LoginFormProps {
     onSwitchToSignup: () => void;
@@ -76,6 +77,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSwitchToSignup, transparent = f
 
             if (response.ok) {
                 login(data.access_token, data.user);
+                if (data.user?.first_login) queueWelcome(data.user.full_name || data.user.name || '');
 
                 // If we were deep-linked into a page, return there after auth.
                 if (next && next.startsWith('/')) {
