@@ -1,11 +1,14 @@
 /**
  * Shared sidebar for the STUDLYF portals (judge, admin): brand header with collapse toggle,
  * labelled sections with a sliding green active pill, and a profile card that opens a menu
- * with the dark mode switch and Sign out. Collapsible rail on desktop, drawer on phones.
+ * with the dark mode switch and Sign out. On desktop it rests as an icon rail and opens
+ * over the page while the pointer (or keyboard focus) is on it; the pin keeps it open.
+ * Drawer on phones.
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { IconLogout, IconMenu2, IconMoon, IconSelector, IconX } from '@tabler/icons-react';
+import { useReducedMotion } from 'framer-motion';
+import { IconLogout, IconMenu2, IconMoon, IconPin, IconPinnedOff, IconSelector, IconX } from '@tabler/icons-react';
 import { useAuth } from '../../AuthContext';
 import { usePortalTheme, type PortalTheme } from './portalTheme';
 import {
@@ -15,7 +18,6 @@ import {
     SidebarItem,
     SidebarNav,
     SidebarSection,
-    SidebarToggle,
     useSidebar,
 } from '../ui/sidebar';
 
@@ -65,6 +67,39 @@ const THEMES: Record<PortalTheme, React.CSSProperties> = {
         '--primitive-ring': 'rgba(47, 212, 122, 0.55)',
     } as React.CSSProperties,
 };
+
+const RAIL = 68;
+const OPEN = 248;
+const PIN_KEY = 'studlyf_portal_sidebar_pinned';
+
+function usePinned(): [boolean, (v: boolean) => void] {
+    const [pinned, setPinnedState] = useState(() => {
+        try { return localStorage.getItem(PIN_KEY) === '1'; } catch { return false; }
+    });
+    const setPinned = (v: boolean) => {
+        setPinnedState(v);
+        try { localStorage.setItem(PIN_KEY, v ? '1' : '0'); } catch { /* private mode */ }
+    };
+    return [pinned, setPinned];
+}
+
+function PinButton({ pinned, onToggle }: { pinned: boolean; onToggle: () => void }) {
+    const { collapsed } = useSidebar();
+    if (collapsed) return null;
+    const Icon = pinned ? IconPinnedOff : IconPin;
+    return (
+        <button
+            type="button"
+            onClick={onToggle}
+            aria-pressed={pinned}
+            aria-label={pinned ? 'Unpin sidebar' : 'Keep sidebar open'}
+            title={pinned ? 'Unpin sidebar' : 'Keep sidebar open'}
+            className="ml-auto flex size-7 shrink-0 items-center justify-center rounded-[10px] text-[var(--muted-foreground)] outline-none transition-colors hover:bg-[var(--primitive-surface-hover)] hover:text-[var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--primitive-ring)]"
+        >
+            <Icon className="size-4" stroke={1.75} />
+        </button>
+    );
+}
 
 function Brand({ title, icon: Icon }: { title: string; icon: TablerIcon }) {
     const { collapsed } = useSidebar();
@@ -192,6 +227,10 @@ export function PortalSidebar({ title, icon, sections, label }: PortalSidebarPro
     const { pathname } = useLocation();
     const [mobileOpen, setMobileOpen] = useState(false);
     const [theme] = usePortalTheme();
+    const [pinned, setPinned] = usePinned();
+    const [hovered, setHovered] = useState(false);
+    const reduceMotion = useReducedMotion();
+    const expanded = pinned || hovered;
 
     useEffect(() => { setMobileOpen(false); }, [pathname]);
 
@@ -258,15 +297,41 @@ export function PortalSidebar({ title, icon, sections, label }: PortalSidebarPro
                 </Sidebar>
             </div>
 
-            {/* Desktop: collapsible rail */}
-            <div className="hidden md:flex h-screen shrink-0">
-                <Sidebar variant="collapsible" width={248} collapsedWidth={68} aria-label={label} style={THEMES[theme]}>
-                    <SidebarHeader>
-                        <Brand title={title} icon={icon} />
-                        <SidebarToggle className="ml-auto" />
-                    </SidebarHeader>
-                    {body}
-                </Sidebar>
+            {/* Desktop: icon rail that opens on hover or keyboard focus. Unpinned, it opens
+                over the page so the content never jumps; pinned, it takes its full width. */}
+            <div
+                className="relative hidden md:block h-screen shrink-0"
+                style={{
+                    width: pinned ? OPEN : RAIL,
+                    transition: reduceMotion ? 'none' : 'width 240ms cubic-bezier(0.23,1,0.32,1)',
+                }}
+                onMouseEnter={() => setHovered(true)}
+                onMouseLeave={() => setHovered(false)}
+                onFocus={(e) => { if (e.target.matches(':focus-visible')) setHovered(true); }}
+                onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHovered(false); }}
+            >
+                <div
+                    className="absolute inset-y-0 left-0 z-40 h-full"
+                    style={{
+                        boxShadow: expanded && !pinned ? '12px 0 32px -16px rgba(18,18,18,0.35)' : 'none',
+                        transition: reduceMotion ? 'none' : 'box-shadow 240ms ease',
+                    }}
+                >
+                    <Sidebar
+                        variant="collapsible"
+                        collapsed={!expanded}
+                        width={OPEN}
+                        collapsedWidth={RAIL}
+                        aria-label={label}
+                        style={THEMES[theme]}
+                    >
+                        <SidebarHeader>
+                            <Brand title={title} icon={icon} />
+                            <PinButton pinned={pinned} onToggle={() => setPinned(!pinned)} />
+                        </SidebarHeader>
+                        {body}
+                    </Sidebar>
+                </div>
             </div>
         </>
     );
