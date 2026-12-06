@@ -1,0 +1,39 @@
+# Render Blueprint for the STUDLYF API (New → Blueprint → this repo).
+# Secrets marked sync: false are typed into the Render dashboard, never committed.
+services:
+  - type: web
+    name: studlyf-api
+    runtime: docker
+    plan: free            # free sleeps after ~15 min idle; switch to starter for always-on
+    region: singapore     # closest Render region to the Atlas cluster in Mumbai
+    rootDir: services/api
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: MONGO_URL
+        sync: false
+      - key: DB_NAME
+        value: studlyf
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+      - key: FRONTEND_URL
+        value: https://studlyf.in
+      - key: RENDER_EXTERNAL_URL
+        value: https://api.studlyf.in
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GUNICORN_WORKERS
+        value: "1"        # free plan has 512 MB; one worker (~130 MB) leaves headroom
+      - key: ORGANIZER_PUBLISH_RESULTS
+        value: "on"
+      - key: REQUIRE_EMAIL_VERIFICATION
+        value: "off"      # turn on once SMTP/Resend is configured
+      - key: EMAIL_MODE
+        value: console
+      - key: SUPER_ADMIN_EMAILS
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
