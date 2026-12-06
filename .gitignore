@@ -29,3 +29,4 @@ services/api/artifacts/
 
 # Local demo credentials (scripts/seed_demo.py)
 *.local.md
+.demo-api.log
