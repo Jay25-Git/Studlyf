@@ -733,9 +733,7 @@ h1:not(.no-display) {
 
 
 /* ── STUDLYF wordmark (components/brand/Wordmark.tsx) ─────────────────────── */
-.sl-mark { display: inline-flex; align-items: baseline; font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif; font-weight: 800;
-  font-stretch: 100%; letter-spacing: -.065em; line-height: 1; text-transform: none; white-space: nowrap; }
-.sl-mark > span { padding-right: .02em; }
-.sl-mark > i { display: inline-block; flex-shrink: 0; width: .21em; height: .21em; margin-left: .07em; border-radius: .045em;
-  background: #1F8A4C; transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
-a:hover > .sl-mark > i, a:focus-visible > .sl-mark > i, .sl-mark:hover > i { transform: rotate(45deg) scale(1.15); }
+.sl-mark { display: inline-flex; align-items: center; line-height: 1; vertical-align: middle; }
+/* The original logo is ~5:1; at a given font-size it sits about as tall as the old lowercase wordmark */
+.sl-mark > svg { display: block; height: .74em; width: auto; overflow: visible; }
+.r-foot-logo .sl-mark { --sl-mark-accent: #2E9A5C; }

@@ -7,13 +7,10 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { API_BASE_URL, authHeaders } from '../apiConfig';
-import { getCourseImageUrl } from '../utils/assetUtils';
 import { Bill, Reveal, useIdlePrefetch } from '../components/receipt';
 import AdsCarousel from '../components/AdsCarousel';
 import BuilderDashboard from '../components/talent/BuilderDashboard';
 
-const createSlug = (title: string, id: string) =>
-  !title || !id ? '' : `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}--${id}`;
 
 function MyEvents() {
   const navigate = useNavigate();
@@ -58,43 +55,6 @@ function MyEvents() {
   );
 }
 
-function Courses() {
-  const [courses, setCourses] = useState<any[] | null>(null);
-  useEffect(() => {
-    fetch(`${API_BASE_URL}/api/courses`)
-      .then((r) => r.json())
-      .then((data) => {
-        const aws = /\baws\b/;
-        setCourses((Array.isArray(data) ? data : []).filter((c: any) =>
-          ![c.title, c.role_tag, c.provider || c.organization].some((v) => aws.test(String(v || '').toLowerCase()))));
-      })
-      .catch(() => setCourses([]));
-  }, []);
-  if (!courses || !courses.length) return null;
-  return (
-    <section className="r-wrap dh-sec">
-      <Reveal className="dh-sec-head">
-        <div>
-          <p className="r-eyebrow">Learn</p>
-          <h2 className="r-h2 mt-3">Courses</h2>
-        </div>
-        <Link to="/learn/courses" className="r-btn sm">All courses <span className="arr">→</span></Link>
-      </Reveal>
-      <div className="dh-courses">
-        {courses.map((c) => (
-          <Link key={c._id} to={`/learn/courses/${createSlug(c.title, c._id)}`} className="dh-course">
-            <img src={getCourseImageUrl(c.title, c.school || c.role_tag, c.image)} alt="" loading="lazy" decoding="async" />
-            <span className="body">
-              <span className="r-mono text-[#157A45]">{c.school || c.role_tag || 'Engineering'}</span>
-              <span className="t">{c.title}</span>
-            </span>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 const DashboardHome: React.FC = () => {
   const { user } = useAuth() as any;
   useIdlePrefetch(['/h', '/opportunities', '/roadmaps']);
@@ -103,7 +63,6 @@ const DashboardHome: React.FC = () => {
     <div className="r-under-bar overflow-x-clip">
       <BuilderDashboard />
       <MyEvents />
-      <Courses />
 
       {/* Community spotlight (ads managed by admins) */}
       <section className="r-wrap dh-sec">
@@ -116,15 +75,15 @@ const DashboardHome: React.FC = () => {
         <AdsCarousel />
       </section>
 
-      {/* Career finder */}
+      {/* Proof card */}
       <section className="r-wrap dh-sec">
         <Reveal className="dh-finder">
           <div>
-            <p className="r-eyebrow">Not sure where to aim?</p>
-            <h2 className="mt-3">Find the role that fits you.</h2>
-            <p>Answer a few questions about what you enjoy and what you've built. You get a role to aim for and a roadmap to get there.</p>
+            <p className="r-eyebrow">Your proof</p>
+            <h2 className="mt-3">Print your proof card.</h2>
+            <p>Link GitHub, LeetCode and Codeforces, see your builder score, and get a card with a number anyone can verify.</p>
           </div>
-          <Link to="/learn/career-onboarding" className="r-btn ink justify-self-start">Start the career finder <span className="arr">→</span></Link>
+          <Link to="/proof" className="r-btn ink justify-self-start">Open my proof <span className="arr">→</span></Link>
         </Reveal>
       </section>
 

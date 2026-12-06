@@ -21,24 +21,9 @@ import PublicRoute from './PublicRoute';
 import { HeroUIProvider } from "@heroui/react";
 
 // Lazy-loaded pages (code-split per route)
-const Home = lazy(() => import('./pages/Home'));
 const loadFront = () => import('./pages/Front');
 const Front = lazy(loadFront);
-const CourseDetail = lazy(() => import('./pages/CourseDetail'));
-const CareerFit = lazy(() => import('./pages/CareerFit'));
-const Assessment = lazy(() => import('./pages/Assessment'));
-const AssessmentIntro = lazy(() => import('./pages/AssessmentIntro'));
-const JobSimulation = lazy(() => import('./pages/JobSimulation'));
 const PortfolioBuilder = lazy(() => import('./pages/PortfolioBuilder'));
-const SystemDeconstructionLab = lazy(() => import('./pages/SystemDeconstructionLab'));
-const SDLProjectCreate = lazy(() => import('./pages/SDLProjectCreate'));
-const SDLProjectDetail = lazy(() => import('./pages/SDLProjectDetail'));
-const MockInterview = lazy(() => import('./pages/MockInterview'));
-const SkillAssessment = lazy(() => import('./pages/SkillAssessment'));
-const SkillAssessmentHistory = lazy(() => import('./pages/SkillAssessmentHistory'));
-const GroupDiscussion = lazy(() => import('./pages/GroupDiscussion'));
-const PlayLearnEarn = lazy(() => import('./pages/PlayLearnEarn'));
-const GoalSelector = lazy(() => import('./pages/GoalSelector'));
 const About = lazy(() => import('./pages/About'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'));
@@ -56,42 +41,19 @@ const JoinTeamPage = lazy(() => import('./pages/events/JoinTeam'));
 const PartnerDashboard = lazy(() => import('./pages/PartnerDashboard'));
 const DashboardHome = lazy(() => import('./pages/DashboardHome'));
 const Blog = lazy(() => import('./pages/Blog'));
-const CompanyModules = lazy(() => import('./pages/CompanyModules'));
 const ResumeBuilder = lazy(() => import('./pages/ResumeBuilder'));
 const PublicResume = lazy(() => import('./pages/PublicResumeView'));
 const PublicResumeView = lazy(() => import('./pages/PublicResumeView'));
-const CoursePlayer = lazy(() => import('./pages/CoursePlayer'));
-const Cart = lazy(() => import('./pages/Cart'));
-const Checkout = lazy(() => import('./pages/Checkout'));
-const MyCourses = lazy(() => import('./pages/MyCourses'));
-const CareerOnboarding = lazy(() => import('./pages/CareerOnboarding'));
-const CoursesOverview = lazy(() => import('./pages/CoursesOverview'));
 const PublicProfile = lazy(() => import('./pages/PublicProfile'));
-const TrackDetail = lazy(() => import('./pages/TrackDetail'));
-const EnrollmentFlow = lazy(() => import('./pages/EnrollmentFlow'));
-const StackPage = lazy(() => import('./pages/StackPage'));
-const QueuePage = lazy(() => import('./pages/QueuePage'));
-const LinkedListPage = lazy(() => import('./pages/LinkedListPage'));
-const BSTPage = lazy(() => import('./pages/BSTPage'));
-const HashTablePage = lazy(() => import('./pages/HashTablePage'));
-const AITools = lazy(() => import('./pages/AITools'));
 const StudOTT = lazy(() => import('./pages/StudOTT'));
-const StudHub = lazy(() => import('./pages/StudHub'));
-const StudentDiscounts = lazy(() => import('./pages/StudentDiscounts'));
-const StudentSchemes = lazy(() => import('./pages/StudentSchemes'));
-const Scholarships = lazy(() => import('./pages/Scholarships'));
-const FeaturePreview = lazy(() => import('./pages/FeaturePreview'));
 const InstitutionDashboard = lazy(() => import('./pages/institution-dashboard/InstitutionDashboard'));
-const AchievementRegistry = lazy(() => import('./pages/institution-dashboard/AchievementRegistry'));
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const VerifyEmail = lazy(() => import('./pages/VerifyEmail'));
 const RoadmapClone = lazy(() => import('./pages/RoadmapClone'));
 const RoadmapPage = lazy(() => import('./pages/RoadmapPage'));
-const OpportunitiesList = lazy(() => import('./pages/opportunities/OpportunitiesList'));
 const OpportunityDetails = lazy(() => import('./pages/opportunities/OpportunityDetails'));
 const ResultsPage = lazy(() => import('./pages/opportunities/ResultsPage'));
-const MyApplications = lazy(() => import('./pages/opportunities/MyApplications'));
 const HrInvitations = lazy(() => import('./pages/HrInvitations'));
 const EventHub = lazy(() => import('./pages/events/EventHub'));
 // Hackathon area in the STUDLYF design (apps/web/hack, docs/design/THEME.md)
@@ -108,7 +70,7 @@ const HackJudge = lazy(() => import('./hack/Judge'));
 // Proof profiles, proof cards and the jobs board (builder side)
 const ProofPage = lazy(() => import('./proof/Proof').then((m) => ({ default: m.ProofPage })));
 const ProofCardPage = lazy(() => import('./proof/Proof').then((m) => ({ default: m.CardPage })));
-const JobsPage = lazy(() => import('./proof/Jobs').then((m) => ({ default: m.JobsPage })));
+const OpportunitiesPage = lazy(() => import('./proof/Opportunities').then((m) => ({ default: m.OpportunitiesPage })));
 const JobDetailPage = lazy(() => import('./proof/Jobs').then((m) => ({ default: m.JobDetailPage })));
 // STUDLYF Hire (recruiter side)
 const HireLanding = lazy(() => import('./hire/HireMore').then((m) => ({ default: m.HireLanding })));
@@ -145,13 +107,7 @@ const AdminResumeManagement = lazy(() => import('./pages/admin/resumes/ResumeMan
 const AdminAuditLogs = lazy(() => import('./pages/admin/audit/AuditLogs'));
 const AdminOrganizerApprovals = lazy(() => import('./pages/admin/organizers/OrganizerApprovals'));
 const AdminPublishedResults = lazy(() => import('./pages/admin/organizers/PublishedResults'));
-const CommunityFeed = lazy(() => import('./pages/community/CommunityFeed'));
-const CommunityProjectDetail = lazy(() => import('./pages/community/ProjectDetail'));
-const CommunitySubmitProject = lazy(() => import('./pages/community/SubmitProject'));
-const CommunityTopBuilders = lazy(() => import('./pages/community/TopBuilders'));
 
-const SubmitCourseProject = lazy(() => import('./pages/courses/SubmitCourseProject'));
-const MyCourseProjects = lazy(() => import('./pages/courses/MyCourseProjects'));
 const CourseProjectsReview = lazy(() => import('./pages/courses/CourseProjectsReview'));
 const EvaluateProject = lazy(() => import('./pages/courses/EvaluateProject'));
 
@@ -360,81 +316,24 @@ const App: React.FC = () => {
               {/* The home page is the new STUDLYF hackathon home; the previous landing page lives at /classic */}
               {/* Signed out: the story page with Sign up / Log in. Signed in: the home page. */}
               <Route path="/" element={loading ? <PageLoader /> : user ? <div className="r-under-bar"><Front /></div> : <UnifiedAuth />} />
-              <Route
-                path="/classic"
-                element={
-                  <PublicRoute>
-                    <Home />
-                  </PublicRoute>
-                }
-              />
+              <Route path="/classic" element={<Navigate to="/" replace />} />
 
             <Route path="/events/join-team" element={<PublicRoute><JoinTeamPage /></PublicRoute>} />
 
             {/* Learning */}
-            <Route
-              path="/learn/courses-overview"
-              element={
-                <ProtectedRoute>
-                  <CoursesOverview />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/learn/courses-overview" element={<Navigate to="/roadmaps" replace />} />
 
-            <Route
-              path="/learn/track/:trackId"
-              element={
-                <ProtectedRoute>
-                  <TrackDetail />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/learn/track/:trackId" element={<Navigate to="/roadmaps" replace />} />
 
-            <Route
-              path="/learn/enroll/:trackId"
-              element={
-                <ProtectedRoute>
-                  <EnrollmentFlow />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/learn/enroll/:trackId" element={<Navigate to="/roadmaps" replace />} />
 
-            <Route
-              path="/learn/courses"
-              element={
-                <Navigate
-                  to="/learn/courses-overview"
-                  replace
-                />
-              }
-            />
+            <Route path="/learn/courses" element={<Navigate to="/roadmaps" replace />} />
 
-            <Route
-              path="/learn/courses/:courseId"
-              element={
-                <ProtectedRoute>
-                  <CourseDetail />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/learn/courses/:courseId" element={<Navigate to="/roadmaps" replace />} />
 
-            <Route
-              path="/learn/course-player/:courseId"
-              element={
-                <ProtectedRoute>
-                  <CoursePlayer />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/learn/course-player/:courseId" element={<Navigate to="/roadmaps" replace />} />
 
-            <Route
-              path="/learn/career-fit"
-              element={
-                <ProtectedRoute>
-                  <CareerFit />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/learn/career-fit" element={<Navigate to="/roadmaps" replace />} />
 
             <Route
               path="/learn/assessment-intro"
@@ -450,21 +349,14 @@ const App: React.FC = () => {
               }
             />
 
-            <Route
-              path="/learn/company-modules"
-              element={
-                <ProtectedRoute>
-                  <CompanyModules />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/learn/company-modules" element={<Navigate to="/roadmaps" replace />} />
 
             {/* Visualizers */}
-            <Route path="/stack" element={<ProtectedRoute><StackPage /></ProtectedRoute>} />
-            <Route path="/queue" element={<ProtectedRoute><QueuePage /></ProtectedRoute>} />
-            <Route path="/linked-list" element={<ProtectedRoute><LinkedListPage /></ProtectedRoute>} />
-            <Route path="/bst" element={<ProtectedRoute><BSTPage /></ProtectedRoute>} />
-            <Route path="/hash-table" element={<ProtectedRoute><HashTablePage /></ProtectedRoute>} />
+            <Route path="/stack" element={<Navigate to="/roadmaps" replace />} />
+            <Route path="/queue" element={<Navigate to="/roadmaps" replace />} />
+            <Route path="/linked-list" element={<Navigate to="/roadmaps" replace />} />
+            <Route path="/bst" element={<Navigate to="/roadmaps" replace />} />
+            <Route path="/hash-table" element={<Navigate to="/roadmaps" replace />} />
 
             {/* Resume + Job Prep */}
             <Route path="/resume/public/:shareId" element={<PublicResume />} />
@@ -472,16 +364,16 @@ const App: React.FC = () => {
             <Route path="/job-prep/resume-builder" element={<ProtectedRoute><ResumeBuilder /></ProtectedRoute>} />
             <Route path="/resume-builder" element={<ProtectedRoute><ResumeBuilder /></ProtectedRoute>} />
             <Route path="/resume" element={<ProtectedRoute><ResumeBuilder /></ProtectedRoute>} />
-            <Route path="/job-prep/job-simulation" element={<ProtectedRoute><JobSimulation /></ProtectedRoute>} />
+            <Route path="/job-prep/job-simulation" element={<Navigate to="/job-prep/resume-builder" replace />} />
             <Route path="/job-prep/portfolio" element={<ProtectedRoute><PortfolioBuilder /></ProtectedRoute>} />
-            <Route path="/job-prep/projects" element={<ProtectedRoute><SystemDeconstructionLab /></ProtectedRoute>} />
-            <Route path="/job-prep/projects/create" element={<ProtectedRoute><SDLProjectCreate /></ProtectedRoute>} />
-            <Route path="/job-prep/projects/:projectId" element={<ProtectedRoute><SDLProjectDetail /></ProtectedRoute>} />
-            <Route path="/job-prep/mock-interview" element={<ProtectedRoute><MockInterview /></ProtectedRoute>} />
+            <Route path="/job-prep/projects" element={<Navigate to="/job-prep/portfolio" replace />} />
+            <Route path="/job-prep/projects/create" element={<Navigate to="/job-prep/portfolio" replace />} />
+            <Route path="/job-prep/projects/:projectId" element={<Navigate to="/job-prep/portfolio" replace />} />
+            <Route path="/job-prep/mock-interview" element={<Navigate to="/job-prep/resume-builder" replace />} />
             <Route path="/skill-assessment" element={<Navigate to="/dashboard" replace />} />
             <Route path="/skill-assessment/history" element={<Navigate to="/dashboard" replace />} />
-            <Route path="/job-prep/group-discussion" element={<ProtectedRoute><GroupDiscussion /></ProtectedRoute>} />
-            <Route path="/job-prep/play-learn-earn" element={<ProtectedRoute><PlayLearnEarn /></ProtectedRoute>} />
+            <Route path="/job-prep/group-discussion" element={<Navigate to="/job-prep/resume-builder" replace />} />
+            <Route path="/job-prep/play-learn-earn" element={<Navigate to="/job-prep/resume-builder" replace />} />
 
             {/* Dashboard */}
             <Route
@@ -510,17 +402,17 @@ const App: React.FC = () => {
             <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
             <Route path="/terms" element={<TermsAndConditions />} />
             <Route path="/blog" element={<Blog />} />
-            <Route path="/feature-preview/:id" element={<PublicRoute><FeaturePreview /></PublicRoute>} />
+            <Route path="/feature-preview/:id" element={<Navigate to="/" replace />} />
             <Route path="/login" element={<PublicRoute><UnifiedAuth /></PublicRoute>} />
             <Route path="/signup" element={<PublicRoute><UnifiedAuth /></PublicRoute>} />
             <Route path="/judge-invitation" element={<JudgeInvitation />} />
             <Route path="/institution/judge" element={<JudgeInvitation />} />
-            <Route path="/ai-tools" element={<AITools />} />
+            <Route path="/ai-tools" element={<Navigate to="/" replace />} />
             <Route path="/studott" element={<StudOTT />} />
-            <Route path="/studhub" element={<StudHub />} />
-            <Route path="/student-discounts" element={<StudentDiscounts />} />
-            <Route path="/student-schemes" element={<StudentSchemes />} />
-            <Route path="/scholarships" element={<Scholarships />} />
+            <Route path="/studhub" element={<Navigate to="/" replace />} />
+            <Route path="/student-discounts" element={<OpportunitiesPage />} />
+            <Route path="/student-schemes" element={<OpportunitiesPage />} />
+            <Route path="/scholarships" element={<OpportunitiesPage />} />
             <Route path="/h" element={<HackIndex />} />
             <Route path="/h/host" element={<HackHostHome />} />
             <Route path="/h/host/new" element={<HackHostNew />} />
@@ -532,7 +424,7 @@ const App: React.FC = () => {
             <Route path="/h/:id" element={<HackBuilder />} />
             <Route path="/proof" element={<ProofPage />} />
             <Route path="/card/:id" element={<ProofCardPage />} />
-            <Route path="/jobs" element={<JobsPage />} />
+            <Route path="/jobs" element={<Navigate to="/opportunities" replace />} />
             <Route path="/jobs/:id" element={<JobDetailPage />} />
             <Route path="/hire" element={<HireLanding />} />
             <Route path="/hire/app" element={<HireHome />} />
@@ -556,25 +448,25 @@ const App: React.FC = () => {
             <Route path="/dashboard/profile" element={<ProtectedRoute><LearnerDashboard /></ProtectedRoute>} />
             <Route path="/profile/:userId" element={<PublicProfile />} />
             <Route path="/dashboard/partner" element={<ProtectedRoute><PartnerDashboard /></ProtectedRoute>} />
-            <Route path="/dashboard/my-courses" element={<ProtectedRoute><MyCourses /></ProtectedRoute>} />
+            <Route path="/dashboard/my-courses" element={<Navigate to="/roadmaps" replace />} />
 
             {/* Opportunities */}
-            <Route path="/opportunities" element={<ProtectedRoute><OpportunitiesList /></ProtectedRoute>} />
-            <Route path="/opportunities/my-applications" element={<ProtectedRoute><MyApplications /></ProtectedRoute>} />
+            <Route path="/opportunities" element={<OpportunitiesPage />} />
+            <Route path="/opportunities/my-applications" element={<Navigate to="/opportunities" replace />} />
             <Route path="/opportunities/invitations" element={<ProtectedRoute><HrInvitations /></ProtectedRoute>} />
             <Route path="/notifications" element={<Navigate to="/opportunities/my-applications" replace />} />
             <Route path="/opportunities/:id" element={<ProtectedRoute><OpportunityDetails /></ProtectedRoute>} />
             <Route path="/opportunities/:id/results" element={<ResultsPage />} />
 
             {/* Community */}
-            <Route path="/community" element={<ProtectedRoute><CommunityFeed /></ProtectedRoute>} />
-            <Route path="/community/submit" element={<ProtectedRoute><CommunitySubmitProject /></ProtectedRoute>} />
-            <Route path="/community/top-builders" element={<ProtectedRoute><CommunityTopBuilders /></ProtectedRoute>} />
-            <Route path="/community/:postId" element={<ProtectedRoute><CommunityProjectDetail /></ProtectedRoute>} />
+            <Route path="/community" element={<Navigate to="/" replace />} />
+            <Route path="/community/submit" element={<Navigate to="/" replace />} />
+            <Route path="/community/top-builders" element={<Navigate to="/" replace />} />
+            <Route path="/community/:postId" element={<Navigate to="/" replace />} />
 
             {/* Course Projects - Student */}
-            <Route path="/courses/:courseId/submit-project" element={<ProtectedRoute><SubmitCourseProject /></ProtectedRoute>} />
-            <Route path="/courses/:courseId/my-projects" element={<ProtectedRoute><MyCourseProjects /></ProtectedRoute>} />
+            <Route path="/courses/:courseId/submit-project" element={<Navigate to="/roadmaps" replace />} />
+            <Route path="/courses/:courseId/my-projects" element={<Navigate to="/roadmaps" replace />} />
 
             {/* Events */}
             <Route path="/events/:eventId" element={<ProtectedRoute><EventHub /></ProtectedRoute>} />
@@ -598,10 +490,10 @@ const App: React.FC = () => {
             <Route path="/roadmaps" element={<RoadmapClone />} />
             <Route path="/roadmaps/:roleId" element={<RoadmapClone />} />
             <Route path="/roadmap/:skillId" element={<ProtectedRoute><RoadmapPage /></ProtectedRoute>} />
-            <Route path="/goal-selector" element={<ProtectedRoute><GoalSelector /></ProtectedRoute>} />
-            <Route path="/learn/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
-            <Route path="/learn/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
-            <Route path="/learn/career-onboarding" element={<ProtectedRoute><CareerOnboarding /></ProtectedRoute>} />
+            <Route path="/goal-selector" element={<Navigate to="/roadmaps" replace />} />
+            <Route path="/learn/cart" element={<Navigate to="/roadmaps" replace />} />
+            <Route path="/learn/checkout" element={<Navigate to="/roadmaps" replace />} />
+            <Route path="/learn/career-onboarding" element={<Navigate to="/roadmaps" replace />} />
 
             {/* Lazy */}
             <Route path="/verify/:id" element={<HackVerify />} />

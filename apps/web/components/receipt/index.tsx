@@ -73,8 +73,7 @@ const PREFETCH: Record<string, () => Promise<unknown>> = {
   '/job-prep/resume-builder': () => import('../../pages/ResumeBuilder'),
   '/job-prep/portfolio': () => import('../../pages/PortfolioBuilder'),
   '/h': () => import('../../hack/Public'),
-  '/opportunities': () => import('../../pages/opportunities/OpportunitiesList'),
-  '/community': () => import('../../pages/community/CommunityFeed'),
+  '/opportunities': () => import('../../proof/Opportunities'),
   '/studott': () => import('../../pages/StudOTT'),
   '/dashboard/learner': () => import('../../pages/DashboardHome'),
   '/login': () => import('../../pages/UnifiedAuth'),
@@ -98,16 +97,13 @@ export type Section = { id: string; no: string; label: string; to: string; hl: s
 
 export const SECTIONS: Section[] = [
   { id: 'learn', no: '01', label: 'Learn', to: '/roadmaps', hl: 'var(--r-hl-blue)',
-    pitch: 'Roadmaps that say what to learn next for a real role, a skill check to see where you stand, and tools that save you time.',
+    pitch: 'Roadmaps that say what to learn next for a real role, one step at a time.',
     scribble: 'pick one. finish it.',
     links: [
       { label: 'Career roadmaps', to: '/roadmaps', note: 'Step-by-step role paths' },
-      { label: 'STUDHub', to: '/studhub', note: 'Your study base' },
-      { label: 'Skill assessment', to: '/learn/assessment-intro', note: 'Find out where you stand' },
-      { label: 'AI tools', to: '/ai-tools', note: 'Save hours every week' },
     ] },
   { id: 'jobprep', no: '02', label: 'Job prep', to: '/job-prep/resume-builder', hl: 'var(--r-hl-orange)',
-    pitch: 'A resume that reads well and a portfolio that shows the work, so your proof is ready when someone asks.',
+    pitch: 'A resume that reads well, a portfolio that shows the work, and a proof card with numbers anyone can check.',
     scribble: 'proof > promises',
     links: [
       { label: 'Resume builder', to: '/job-prep/resume-builder', note: 'A clean PDF in minutes' },
@@ -123,25 +119,16 @@ export const SECTIONS: Section[] = [
       { label: 'Verify a certificate', to: '/verify', note: 'Check any STUDLYF result' },
     ] },
   { id: 'opportunities', no: '04', label: 'Opportunities', to: '/opportunities', hl: 'var(--r-hl-pink)',
-    pitch: 'Internships and jobs from companies that care what you have built. Track every application in one list.',
+    pitch: 'Jobs and internships from teams that hire on proof, plus scholarships, student discounts and government schemes.',
     scribble: 'apply with proof',
     links: [
-      { label: 'Jobs on STUDLYF Hire', to: '/jobs', note: 'Apply with your proof card' },
-      { label: 'Jobs & internships', to: '/opportunities', note: 'Apply in a few clicks' },
-      { label: 'My applications', to: '/opportunities/my-applications', note: 'Every status in one list' },
+      { label: 'Jobs & internships', to: '/opportunities', note: 'Apply with your proof card' },
       { label: 'Scholarships', to: '/scholarships', note: 'Funding with clear deadlines' },
       { label: 'Student discounts', to: '/student-discounts', note: 'Tools at student prices' },
-    ] },
-  { id: 'community', no: '05', label: 'Community', to: '/community', hl: 'var(--r-hl-lilac)',
-    pitch: 'Share what you are building, find teammates for the next hackathon, and see who is shipping the best work.',
-    scribble: 'find your team here',
-    links: [
-      { label: 'The feed', to: '/community', note: 'Projects, questions, wins' },
-      { label: 'Top builders', to: '/community/top-builders', note: 'Ranked by the work' },
+      { label: 'Student schemes', to: '/student-schemes', note: 'Government and private programs' },
       { label: 'For hiring teams', to: '/hire', note: 'Hire builders by their proof' },
-      { label: 'Blog', to: '/blog', note: 'Guides for your first role' },
     ] },
-  { id: 'studott', no: '06', label: 'STUDOTT', to: '/studott', hl: 'var(--r-hl-yellow)',
+  { id: 'studott', no: '05', label: 'STUDOTT', to: '/studott', hl: 'var(--r-hl-yellow)',
     pitch: 'Talks and explainers worth your evening, from people who have done the job.',
     scribble: 'better than doomscrolling',
     links: [{ label: 'Watch now', to: '/studott', note: 'Talks and explainers' }] },
@@ -242,10 +229,10 @@ export function Bill({ sections = SECTIONS }: { sections?: Section[] }) {
 /* ── Footer ─────────────────────────────────────────────── */
 
 const FOOTER_COLS: { title: string; links: [string, string][] }[] = [
-  { title: 'Learn', links: [['Career roadmaps', '/roadmaps'], ['STUDHub', '/studhub'], ['Skill assessment', '/learn/assessment-intro'], ['Resume builder', '/job-prep/resume-builder'], ['Portfolio', '/job-prep/portfolio']] },
+  { title: 'Learn & prep', links: [['Career roadmaps', '/roadmaps'], ['Resume builder', '/job-prep/resume-builder'], ['Portfolio', '/job-prep/portfolio'], ['Proof & score', '/proof']] },
   { title: 'Hackathons', links: [['Live hackathons', '/h'], ['Host a hackathon', '/h/host'], ['Verify a certificate', '/verify']] },
-  { title: 'Opportunities', links: [['Jobs & internships', '/opportunities'], ['My applications', '/opportunities/my-applications'], ['Scholarships', '/scholarships'], ['Student discounts', '/student-discounts']] },
-  { title: 'Company', links: [['About', '/about'], ['Community', '/community'], ['STUDOTT', '/studott'], ['Privacy policy', '/privacy'], ['Terms of service', '/terms']] },
+  { title: 'Opportunities', links: [['Jobs & internships', '/opportunities'], ['Scholarships', '/scholarships'], ['Student discounts', '/student-discounts'], ['Student schemes', '/student-schemes'], ['For hiring teams', '/hire']] },
+  { title: 'Company', links: [['About', '/about'], ['Blog', '/blog'], ['STUDOTT', '/studott'], ['Privacy policy', '/privacy'], ['Terms of service', '/terms']] },
 ];
 
 export function ReceiptFooter() {

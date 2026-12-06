@@ -3,6 +3,7 @@ import { Link, NavLink, Navigate, useLocation, useNavigate, useParams } from 're
 import { Briefcase, CreditCard, Inbox as InboxIcon, LogOut, Menu, Plus, Search, Settings as SettingsIcon, Users, X, ExternalLink, Mail, Star } from 'lucide-react';
 import { useAuth } from '../AuthContext';
 import { api } from '../hack/api';
+import { LogoMark } from '../components/brand/Wordmark';
 import './hire.css';
 
 /* ═══════════════ STUDLYF Hire: shell + shared bits ═══════════════ */
@@ -80,7 +81,7 @@ export function HireShell({ title, actions, children, tabs }: { title: React.Rea
       <div className="hz hz-app">
         {open ? <div className="hz-scrim" onClick={() => setOpen(false)} /> : null}
         <aside className={`hz-side ${open ? 'open' : ''}`} aria-label="Hire navigation">
-          <Link to="/hire/app/jobs" className="hz-brand"><span className="hz-mark">S</span>STUDLYF Hire</Link>
+          <Link to="/hire/app/jobs" className="hz-brand"><LogoMark size="26px" />STUDLYF Hire</Link>
           <div className="hz-org"><b>{me?.org.name || '…'}</b><span className="muted">{me?.org.plan === 'free' ? 'Free plan' : me?.org.plan}</span></div>
           <nav className="hz-nav" style={{ display: 'grid', gap: 2 }}>
             {nav.map(([to, label, icon, extra]) => (

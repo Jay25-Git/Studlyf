@@ -9,7 +9,6 @@ const items = [
   { key: 'get', label: 'Get Studlyf', route: '/signup', icon: '✨' },
   { key: 'blog', label: 'Blog', route: '/blog', icon: '📝' },
   { key: 'about', label: 'About', route: '/about', icon: 'ℹ️' },
-  { key: 'ai', label: 'AI', route: '/ai-tools', icon: '🤖' },
 ];
 
 const RightHoverPanel: React.FC = () => {

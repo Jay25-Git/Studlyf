@@ -18,7 +18,7 @@ function since(iso: string) {
   return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`;
 }
 
-export function JobsPage() {
+export function JobsBoard({ compact = false }: { compact?: boolean }) {
   const { user } = useAuth() as any;
   const [jobs, setJobs] = useState<Job[] | null>(null);
   const [q, setQ] = useState('');
@@ -34,24 +34,8 @@ export function JobsPage() {
   }), [jobs, q, type]);
 
   return (
-    <div className="r-under-bar">
-      <div className="r-wrap px-5 pb-20">
-        <section className="grid gap-8 pt-10 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:pt-14">
-          <div>
-            <p className="r-eyebrow">Jobs</p>
-            <h1 className="r-display mt-4 text-[clamp(2.6rem,7vw,5.4rem)]">Apply with<br /><span className="r-proof">proof.</span></h1>
-            <p className="r-lede mt-5">Every application carries your builder score, your stack and your proof card. Hiring teams see the work before the résumé.</p>
-            <div className="mt-6 flex flex-wrap gap-3"><Link className="r-btn proof" to="/proof">Check my proof <span className="arr">→</span></Link></div>
-          </div>
-          <div className="r-receipt r-receipt-shadow">
-            <h4>My applications</h4>
-            <p className="meta">{user ? `${mine.length} sent` : 'Log in to apply'}</p>
-            <hr />
-            {mine.length ? mine.slice(0, 5).map((a) => <Item key={a.application_id} k={a.job.title || 'Job'} v={a.status} ok={['Interview', 'Offer', 'Hired'].includes(a.status)} />)
-              : <p>Nothing yet. Pick a role below.</p>}
-          </div>
-        </section>
-
+    <div className={compact ? '' : 'grid gap-8 lg:grid-cols-[1fr_300px] lg:items-start'}>
+      <div>
         <div className="r-toolbar">
           <input className="r-search" type="search" placeholder="Search role, company, stack" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search jobs" />
           <div className="r-seg" role="group" aria-label="Job type">
@@ -60,7 +44,6 @@ export function JobsPage() {
             ))}
           </div>
         </div>
-
         {!jobs ? <p>Loading…</p> : shown.length ? (
           <ul className="grid list-none gap-4 p-0 md:grid-cols-2">
             {shown.map((j) => (
@@ -77,7 +60,33 @@ export function JobsPage() {
               </li>
             ))}
           </ul>
-        ) : <div className="r-empty">{q || type ? 'No jobs match.' : 'No open jobs yet. Check back soon.'}</div>}
+        ) : <div className="r-empty">{q || type ? 'No jobs match.' : 'No open roles right now. Hiring teams post here every week, and your proof card is what they look at.'}</div>}
+      </div>
+      {!compact ? (
+        <aside className="r-receipt r-receipt-shadow lg:sticky lg:top-28">
+          <h4>My applications</h4>
+          <p className="meta">{user ? `${mine.length} sent` : 'Log in to apply'}</p>
+          <hr />
+          {mine.length ? mine.slice(0, 6).map((a) => <Item key={a.application_id} k={(a.job.title || 'Job').length > 22 ? (a.job.title || '').slice(0, 21) + '…' : (a.job.title || 'Job')} v={a.status} ok={['Interview', 'Offer', 'Hired'].includes(a.status)} />)
+            : <p>Nothing yet. Every application carries your score and proof card.</p>}
+          <hr />
+          <Link to="/proof" className="r-btn sm proof w-full justify-center">Check my proof</Link>
+        </aside>
+      ) : null}
+    </div>
+  );
+}
+
+export function JobsPage() {
+  return (
+    <div className="r-under-bar">
+      <div className="r-wrap px-5 pb-20">
+        <section className="pt-10 lg:pt-14">
+          <p className="r-eyebrow">Jobs</p>
+          <h1 className="r-display mt-4 text-[clamp(2.6rem,7vw,5.4rem)]">Apply with<br /><span className="r-proof">proof.</span></h1>
+          <p className="r-lede mt-5">Every application carries your builder score, your stack and your proof card. Hiring teams see the work before the résumé.</p>
+        </section>
+        <JobsBoard />
       </div>
     </div>
   );
@@ -107,7 +116,7 @@ export function JobDetailPage() {
     try { await api.del(`/api/v1/jobs/${id}/apply`); setMine(null); } catch (x: any) { setMsg(x.message); }
   };
 
-  if (error) return <div className="r-under-bar"><div className="r-wrap px-5 py-20"><h1 className="r-h2">Job not found.</h1><p className="mt-4"><Link className="underline font-bold" to="/jobs">All jobs</Link></p></div></div>;
+  if (error) return <div className="r-under-bar"><div className="r-wrap px-5 py-20"><h1 className="r-h2">Job not found.</h1><p className="mt-4"><Link className="underline font-bold" to="/opportunities">All jobs</Link></p></div></div>;
   if (!data) return <div className="r-under-bar"><div className="r-wrap px-5 py-20">Loading…</div></div>;
   const { job, org } = data;
   const builder = user && !['recruiter', 'institution', 'judge'].includes(role);
@@ -116,7 +125,7 @@ export function JobDetailPage() {
     <div className="r-under-bar">
       <div className="r-wrap grid gap-10 px-5 pb-20 pt-10 lg:grid-cols-[1.4fr_1fr] lg:pt-14">
         <article>
-          <Link to="/jobs" className="r-mono text-[13px] underline">← All jobs</Link>
+          <Link to="/opportunities" className="r-mono text-[13px] underline">← All jobs</Link>
           <p className="mt-6 text-[16px] font-bold text-[#4A4741]">{org?.name || job.org_name}{org?.website ? <> · <a className="underline" href={org.website} target="_blank" rel="noreferrer">website</a></> : null}</p>
           <h1 className="r-display mt-2 text-[clamp(2.2rem,5vw,4rem)]">{job.title}</h1>
           <p className="mt-4 text-[16px]">{[TYPE[job.type], PLACE[job.workplace], job.location, job.pay].filter(Boolean).join(' · ')}</p>

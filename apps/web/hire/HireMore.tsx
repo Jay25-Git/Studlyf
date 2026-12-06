@@ -4,6 +4,7 @@ import { Award, BadgeCheck, Briefcase, Code2, GitPullRequest, Mail, Search, Send
 import { useAuth } from '../AuthContext';
 import { api } from '../hack/api';
 import { Avatar, fmtDate, HireShell, ProofSummary, Score, useHire } from './Hire';
+import { LogoMark } from '../components/brand/Wordmark';
 import './hire.css';
 
 /* ═══════════════ Talent search ═══════════════ */
@@ -318,7 +319,7 @@ export function HireLanding() {
   return (
     <div className="hz hz-mk">
       <header className="hz-mk-nav">
-        <Link to="/hire" className="hz-brand" style={{ padding: 0 }}><span className="hz-mark">S</span>STUDLYF Hire</Link>
+        <Link to="/hire" className="hz-brand" style={{ padding: 0 }}><LogoMark size="26px" />STUDLYF Hire</Link>
         <nav>
           <a href="#pricing">Pricing</a>
           <Link to="/">For builders</Link>
