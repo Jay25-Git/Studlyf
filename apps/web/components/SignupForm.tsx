@@ -3,6 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { Mail, Lock, User, Phone, Building2, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { API_BASE_URL } from '../apiConfig';
+import GoogleSignIn from './GoogleSignIn';
+import { useAuth } from '../AuthContext';
+import { queueWelcome } from './hello/welcomeQueue';
 import AuthCard from './AuthCard';
 import TermsOverlay from './TermsOverlay';
 
@@ -14,6 +17,7 @@ interface SignupFormProps {
 const SignupForm: React.FC<SignupFormProps> = ({ onSwitchToLogin, transparent = false }) => {
     const navigate = useNavigate();
     const location = useLocation();
+    const { login } = useAuth();
 
     // Auth State
     const [step, setStep] = useState(1);
@@ -362,6 +366,17 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSwitchToLogin, transparent = 
                                 <ArrowRight size={16} />
                             </button>
                         </motion.form>
+                        {/* Google sign-up creates a builder account (hiring teams and organizers need the form) */}
+                        {!hasOrg ? (
+                            <GoogleSignIn
+                                label="signup_with"
+                                onSignedIn={(data) => {
+                                    login(data.access_token, data.user);
+                                    if (data.user?.first_login) queueWelcome(data.user.full_name || '');
+                                    navigate(data.user?.role === 'recruiter' ? '/hire/app' : '/');
+                                }}
+                            />
+                        ) : null}
                     </div>
                 )}
 

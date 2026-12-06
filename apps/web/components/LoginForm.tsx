@@ -8,6 +8,7 @@ import { useAuth } from '../AuthContext';
 import { API_BASE_URL } from '../apiConfig';
 import TermsOverlay from './TermsOverlay';
 import { queueWelcome } from './hello/welcomeQueue';
+import GoogleSignIn from './GoogleSignIn';
 
 interface LoginFormProps {
     onSwitchToSignup: () => void;
@@ -21,6 +22,22 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSwitchToSignup, transparent = f
     const selectedRole = queryParams.get('role') || 'student';
     const next = queryParams.get('next');
     const { login } = useAuth();
+
+    // Same landing for password and Google sign-in
+    const finishLogin = (data: any) => {
+        login(data.access_token, data.user);
+        if (data.user?.first_login) queueWelcome(data.user.full_name || data.user.name || '');
+        // If we were deep-linked into a page, return there after auth (opportunity links go home)
+        if (next && next.startsWith('/')) {
+            navigate(next.startsWith('/opportunities') ? '/' : next);
+            return;
+        }
+        if (data.user.role === 'super_admin' || data.user.role === 'admin') navigate('/admin');
+        else if (data.user.role === 'institution') navigate('/institution-dashboard?post=true');
+        else if (data.user.role === 'judge') navigate('/judge-portal');
+        else if (data.user.role === 'recruiter') navigate('/hire/app');
+        else navigate('/'); // builders land on the home page
+    };
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
@@ -76,26 +93,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSwitchToSignup, transparent = f
             const data = await response.json();
 
             if (response.ok) {
-                login(data.access_token, data.user);
-                if (data.user?.first_login) queueWelcome(data.user.full_name || data.user.name || '');
-
-                // If we were deep-linked into a page, return there after auth.
-                if (next && next.startsWith('/')) {
-                    // Ignore opportunity deep-links for post-login landing and go home
-                    if (next.startsWith('/opportunities')) {
-                        navigate('/');
-                    } else {
-                        navigate(next);
-                    }
-                    return;
-                }
-
-                // Default redirect based on role
-            if (data.user.role === 'super_admin' || data.user.role === 'admin') navigate('/admin');
-            else if (data.user.role === 'institution') navigate('/institution-dashboard?post=true');
-            else if (data.user.role === 'judge') navigate('/judge-portal');
-            else if (data.user.role === 'recruiter') navigate('/hire/app');
-            else navigate('/'); // builders land on the home page
+                finishLogin(data);
             } else {
                 const detail = data.detail || 'Login failed. Please check your credentials.';
                 setError(detail);
@@ -238,6 +236,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSwitchToSignup, transparent = f
                     </p>
                 )}
                 </form>
+                <GoogleSignIn onSignedIn={finishLogin} label="continue_with" />
             </div>
 
             <div className="mt-6 text-center">

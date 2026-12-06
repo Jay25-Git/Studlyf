@@ -992,6 +992,8 @@ app.include_router(student_host_routes.router)
 app.include_router(proof_routes.router)
 app.include_router(hire_routes.router)
 app.include_router(hire_routes.jobs_router)
+from routes import google_auth_routes
+app.include_router(google_auth_routes.router)
 
 
 
@@ -7149,74 +7151,10 @@ async def verify_email(data: dict = Body(...)):
     await db.email_verifications.delete_one({"token": token})
     return {"status": "success", "message": "Email verified successfully"}
 
-@app.post("/api/auth/login")
-async def login(credentials: UserLogin, request: Request):
-    # Apply rate limiting for login attempts
-    check_rate_limit(request, "login", "auth")
-    """
-    JWT LOGIN: Verifies credentials, returns a JWT token, and records the login timestamp.
-    """
-    # Clean and validate login payload
-    raw_email = str(credentials.email or "")
-    raw_password = str(credentials.password or "")
-    email_clean = raw_email.strip().lower()
-    check_rate_limit(request, "login_email", "auth", identity=f"email:{email_clean}")
-    password_clean = raw_password.strip()
-    if not email_clean:
-        raise HTTPException(status_code=400, detail="Email is required")
-    if not password_clean:
-        raise HTTPException(status_code=400, detail="Password is required")
-    
-    # Use an optimized, indexable case-insensitive search
-    try:
-        # Exact match uses the unique email index (signup stores lowercase); the case-insensitive
-        # regex scans every user, so it is only a fallback for legacy mixed-case records
-        matching_users = await users_col.find({"email": email_clean}).to_list(length=10)
-        if not matching_users:
-            matching_users = await users_col.find({"email": {"$regex": f"^{re.escape(email_clean)}$", "$options": "i"}}).to_list(length=10)
-        user = None
-        if matching_users:
-            verified_users = [u for u in matching_users if bool(u.get("email_verified"))]
-            user = verified_users[0] if verified_users else matching_users[0]
-        
-        if not user:
-            logger.warning(f"Login attempt with non-existent email: {email_clean}")
-            raise HTTPException(status_code=401, detail="Invalid email or password")
-    except HTTPException:
-        raise
-    except Exception as e:
-        logger.error(f"Database error during user lookup: {e}")
-        raise HTTPException(status_code=500, detail="Database error during login")
-    
-    # Check if user has password field
-    if "password" not in user or not user["password"]:
-        logger.error(f"User {email_clean} missing password field")
-        raise HTTPException(status_code=401, detail="Invalid email or password")
-    
-    # Verify password
-    # bcrypt is CPU-heavy (~0.25s); run it off the event loop so one login doesn't stall every request
-    password_valid = await asyncio.to_thread(verify_password, password_clean, user["password"])
-    
-    # Backward-compatible fallback for legacy plaintext records; auto-migrate on success.
-    if not password_valid and str(user.get("password") or "") == password_clean:
-        password_valid = True
-        try:
-            await users_col.update_one(
-                {"_id": user["_id"]},
-                {"$set": {"password": get_password_hash(password_clean)}},
-            )
-        except Exception:
-            pass
-            
-    if not password_valid:
-        logger.warning(f"Invalid password attempt for user: {email_clean}")
-        raise HTTPException(status_code=401, detail="Invalid email or password")
-
-    # REQUIRE_EMAIL_VERIFICATION=off is an emergency switch (e.g. SMTP outage on event day)
-    if (os.getenv("REQUIRE_EMAIL_VERIFICATION", "on").strip().lower() not in ("0", "false", "off", "no")
-            and not bool(user.get("email_verified"))):
-        raise HTTPException(status_code=403, detail="Please verify your email before signing in")
-    
+async def issue_login_response(user: dict, email_clean: str) -> JSONResponse:
+    """Session for a user who has proved who they are (password or Google): records the login,
+    returns the JWT and user summary, and sets the HTTP-only cookie. Shared by /api/auth/login and
+    /api/auth/google so both sign-ins behave the same."""
     # No earlier sign-in on record: the web app greets the person with "welcome {name}"
     first_login = not user.get("last_login_at")
 
@@ -7290,6 +7228,79 @@ async def login(credentials: UserLogin, request: Request):
         path="/"
     )
     return json_response
+
+
+@app.post("/api/auth/login")
+async def login(credentials: UserLogin, request: Request):
+    # Apply rate limiting for login attempts
+    check_rate_limit(request, "login", "auth")
+    """
+    JWT LOGIN: Verifies credentials, returns a JWT token, and records the login timestamp.
+    """
+    # Clean and validate login payload
+    raw_email = str(credentials.email or "")
+    raw_password = str(credentials.password or "")
+    email_clean = raw_email.strip().lower()
+    check_rate_limit(request, "login_email", "auth", identity=f"email:{email_clean}")
+    password_clean = raw_password.strip()
+    if not email_clean:
+        raise HTTPException(status_code=400, detail="Email is required")
+    if not password_clean:
+        raise HTTPException(status_code=400, detail="Password is required")
+    
+    # Use an optimized, indexable case-insensitive search
+    try:
+        # Exact match uses the unique email index (signup stores lowercase); the case-insensitive
+        # regex scans every user, so it is only a fallback for legacy mixed-case records
+        matching_users = await users_col.find({"email": email_clean}).to_list(length=10)
+        if not matching_users:
+            matching_users = await users_col.find({"email": {"$regex": f"^{re.escape(email_clean)}$", "$options": "i"}}).to_list(length=10)
+        user = None
+        if matching_users:
+            verified_users = [u for u in matching_users if bool(u.get("email_verified"))]
+            user = verified_users[0] if verified_users else matching_users[0]
+        
+        if not user:
+            logger.warning(f"Login attempt with non-existent email: {email_clean}")
+            raise HTTPException(status_code=401, detail="Invalid email or password")
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Database error during user lookup: {e}")
+        raise HTTPException(status_code=500, detail="Database error during login")
+    
+    # Check if user has password field
+    if "password" not in user or not user["password"]:
+        if user.get("google_sub"):
+            raise HTTPException(status_code=401, detail="This account signs in with Google. Use \"Continue with Google\".")
+        logger.error(f"User {email_clean} missing password field")
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+    
+    # Verify password
+    # bcrypt is CPU-heavy (~0.25s); run it off the event loop so one login doesn't stall every request
+    password_valid = await asyncio.to_thread(verify_password, password_clean, user["password"])
+    
+    # Backward-compatible fallback for legacy plaintext records; auto-migrate on success.
+    if not password_valid and str(user.get("password") or "") == password_clean:
+        password_valid = True
+        try:
+            await users_col.update_one(
+                {"_id": user["_id"]},
+                {"$set": {"password": get_password_hash(password_clean)}},
+            )
+        except Exception:
+            pass
+            
+    if not password_valid:
+        logger.warning(f"Invalid password attempt for user: {email_clean}")
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+
+    # REQUIRE_EMAIL_VERIFICATION=off is an emergency switch (e.g. SMTP outage on event day)
+    if (os.getenv("REQUIRE_EMAIL_VERIFICATION", "on").strip().lower() not in ("0", "false", "off", "no")
+            and not bool(user.get("email_verified"))):
+        raise HTTPException(status_code=403, detail="Please verify your email before signing in")
+    
+    return await issue_login_response(user, email_clean)
 
 
 @app.post("/api/auth/resend-verification")
