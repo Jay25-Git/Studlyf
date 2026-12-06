@@ -1,3 +1,4 @@
+import './MyProfile.css';
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
@@ -3032,524 +3033,79 @@ const publicProfileUrl = user?.user_id && typeof window !== 'undefined'
         )}
       </AnimatePresence>
 
-      <div className="max-w-[1400px] mx-auto min-h-screen bg-transparent/90 backdrop-blur-sm pt-0 px-4 sm:px-8 lg:px-12 pb-12 font-sans selection:bg-[#1F8A4C] selection:text-white">
+      <div className="mp-page r-wrap px-5 pb-16 pt-8 font-sans selection:bg-[#1F8A4C] selection:text-white">
 
-      {/* Header with Back Button */}
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mb-6 pt-0 sm:pt-0 lg:pt-1">
-        <button 
-          onClick={() => navigate('/dashboard/learner')}
-          className="w-12 h-12 bg-white flex items-center justify-center rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all group"
-        >
-          <ChevronLeft className="w-6 h-6 text-gray-600 group-hover:text-[#1F8A4C] group-hover:-translate-x-1 transition-all" />
-        </button>
-        <div>
-          <h1 className="text-3xl font-black uppercase tracking-tight text-gray-900 leading-tight">Edit Profile</h1>
-          <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mt-1">Configure your professional identity</p>
+      {/* ── Profile header: who you are, how complete, where it shows ── */}
+      <header className="mp-head">
+        <div className="mp-id">
+          <div className="mp-avatar" aria-hidden="true">
+            {formData.profilePhoto
+              ? <img src={formData.profilePhoto} alt="" />
+              : <span>{`${(formData.firstName || user?.full_name || '?')[0] || ''}${(formData.lastName || '')[0] || ''}`.toUpperCase()}</span>}
+          </div>
+          <div className="min-w-0">
+            <p className="r-eyebrow">Your profile</p>
+            <h1 className="mp-name">{[formData.firstName, formData.lastName].filter(Boolean).join(' ') || user?.full_name || 'Your name'}</h1>
+            <p className="mp-sub">{[user?.college_name, user?.graduation_year && `Class of ${user.graduation_year}`, formData.location].filter(Boolean).join(' · ') || 'Add your college and location in Basic details'}</p>
+            <label className="mp-word">
+              <span>One word that describes you</span>
+              <input
+                name="oneStrongWord"
+                value={formData.oneStrongWord}
+                onChange={handleChange}
+                onBlur={handleStrongWordInputBlur}
+                onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
+                maxLength={24}
+                placeholder="Curious, builder, driven…"
+              />
+            </label>
+          </div>
         </div>
-        <ProfileCompletenessBadge
-          refreshKey={`${saveStatus?.type === 'success' ? saveStatus.message : ''}|${contributionTick}`}
-          onOpenSection={setActiveTab}
-        />
-      </div>
+        <div className="mp-side">
+          <ProfileCompletenessBadge
+            refreshKey={`${saveStatus?.type === 'success' ? saveStatus.message : ''}|${contributionTick}`}
+            onOpenSection={setActiveTab}
+          />
+          <div className="mp-actions">
+            {publicProfileUrl ? <a className="r-btn sm" href={publicProfileUrl} target="_blank" rel="noreferrer">View public profile ↗</a> : null}
+            <button type="button" className="r-btn sm" onClick={() => copyProfileLink('profilePanel')} disabled={!publicProfileUrl}>Copy profile link</button>
+            <button type="button" className="r-btn sm proof" onClick={() => navigate('/proof')}>Proof &amp; score</button>
+          </div>
+          {copyFeedback?.target === 'profilePanel' && (
+            <p className={`mp-feedback ${copyFeedback.type === 'success' ? 'ok' : 'bad'}`}>{copyFeedback.message}</p>
+          )}
+        </div>
+      </header>
 
       {profileLoading && (
-        <div className="mb-6 inline-flex items-center gap-3 rounded-2xl border border-[#1F8A4C]/10 bg-white px-4 py-3 shadow-sm">
-          <div className="w-4 h-4 rounded-full border-2 border-[#1F8A4C]/20 border-t-[#1F8A4C] animate-spin" />
-          <span className="text-[10px] font-black uppercase tracking-[0.24em] text-gray-400">Loading profile data</span>
-        </div>
+        <p className="mp-loading" role="status">Loading your profile…</p>
       )}
 
-      <div className="mb-12 grid gap-6 xl:grid-cols-[1.3fr_0.9fr]">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-[3rem] border border-gray-100 bg-white p-8 sm:p-10 shadow-[0_18px_50px_rgba(18, 18, 18,0.05)]"
-        >
-          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-br from-[#1F8A4C]/10 via-transparent to-transparent pointer-events-none" />
-          <div className="relative grid gap-8">
-            <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-              <div className="space-y-8">
-                <div className="flex flex-col gap-4">
-                  <span className="text-[10px] font-black uppercase tracking-[0.28em] text-gray-400">Professional Profile</span>
-                  <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-                    <div>
-                      <h2 className="text-4xl sm:text-5xl font-black uppercase tracking-tight text-gray-900">{profileDisplayName}</h2>
-                      <p className="mt-3 uppercase tracking-[0.24em] text-sm font-bold text-gray-600">{profileRole}</p>
-                      {formData.oneStrongWord && (
-                        <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#1F8A4C]/10 px-4 py-2 text-sm font-black uppercase tracking-[0.18em] text-[#166B3A]">
-                          <Sparkles className="w-4 h-4" /> {formData.oneStrongWord}
-                        </div>
-                      )}
-                    </div>
-                    <div className="space-y-6">
-                      <div className="relative inline-flex items-center justify-center w-36 h-36 rounded-[2.5rem] overflow-hidden border-4 border-white bg-[#FAF8F3] shadow-2xl">
-                        {formData.profilePhoto ? (
-                          <AvatarImage src={formData.profilePhoto} alt="Profile" className="w-full h-full object-cover" />
-                        ) : (
-                          <span className="text-3xl font-black text-gray-500">{profileInitials}</span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid gap-4">
-                  <div className="rounded-[2rem] border border-gray-100 bg-white/95 p-6 shadow-sm">
-                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Contact</div>
-                    <div className="mt-5 space-y-4 text-sm text-gray-700">
-                      {formData.location && (
-                        <div className="flex items-start gap-3">
-                          <span className="mt-1 w-2 h-2 rounded-full bg-[#1F8A4C]" />
-                          <div>
-                            <div className="font-bold text-gray-900">Location</div>
-                            <div>{formData.location}</div>
-                          </div>
-                        </div>
-                      )}
-                      {formData.phone && (
-                        <div className="flex items-start gap-3">
-                          <span className="mt-1 w-2 h-2 rounded-full bg-[#1F8A4C]" />
-                          <div>
-                            <div className="font-bold text-gray-900">Phone</div>
-                            <div>{formData.phone}</div>
-                          </div>
-                        </div>
-                      )}
-                      {(user?.email || formData.linkedin || formData.portfolio) && (
-                        <div className="flex items-start gap-3">
-                          <span className="mt-1 w-2 h-2 rounded-full bg-[#1F8A4C]" />
-                          <div>
-                            <div className="font-bold text-gray-900">Reach</div>
-                            <div className="space-y-1 text-sm text-gray-700">
-                              {user?.email && <div>{user.email}</div>}
-                              {formData.linkedin && <div>{formData.linkedin}</div>}
-                              {formData.portfolio && <div>{formData.portfolio}</div>}
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="relative overflow-hidden rounded-[2rem] border border-[#1F8A4C]/20 bg-gradient-to-br from-[#F4F1EA] via-[#eef7f1] to-[#F4F1EA] p-6 shadow-lg shadow-[#1F8A4C]/10">
-                    <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-[#1F8A4C]/20 blur-2xl" />
-                    <div className="pointer-events-none absolute left-4 top-12 h-16 w-16 rounded-full bg-[#93c5fd]/30 blur-xl" />
-                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#166B3A]">Describe yourself</div>
-                    <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                      <div>
-                        <h3 className="text-2xl font-black text-[#166b3a] uppercase tracking-tight">One strong word</h3>
-                        <p className="mt-4 text-sm leading-7 text-[#2B2926]">Choose a word that defines your ambition and makes your profile stand out.</p>
-                      </div>
-                      {formData.oneStrongWord && !isEditingStrongWord && (
-                        <button
-                          type="button"
-                          onClick={() => setIsEditingStrongWord(true)}
-                          className="self-start rounded-full border border-[#1F8A4C]/30 bg-white px-4 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#166B3A] shadow-sm transition hover:bg-[#1F8A4C]/5"
-                        >
-                          Change
-                        </button>
-                      )}
-                    </div>
-
-                    {formData.oneStrongWord && !isEditingStrongWord ? (
-                      <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, ease: 'easeOut' }}
-                        className="mt-6 rounded-[1.75rem] bg-white/95 p-6 shadow-xl ring-1 ring-[#1F8A4C]/20"
-                      >
-                        <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#166B3A]">Live preview</div>
-                        <div className="mt-2 text-sm font-black uppercase tracking-[0.18em] text-[#166B3A]">One strong word which describes me:</div>
-                        <p className="mt-4 text-5xl sm:text-6xl font-black italic tracking-tight text-[#166B3A]">{formData.oneStrongWord}</p>
-                      </motion.div>
-                    ) : (
-                      <>
-                        <input
-                          name="oneStrongWord"
-                          value={formData.oneStrongWord}
-                          onChange={handleChange}
-                          onBlur={handleStrongWordInputBlur}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter') {
-                              e.currentTarget.blur();
-                            }
-                          }}
-                          placeholder="Aspiring entrepreneur"
-                          className="mt-5 w-full rounded-[1.75rem] border border-gray-200 bg-white px-5 py-4 text-lg font-semibold text-gray-900 outline-none transition-all focus:border-[#1F8A4C]/50 focus:ring-4 focus:ring-[#1F8A4C]/10"
-                        />
-                        <div className="mt-4 flex flex-wrap gap-2">
-                          {['Bold', 'Curious', 'Driven', 'Purposeful'].map(tag => (
-                            <button
-                              key={tag}
-                              type="button"
-                              onClick={() => chooseStrongWord(tag)}
-                              className={`rounded-full border px-4 py-2 text-xs font-black uppercase tracking-[0.18em] transition ${tag === 'Purposeful' ? 'border-pink-600 bg-pink-100 text-pink-700 text-[9px]' : 'border-[#1F8A4C]/20 bg-[#1F8A4C]/10 text-[#166B3A] hover:border-[#1F8A4C] hover:bg-[#1F8A4C]/15'}`}
-                            >
-                              {tag}
-                            </button>
-                          ))}
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
-              className="rounded-[2rem] border border-[#1F8A4C]/10 bg-gradient-to-br from-[#F4F1EA] via-[#eef7f1] to-[#F4F1EA] p-6 shadow-xl shadow-[#1F8A4C]/10"
+      <div className="mp-editor">
+        {/* Section list */}
+        <nav className="mp-nav" aria-label="Profile sections">
+          <p className="mp-nav-title">Sections</p>
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              aria-current={activeTab === tab.id ? 'true' : undefined}
+              className={`mp-tab ${activeTab === tab.id ? 'on' : ''}`}
             >
-              <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-                <div>
-                  <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#166B3A]">GitHub Developer Score</div>
-                  <h3 className="mt-3 text-2xl font-black text-[#166b3a] uppercase tracking-tight">Analyze your GitHub impact</h3>
-                  <p className="mt-3 max-w-xl text-sm leading-7 text-[#2B2926]">Enter your GitHub username to generate a professional score based on repos, stars, forks, and language coverage.</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={analyzeGithubProfile}
-                  disabled={isFetchingGithub || !formData.githubUsername.trim()}
-                  className="inline-flex items-center justify-center rounded-full bg-[#166B3A] px-6 py-3 text-xs font-black uppercase tracking-[0.22em] text-white shadow-lg shadow-[#166B3A]/20 transition hover:bg-[#166B3A] disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {isFetchingGithub ? 'Analyzing…' : 'Analyze GitHub'}
-                </button>
-              </div>
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-[1.75rem] border border-gray-100 bg-white p-5 shadow-sm">
-                  <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#5e5b55]">GitHub handle</div>
-                  <input
-                    name="githubUsername"
-                    value={formData.githubUsername}
-                    onChange={handleChange}
-                    placeholder="e.g. githubusername"
-                    className="mt-3 w-full rounded-[1.5rem] border border-gray-200 bg-gray-50 px-5 py-4 text-sm font-semibold text-gray-900 outline-none transition-all focus:border-[#1F8A4C]/40 focus:bg-white focus:ring-4 focus:ring-[#1F8A4C]/10"
-                  />
-                </div>
-                <div className="rounded-[1.75rem] border border-gray-100 bg-white p-5 shadow-sm">
-                  <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#5e5b55]">Profile reach</div>
-                  <div className="mt-3 text-3xl font-black text-[#166b3a]">{githubAnalytics?.score ?? '—'}/100</div>
-                  <p className="mt-3 text-sm text-gray-600">A professional measure of your public work on GitHub.</p>
-                </div>
-              </div>
-              {githubError && (
-                <div className="mt-5 rounded-2xl border border-red-100 bg-red-50 px-4 py-3 text-sm font-bold text-red-700">{githubError}</div>
-              )}
-              {githubAnalytics && (
-                <motion.div
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, ease: 'easeOut' }}
-                  className="mt-6 rounded-[2rem] border border-[#DCEFE2] bg-white p-6 shadow-lg"
-                >
-                  <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-[#166B3A]/10 text-2xl text-[#166B3A]">🐙</div>
-                      <div>
-                        <div className="text-sm font-black uppercase tracking-[0.18em] text-[#166B3A]">{githubAnalytics.displayName}</div>
-                        <a href={githubAnalytics.profileUrl} target="_blank" rel="noreferrer" className="text-xs font-bold uppercase tracking-[0.24em] text-[#1F8A4C] hover:text-[#166B3A]">View GitHub profile</a>
-                      </div>
-                    </div>
-                    <div className="rounded-full bg-[#F4F1EA] px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-[#166B3A]">Updated {githubAnalytics.computedAt}</div>
-                  </div>
-                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-[1.75rem] border border-[#DCEFE2] bg-[#eef7f1] p-5">
-                      <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#166b3a]">Repos</div>
-                      <div className="mt-3 text-3xl font-black text-[#121212]">{githubAnalytics.repoCount}</div>
-                    </div>
-                    <div className="rounded-[1.75rem] border border-[#e0f2fe] bg-[#f0f9ff] p-5">
-                      <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#0369a1]">Followers</div>
-                      <div className="mt-3 text-3xl font-black text-[#121212]">{githubAnalytics.followers}</div>
-                    </div>
-                    <div className="rounded-[1.75rem] border border-[#d1fae5] bg-[#eef7f1] p-5">
-                      <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#047857]">Stars</div>
-                      <div className="mt-3 text-3xl font-black text-[#121212]">{githubAnalytics.totalStars}</div>
-                    </div>
-                    <div className="rounded-[1.75rem] border border-[#fee2e2] bg-[#fdf1ee] p-5">
-                      <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#96281c]">Forks</div>
-                      <div className="mt-3 text-3xl font-black text-[#121212]">{githubAnalytics.totalForks}</div>
-                    </div>
-                  </div>
-                  <div className="mt-6 rounded-[1.75rem] border border-[#ece7dc] bg-[#faf8f3] p-5">
-                    <div className="text-[10px] font-black uppercase tracking-[0.18em] text-[#2B2926]">Top languages</div>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {githubAnalytics.topLanguages.map(lang => (
-                        <span key={lang} className="rounded-full bg-[#DCEFE2] px-3 py-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#166B3A]">{lang}</span>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </motion.div>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="space-y-6"
-        >
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#1F8A4C] via-[#1F8A4C] to-[#166B3A] p-8 text-white shadow-[0_28px_80px_rgba(31, 138, 76,0.22)]">
-            <div className="absolute inset-x-0 top-0 h-24 bg-white/10 blur-3xl" />
-            <div className="absolute -right-10 top-12 h-28 w-28 rounded-full bg-white/10 blur-2xl" />
-            <div className="absolute left-8 top-16 h-24 w-24 rounded-full bg-[#7FD3A0]/25 blur-2xl" />
-            <div className="relative">
-              <div className="text-[10px] font-black uppercase tracking-[0.24em] text-white/80">Profile snapshot</div>
-              <div className="mt-6 grid gap-4">
-                {[
-                  { label: 'Contributions', value: formData.projects.length + formData.experienceList.length + formData.achievements.length },
-                  { label: 'Tests completed', value: Math.max(formData.resume.atsScore > 0 ? 1 : 0, formData.skills.length ? 1 : 0) + formData.certifications.length },
-                  { label: 'Skills', value: formData.skills.length },
-                  { label: 'Activity score', value: profileCompletion },
-                ].map((card, index) => (
-                  <motion.div
-                    key={card.label}
-                    whileHover={{ y: -6 }}
-                    transition={{ duration: 0.25, ease: 'easeOut' }}
-                    className="rounded-[2rem] border border-white/20 bg-white/10 p-5 shadow-xl backdrop-blur-sm"
-                  >
-                    <div className="text-[10px] font-black uppercase tracking-[0.18em] text-white/75">{card.label}</div>
-                    <div className="mt-3 text-3xl font-black text-white">{card.value}</div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-[2.5rem] border border-white/20 bg-white/90 p-8 shadow-[0_18px_50px_rgba(18, 18, 18,0.08)] backdrop-blur-xl">
-            <div className="text-[10px] font-black uppercase tracking-[0.24em] text-gray-500">Quick actions</div>
-            <div className="mt-6 space-y-4">
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="rounded-[2rem] border border-[#DCEFE2] bg-gradient-to-r from-[#F4F1EA] to-[#DCEFE2] p-5"
-              >
-                <div className="text-sm font-black uppercase tracking-[0.18em] text-[#166B3A]">Profile score</div>
-                <div className="mt-3 text-5xl font-black text-[#1c1b19]">{profileCompletion}%</div>
-                <p className="mt-3 text-sm text-[#45423D]">Complete more sections to raise your score.</p>
-              </motion.div>
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="rounded-[2rem] border border-[#DCEFE2] bg-gradient-to-r from-[#F4F1EA] via-[#F4F1EA] to-[#fdf1ee] p-5"
-              >
-                <div className="text-sm font-black uppercase tracking-[0.18em] text-[#1F8A4C]">Your nickname</div>
-                <div className="mt-3 text-2xl font-black text-[#1c1b19]">{formData.oneStrongWord || 'Choose a keyword'}</div>
-                <p className="mt-3 text-sm text-[#6b665d]">This word appears in your professional profile preview.</p>
-              </motion.div>
-            </div>
-          </div>
-        </motion.div>
-
-        {showShareModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
-            <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-lg">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-black">Share Profile</h3>
-                <button onClick={() => setShowShareModal(false)} className="text-gray-400">Close</button>
-              </div>
-              {/* Share description removed as requested */}
-              {/* Share Flow panel removed as requested */}
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                <button onClick={() => shareToSocial('linkedin')} disabled={isGeneratingTemplate} className="rounded-2xl border border-gray-200 bg-white px-4 py-3 text-xs font-black uppercase disabled:opacity-50">LinkedIn</button>
-                <button onClick={() => shareToSocial('whatsapp')} disabled={isGeneratingTemplate} className="rounded-2xl border border-gray-200 bg-white px-4 py-3 text-xs font-black uppercase disabled:opacity-50">WhatsApp</button>
-              </div>
-              {shareQrDataUrl && (
-                <div className="mt-4 rounded-3xl border border-gray-100 bg-gray-50 p-4 text-center">
-                  <div className="text-[10px] font-black uppercase tracking-[0.24em] text-gray-400">Scan QR for profile</div>
-                  <div className="mt-3 inline-flex rounded-2xl bg-white p-3 shadow-sm ring-1 ring-gray-100">
-                    <img src={shareQrDataUrl} alt="Profile QR code" className="h-40 w-40 object-contain" />
-                  </div>
-                  <p className="mt-3 text-xs font-medium text-gray-500">Scan to open the public profile instantly.</p>
-                </div>
-              )}
-              <div className="mt-2 text-xs text-gray-500">Tip: Use the download button to save the profile image, then attach it where needed.</div>
-              <div className="mt-4 flex gap-3">
-                <button
-                  onClick={() => { downloadProfileTemplate(); }}
-                  disabled={!publicProfileUrl || isGeneratingTemplate}
-                  className="flex-1 rounded-2xl bg-[#1F8A4C] px-4 py-3 text-xs font-black text-white transition-all duration-300 ease-out hover:bg-[#166B3A] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  Download Profile
-                </button>
-              </div>
-
-              {(saveStatus?.type === 'success' && saveStatus.message.toLowerCase().includes('downloaded')) && (
-                <div className="mt-4 rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-700">
-                  {saveStatus.message}
-                </div>
-              )}
-
-              {copiedForPlatform === 'whatsapp' && (
-                <div className="mt-3 p-3 bg-amber-50 border border-amber-100 rounded-lg flex items-center justify-between gap-3">
-                  <div className="text-sm text-amber-900">Image copied to clipboard. Open WhatsApp and paste (Ctrl+V) into your chat.</div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => {
-                        const openUrl = `https://web.whatsapp.com/send?text=${encodeURIComponent(whatsappShareText)}`;
-                        const w = window.open(openUrl, '_blank');
-                        try { w?.focus(); } catch {}
-                      }}
-                      className="px-3 py-2 rounded-lg bg-[#25D366] text-white text-sm font-bold"
-                    >
-                      Open WhatsApp Web
-                    </button>
-                    <button onClick={() => setCopiedForPlatform(null)} className="px-3 py-2 rounded-lg bg-white border text-sm">Done</button>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-      </div>
-
-      <div className="mb-12 grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-<motion.div
-        initial={{ opacity: 0, y: 22 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.25 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        className="rounded-[3rem] border border-gray-100 bg-white p-8 sm:p-10 shadow-[0_20px_60px_rgba(18, 18, 18,0.04)]"
-      >
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h3 className="text-xl font-black uppercase tracking-tight text-gray-900">Activity Timeline</h3>
-            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mt-1">Recent signals from your profile workspace</p>
-          </div>
-          <Calendar className="w-5 h-5 text-gray-300" />
-        </div>
-        <div className="space-y-4">
-          {activityTimeline.map((item, index) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: index * 0.08, ease: 'easeOut' }}
-              whileHover={{ scale: 1.01 }}
-              className="flex gap-4 rounded-3xl border border-gray-100 bg-gradient-to-r from-gray-50/80 to-white p-4 hover:shadow-sm transition-all duration-300"
-            >
-              <div className={`w-3 h-3 rounded-full mt-2 shrink-0 ${item.tone === 'emerald' ? 'bg-emerald-500' : item.tone === 'amber' ? 'bg-amber-500' : item.tone === 'sky' ? 'bg-sky-500' : 'bg-gray-400'}`} />
-              <div className="min-w-0">
-                <div className="text-sm font-black text-gray-900">{item.title}</div>
-                <div className="text-sm text-gray-600 leading-6">{item.detail}</div>
-                <div className="mt-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">0{index + 1}</div>
-              </div>
-            </motion.div>
+              <tab.icon className="mp-tab-icon" aria-hidden="true" />
+              <span>{tab.label}</span>
+              {tab.required ? <small>Required</small> : null}
+            </button>
           ))}
-        </div>
-      </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="rounded-[3rem] border border-gray-100 bg-white p-8 sm:p-10 shadow-[0_20px_60px_rgba(18, 18, 18,0.04)]"
-        >
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h3 className="text-xl font-black uppercase tracking-tight text-gray-900">Achievement Badges</h3>
-              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mt-1">Profile milestones and visibility</p>
-            </div>
-            <Award className="w-5 h-5 text-[#1F8A4C]" />
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {achievementBadges.map((badge, index) => (
-              <motion.div
-                key={badge.label}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: index * 0.07, ease: 'easeOut' }}
-                whileHover={{ scale: 1.01 }}
-                className="rounded-3xl border border-gray-100 bg-[#FAF8F3] p-4 hover:border-[#1F8A4C]/20 transition-all duration-300"
-              >
-                <div className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">{badge.label}</div>
-                <div className="mt-2 text-sm font-bold text-gray-900">{badge.value}</div>
-              </motion.div>
-            ))}
-          </div>
-          <div className="mt-6 rounded-3xl border border-[#1F8A4C]/10 bg-[#F4F1EA]/70 p-5">
-            <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1F8A4C]">Shareable Public Profile</div>
-            <div className="mt-3 text-sm text-gray-700 leading-6">Generate a public URL, copy it instantly, or share it through your device's native share sheet.</div>
-                  <div className="mt-3 break-all rounded-2xl border border-white/80 bg-white/80 px-4 py-3 text-[10px] font-medium text-gray-700 shadow-sm">{publicProfileUrl || 'Save your profile to generate a public link.'}</div>
-            <div className="mt-4 flex flex-col sm:flex-row gap-3">
-              <button onClick={() => copyProfileLink('profilePanel')} disabled={!publicProfileUrl} className="flex-1 rounded-2xl bg-white px-4 py-3 text-xs font-black uppercase tracking-[0.2em] text-gray-900 border border-gray-200 hover:border-[#1F8A4C]/30 transition-all disabled:opacity-50">Copy Profile Link</button>
-              <button onClick={shareProfile} disabled={!publicProfileUrl} className="flex-1 rounded-2xl bg-[#1F8A4C] px-4 py-3 text-xs font-black uppercase tracking-[0.2em] text-white shadow-lg shadow-[#1F8A4C]/20 hover:bg-[#166B3A] transition-all disabled:opacity-50">Share Profile</button>
-            </div>
-            {copyFeedback?.target === 'profilePanel' && (
-              <div className={`mt-3 text-[10px] font-bold ${copyFeedback.type === 'success' ? 'text-emerald-600' : 'text-red-500'}`}>{copyFeedback.message}</div>
-            )}
-                  {publicProfileUrl && (
-                    <a href={publicProfileUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-[10px] font-black uppercase tracking-[0.2em] text-[#1F8A4C] hover:text-[#166B3A]">Open public profile</a>
-                  )}
-          </div>
-        </motion.div>
-      </div>
-
-
-      <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-10 items-start">
-        {/* Left Sidebar */}
-        <div className="space-y-8 sticky top-32">
-          {/* Create Resume Card */}
-          <motion.div 
-            whileHover={{ y: -5 }}
-            onClick={() => navigate('/job-prep/resume-builder')}
-            className="bg-[#1F8A4C] rounded-[2.5rem] p-8 text-white flex flex-col gap-6 shadow-2xl shadow-purple-900/20 relative overflow-hidden group cursor-pointer"
-          >
-            <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-125 transition-transform duration-700">
-               <FileText className="w-24 h-24" />
-            </div>
-            <div className="flex items-center justify-between relative z-10">
-              <div className="p-3 bg-white/10 rounded-2xl backdrop-blur-md">
-                <FileText className="w-6 h-6 text-white" />
-              </div>
-              <Plus className="w-6 h-6 opacity-90 text-white" />
-            </div>
-            <div className="relative z-10">
-              <h3 className="text-xl font-black uppercase tracking-tight mb-2">Create your Resume</h3>
-              <p className="text-sm text-purple-100 font-medium leading-relaxed">Generate a professional resume with your profile details and download it as a clean PDF.</p>
-            </div>
-          </motion.div>
-
-          {/* Tab Navigation */}
-          <div className="bg-white rounded-[2.5rem] border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.02)] overflow-hidden py-6">
-            <div className="px-10 pb-4 mb-4 border-b border-gray-50">
-               <span className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Modules</span>
-            </div>
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`w-full flex items-center justify-between px-10 py-5 transition-all relative group ${activeTab === tab.id ? 'text-[#1F8A4C] bg-[#F4F1EA]/50' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'}`}
-              >
-                <div className="flex items-center gap-5">
-                  <tab.icon className={`w-5 h-5 ${activeTab === tab.id ? 'text-[#1F8A4C]' : 'text-gray-400 group-hover:text-gray-600'}`} />
-                  <span className="text-[11px] font-black uppercase tracking-widest">{tab.label}</span>
-                </div>
-                {tab.required && (
-                  <span className={`text-[8px] font-black uppercase tracking-[0.15em] px-2 py-1 rounded-lg ${activeTab === tab.id ? 'bg-[#1F8A4C]/10 text-[#1F8A4C]' : 'bg-red-50 text-red-400'}`}>
-                    Required
-                  </span>
-                )}
-                {activeTab === tab.id && (
-                  <motion.div 
-                    layoutId="tabHighlightSide"
-                    className="absolute right-0 top-0 bottom-0 w-1 bg-[#1F8A4C]"
-                  />
-                )}
-              </button>
-            ))}
-          </div>
-        </div>
+          <button type="button" className="mp-resume" onClick={() => navigate('/job-prep/resume-builder')}>
+            <FileText className="mp-tab-icon" aria-hidden="true" />
+            <span>Turn this into a resume <b>→</b></span>
+          </button>
+        </nav>
 
         {/* Right Content Area */}
-        <div className="bg-white rounded-[3.5rem] border border-gray-100 shadow-[0_20px_50px_rgba(0,0,0,0.02)] p-10 sm:p-16 min-h-[800px] relative">
+        <div className="mp-panel">
           <AnimatePresence mode="wait">
              {renderContent()}
           </AnimatePresence>

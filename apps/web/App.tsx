@@ -24,7 +24,6 @@ import { HeroUIProvider } from "@heroui/react";
 const loadFront = () => import('./pages/Front');
 const Front = lazy(loadFront);
 const PortfolioBuilder = lazy(() => import('./pages/PortfolioBuilder'));
-const About = lazy(() => import('./pages/About'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'));
 const loadUnifiedAuth = () => import('./pages/UnifiedAuth');
@@ -40,7 +39,6 @@ const LearnerDashboard = lazy(() => import('./pages/LearnerDashboard'));
 const JoinTeamPage = lazy(() => import('./pages/events/JoinTeam'));
 const PartnerDashboard = lazy(() => import('./pages/PartnerDashboard'));
 const DashboardHome = lazy(() => import('./pages/DashboardHome'));
-const Blog = lazy(() => import('./pages/Blog'));
 const ResumeBuilder = lazy(() => import('./pages/ResumeBuilder'));
 const PublicResume = lazy(() => import('./pages/PublicResumeView'));
 const PublicResumeView = lazy(() => import('./pages/PublicResumeView'));
@@ -70,6 +68,9 @@ const HackJudge = lazy(() => import('./hack/Judge'));
 // Proof profiles, proof cards and the jobs board (builder side)
 const ProofPage = lazy(() => import('./proof/Proof').then((m) => ({ default: m.ProofPage })));
 const ProofCardPage = lazy(() => import('./proof/Proof').then((m) => ({ default: m.CardPage })));
+const AboutPage = lazy(() => import('./site/Site').then((m) => ({ default: m.AboutPage })));
+const BlogPage = lazy(() => import('./site/Site').then((m) => ({ default: m.BlogPage })));
+const BlogPostPage = lazy(() => import('./site/Site').then((m) => ({ default: m.BlogPostPage })));
 const OpportunitiesPage = lazy(() => import('./proof/Opportunities').then((m) => ({ default: m.OpportunitiesPage })));
 const JobDetailPage = lazy(() => import('./proof/Jobs').then((m) => ({ default: m.JobDetailPage })));
 // STUDLYF Hire (recruiter side)
@@ -396,12 +397,13 @@ const App: React.FC = () => {
             />
 
 
-            <Route path="/about" element={<About />} />
+            <Route path="/about" element={<AboutPage />} />
             {/* Legal pages: public for everyone, signed in or not (PublicRoute would redirect signed-in users) */}
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
             <Route path="/terms" element={<TermsAndConditions />} />
-            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:id" element={<BlogPostPage />} />
             <Route path="/feature-preview/:id" element={<Navigate to="/" replace />} />
             <Route path="/login" element={<PublicRoute><UnifiedAuth /></PublicRoute>} />
             <Route path="/signup" element={<PublicRoute><UnifiedAuth /></PublicRoute>} />

@@ -466,8 +466,8 @@ const LearnerDashboard: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] flex flex-col font-sans text-[#121212] selection:bg-[#1F8A4C] selection:text-white pt-20 overflow-x-hidden">
-      <main className="flex-grow p-4 sm:p-6 lg:p-12 overflow-y-auto">
+    <div className="r-under-bar min-h-screen flex flex-col font-sans text-[#121212] selection:bg-[#1F8A4C] selection:text-white overflow-x-hidden">
+      <main className="flex-grow">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeView}

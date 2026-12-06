@@ -1,0 +1,44 @@
+/* Profile editor layout (pages/MyProfile.tsx): header, section list, form panel. Receipt language. */
+.mp-head { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: start; padding: 28px; margin-bottom: 28px;
+  border: 2px solid var(--r-ink, #141414); border-radius: 20px; background: var(--r-slip, #FFFEFA); }
+.mp-id { display: flex; gap: 22px; align-items: flex-start; min-width: 0; }
+.mp-avatar { flex: none; width: 96px; height: 96px; border-radius: 18px; border: 2px solid var(--r-ink, #141414); overflow: hidden; display: grid; place-items: center;
+  background: var(--r-hl-green, #B8F0C8); font: 900 34px var(--r-display, 'Archivo', sans-serif); color: var(--r-ink, #141414); }
+.mp-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.mp-name { margin-top: 6px; font: 900 clamp(30px, 4.4vw, 52px)/1 var(--r-display, 'Archivo', sans-serif); font-stretch: 112%; text-transform: uppercase; color: var(--r-ink, #141414); overflow-wrap: anywhere; }
+.mp-sub { margin-top: 8px; font-size: 16px; color: var(--r-soft, #4A4741); }
+.mp-word { margin-top: 14px; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mp-word span { font: 600 12px var(--r-mono, monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--r-soft, #4A4741); }
+.mp-word input { width: 220px; max-width: 100%; padding: 7px 12px; border: 2px dashed rgba(20, 20, 20, .4); border-radius: 10px; background: transparent;
+  font: italic 800 17px var(--r-body, 'Manrope', sans-serif); color: var(--r-proof, #157A45); }
+.mp-word input:focus { outline: none; border-style: solid; border-color: var(--r-proof, #157A45); background: #fff; }
+.mp-side { display: grid; gap: 12px; justify-items: end; }
+.mp-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.mp-feedback { font-size: 13px; } .mp-feedback.ok { color: var(--r-proof, #157A45); } .mp-feedback.bad { color: var(--r-claim, #D13B29); }
+.mp-loading { margin: -12px 0 20px; font: 600 13px var(--r-mono, monospace); color: var(--r-soft, #4A4741); }
+
+.mp-editor { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; }
+.mp-nav { position: sticky; top: 100px; display: grid; gap: 2px; padding: 12px; border: 2px solid var(--r-ink, #141414); border-radius: 18px; background: var(--r-slip, #FFFEFA); }
+.mp-nav-title { padding: 6px 10px 10px; font: 600 12px var(--r-mono, monospace); letter-spacing: .1em; text-transform: uppercase; color: var(--r-soft, #4A4741); }
+.mp-tab, .mp-resume { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: none; text-align: left;
+  font: 700 15px var(--r-body, 'Manrope', sans-serif); color: var(--r-ink, #141414); cursor: pointer; }
+.mp-tab:hover, .mp-resume:hover { background: rgba(20, 20, 20, .06); }
+.mp-tab.on { background: var(--r-ink, #141414); color: #FFFEFA; }
+.mp-tab small { margin-left: auto; font: 700 10px var(--r-mono, monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--r-claim, #D13B29); }
+.mp-tab.on small { color: #FFE24D; }
+.mp-tab-icon { width: 17px; height: 17px; flex: none; }
+.mp-resume { margin-top: 8px; border-top: 1.5px dashed rgba(20, 20, 20, .3); border-radius: 0 0 10px 10px; padding-top: 14px; color: var(--r-proof, #157A45); }
+.mp-panel { position: relative; min-height: 560px; padding: clamp(20px, 3vw, 40px); border: 2px solid var(--r-ink, #141414); border-radius: 20px; background: #fff; }
+
+@media (max-width: 1024px) {
+  .mp-head { grid-template-columns: 1fr; }
+  .mp-side { justify-items: start; }
+  .mp-actions { justify-content: flex-start; }
+  .mp-editor { grid-template-columns: 1fr; }
+  .mp-nav { position: static; display: flex; overflow-x: auto; gap: 6px; padding: 8px; }
+  .mp-nav-title { display: none; }
+  .mp-tab, .mp-resume { width: auto; flex: none; white-space: nowrap; }
+  .mp-tab small { display: none; }
+  .mp-resume { margin-top: 0; border-top: 0; border-left: 1.5px dashed rgba(20, 20, 20, .3); border-radius: 0; }
+}
+@media (max-width: 560px) { .mp-id { flex-direction: column; } .mp-avatar { width: 72px; height: 72px; font-size: 26px; } }
