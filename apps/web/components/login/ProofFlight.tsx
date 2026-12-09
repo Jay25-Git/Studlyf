@@ -147,8 +147,8 @@ export function ProofFlight({ onExplore }: { onExplore?: () => void }) {
         </div>
 
         <div className="pf-headline">
-          <h2 id="pf-title" className="pf-h">Send your proof<br /><span>around the world.</span></h2>
-          <p>Write what you built. STUDLYF checks it, signs it and puts it in front of hiring teams, wherever they are.</p>
+          <h2 id="pf-title" className="pf-h">Host the hackathon.<br /><span>Get the winners hired.</span></h2>
+          <p>Colleges run their hackathons on STUDLYF for free. Judges score every team, winners get signed certificates, and HR teams hire straight from the results.</p>
         </div>
 
         <div className="pf-card" aria-hidden="true">

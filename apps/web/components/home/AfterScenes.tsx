@@ -117,12 +117,12 @@ export function BeyondScene() {
         <canvas ref={canvas} className="af-canvas" aria-hidden="true" />
         <Sparkle className="af-spark" />
         <h2 id="af-beyond-t" className="af-giant no-display">
-          <span className="w1">Beyond</span>
-          <span className="w2">résumés</span>
+          <span className="w1">Why host</span>
+          <span className="w2">with us</span>
         </h2>
         <div className="af-copy">
-          <p>STUDLYF is a proof engine. It turns what you build into evidence: checked by judges, signed by the organiser, ready before a recruiter asks.</p>
-          <p className="mute">One profile, every kind of proof: projects, hackathons, certificates and skills. No buzzwords, no padding, just work that holds up.</p>
+          <p>Run the whole hackathon in one place: registrations, teams, submissions, judging and results. Free for your college, with nothing to set up.</p>
+          <p className="mute">Every winner gets a certificate signed with your college's name, and HR teams see the results, so a weekend hackathon turns into placements.</p>
         </div>
       </div>
     </section>
@@ -131,10 +131,10 @@ export function BeyondScene() {
 
 /* ── 2. Proof tiles: pinned sideways track ────────────────────────────── */
 const TILES = [
-  { to: '/h', meta: ['Hackathons', '2026', 'Judged on a rubric'], title: 'Hackathons', art: 'rings' },
-  { to: '/signup', meta: ['Projects', 'Repo + demo', 'Your role'], title: 'Projects', art: 'stack' },
-  { to: '/verify/STUD-HACK-2026-0114', meta: ['Certificates', 'Signed', 'Verifiable forever'], title: 'Certificates', art: 'seal' },
-  { to: '/roadmaps', meta: ['Roadmaps', 'Learn', 'Build · Prove'], title: 'Roadmaps', art: 'path' },
+  { to: '/h/host', meta: ['Colleges', 'Free', 'Set up in minutes'], title: 'Host', art: 'rings' },
+  { to: '/h', meta: ['Judges', 'One rubric', 'Scored online'], title: 'Judge', art: 'stack' },
+  { to: '/verify/STUD-HACK-2026-0114', meta: ['Certificates', 'Signed', 'Verifiable forever'], title: 'Certify', art: 'seal' },
+  { to: '/hire', meta: ['HR teams', 'From results', 'Invite to interview'], title: 'Hire', art: 'path' },
 ];
 
 function TileArt({ kind }: { kind: string }) {
@@ -175,7 +175,7 @@ export function ProofTiles() {
     el.style.transform = `translate3d(${-(ease(p) * max)}px, ${(1 - ease(span(p, 0, 0.12))) * 18}vh, 0)`;
   });
   return (
-    <section ref={sec} className="af af-tiles" aria-label="Kinds of proof on STUDLYF">
+    <section ref={sec} className="af af-tiles" aria-label="How a hackathon on STUDLYF works">
       <div className="af-pin">
         <div className="af-track" ref={track}>
           {TILES.map((t, i) => (
@@ -194,14 +194,14 @@ export function ProofTiles() {
 
 /* ── 3. Found gallery: builder cards float through the dark ───────────── */
 const PEOPLE = [
-  { n: 'Arjun M.', s: 'Python · Evaluated', x: 8, y: 14, w: 15, z: 0.2, h: 330 },
+  { n: 'Arjun M.', s: 'Hackathon · #1', x: 8, y: 14, w: 15, z: 0.2, h: 330 },
   { n: 'Priya N.', s: 'Hackathon · #2', x: 70, y: 8, w: 12, z: 0.6, h: 140 },
-  { n: 'Rohan D.', s: 'React · 3 projects', x: 80, y: 46, w: 17, z: 0.1, h: 25 },
+  { n: 'Rohan D.', s: 'Invited · Frontend role', x: 80, y: 46, w: 17, z: 0.1, h: 25 },
   { n: 'Kavya R.', s: 'Certificate · Verified', x: 4, y: 62, w: 13, z: 0.5, h: 200 },
   { n: 'Ishaan G.', s: 'Judge score · 92', x: 38, y: 74, w: 11, z: 0.8, h: 95 },
-  { n: 'Sneha P.', s: 'SQL · Evaluated', x: 58, y: 70, w: 14, z: 0.3, h: 275 },
+  { n: 'Sneha P.', s: 'Hired · Data intern', x: 58, y: 70, w: 14, z: 0.3, h: 275 },
   { n: 'Vikram S.', s: 'Team lead · Byte Me', x: 30, y: 4, w: 10, z: 0.9, h: 50 },
-  { n: 'Zara K.', s: 'Solo build · Shipped', x: 88, y: 80, w: 9, z: 0.7, h: 165 },
+  { n: 'Zara K.', s: 'Shortlisted · Backend', x: 88, y: 80, w: 9, z: 0.7, h: 165 },
 ];
 
 export function FoundGallery({ onStart }: { onStart?: () => void } = {}) {
@@ -230,8 +230,8 @@ export function FoundGallery({ onStart }: { onStart?: () => void } = {}) {
         ))}
         <div className="af-found-copy">
           <Sparkle className="af-spark sm" />
-          <h2 id="af-found-t" className="af-mid no-display">Found for what<br />you <span>built.</span></h2>
-          <p>Verified hiring teams search by skills and evidence, see exactly why you matched, and invite you to talk.</p>
+          <h2 id="af-found-t" className="af-mid no-display">Hired for what<br />they <span>built.</span></h2>
+          <p>HR teams post roles, look through hackathon results and invite the builders who did the best work to interview.</p>
           {onStart
             ? <button type="button" onClick={onStart} className="af-cta">Create free account <span aria-hidden="true">→</span></button>
             : <Link to="/signup" className="af-cta">Create free account <span aria-hidden="true">→</span></Link>}
