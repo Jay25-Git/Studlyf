@@ -994,6 +994,8 @@ app.include_router(hire_routes.router)
 app.include_router(hire_routes.jobs_router)
 from routes import google_auth_routes
 app.include_router(google_auth_routes.router)
+from routes import onboarding_routes
+app.include_router(onboarding_routes.router)
 
 
 

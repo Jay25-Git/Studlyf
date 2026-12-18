@@ -24,7 +24,8 @@ c = httpx.Client(base_url=B, timeout=30, trust_env=False)
 def account(email, name, role="student", **extra):
     r = c.post("/api/auth/signup", json={"email": email, "password": PW, "full_name": name, "role": role, **extra})
     assert r.status_code == 200, r.text
-    db.users.update_one({"email": email}, {"$set": {"email_verified": True}})
+    # Demo accounts skip the first-login setup; sign up a new account to see onboarding
+    db.users.update_one({"email": email}, {"$set": {"email_verified": True, "onboarding_completed_at": "2026-12-01T00:00:00+00:00"}})
     r = c.post("/api/auth/login", json={"email": email, "password": PW})
     assert r.status_code == 200, r.text
     c.cookies.clear()

@@ -17,6 +17,7 @@ const RoleFixer = lazy(() => import('./RoleFixer'));
 import { AuthProvider, useAuth } from './AuthContext';
 import { DashboardDataProvider } from './contexts/DashboardDataContext';
 import ProtectedRoute from './ProtectedRoute';
+import { OnboardingGate } from './onboarding/OnboardingGate';
 import PublicRoute from './PublicRoute';
 import { HeroUIProvider } from "@heroui/react";
 
@@ -66,6 +67,7 @@ const HackEndorse = lazy(() => import('./hack/trust').then((m) => ({ default: m.
 const HackAdminReviews = lazy(() => import('./hack/trust').then((m) => ({ default: m.AdminReviews })));
 const HackJudge = lazy(() => import('./hack/Judge'));
 // Proof profiles, proof cards and the jobs board (builder side)
+const OnboardingPage = lazy(() => import('./onboarding/Onboarding'));
 const ProofPage = lazy(() => import('./proof/Proof').then((m) => ({ default: m.ProofPage })));
 const ProofCardPage = lazy(() => import('./proof/Proof').then((m) => ({ default: m.CardPage })));
 const AboutPage = lazy(() => import('./site/Site').then((m) => ({ default: m.AboutPage })));
@@ -308,6 +310,7 @@ const App: React.FC = () => {
       })()}
 
       {/* at least a screen tall, so the footer never starts on screen and jumps down as a page loads */}
+      <OnboardingGate pathname={pathname} />
       <main className="flex-grow min-h-[100svh]">
         <Suspense fallback={<PageLoader />}>
           {/* A new key resets the boundary after a crash. Portal areas share one key so their layout
@@ -425,6 +428,7 @@ const App: React.FC = () => {
             <Route path="/h/results/:id" element={<HackResults />} />
             <Route path="/h/:id" element={<HackBuilder />} />
             <Route path="/proof" element={<ProofPage />} />
+            <Route path="/onboarding" element={<OnboardingPage />} />
             <Route path="/card/:id" element={<ProofCardPage />} />
             <Route path="/jobs" element={<Navigate to="/opportunities" replace />} />
             <Route path="/jobs/:id" element={<JobDetailPage />} />

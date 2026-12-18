@@ -1,0 +1,46 @@
+/* Builder onboarding. Same receipt language as the Proof page: paper, ink, proof green. */
+.ob-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ob-later { border: 0; background: none; font: 700 14px var(--r-body); color: var(--r-soft, #4A4741); text-decoration: underline; cursor: pointer; padding: 6px 2px; }
+.ob-later:hover { color: var(--r-ink, #141414); }
+
+.ob-steps { display: flex; gap: 8px; list-style: none; margin: 18px 0 0; padding: 0; overflow-x: auto; }
+.ob-steps button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border: 2px solid var(--r-ink, #141414); border-radius: 99px;
+  background: var(--r-slip, #FFFEFA); font: 700 14px var(--r-body); color: var(--r-ink, #141414); cursor: pointer; white-space: nowrap; }
+.ob-steps .n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 99px; background: rgba(20, 20, 20, .08); font: 700 12px var(--r-mono); }
+.ob-steps button.ok .n { background: var(--r-proof, #1F8A4C); color: #fff; }
+.ob-steps button.on { background: var(--r-ink, #141414); color: #FFFEFA; }
+.ob-steps button.on .n { background: rgba(255, 255, 255, .2); color: #fff; }
+.ob-steps button:focus-visible { outline: 2.5px solid var(--r-proof); outline-offset: 2px; }
+
+.ob-panel { margin-top: 24px; max-width: 760px; padding: clamp(20px, 4vw, 36px); border: 2px solid var(--r-ink, #141414); border-radius: 20px; background: var(--r-slip, #FFFEFA);
+  box-shadow: 6px 6px 0 var(--r-ink, #141414); }
+.ob-body { display: grid; gap: 16px; margin-top: 24px; }
+.ob-row { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+.ob-field { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.ob-field > label, .ob-label { font: 700 14px var(--r-body); color: var(--r-ink, #141414); }
+.ob-label small { font-weight: 500; color: var(--r-soft, #4A4741); }
+.ob-field textarea.pf-input { resize: vertical; min-height: 84px; line-height: 1.45; }
+.ob-hint { font-size: 13px; color: var(--r-soft, #4A4741); }
+.ob-sub { font: 600 11.5px var(--r-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--r-soft, #4A4741); }
+.ob-note { font-size: 14px; color: var(--r-soft, #4A4741); padding: 10px 12px; border: 1.5px dashed rgba(20, 20, 20, .35); border-radius: 10px; }
+
+.ob-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ob-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1.5px solid rgba(20, 20, 20, .3); border-radius: 99px; background: #fff;
+  font: 600 14px var(--r-body); color: var(--r-ink, #141414); cursor: pointer; }
+.ob-chip:hover { border-color: var(--r-ink, #141414); }
+.ob-chip.on { background: #E6F6EC; border-color: var(--r-proof, #1F8A4C); color: #12603A; }
+.ob-chip:focus-within, .ob-chip:focus-visible { outline: 2.5px solid var(--r-proof); outline-offset: 2px; }
+
+.ob-toggle { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 2px solid var(--r-ink, #141414); border-radius: 12px; background: #fff; cursor: pointer; font-size: 15px; line-height: 1.45; }
+.ob-toggle input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--r-proof, #1F8A4C); flex: none; }
+
+.ob-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+
+.ob-done { display: grid; gap: 40px; align-items: center; grid-template-columns: 1.1fr 1fr; }
+
+@media (max-width: 860px) { .ob-done { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .ob-row { grid-template-columns: 1fr; }
+  .ob-panel { box-shadow: 4px 4px 0 var(--r-ink, #141414); border-radius: 16px; }
+  .ob-actions .r-btn { flex: 1; justify-content: center; }
+}
