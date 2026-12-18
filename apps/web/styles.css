@@ -736,4 +736,3 @@ h1:not(.no-display) {
 .sl-mark { display: inline-flex; align-items: center; line-height: 1; vertical-align: middle; }
 /* The original logo is ~5:1; at a given font-size it sits about as tall as the old lowercase wordmark */
 .sl-mark > svg { display: block; height: .74em; width: auto; overflow: visible; }
-.r-foot-logo .sl-mark { --sl-mark-accent: #2E9A5C; }
