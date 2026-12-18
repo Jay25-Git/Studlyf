@@ -261,7 +261,7 @@ export function BoardStory() {
   const m = BOARD_MOVES[step];
   const goal = squarePos(30);
   return (
-    <section id="journey" className="st-root st-cream" aria-labelledby="journey-title">
+    <section id="journey" className="st-root st-dark" aria-labelledby="journey-title">
       <StoryHead eyebrow="Part 2 · The game" tone="pink"
         title={<span id="journey-title">Proof climbs.<br />Claims slide.</span>}
         lead="Two players start on square one. Green builds real proof on STUDLYF. Orange just keeps adding claims. Scroll to play from first project to first offer.">

@@ -335,6 +335,29 @@ body::before {
 .fh-band .r-receipt-shadow { filter: drop-shadow(0 24px 40px rgba(0, 0, 0, .55)); }
 .fh-band .r-btn { max-width: 100%; white-space: normal; text-align: left; line-height: 1.25; }
 .fh-note { font-family: var(--r-body); font-size: 14px; color: color-mix(in srgb, var(--fh-text) 60%, transparent); }
+
+/* Signed-in home: the whole page stays on the hero's dark background. Text that sits straight on the page turns light;
+   paper things (cards, tickets, the verify box, the coupon) stay paper with ink text. */
+.fh-page { --fh-text: #f4f1ea; --fh-glow: #2fd47a; --r-soft: color-mix(in srgb, #f4f1ea 72%, transparent);
+  background: #050505; color: var(--fh-text); }
+.fh-page :is(.r-steps, .r-ticket, .r-coupon, .fh-paper, .r-chip, .r-receipt) { color: var(--r-ink); --r-soft: #4A4741; }
+.fh-page .r-eyebrow::before { color: var(--fh-glow); }
+.fh-page .r-proof { color: var(--fh-glow); }
+.fh-page .r-hl { color: var(--r-ink); }
+.fh-page :is(.r-coupon, .fh-paper, .r-steps) .r-proof { color: var(--r-proof); }
+.fh-page .r-bill { border-top-color: var(--fh-text); }
+.fh-page .r-line { color: var(--fh-text); border-bottom-color: color-mix(in srgb, var(--fh-text) 22%, transparent); transition: background-size .5s var(--r-ease), color .25s; }
+.fh-page .r-line .price i { border-color: var(--fh-text); }
+/* hovered or open, a line fills with its highlighter colour, so its text goes back to ink */
+.fh-page .r-line:is(:hover, .open) { color: var(--r-ink); --r-soft: #4A4741; }
+.fh-page .r-line:is(:hover, .open) .price i { border-color: var(--r-ink); }
+.fh-page .fh-total { border-bottom-color: var(--fh-text); }
+.fh-page .fh-total-v { color: var(--fh-glow); }
+.fh-page .r-ticket { box-shadow: 6px 6px 0 var(--fh-glow), 16px 20px 30px -12px rgba(0, 0, 0, .6); }
+.fh-page .r-coupon::before { background: #050505; color: var(--fh-text); }
+.fh-page .r-steps, .fh-page .fh-paper { box-shadow: 5px 5px 0 var(--fh-glow); }
+/* no cream gap between the dark page and the dark footer */
+:has(> .r-under-bar > .fh-page) + .r-foot { margin-top: 0; }
 @supports not (font-size: 1cqi) { .r-hero-claims { font-size: clamp(1.7rem, 5.4vw, 5rem); } }
 
 /* ── Top-bar hover slip: a strip that tears off below the perforated line ─────────────

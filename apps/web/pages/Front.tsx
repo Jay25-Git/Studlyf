@@ -113,7 +113,7 @@ const Front: React.FC = () => {
   const { user } = useAuth() as any;
   const firstName = String(user?.full_name || user?.displayName || user?.email?.split('@')[0] || '').trim().split(/\s+/)[0];
   return (
-    <div className="overflow-x-clip">
+    <div className="fh-page overflow-x-clip">
       {/* ── Hero: claims vs proof, on the landing page's dark background ── */}
       <div className="fh-band">
       <section className="r-wrap r-hero relative grid items-center gap-10 pt-12 pb-16 xl:grid-cols-[1.75fr_1fr] lg:pt-20 lg:pb-24">
@@ -150,9 +150,9 @@ const Front: React.FC = () => {
           <p className="r-lede max-w-[26em]">Six sections. Tap a line to see what's inside. All of it is <span className="r-hl green in">free to start</span>.</p>
         </Reveal>
         <Bill />
-        <div className="flex items-center justify-between gap-4 border-b-[3px] border-[#141414] px-2 py-5">
+        <div className="fh-total flex items-center justify-between gap-4 border-b-[3px] border-[#141414] px-2 py-5">
           <span className="r-display text-[clamp(1.6rem,3.4vw,2.6rem)]">Total</span>
-          <span className="r-display text-[clamp(1.6rem,3.4vw,2.6rem)] text-[#157A45]">₹0 to start</span>
+          <span className="fh-total-v r-display text-[clamp(1.6rem,3.4vw,2.6rem)] text-[#157A45]">₹0 to start</span>
         </div>
       </section>
 
@@ -203,7 +203,7 @@ const Front: React.FC = () => {
 
       {/* ── Verify ──────────────────────────────────────── */}
       <section className="r-wrap py-14 lg:py-20">
-        <Reveal className="grid items-center gap-8 rounded-[22px] border-2 border-[#141414] bg-[#FFFEFA] p-7 sm:p-10 lg:grid-cols-[1fr_1.1fr]">
+        <Reveal className="fh-paper grid items-center gap-8 rounded-[22px] border-2 border-[#141414] bg-[#FFFEFA] p-7 sm:p-10 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <p className="r-eyebrow">For recruiters</p>
             <h2 className="r-h2 mt-3">Don't trust. <span className="r-hl blue in">Check.</span></h2>

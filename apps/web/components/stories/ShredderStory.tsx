@@ -82,7 +82,7 @@ export function ShredderStory() {
   const verified = step >= 6;
 
   return (
-    <section id="shredder" className="st-root" aria-labelledby="shredder-title">
+    <section id="shredder" className="st-root st-dark" aria-labelledby="shredder-title">
       <StoryHead eyebrow="Part 1 · The shredder" tone="yellow"
         title={<span id="shredder-title">Shred the claims.<br />Keep the proof.</span>}
         lead="Scroll to feed a resume through the Claim Shredder and watch a real profile rebuild from what's left: actual work." />

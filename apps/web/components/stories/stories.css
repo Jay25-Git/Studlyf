@@ -26,6 +26,18 @@
   border-top: var(--st-border);
 }
 .st-root.st-cream { background: color-mix(in srgb, var(--st-cream) 70%, var(--st-yellow) 6%); }
+/* dark: same background as the home hero (.fh-band), so the story carries straight on from it.
+   The cards and stage stay paper; only their outer shadow turns green so it shows on black. */
+.st-root.st-dark { --st-dark-text: #f4f1ea; --st-dark-glow: #2fd47a; --st-shadow: 5px 5px 0 var(--st-dark-glow);
+  --st-soft: #4A4741; border-top: none;
+  background: radial-gradient(60% 30% at 80% 8%, color-mix(in srgb, var(--st-dark-glow) 10%, transparent), transparent 65%), #050505; }
+.st-dark :is(.st-card, .st-stage, .bd-board) { color: var(--st-ink); }
+.st-dark .st-head { color: var(--st-dark-text); }
+.st-dark .st-head .r-lede { color: color-mix(in srgb, var(--st-dark-text) 78%, transparent); }
+.st-dark .st-head .st-sticker { box-shadow: 3px 3px 0 var(--st-dark-glow); }
+.st-dark .st-meter-wrap .r-mono { color: color-mix(in srgb, var(--st-dark-text) 70%, transparent); }
+.st-dark .st-meter-wrap .r-mono b { color: var(--st-dark-text); }
+.st-dark .st-meter { border-color: color-mix(in srgb, var(--st-dark-text) 60%, transparent); }
 
 /* colour "tones" shared by stickers, strips, squares */
 .tone-yellow { background: var(--st-yellow); color: var(--st-ink); }
