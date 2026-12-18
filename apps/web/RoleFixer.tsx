@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useAuth } from './AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from './apiConfig';
 
 const RoleFixer: React.FC = () => {
     const { user, role } = useAuth();
@@ -17,7 +18,7 @@ const RoleFixer: React.FC = () => {
         }
         setLoading(true);
         try {
-            const res = await fetch('/api/v1/auth/promote-to-institution', {
+            const res = await fetch(`${API_BASE_URL}/api/v1/auth/promote-to-institution`, {
                 method: 'POST',
                 headers: { 
                     'Content-Type': 'application/json',

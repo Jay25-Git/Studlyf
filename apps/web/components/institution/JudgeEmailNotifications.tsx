@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Mail, Send, CheckCircle, AlertCircle, Bell } from 'lucide-react';
+import { API_BASE_URL } from '../../apiConfig';
 
 interface JudgeEmailNotificationsProps {
   judgeId?: string;
@@ -47,7 +48,7 @@ const JudgeEmailNotifications: React.FC<JudgeEmailNotificationsProps> = ({ judge
     }
 
     try {
-      const response = await fetch('/api/send-judge-email', {
+      const response = await fetch(`${API_BASE_URL}/api/send-judge-email`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(customEmail)

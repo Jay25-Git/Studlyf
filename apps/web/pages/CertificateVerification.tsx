@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ShieldCheck, User, Award, CheckCircle2, Download, Share2, X } from 'lucide-react';
 import { useParams } from 'react-router-dom';
 import { TopBar } from '../components/receipt';
+import { API_BASE_URL } from '../apiConfig';
 
 const formatDate = (d: string | undefined) => {
   if (!d) return '-';
@@ -19,7 +20,7 @@ const CertificateVerification: React.FC = () => {
   useEffect(() => {
     const verify = async () => {
         try {
-            const res = await fetch(`/api/v1/institution/verify-certificate/${id}`);
+            const res = await fetch(`${API_BASE_URL}/api/v1/institution/verify-certificate/${id}`);
             if (!res.ok) throw new Error("Certificate not found");
             const data = await res.json();
             setCertData(data);
