@@ -189,7 +189,7 @@ export function HireInbox() {
           {!id ? <div className="empty"><b>Pick a conversation</b>Invites you send from Talent show up here.</div> : err ? <div className="empty err">{err}</div> : !thread ? <div className="empty">Loading…</div> : (
             <>
               <div className="card-h" style={{ background: '#fff' }}>
-                <span>{current?.candidate.name || 'Builder'} {thread.invitation?.email ? <span className="muted">· {thread.invitation.email}</span> : null}</span>
+                <span>{current?.candidate.name || 'Builder'} {thread.invitation?.contact?.email ? <span className="muted">· <a href={`mailto:${thread.invitation.contact.email}`}>{thread.invitation.contact.email}</a></span> : null}</span>
                 <span className={`bd ${accepted ? 'ok' : ''}`}>{thread.invitation?.status}</span>
               </div>
               <div className="msgs" style={{ flex: 1 }}>
