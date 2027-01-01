@@ -56,7 +56,7 @@ const PipelineView: React.FC<PipelineViewProps> = ({ eventId, stages }) => {
 
             if (pRes.ok) {
                 const pData = await pRes.json();
-                setParticipants(pData.participants || []);
+                setParticipants(Array.isArray(pData) ? pData : pData.participants || []);
             }
             if (aRes.ok) {
                 const aData = await aRes.json();

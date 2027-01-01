@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { API_BASE_URL, authHeaders } from '../../apiConfig';
+import { parseServerDate } from '../../utils/serverDate';
 import { 
     Search, 
     Plus, 
@@ -191,7 +192,7 @@ const OpportunitiesManagement: React.FC<OpportunitiesManagementProps> = ({ insti
                     const lastUpdateTime = e.updated_at || e.updatedAt || e.created_at || e.createdAt;
                     let lastSaved = 'Unknown';
                     if (lastUpdateTime) {
-                        const diff = Date.now() - new Date(lastUpdateTime).getTime();
+                        const diff = Date.now() - parseServerDate(lastUpdateTime).getTime();
                         const mins = Math.floor(diff / 60000);
                         const hrs = Math.floor(diff / 3600000);
                         const days = Math.floor(diff / 86400000);

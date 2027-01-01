@@ -858,7 +858,8 @@ async def get_all_events(institution_id: str, user: dict = Depends(get_auth_user
         if linked:
             portal = await opportunity_applications_col.count_documents({"opportunity_id": str(linked["_id"])})
             saves = await saved_opportunities_col.count_documents({"opportunity_id": str(linked["_id"])})
-        event["participant_count"] = booth + portal
+        # Registrations are mirrored into opportunity applications, so adding the two double-counts people
+        event["participant_count"] = max(booth, portal)
         event["views"] = event.get("views", 0)
         event["clicks"] = event.get("clicks", 0)
         event["saves"] = saves
@@ -4809,7 +4810,8 @@ async def send_status_email(event_id: str, email_data: dict, user: dict = Depend
             print(f"[EMAIL DEBUG] Attempting to send email to {email}")
             result = await send_notification_email(email, subject, body_html)
             print(f"[EMAIL DEBUG] Email sent to {email}, result: {result}")
-            sent_count += 1
+            if result:
+                sent_count += 1
         except Exception as e:
             print(f"[EMAIL DEBUG] Failed to send email to {email}: {e}")
     
@@ -8292,29 +8294,29 @@ async def notify_team_manually(
     """
     Admin endpoint: Manually trigger a notification email to all members of a team.
     """
-    from db import teams_col, events_col, users_col, hackathon_submissions_col
+    from html import escape
+    from db import teams_col, users_col
     from services.email_service import send_notification_email
-    
-    team_doc = await teams_col.find_one({"_id": ObjectId(team_id)})
-    event_doc = await events_col.find_one({"_id": ObjectId(event_id)})
-    
-    if not team_doc:
+
+    event_doc = await assert_institution_owns_event(event_id, user)
+    team_doc = await teams_col.find_one({"_id": ObjectId(team_id)}) if ObjectId.is_valid(team_id) else None
+    if not team_doc or str(team_doc.get("event_id")) not in {str(event_id), str(event_doc["_id"]), str(event_doc.get("event_id") or "")}:
         raise HTTPException(status_code=404, detail="Team not found")
-    
-    subject = data.get("subject", f"Update regarding {event_doc.get('title', 'your event')}")
-    message = data.get("message", "An update regarding your team status has been posted.")
+
+    subject = str(data.get("subject") or f"Update regarding {event_doc.get('title', 'your event')}")[:200]
+    message = escape(str(data.get("message") or "An update regarding your team status has been posted.")[:5000]).replace("\n", "<br>")
     
     html_body = f"""
     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <h2>Status Update for Team: {team_doc.get("team_name", "Your Team")}</h2>
+        <h2>Status Update for Team: {escape(str(team_doc.get("team_name") or "Your Team"))}</h2>
         <p>{message}</p>
         <hr>
-        <p style="font-size: 12px; color: #888;">Sent by {event_doc.get("title", "Event Admin")}</p>
+        <p style="font-size: 12px; color: #888;">Sent by {escape(str(event_doc.get("title") or "Event Admin"))}</p>
     </div>
     """
     
-    sent_emails = []
-    for member in team_doc.get("members", []):
+    sent_emails, failed = [], 0
+    for member in team_doc.get("members") or []:
         m_uid = member.get("user_id")
         email = member.get("email")
         if not email and m_uid:
@@ -8323,10 +8325,12 @@ async def notify_team_manually(
                 email = user_doc.get("email")
                 
         if email:
-            await send_notification_email(email, subject, html_body)
-            sent_emails.append(email)
-            
-    return {"status": "success", "sent_to": sent_emails}
+            if await send_notification_email(email, subject, html_body):
+                sent_emails.append(email)
+            else:
+                failed += 1
+
+    return {"status": "success" if sent_emails else "failed", "sent_to": sent_emails, "failed": failed}
 
 
 @router.post("/events/{event_id}/teams/notify-by-status")

@@ -455,7 +455,7 @@ export function HireJob() {
       }} /> : null}
       {bulk ? <EmailModal title={`Email everyone in ${STAGE_LABEL[bulk]} (${(apps || []).filter((a) => a.stage === bulk).length})`}
         cost={me ? `Each email counts toward your ${me.org.usage.free_emails} free emails this month, then ${me.pricing.email_cost} credit each.` : ''}
-        onSend={async (s, b) => { const r = await api.post(`/api/v1/hire/jobs/${id}/email`, { stage: bulk, subject: s, body: b }); reload(); if (r.stopped) throw new Error(`Sent ${r.sent} of ${r.total}. ${r.stopped}`); }}
+        onSend={async (s, b) => { const r = await api.post(`/api/v1/hire/jobs/${id}/email`, { stage: bulk, subject: s, body: b }); reload(); if (r.stopped || r.failed) throw new Error(`Sent ${r.sent} of ${r.total}. ${r.stopped || `${r.failed} couldn't be delivered and weren't charged.`}`); }}
         onClose={() => setBulk(null)} /> : null}
     </HireShell>
   );

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { API_BASE_URL, authHeaders } from '../../apiConfig';
-import { Trash2, Users, Search, RefreshCw, X, Info } from 'lucide-react';
+import { Trash2, Mail, Users, Search, RefreshCw, X, Info } from 'lucide-react';
 import { useDashboardCache, useDashboardData } from '../../contexts/DashboardDataContext';
 
 type TeamMember = {
@@ -144,8 +144,23 @@ const TeamsManagement: React.FC<TeamsManagementProps> = ({ institutionId }) => {
         }
     };
 
-    const handleNotifyTeam = (teamId: string) => {
-        alert(`Notification feature for team ${teamId} coming soon.`);
+    const handleNotifyTeam = async (teamId: string) => {
+        const message = window.prompt('Message to email to everyone in this team:')?.trim();
+        if (!message) return;
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/v1/institution/events/${selectedEventId}/teams/${teamId}/notify`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', ...authHeaders() },
+                body: JSON.stringify({ message })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Could not email the team');
+            const sent = data.sent_to?.length || 0;
+            if (data.failed) alert(`Sent to ${sent} member(s). ${data.failed} email(s) could not be sent.`);
+            else alert(sent ? `Sent to ${sent} member(s).` : 'No one in this team has an email address.');
+        } catch (err: any) {
+            alert(err?.message || 'Could not email the team');
+        }
     };
 
     const filteredTeams = teams.filter(t => {
@@ -299,9 +314,10 @@ const TeamsManagement: React.FC<TeamsManagementProps> = ({ institutionId }) => {
                                                     <button
                                                         onClick={() => handleNotifyTeam(team._id)}
                                                         className="p-2 text-slate-400 hover:text-purple-600 hover:bg-purple-50 rounded-xl transition-all"
-                                                        title="Notify Team"
+                                                        title="Email team"
+                                                        aria-label="Email team"
                                                     >
-                                                        <Users size={18} />
+                                                        <Mail size={18} />
                                                     </button>
                                                     <button
                                                         onClick={() => handleDeleteTeam(team._id)}

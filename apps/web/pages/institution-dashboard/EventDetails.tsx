@@ -78,6 +78,7 @@ import PublishResultsPanel from './components/PublishResultsPanel';
 import { IEvent, IParticipant, ITeam, IStage, ISubmission } from '../../types/event';
 import { useAuth } from '../../AuthContext';
 import { sanitizePresentationHtml } from '../../utils/text';
+import { parseServerDate } from '../../utils/serverDate';
 
 interface EventDetailsProps {
     eventId: string | null;
@@ -2615,7 +2616,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                             )}
                                                         </td>
                                                         <td className="px-10 py-8 text-sm font-bold text-slate-500">
-                                                            {r.submitted_at ? new Date(r.submitted_at).toLocaleString() : '-'}
+                                                            {r.submitted_at ? parseServerDate(r.submitted_at).toLocaleString() : '-'}
                                                         </td>
                                                         <td className="px-10 py-8">
                                                             {isShortlisted ? (
@@ -4645,7 +4646,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                                             </span>
                                                         </td>
                                                         <td className="px-10 py-6 text-sm font-bold text-slate-500">
-                                                            {p.registered_at ? new Date(p.registered_at).toLocaleString() : '—'}
+                                                            {p.registered_at ? parseServerDate(p.registered_at).toLocaleString() : '—'}
                                                         </td>
                                                         <td className="px-10 py-6 text-right">
                                                             {canReview ? (
@@ -5486,7 +5487,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ eventId, onBack, institutio
                                 <div className="px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-[9px] font-black uppercase tracking-widest border border-emerald-100">Live Portal</div>
                             )}
                         </div>
-                        <p className="text-slate-500 text-sm font-bold flex items-center gap-6"><span className="flex items-center gap-2 text-[#1F8A4C]"><MapPin size={16} /> Hybrid Environment</span><span className="flex items-center gap-2"><Users size={16} /> {event.participant_count || 0} Authenticated Participants</span></p>
+                        <p className="text-slate-500 text-sm font-bold flex items-center gap-6">{event.opportunityMode ? <span className="flex items-center gap-2 text-[#1F8A4C]"><MapPin size={16} /> {event.opportunityMode}</span> : null}<span className="flex items-center gap-2"><Users size={16} /> {participants.length} {participants.length === 1 ? 'Participant' : 'Participants'}</span></p>
                     </div>
                 </div>
                 <div className="flex items-center gap-4">

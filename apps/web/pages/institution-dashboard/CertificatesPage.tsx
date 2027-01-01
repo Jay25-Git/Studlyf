@@ -5,6 +5,7 @@ import {
   Plus, Trash2, Edit3, X, Save
 } from 'lucide-react';
 import { API_BASE_URL, authHeaders } from '../../apiConfig';
+import { downloadCertPDF } from '../../utils/downloadCertPDF';
 import CertificateTemplateBuilder from './components/CertificateTemplateBuilder';
 import ParticipantCardCustomizer from './components/ParticipantCardCustomizer';
 
@@ -34,6 +35,20 @@ const formatDate = (d?: string) => {
     date: dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
     time: dt.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
   };
+};
+
+const downloadCertificate = (c: CertificateRecord) => {
+  if (!c.user_id || !c.certificate_id) { alert("This certificate can't be downloaded: it isn't linked to a STUDLYF account."); return; }
+  downloadCertPDF(c.user_id, c.certificate_id, c.event_title || 'Certificate');
+};
+
+// Opens the organizer's own mail app with the certificate's public link filled in
+const emailCertificate = (c: CertificateRecord) => {
+  if (!c.email) { alert('Email not available for this recipient'); return; }
+  const name = c.recipient_name || c.participant_name || c.student_name || 'there';
+  const link = `${window.location.origin}/#/verify/${encodeURIComponent(c.certificate_id || c._id)}`;
+  const subject = `Your certificate${c.event_title ? ` for ${c.event_title}` : ''}`;
+  window.location.href = `mailto:${encodeURIComponent(c.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Hi ${name},\n\nHere is your certificate: ${link}\n`)}`;
 };
 
 const formatRuleConfig = (rule: any): string => {
@@ -809,24 +824,16 @@ const CertificatesPage: React.FC<{ institutionId: string; onNavigate?: (tab: str
                                   <>
                                     <Download 
                                       className="w-4 h-4 cursor-pointer hover:text-indigo-800" 
-                                      onClick={() => alert('Download certificate: ' + (c.certificate_id || c._id))} 
+                                      onClick={() => downloadCertificate(c)} 
                                       aria-label="Download PDF" 
                                     />
                                     <Mail 
                                       className="w-4 h-4 cursor-pointer hover:text-indigo-800" 
-                                      onClick={() => { 
-                                        if (c.email) { 
-                                          alert('Send email to: ' + c.email); 
-                                        } else { 
-                                          alert('Email not available for this recipient'); 
-                                        } 
-                                      }} 
+                                      onClick={() => emailCertificate(c)} 
                                       aria-label="Email Certificate" 
                                     />
                                   </>
                                 )}
-                                {!isPending && <><Download className="w-4 h-4 cursor-pointer hover:text-indigo-800" onClick={() => alert('Download certificate: ' + (c.certificate_id || c._id))} aria-label="Download PDF" />
-                                <Mail className="w-4 h-4 cursor-pointer hover:text-indigo-800" onClick={() => alert('Send email to: ' + c.email)} aria-label="Email Certificate" /></>}
                                 <MoreVertical className="w-4 h-4 cursor-pointer text-slate-400" />
                               </div>
                             </td>

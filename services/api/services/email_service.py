@@ -46,12 +46,13 @@ async def send_notification_email(to_email: str, subject: str, body_html: str):
     if provider != "smtp":
         logger.warning(f"[EMAIL DEBUG] SMART_EMAIL_PROVIDER='{provider}' ignored; SMTP-only mode enforced")
     
-    # EMAIL_MODE=console: log the email instead of sending it (local testing only)
+    # EMAIL_MODE=console: log the email instead of sending it. Nothing is delivered, so report failure;
+    # only the test/demo harness (EMAIL_CONSOLE_COUNTS_AS_SENT=1) treats the log as a mailbox.
     if os.getenv("EMAIL_MODE", "smtp").strip().lower() == "console":
         import re as _re
         links = _re.findall(r'href="([^"]+)"', body_html or "")
         logger.warning(f"[EMAIL CONSOLE] to={to_email} subject={subject!r} links={links}")
-        return True
+        return os.getenv("EMAIL_CONSOLE_COUNTS_AS_SENT", "").strip() == "1"
 
     smtp_server = os.getenv("SMTP_SERVER", "smtp.gmail.com")
     smtp_port = _smtp_port_from_env()

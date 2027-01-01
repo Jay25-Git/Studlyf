@@ -69,6 +69,7 @@ def server(settings):
         "MONGO_URL": settings["mongo_url"],
         "DB_NAME": db_name,
         "EMAIL_MODE": "console",
+        "EMAIL_CONSOLE_COUNTS_AS_SENT": "1",
         "ENVIRONMENT": "development",
         "REQUIRE_EMAIL_VERIFICATION": "on",
         "REQUIRE_ORGANIZER_APPROVAL": "off",

@@ -21,9 +21,10 @@ class NotificationService:
         message: str,
         metadata: Optional[Dict[str, Any]] = None,
         institution_id: Optional[str] = None,
-        event_id: Optional[str] = None
+        event_id: Optional[str] = None,
+        send_email: bool = True
     ):
-        """Create a new notification"""
+        """Create a new notification. send_email=False when the caller already emails the user itself."""
         
         category = "general"
         if notification_type in ("submission", "submission_received", "stage_submission"):
@@ -55,10 +56,11 @@ class NotificationService:
         notification_id = str(result.inserted_id)
         
         # Send email notification if enabled
-        try:
-            await self._send_email_notification_if_enabled(user_id, notification_doc)
-        except Exception as e:
-            print(f"[EMAIL] Failed to send email notification: {e}")
+        if send_email:
+            try:
+                await self._send_email_notification_if_enabled(user_id, notification_doc)
+            except Exception as e:
+                print(f"[EMAIL] Failed to send email notification: {e}")
         
         return {"notification_id": notification_id, "status": "created"}
     

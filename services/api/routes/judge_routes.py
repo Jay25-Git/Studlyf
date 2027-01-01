@@ -148,6 +148,71 @@ async def assign_judge(submission_id: str = Body(None), submission_ids: list = B
         print(f"DEBUG: Unexpected error in judge assignment: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Judge assignment failed: {str(e)}")
 
+@router.post("/remind")
+async def remind_judges(submission_ids: list = Body(..., embed=True), user: dict = Depends(get_auth_user)):
+    """One reminder email per judge, listing the selected submissions assigned to them."""
+    import os
+    from html import escape
+    from auth_institution import assert_institution_owns_event
+    from db import submission_data_col, submissions_col, hackathon_submissions_col, judges_col
+    from services.email_service import send_notification_email
+
+    _require_organizer(user)
+    ids = list(dict.fromkeys(str(s) for s in submission_ids if s))
+    if not ids:
+        raise HTTPException(status_code=400, detail="Pick at least one submission")
+    if len(ids) > 200:
+        raise HTTPException(status_code=400, detail="Pick 200 submissions or fewer")
+
+    allowed, judges, unassigned = set(), {}, 0
+    for sid in ids:
+        # The list shows a submission under its own id, its team's or its builder's
+        by_id = [{"_id": ObjectId(sid)}] if ObjectId.is_valid(sid) else []
+        doc = None
+        for col, query in (
+            (submission_data_col, by_id + [{"team_id": sid}, {"user_id": sid}, {"submission_id": sid}]),
+            (submissions_col, by_id + [{"team_id": sid}]),
+            (hackathon_submissions_col, by_id),
+        ):
+            doc = await col.find_one({"$or": query}) if query else None
+            if doc:
+                break
+        if not doc:
+            unassigned += 1  # a team with no submission yet has no judge either
+            continue
+        event_id = str(doc.get("event_id") or doc.get("hackathonId") or "")
+        if event_id not in allowed:
+            await assert_institution_owns_event(event_id, user)
+            allowed.add(event_id)
+
+        title = str(doc.get("title") or doc.get("project_title") or doc.get("team_name") or doc.get("teamName") or "Submission")
+        found = {}
+        for a in doc.get("assigned_judges") or []:
+            if isinstance(a, dict) and a.get("email"):
+                found[str(a["email"]).strip().lower()] = (a.get("name"), a.get("evaluation_url"))
+        for jid in (doc.get("assigned_judge_id"), doc.get("assignedJudgeId")):
+            if jid and ObjectId.is_valid(str(jid)):
+                j = await judges_col.find_one({"_id": ObjectId(str(jid))})
+                if j and j.get("email"):
+                    found.setdefault(str(j["email"]).strip().lower(), (j.get("full_name") or j.get("name"), None))
+        if not found:
+            unassigned += 1
+        for email, (name, url) in found.items():
+            judges.setdefault(email, {"name": name, "items": []})["items"].append((title, url))
+
+    portal = f"{os.getenv('FRONTEND_URL', 'https://studlyf.in').rstrip('/')}/#/judge-portal"
+    sent = failed = 0
+    for email, j in judges.items():
+        rows = "".join(f'<li><a href="{escape(u)}">{escape(t)}</a></li>' if u else f"<li>{escape(t)}</li>" for t, u in j["items"])
+        n = len(j["items"])
+        ok = await send_notification_email(
+            email, f"Reminder: {n} submission{'s' if n != 1 else ''} to evaluate",
+            f'<p>Hi {escape(str(j["name"] or "there"))},</p><p>These submissions are assigned to you for evaluation:</p>'
+            f'<ul>{rows}</ul><p><a href="{escape(portal)}">Open the judge portal</a></p><p>STUDLYF</p>')
+        sent, failed = (sent + 1, failed) if ok else (sent, failed + 1)
+    return {"sent": sent, "failed": failed, "unassigned": unassigned}
+
+
 @router.post("/score")
 async def score_submission(
     submission_id: str = Body(...), 

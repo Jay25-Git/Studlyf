@@ -195,9 +195,13 @@ async def charge(org: dict, kind: str, ref: str) -> int:
 
 
 async def refund(org: dict, kind: str, ref: str, cost: int):
+    """Undo a charge() made moments ago: give back the allowance it used, and any credits."""
+    month, free_key = _month(), "emails" if kind == "email" else "reach_outs"
+    await orgs_col.update_one({"org_id": org["org_id"], f"usage.{month}.{free_key}": {"$gt": 0}},
+                              {"$inc": {f"usage.{month}.{free_key}": -1}})
     if cost <= 0:
         return
-    await orgs_col.update_one({"org_id": org["org_id"]}, {"$inc": {"credits": cost}})
+    await orgs_col.update_one({"org_id": org["org_id"]}, {"$inc": {"credits": cost, f"usage.{month}.credits_spent": -cost}})
     await ledger_col.insert_one({"org_id": org["org_id"], "delta": cost, "kind": f"{kind}_refund", "ref": ref, "at": _iso()})
 
 
@@ -527,7 +531,7 @@ async def email_stage(job_id: str, data: dict = Body(...), org: dict = Depends(r
         raise HTTPException(status_code=400, detail="Pick a stage")
     subject, body = _text(data, "subject", required=True), _text(data, "body", required=True)
     apps = [a async for a in applications_col.find({"job_id": job_id, "stage": stage}, {"_id": 0, "user_id": 1, "application_id": 1})]
-    sent, stopped = 0, None
+    sent, failed, stopped = 0, 0, None
     for a in apps:
         try:
             await _send_metered_email(org, a["user_id"], subject, body, application_id=a["application_id"])
@@ -536,8 +540,14 @@ async def email_stage(job_id: str, data: dict = Body(...), org: dict = Depends(r
             if e.status_code == 402:
                 stopped = e.detail
                 break
-            raise
-    return {"sent": sent, "total": len(apps), "stopped": stopped, "org": _org_public(await orgs_col.find_one({"org_id": org["org_id"]}, {"_id": 0}))}
+            if e.status_code != 502:
+                raise
+            failed += 1  # one bad address shouldn't stop the rest
+            if not sent and failed >= 3:
+                break  # delivery is down, not one bad address
+    if failed and not sent:
+        raise HTTPException(status_code=502, detail="The emails couldn't be sent. You weren't charged; try again later.")
+    return {"sent": sent, "failed": failed, "total": len(apps), "stopped": stopped, "org": _org_public(await orgs_col.find_one({"org_id": org["org_id"]}, {"_id": 0}))}
 
 
 async def _send_metered_email(org: dict, user_id: str, subject: str, body: str, application_id: Optional[str] = None) -> dict:
@@ -552,13 +562,13 @@ async def _send_metered_email(org: dict, user_id: str, subject: str, body: str, 
     await emails_col.insert_one({"email_id": email_id, "org_id": org["org_id"], "user_id": user_id, "application_id": application_id,
                                  "subject": subject, "body": body, "cost": cost if ok else 0, "sent": ok, "at": _iso(),
                                  "by": org["_user"].get("user_id")})
-    try:
-        await notification_service.create_notification(user_id, "hire_email", f"Message from {tr._plain(org.get('name'))}",
-                                                        tr._plain(subject), metadata={"email_id": email_id})
-    except Exception:
-        pass
     if not ok:
         raise HTTPException(status_code=502, detail="The email couldn't be sent. You weren't charged; try again later.")
+    try:
+        await notification_service.create_notification(user_id, "hire_email", f"Message from {tr._plain(org.get('name'))}",
+                                                        tr._plain(subject), metadata={"email_id": email_id}, send_email=False)
+    except Exception:
+        logger.exception("hire email notification failed")
     return {"email_id": email_id, "cost": cost, "sent": True}
 
 
@@ -647,10 +657,10 @@ async def reach_out(user_id: str, data: dict = Body(...), org: dict = Depends(re
     ref = f"hire:{org['org_id']}:{user_id}"
     cost = await charge(org, "reach_out", ref)
     try:
-        res = await tr.create_invitation({
+        res = await tr.invite_builder({
             "user_id": user_id, "hr_org": org.get("name") or "", "hr_name": org["_user"].get("full_name") or "",
             "role_title": str(data.get("role_title") or "")[:200], "message": message[:5000], "external_ref": ref,
-        })
+        }, send_email=False)
     except Exception:
         await refund(org, "reach_out", ref, cost)
         raise

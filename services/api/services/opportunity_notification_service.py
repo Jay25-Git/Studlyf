@@ -38,7 +38,7 @@ async def send_new_opportunity_email(opportunity: dict, event: dict = None) -> d
         if len(short_desc) > 250:
             short_desc = short_desc[:250] + "..."
 
-        all_users = await users_col.find({}).to_list(length=None)
+        all_users = await users_col.find({"role": {"$in": ["student", "learner"]}}).to_list(length=None)
 
         opp_id = str(opportunity.get("_id", ""))
         opp_title = opportunity.get("title") or event_data.get("title") or ""

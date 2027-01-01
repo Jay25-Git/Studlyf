@@ -22,6 +22,7 @@ os.environ.update({
     "DB_NAME": DB_NAME,
     "JWT_SECRET": "mock-jwt-secret-for-local-tests-only-0123456789",
     "EMAIL_MODE": "console",
+    "EMAIL_CONSOLE_COUNTS_AS_SENT": os.environ.get("EMAIL_CONSOLE_COUNTS_AS_SENT", "1"),
     "ENVIRONMENT": "development",
     "REQUIRE_EMAIL_VERIFICATION": os.environ.get("REQUIRE_EMAIL_VERIFICATION", "on"),
     "REQUIRE_ORGANIZER_APPROVAL": "off",

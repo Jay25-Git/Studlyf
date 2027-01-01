@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { API_BASE_URL, authHeaders } from '../../../apiConfig';
+import { parseServerDate } from '../../../utils/serverDate';
 
 interface SubmissionListProps {
     institutionId?: string;
@@ -43,6 +44,7 @@ const SubmissionList: React.FC<SubmissionListProps> = ({ institutionId }) => {
     const [availableJudges, setAvailableJudges] = useState<any[]>([]);
     const [judgeAssignmentModal, setJudgeAssignmentModal] = useState<{isOpen: boolean, submissionId: string | null, sourceType?: 'legacy' | 'hackathon'}>({ isOpen: false, submissionId: null });
     const [selectedSubmissions, setSelectedSubmissions] = useState<string[]>([]);
+    const [remindingJudges, setRemindingJudges] = useState(false);
     const [isBulkMode, setIsBulkMode] = useState(false);
     const [refreshCounter, setRefreshCounter] = useState(0);
     const [hackathonSubmissions, setHackathonSubmissions] = useState<any[]>([]);
@@ -213,6 +215,28 @@ const SubmissionList: React.FC<SubmissionListProps> = ({ institutionId }) => {
         } catch (error) {
             try { console.error('Error assigning judge:', error instanceof Error ? error.message : String(error)); } catch (_) {}
             alert((error as any)?.message || 'Network error while assigning judge');
+        }
+    };
+
+    const handleRemindJudges = async () => {
+        if (!window.confirm(`Email the judges assigned to ${selectedSubmissions.length} selected submission(s)?`)) return;
+        setRemindingJudges(true);
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/judges/remind`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', ...authHeaders() },
+                body: JSON.stringify({ submission_ids: selectedSubmissions })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Could not send the reminders');
+            const lines = [`Reminder sent to ${data.sent} judge(s).`];
+            if (data.failed) lines.push(`${data.failed} email(s) could not be sent.`);
+            if (data.unassigned) lines.push(`${data.unassigned} submission(s) have no judge assigned yet.`);
+            alert(lines.join('\n'));
+        } catch (error: any) {
+            alert(error?.message || 'Could not send the reminders');
+        } finally {
+            setRemindingJudges(false);
         }
     };
 
@@ -510,14 +534,11 @@ const SubmissionList: React.FC<SubmissionListProps> = ({ institutionId }) => {
                         <div className="flex flex-wrap items-center gap-4">
                             {selectedSubmissions.length > 0 && (
                                 <button
-                                    onClick={async () => {
-                                        // TODO: Implement bulk notification logic
-                                        alert(`Sending evaluation notification to judges for ${selectedSubmissions.length} submissions.`);
-                                        // Trigger backend API call to notify judges
-                                    }}
+                                    onClick={handleRemindJudges}
+                                    disabled={remindingJudges}
                                     className="px-6 py-3.5 bg-[#1F8A4C] text-white border border-[#1F8A4C] rounded-2xl text-sm font-bold hover:bg-[#1F8A4C] transition-all shadow-lg shadow-[#1F8A4C]/20 flex items-center gap-2"
                                 >
-                                    <Bell size={18} /> Send Bulk Notification
+                                    <Bell size={18} /> {remindingJudges ? 'Sending…' : 'Remind Judges'}
                                 </button>
                             )}
                             <div className="relative w-full lg:w-80 group">
@@ -703,7 +724,7 @@ const SubmissionList: React.FC<SubmissionListProps> = ({ institutionId }) => {
                                         </div>
                                     </td>
                                     <td className="px-10 py-8 text-right">
-                                        <div className="text-xs font-bold text-slate-500">{new Date(sub.submitted_at).toLocaleString()}</div>
+                                        <div className="text-xs font-bold text-slate-500">{parseServerDate(sub.submitted_at).toLocaleString()}</div>
                                         <div className="text-[9px] font-black text-emerald-500 uppercase tracking-widest mt-1">Global Sync Active</div>
                                     </td>
                                 </tr>

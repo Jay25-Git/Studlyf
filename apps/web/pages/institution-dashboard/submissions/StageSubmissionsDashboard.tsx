@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { Search, Loader2, CheckCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { API_BASE_URL, authHeaders } from '../../../apiConfig';
+import { parseServerDate } from '../../../utils/serverDate';
 
 interface StageSubmissionsDashboardProps {
     eventId: string;
@@ -165,7 +166,7 @@ const StageSubmissionsDashboard: React.FC<StageSubmissionsDashboardProps> = ({ e
                                     <div className="text-xs text-slate-400">{sub.participant_email}</div>
                                 </td>
                                 <td className="px-6 py-4 text-xs text-slate-500">
-                                    {new Date(sub.submitted_at).toLocaleString()}
+                                    {parseServerDate(sub.submitted_at).toLocaleString()}
                                 </td>
                                 <td className="px-6 py-4 font-bold text-purple-700">
                                     {sub.evaluation_score || '-'}

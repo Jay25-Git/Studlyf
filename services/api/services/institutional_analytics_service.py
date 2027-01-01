@@ -46,7 +46,7 @@ class InstitutionalAnalyticsService:
             "active_ji": active_ji,
             "opp_registrations": total_participants, # Simplified for now
             "ji_registrations": 0, # Placeholder if separate tracking needed
-            "average_score": round(avg_score, 2),
+            "average_score": round(avg_score or 0, 2),
             "timestamp": datetime.utcnow().isoformat()
         }
 

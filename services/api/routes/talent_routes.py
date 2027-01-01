@@ -375,6 +375,11 @@ async def get_builder(user_id: str):
 @_safe
 async def create_invitation(data: dict = Body(...)):
     """HR invites an eligible builder. Creates an in-app notification for the builder."""
+    return await invite_builder(data)
+
+
+async def invite_builder(data: dict, send_email: bool = True) -> dict:
+    """send_email=False when the caller sends its own invitation email (STUDLYF Hire does)."""
     user_id = str(data.get("user_id") or "").strip()
     if not user_id:
         raise HTTPException(status_code=400, detail="user_id required")
@@ -438,6 +443,7 @@ async def create_invitation(data: dict = Body(...)):
             "New recruiter invitation",
             f"{org} invited you to connect{about}. View it under Opportunities > Invitations.",
             metadata={"invitation_id": invitation_id},
+            send_email=send_email,
         )
     except Exception as e:
         print(f"[TALENT] Failed to create hr_invitation notification: {e}")
