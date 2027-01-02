@@ -6,6 +6,15 @@ import { ProofCard, CardSnapshot } from '../proof/ProofCard';
 import '../proof/proof.css';
 import './onboarding.css';
 
+const DEGREES = [
+  'B.Tech CSE', 'B.Tech IT', 'B.Tech AI & ML', 'B.Tech AI & Data Science', 'B.Tech Data Science', 'B.Tech Cyber Security',
+  'B.Tech ECE', 'B.Tech EEE', 'B.Tech Mechanical', 'B.Tech Civil', 'B.Tech Chemical', 'B.Tech Biotechnology',
+  'B.E. CSE', 'B.E. ECE', 'B.E. Mechanical', 'BCA', 'B.Sc Computer Science', 'B.Sc Data Science', 'B.Sc IT',
+  'B.Sc Mathematics', 'B.Sc Physics', 'B.Com', 'BBA', 'B.Des', 'B.Arch', 'BA',
+  'M.Tech CSE', 'M.Tech AI & ML', 'M.E.', 'MCA', 'M.Sc Computer Science', 'M.Sc Data Science', 'MBA', 'M.Com', 'MA',
+  'Diploma in Computer Engineering', 'Diploma in Electronics', 'Diploma in Mechanical', 'PhD',
+];
+
 /* Builder onboarding: five short steps that fill the profile, then the builder's first proof card.
    Each step saves on its own (PUT /api/v1/me/onboarding/{step}), so people can stop and come back. */
 
@@ -191,9 +200,9 @@ export default function Onboarding() {
                   <Field id="ob-first" label="First name"><input id="ob-first" className="pf-input" value={form.firstName || ''} onChange={(e) => set('firstName', e.target.value)} autoComplete="given-name" /></Field>
                   <Field id="ob-last" label="Last name"><input id="ob-last" className="pf-input" value={form.lastName || ''} onChange={(e) => set('lastName', e.target.value)} autoComplete="family-name" /></Field>
                 </div>
-                <Field id="ob-college" label="College or university"><input id="ob-college" className="pf-input" value={form.college || ''} onChange={(e) => set('college', e.target.value)} placeholder="e.g. NIAT, Hyderabad" /></Field>
+                <Field id="ob-college" label="College or university"><input id="ob-college" className="pf-input" value={form.college || ''} onChange={(e) => set('college', e.target.value)} placeholder="Your college and city" /></Field>
                 <div className="ob-row">
-                  <Field id="ob-degree" label="Degree"><input id="ob-degree" className="pf-input" value={form.degree || ''} onChange={(e) => set('degree', e.target.value)} placeholder="e.g. B.Tech CSE" /></Field>
+                  <Field id="ob-degree" label="Degree"><input id="ob-degree" list="ob-degree-options" autoComplete="off" className="pf-input" value={form.degree || ''} onChange={(e) => set('degree', e.target.value)} placeholder="e.g. B.Tech CSE" /><datalist id="ob-degree-options">{DEGREES.map((d) => <option key={d} value={d} />)}</datalist></Field>
                   <Field id="ob-year" label="Graduation year"><input id="ob-year" className="pf-input" inputMode="numeric" maxLength={4} value={form.graduationYear || ''} onChange={(e) => set('graduationYear', e.target.value.replace(/\D/g, ''))} placeholder="2027" /></Field>
                 </div>
                 <Field id="ob-bio" label="About you" hint="2–3 lines: what you build and what you're into. At least 8 words.">
